@@ -4,45 +4,45 @@
     "phases": {
       "inputs": {
         "state": "completed",
-        "duration_ms": 270
+        "duration_ms": 396
       },
       "collect": {
         "state": "completed",
-        "duration_ms": 21650
+        "duration_ms": 21010
       },
       "sensors": {
         "state": "completed",
-        "duration_ms": 125
+        "duration_ms": 29
       },
       "opml": {
         "state": "completed",
-        "duration_ms": 1541
+        "duration_ms": 1444
       },
       "preparation": {
         "state": "completed",
-        "duration_ms": 1784
+        "duration_ms": 2776
       },
       "translations": {
         "state": "completed",
-        "provider_request_count": 0,
-        "duration_ms": 64
+        "provider_request_count": 1,
+        "duration_ms": 1286
       },
       "aggregation": {
         "state": "completed",
-        "duration_ms": 181
+        "duration_ms": 261
       },
       "summaries": {
         "state": "completed",
         "provider_enabled": true,
-        "duration_ms": 4247
+        "duration_ms": 6054
       },
       "payloads": {
         "state": "completed",
-        "duration_ms": 7133
+        "duration_ms": 10251
       },
       "output": {
         "state": "completed",
-        "duration_ms": 13989
+        "duration_ms": 18081
       }
     },
     "output_excludes": [
@@ -50,14 +50,14 @@
       "resolver_cleanup"
     ]
   },
-  "generated_at": "2026-11-29T13:35:33.878832Z",
+  "generated_at": "2026-11-29T14:05:32.197521Z",
   "sites": [
     {
       "site_id": "official_ai",
       "site_name": "官方更新",
       "ok": true,
       "item_count": 441,
-      "duration_ms": 5429,
+      "duration_ms": 5805,
       "error": null,
       "degraded": false,
       "degraded_reason": null,
@@ -67,20 +67,125 @@
           "ok": true,
           "item_count": 134,
           "error": null,
-          "duration_ms": 556,
+          "duration_ms": 754,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
           "persistent_failure": false
         },
         {
           "source_id": "google_deepmind",
           "ok": true,
           "item_count": 17,
+          "error": null,
+          "duration_ms": 143,
+          "skipped": false,
+          "attempted": true,
+          "last_attempt_ok": true,
+          "consecutive_failures": 0,
+          "first_failure_at": null,
+          "last_failure_at": null,
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
+          "persistent_failure": false
+        },
+        {
+          "source_id": "google_ai_blog",
+          "ok": true,
+          "item_count": 18,
+          "error": null,
+          "duration_ms": 293,
+          "skipped": false,
+          "attempted": true,
+          "last_attempt_ok": true,
+          "consecutive_failures": 0,
+          "first_failure_at": null,
+          "last_failure_at": null,
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
+          "persistent_failure": false
+        },
+        {
+          "source_id": "google_gemini_blog",
+          "ok": true,
+          "item_count": 20,
+          "error": null,
+          "duration_ms": 92,
+          "skipped": false,
+          "attempted": true,
+          "last_attempt_ok": true,
+          "consecutive_failures": 0,
+          "first_failure_at": null,
+          "last_failure_at": null,
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
+          "persistent_failure": false
+        },
+        {
+          "source_id": "hugging_face_blog",
+          "ok": true,
+          "item_count": 42,
+          "error": null,
+          "duration_ms": 412,
+          "skipped": false,
+          "attempted": true,
+          "last_attempt_ok": true,
+          "consecutive_failures": 0,
+          "first_failure_at": null,
+          "last_failure_at": "2026-10-14T04:44:41.283260Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
+          "persistent_failure": false
+        },
+        {
+          "source_id": "github_ai_ml",
+          "ok": true,
+          "item_count": 5,
+          "error": null,
+          "duration_ms": 235,
+          "skipped": false,
+          "attempted": true,
+          "last_attempt_ok": true,
+          "consecutive_failures": 0,
+          "first_failure_at": null,
+          "last_failure_at": null,
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
+          "persistent_failure": false
+        },
+        {
+          "source_id": "github_changelog",
+          "ok": true,
+          "item_count": 10,
+          "error": null,
+          "duration_ms": 32,
+          "skipped": false,
+          "attempted": true,
+          "last_attempt_ok": true,
+          "consecutive_failures": 0,
+          "first_failure_at": null,
+          "last_failure_at": null,
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
+          "persistent_failure": false
+        },
+        {
+          "source_id": "openai_skills",
+          "ok": true,
+          "item_count": 0,
+          "error": null,
+          "duration_ms": 324,
+          "skipped": false,
+          "attempted": true,
+          "last_attempt_ok": true,
+          "consecutive_failures": 0,
+          "first_failure_at": null,
+          "last_failure_at": "2026-11-27T18:35:33.285369Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
+          "persistent_failure": false
+        },
+        {
+          "source_id": "nvidia_blog",
+          "ok": true,
+          "item_count": 18,
           "error": null,
           "duration_ms": 181,
           "skipped": false,
@@ -89,112 +194,7 @@
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
-          "persistent_failure": false
-        },
-        {
-          "source_id": "google_ai_blog",
-          "ok": true,
-          "item_count": 18,
-          "error": null,
-          "duration_ms": 222,
-          "skipped": false,
-          "attempted": true,
-          "last_attempt_ok": true,
-          "consecutive_failures": 0,
-          "first_failure_at": null,
-          "last_failure_at": null,
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
-          "persistent_failure": false
-        },
-        {
-          "source_id": "google_gemini_blog",
-          "ok": true,
-          "item_count": 20,
-          "error": null,
-          "duration_ms": 57,
-          "skipped": false,
-          "attempted": true,
-          "last_attempt_ok": true,
-          "consecutive_failures": 0,
-          "first_failure_at": null,
-          "last_failure_at": null,
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
-          "persistent_failure": false
-        },
-        {
-          "source_id": "hugging_face_blog",
-          "ok": true,
-          "item_count": 42,
-          "error": null,
-          "duration_ms": 280,
-          "skipped": false,
-          "attempted": true,
-          "last_attempt_ok": true,
-          "consecutive_failures": 0,
-          "first_failure_at": null,
-          "last_failure_at": "2026-10-14T04:44:41.283260Z",
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
-          "persistent_failure": false
-        },
-        {
-          "source_id": "github_ai_ml",
-          "ok": true,
-          "item_count": 5,
-          "error": null,
-          "duration_ms": 297,
-          "skipped": false,
-          "attempted": true,
-          "last_attempt_ok": true,
-          "consecutive_failures": 0,
-          "first_failure_at": null,
-          "last_failure_at": null,
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
-          "persistent_failure": false
-        },
-        {
-          "source_id": "github_changelog",
-          "ok": true,
-          "item_count": 10,
-          "error": null,
-          "duration_ms": 26,
-          "skipped": false,
-          "attempted": true,
-          "last_attempt_ok": true,
-          "consecutive_failures": 0,
-          "first_failure_at": null,
-          "last_failure_at": null,
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
-          "persistent_failure": false
-        },
-        {
-          "source_id": "openai_skills",
-          "ok": true,
-          "item_count": 0,
-          "error": null,
-          "duration_ms": 320,
-          "skipped": false,
-          "attempted": true,
-          "last_attempt_ok": true,
-          "consecutive_failures": 0,
-          "first_failure_at": null,
-          "last_failure_at": "2026-11-27T18:35:33.285369Z",
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
-          "persistent_failure": false
-        },
-        {
-          "source_id": "nvidia_blog",
-          "ok": true,
-          "item_count": 18,
-          "error": null,
-          "duration_ms": 270,
-          "skipped": false,
-          "attempted": true,
-          "last_attempt_ok": true,
-          "consecutive_failures": 0,
-          "first_failure_at": null,
-          "last_failure_at": null,
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
           "persistent_failure": false
         },
         {
@@ -202,14 +202,14 @@
           "ok": true,
           "item_count": 8,
           "error": null,
-          "duration_ms": 347,
+          "duration_ms": 120,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-11-19T20:16:22.345513Z",
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
           "persistent_failure": false
         },
         {
@@ -217,14 +217,14 @@
           "ok": true,
           "item_count": 100,
           "error": null,
-          "duration_ms": 336,
+          "duration_ms": 235,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
           "persistent_failure": false
         },
         {
@@ -232,14 +232,14 @@
           "ok": true,
           "item_count": 0,
           "error": null,
-          "duration_ms": 194,
+          "duration_ms": 196,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-11-29T12:35:37.513918Z",
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
           "persistent_failure": false
         },
         {
@@ -247,14 +247,14 @@
           "ok": true,
           "item_count": 11,
           "error": null,
-          "duration_ms": 151,
+          "duration_ms": 186,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-10-27T18:05:39.870087Z",
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
           "persistent_failure": false
         },
         {
@@ -262,14 +262,14 @@
           "ok": true,
           "item_count": 18,
           "error": null,
-          "duration_ms": 706,
+          "duration_ms": 693,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-11-07T13:05:35.748058Z",
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
           "persistent_failure": false
         },
         {
@@ -277,14 +277,14 @@
           "ok": true,
           "item_count": 29,
           "error": null,
-          "duration_ms": 1153,
+          "duration_ms": 1237,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
           "persistent_failure": false
         },
         {
@@ -292,14 +292,14 @@
           "ok": true,
           "item_count": 11,
           "error": null,
-          "duration_ms": 334,
+          "duration_ms": 674,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-11-18T03:27:29.364116Z",
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
           "persistent_failure": false
         }
       ],
@@ -307,7 +307,7 @@
       "consecutive_failures": 0,
       "first_failure_at": null,
       "last_failure_at": null,
-      "last_success_at": "2026-11-29T13:35:33.878832Z",
+      "last_success_at": "2026-11-29T14:05:32.197521Z",
       "persistent_failure": false
     },
     {
@@ -315,13 +315,13 @@
       "site_name": "Mistral News",
       "ok": true,
       "item_count": 4,
-      "duration_ms": 205,
+      "duration_ms": 164,
       "error": null,
       "last_attempt_ok": true,
       "consecutive_failures": 0,
       "first_failure_at": null,
       "last_failure_at": null,
-      "last_success_at": "2026-11-29T13:35:33.878832Z",
+      "last_success_at": "2026-11-29T14:05:32.197521Z",
       "persistent_failure": false
     },
     {
@@ -329,13 +329,13 @@
       "site_name": "MCP Blog",
       "ok": true,
       "item_count": 2,
-      "duration_ms": 620,
+      "duration_ms": 465,
       "error": null,
       "last_attempt_ok": true,
       "consecutive_failures": 0,
       "first_failure_at": null,
       "last_failure_at": null,
-      "last_success_at": "2026-11-29T13:35:33.878832Z",
+      "last_success_at": "2026-11-29T14:05:32.197521Z",
       "persistent_failure": false
     },
     {
@@ -343,13 +343,13 @@
       "site_name": "ARC Prize",
       "ok": true,
       "item_count": 0,
-      "duration_ms": 167,
+      "duration_ms": 76,
       "error": null,
       "last_attempt_ok": true,
       "consecutive_failures": 0,
       "first_failure_at": null,
       "last_failure_at": null,
-      "last_success_at": "2026-11-29T13:35:33.878832Z",
+      "last_success_at": "2026-11-29T14:05:32.197521Z",
       "persistent_failure": false
     },
     {
@@ -357,7 +357,7 @@
       "site_name": "精選媒體",
       "ok": true,
       "item_count": 86,
-      "duration_ms": 4523,
+      "duration_ms": 4543,
       "error": null,
       "degraded": false,
       "degraded_reason": null,
@@ -367,14 +367,14 @@
           "ok": true,
           "item_count": 10,
           "error": null,
-          "duration_ms": 642,
+          "duration_ms": 688,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-10-20T11:05:28.474205Z",
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
           "persistent_failure": false
         },
         {
@@ -382,14 +382,14 @@
           "ok": true,
           "item_count": 8,
           "error": null,
-          "duration_ms": 113,
+          "duration_ms": 53,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
           "persistent_failure": false
         },
         {
@@ -397,14 +397,14 @@
           "ok": true,
           "item_count": 0,
           "error": null,
-          "duration_ms": 189,
+          "duration_ms": 199,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
           "persistent_failure": false
         },
         {
@@ -412,14 +412,14 @@
           "ok": true,
           "item_count": 6,
           "error": null,
-          "duration_ms": 187,
+          "duration_ms": 181,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-11-18T01:05:27.531409Z",
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
           "persistent_failure": false
         },
         {
@@ -427,14 +427,14 @@
           "ok": true,
           "item_count": 6,
           "error": null,
-          "duration_ms": 160,
+          "duration_ms": 122,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
           "persistent_failure": false
         },
         {
@@ -442,14 +442,14 @@
           "ok": true,
           "item_count": 6,
           "error": null,
-          "duration_ms": 496,
+          "duration_ms": 536,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-11-29T12:35:37.513918Z",
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
           "persistent_failure": false
         },
         {
@@ -457,14 +457,14 @@
           "ok": true,
           "item_count": 10,
           "error": null,
-          "duration_ms": 302,
+          "duration_ms": 318,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-11-29T12:35:37.513918Z",
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
           "persistent_failure": false
         },
         {
@@ -472,14 +472,14 @@
           "ok": true,
           "item_count": 8,
           "error": null,
-          "duration_ms": 523,
+          "duration_ms": 510,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-11-29T12:35:37.513918Z",
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
           "persistent_failure": false
         },
         {
@@ -487,14 +487,14 @@
           "ok": true,
           "item_count": 8,
           "error": null,
-          "duration_ms": 229,
+          "duration_ms": 348,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-11-29T12:35:37.513918Z",
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
           "persistent_failure": false
         },
         {
@@ -502,14 +502,14 @@
           "ok": true,
           "item_count": 8,
           "error": null,
-          "duration_ms": 470,
+          "duration_ms": 418,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-11-29T12:35:37.513918Z",
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
           "persistent_failure": false
         },
         {
@@ -517,14 +517,14 @@
           "ok": true,
           "item_count": 8,
           "error": null,
-          "duration_ms": 176,
+          "duration_ms": 173,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-11-29T12:35:37.513918Z",
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
           "persistent_failure": false
         },
         {
@@ -532,14 +532,14 @@
           "ok": true,
           "item_count": 8,
           "error": null,
-          "duration_ms": 1036,
+          "duration_ms": 997,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
           "persistent_failure": false
         }
       ],
@@ -547,7 +547,7 @@
       "consecutive_failures": 0,
       "first_failure_at": null,
       "last_failure_at": null,
-      "last_success_at": "2026-11-29T13:35:33.878832Z",
+      "last_success_at": "2026-11-29T14:05:32.197521Z",
       "persistent_failure": false
     },
     {
@@ -555,14 +555,14 @@
       "site_name": "LLM Stats 模型查漏",
       "ok": true,
       "item_count": 0,
-      "duration_ms": 2269,
+      "duration_ms": 2183,
       "error": null,
       "empty_reason": "no_recent_allowlisted_models",
       "last_attempt_ok": true,
       "consecutive_failures": 0,
       "first_failure_at": null,
       "last_failure_at": "2026-11-24T19:05:32.937530Z",
-      "last_success_at": "2026-11-29T13:35:33.878832Z",
+      "last_success_at": "2026-11-29T14:05:32.197521Z",
       "persistent_failure": false
     },
     {
@@ -570,13 +570,13 @@
       "site_name": "LLM Rumors 模型分析",
       "ok": true,
       "item_count": 6,
-      "duration_ms": 364,
+      "duration_ms": 832,
       "error": null,
       "last_attempt_ok": true,
       "consecutive_failures": 0,
       "first_failure_at": null,
       "last_failure_at": null,
-      "last_success_at": "2026-11-29T13:35:33.878832Z",
+      "last_success_at": "2026-11-29T14:05:32.197521Z",
       "persistent_failure": false
     },
     {
@@ -584,13 +584,13 @@
       "site_name": "RuntimeWire AI媒體",
       "ok": true,
       "item_count": 1,
-      "duration_ms": 238,
+      "duration_ms": 309,
       "error": null,
       "last_attempt_ok": true,
       "consecutive_failures": 0,
       "first_failure_at": null,
       "last_failure_at": "2026-11-26T04:05:35.576146Z",
-      "last_success_at": "2026-11-29T13:35:33.878832Z",
+      "last_success_at": "2026-11-29T14:05:32.197521Z",
       "persistent_failure": false
     },
     {
@@ -598,7 +598,7 @@
       "site_name": "AIBASE",
       "ok": true,
       "item_count": 23,
-      "duration_ms": 2202,
+      "duration_ms": 2844,
       "error": null,
       "language_status": {
         "tw": {
@@ -620,7 +620,7 @@
       "consecutive_failures": 0,
       "first_failure_at": null,
       "last_failure_at": "2026-11-02T05:35:38.072013Z",
-      "last_success_at": "2026-11-29T13:35:33.878832Z",
+      "last_success_at": "2026-11-29T14:05:32.197521Z",
       "persistent_failure": false
     },
     {
@@ -628,7 +628,7 @@
       "site_name": "台灣媒體",
       "ok": true,
       "item_count": 49,
-      "duration_ms": 4816,
+      "duration_ms": 2939,
       "error": null,
       "degraded": false,
       "degraded_reason": null,
@@ -638,14 +638,14 @@
           "ok": true,
           "item_count": 8,
           "error": null,
-          "duration_ms": 675,
+          "duration_ms": 430,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
           "persistent_failure": false
         },
         {
@@ -653,14 +653,14 @@
           "ok": true,
           "item_count": 7,
           "error": null,
-          "duration_ms": 1101,
+          "duration_ms": 201,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
           "persistent_failure": false
         },
         {
@@ -668,14 +668,14 @@
           "ok": true,
           "item_count": 8,
           "error": null,
-          "duration_ms": 701,
+          "duration_ms": 638,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
           "persistent_failure": false
         },
         {
@@ -683,14 +683,14 @@
           "ok": true,
           "item_count": 8,
           "error": null,
-          "duration_ms": 582,
+          "duration_ms": 621,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-11-28T16:05:38.743564Z",
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
           "persistent_failure": false
         },
         {
@@ -698,14 +698,14 @@
           "ok": true,
           "item_count": 8,
           "error": null,
-          "duration_ms": 332,
+          "duration_ms": 364,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-11-29T12:35:37.513918Z",
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
           "persistent_failure": false
         },
         {
@@ -713,14 +713,14 @@
           "ok": true,
           "item_count": 8,
           "error": null,
-          "duration_ms": 272,
+          "duration_ms": 339,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
           "persistent_failure": false
         },
         {
@@ -728,14 +728,14 @@
           "ok": true,
           "item_count": 2,
           "error": null,
-          "duration_ms": 1153,
+          "duration_ms": 346,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-11-24T18:05:34.047554Z",
-          "last_success_at": "2026-11-29T13:35:33.878832Z",
+          "last_success_at": "2026-11-29T14:05:32.197521Z",
           "persistent_failure": false
         }
       ],
@@ -743,7 +743,7 @@
       "consecutive_failures": 0,
       "first_failure_at": null,
       "last_failure_at": null,
-      "last_success_at": "2026-11-29T13:35:33.878832Z",
+      "last_success_at": "2026-11-29T14:05:32.197521Z",
       "persistent_failure": false
     },
     {
@@ -751,7 +751,7 @@
       "site_name": "36Kr AI (Watchlist)",
       "ok": true,
       "item_count": 5,
-      "duration_ms": 553,
+      "duration_ms": 489,
       "error": null,
       "fetch_path": "google_news",
       "degraded": false,
@@ -759,7 +759,7 @@
       "consecutive_failures": 0,
       "first_failure_at": null,
       "last_failure_at": "2026-11-29T12:35:37.513918Z",
-      "last_success_at": "2026-11-29T13:35:33.878832Z",
+      "last_success_at": "2026-11-29T14:05:32.197521Z",
       "persistent_failure": false
     },
     {
@@ -767,13 +767,13 @@
       "site_name": "橘鴉AI早報 (Watchlist)",
       "ok": true,
       "item_count": 5,
-      "duration_ms": 258,
+      "duration_ms": 354,
       "error": null,
       "last_attempt_ok": true,
       "consecutive_failures": 0,
       "first_failure_at": null,
       "last_failure_at": "2026-10-14T16:05:44.503854Z",
-      "last_success_at": "2026-11-29T13:35:33.878832Z",
+      "last_success_at": "2026-11-29T14:05:32.197521Z",
       "persistent_failure": false
     },
     {
@@ -782,13 +782,13 @@
       "ok": true,
       "item_count": 64,
       "signal_count": 0,
-      "duration_ms": 124,
+      "duration_ms": 29,
       "error": null,
       "last_attempt_ok": true,
       "consecutive_failures": 0,
       "first_failure_at": null,
       "last_failure_at": "2026-10-15T06:35:47.527651Z",
-      "last_success_at": "2026-11-29T13:35:33.878832Z",
+      "last_success_at": "2026-11-29T14:05:32.197521Z",
       "persistent_failure": false
     },
     {
@@ -797,7 +797,7 @@
       "ok": true,
       "partial_failures": 0,
       "item_count": 2689,
-      "duration_ms": 5088,
+      "duration_ms": 6055,
       "error": null,
       "feed_count": 10,
       "effective_feed_count": 10,
@@ -809,7 +809,7 @@
       "consecutive_failures": 0,
       "first_failure_at": null,
       "last_failure_at": null,
-      "last_success_at": "2026-11-29T13:35:33.878832Z",
+      "last_success_at": "2026-11-29T14:05:32.197521Z",
       "persistent_failure": false
     }
   ],
@@ -823,23 +823,22 @@
     "llm_stats_models"
   ],
   "fetched_raw_items": 3311,
-  "items_before_topic_filter": 53,
-  "items_in_24h": 47,
+  "items_before_topic_filter": 50,
+  "items_in_24h": 44,
   "translations": {
     "enabled": true,
     "primary_provider": "gemini",
     "model": "gemini-3.5-flash-lite",
-    "candidate_count": 0,
-    "request_count": 0,
-    "translated_count": 0,
+    "candidate_count": 2,
+    "request_count": 1,
+    "translated_count": 2,
     "failed_count": 0,
     "negative_cache_hits": 0,
     "request_timeout_seconds": 45,
     "total_budget_seconds": 120,
     "max_requests": 6,
-    "skipped": true,
-    "skip_reason": "no_translation_candidates",
-    "cache_hits": 44,
+    "provider_used": "gemini",
+    "cache_hits": 36,
     "candidate_limit": 80
   },
   "rss_opml": {
@@ -861,7 +860,7 @@
         "effective_feed_url": "https://blog.google/technology/ai/rss/",
         "ok": true,
         "item_count": 20,
-        "duration_ms": 249,
+        "duration_ms": 366,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -876,7 +875,7 @@
         "effective_feed_url": "https://deepmind.google/blog/rss.xml",
         "ok": true,
         "item_count": 100,
-        "duration_ms": 106,
+        "duration_ms": 114,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -891,7 +890,7 @@
         "effective_feed_url": "https://huggingface.co/blog/feed.xml",
         "ok": true,
         "item_count": 919,
-        "duration_ms": 308,
+        "duration_ms": 637,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -906,7 +905,7 @@
         "effective_feed_url": "https://www.infoq.cn/feed",
         "ok": true,
         "item_count": 20,
-        "duration_ms": 1534,
+        "duration_ms": 1434,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -921,7 +920,7 @@
         "effective_feed_url": "https://news.microsoft.com/source/topics/ai/feed/",
         "ok": true,
         "item_count": 10,
-        "duration_ms": 326,
+        "duration_ms": 135,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -936,7 +935,7 @@
         "effective_feed_url": "https://developer.nvidia.com/blog/category/generative-ai/feed/",
         "ok": true,
         "item_count": 100,
-        "duration_ms": 509,
+        "duration_ms": 1060,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -951,7 +950,7 @@
         "effective_feed_url": "https://openai.com/news/rss.xml",
         "ok": true,
         "item_count": 1430,
-        "duration_ms": 860,
+        "duration_ms": 1422,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -966,7 +965,7 @@
         "effective_feed_url": "https://simonwillison.net/atom/everything/",
         "ok": true,
         "item_count": 30,
-        "duration_ms": 390,
+        "duration_ms": 374,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -981,7 +980,7 @@
         "effective_feed_url": "https://www.wired.com/feed/tag/ai/latest/rss",
         "ok": true,
         "item_count": 10,
-        "duration_ms": 311,
+        "duration_ms": 60,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -996,7 +995,7 @@
         "effective_feed_url": "https://baoyu.io/feed.xml",
         "ok": true,
         "item_count": 50,
-        "duration_ms": 495,
+        "duration_ms": 453,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -1009,11 +1008,11 @@
     "provider": "groq",
     "model": "qwen/qwen3.8-27b",
     "enabled": true,
-    "cache_hits": 25,
-    "generated": 0,
+    "cache_hits": 23,
+    "generated": 1,
     "failed": 0,
-    "rejection_cache_hits": 2,
-    "ineligible": 14,
+    "rejection_cache_hits": 1,
+    "ineligible": 13,
     "max_new": 6
   },
   "reader_excerpts": {
@@ -1035,19 +1034,19 @@
   "brief_events": {
     "recovery_mode": "none",
     "errors": [],
-    "candidate_article_count": 48,
-    "root_count": 48,
+    "candidate_article_count": 45,
+    "root_count": 45,
     "expired_count": 1,
     "context_attachment_count": 0,
-    "unresolved_count": 8108,
-    "state_bytes": 3176707,
+    "unresolved_count": 8107,
+    "state_bytes": 3177645,
     "capacity_warning": false
   },
   "brief_selection": {
-    "candidate_count": 48,
+    "candidate_count": 45,
     "eligible_count": 0,
     "selected_count": 0,
-    "below_gate_count": 48,
+    "below_gate_count": 45,
     "diversity_or_limit_count": 0,
     "max_score": null,
     "max_source_count": null,
@@ -1060,15 +1059,15 @@
   },
   "news_quality": {
     "schema_version": 1,
-    "generated_at": "2026-11-29T13:35:33.878832Z",
+    "generated_at": "2026-11-29T14:05:32.197521Z",
     "counts": {
       "fetched_raw_records": 3311,
-      "window_raw_records": 55,
-      "current_records": 55,
-      "unique_articles": 55,
-      "public_raw_pool_articles": 49,
-      "ai_pool_articles": 47,
-      "events": 48,
+      "window_raw_records": 52,
+      "current_records": 52,
+      "unique_articles": 52,
+      "public_raw_pool_articles": 46,
+      "ai_pool_articles": 44,
+      "events": 45,
       "selected_events": 0,
       "same_url_version_groups": 0,
       "superseded_records": 0,
@@ -1076,15 +1075,15 @@
       "summary_stale_preview": 0,
       "summary_stale_preview_visible": 0,
       "summary_placeholder": 0,
-      "events_single_publisher": 32,
-      "events_without_identified_publisher": 16,
+      "events_single_publisher": 30,
+      "events_without_identified_publisher": 15,
       "duplicate_event_id_count": 0,
       "articles_in_multiple_active_events": 0,
       "high_impact_review_leads": 1
     },
     "event_generation_status": "ready",
     "source_health": {
-      "generated_at": "2026-11-29T13:35:33.878832Z",
+      "generated_at": "2026-11-29T14:05:32.197521Z",
       "scope": "top_level_source_groups",
       "success_rate": 1.0,
       "sources": [
@@ -1094,7 +1093,7 @@
           "item_count": 441,
           "error": null,
           "latest_published_at": "2026-11-27T00:00:00Z",
-          "latest_observed_at": "2026-11-29T13:35:33.878832Z",
+          "latest_observed_at": "2026-11-29T14:05:32.197521Z",
           "observation_age_seconds": 0
         },
         {
@@ -1129,8 +1128,8 @@
           "ok": true,
           "item_count": 86,
           "error": null,
-          "latest_published_at": "2026-11-29T12:41:36Z",
-          "latest_observed_at": "2026-11-29T13:35:33.878832Z",
+          "latest_published_at": "2026-11-29T14:00:22Z",
+          "latest_observed_at": "2026-11-29T14:05:32.197521Z",
           "observation_age_seconds": 0
         },
         {
@@ -1140,7 +1139,7 @@
           "error": null,
           "latest_published_at": "2026-11-18T00:00:00Z",
           "latest_observed_at": "2026-11-24T23:35:31.640754Z",
-          "observation_age_seconds": 396002.238078
+          "observation_age_seconds": 397800.556767
         },
         {
           "site_id": "llm_rumors",
@@ -1148,7 +1147,7 @@
           "item_count": 6,
           "error": null,
           "latest_published_at": "2026-11-28T00:00:00Z",
-          "latest_observed_at": "2026-11-29T13:35:33.878832Z",
+          "latest_observed_at": "2026-11-29T14:05:32.197521Z",
           "observation_age_seconds": 0
         },
         {
@@ -1157,7 +1156,7 @@
           "item_count": 1,
           "error": null,
           "latest_published_at": "2026-11-27T16:07:12Z",
-          "latest_observed_at": "2026-11-29T13:35:33.878832Z",
+          "latest_observed_at": "2026-11-29T14:05:32.197521Z",
           "observation_age_seconds": 0
         },
         {
@@ -1175,7 +1174,7 @@
           "item_count": 49,
           "error": null,
           "latest_published_at": "2026-11-29T10:34:12Z",
-          "latest_observed_at": "2026-11-29T13:35:33.878832Z",
+          "latest_observed_at": "2026-11-29T14:05:32.197521Z",
           "observation_age_seconds": 0
         },
         {
@@ -1184,7 +1183,7 @@
           "item_count": 5,
           "error": null,
           "latest_published_at": "2026-11-29T07:35:59Z",
-          "latest_observed_at": "2026-11-29T13:35:33.878832Z",
+          "latest_observed_at": "2026-11-29T14:05:32.197521Z",
           "observation_age_seconds": 0
         },
         {
@@ -1193,7 +1192,7 @@
           "item_count": 5,
           "error": null,
           "latest_published_at": "2026-11-29T01:02:17Z",
-          "latest_observed_at": "2026-11-29T13:35:33.878832Z",
+          "latest_observed_at": "2026-11-29T14:05:32.197521Z",
           "observation_age_seconds": 0
         },
         {
@@ -1210,77 +1209,20 @@
           "ok": true,
           "item_count": 2689,
           "error": null,
-          "latest_published_at": "2026-11-29T11:00:00Z",
-          "latest_observed_at": "2026-11-29T13:35:33.878832Z",
+          "latest_published_at": "2026-11-29T21:52:37Z",
+          "latest_observed_at": "2026-11-29T14:05:32.197521Z",
           "observation_age_seconds": 0
         }
       ]
     },
     "articles": [
       {
-        "article_id": "dbe7ee2358744646b1e0fb07919a1acf98d412a4",
-        "url": "https://the-decoder.com/uk-parliament-demands-unredacted-metr-safety-report-after-anthropic-redacts-most-of-the-evidence",
-        "fetch_observed": true,
-        "archived": true,
-        "first_seen_at": "2026-11-28T13:59:27.349322Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
-        "in_window": true,
-        "in_raw_pool": true,
-        "in_ai_pool": true,
-        "superseded_by": null,
-        "event_ids": [
-          "be1_97cad608a582b3176b84beff"
-        ],
-        "aggregation_status": "aggregated",
-        "reason_codes": [
-          "no_core_event"
-        ]
-      },
-      {
-        "article_id": "a79df7949334a673dc88e9990c33534ce1520f13",
-        "url": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security",
-        "fetch_observed": true,
-        "archived": true,
-        "first_seen_at": "2026-11-28T14:35:32.935199Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
-        "in_window": true,
-        "in_raw_pool": true,
-        "in_ai_pool": true,
-        "superseded_by": null,
-        "event_ids": [
-          "be1_0ef675a3e30413f46d5be26c"
-        ],
-        "aggregation_status": "aggregated",
-        "reason_codes": [
-          "no_core_event"
-        ]
-      },
-      {
-        "article_id": "706b0c39938474d548cf5604b9c5aedc9de494d1",
-        "url": "https://www.cnbc.com/2026/11/28/ai-data-center-construction-worker-shortage-texas.html",
-        "fetch_observed": true,
-        "archived": true,
-        "first_seen_at": "2026-11-28T14:35:32.935199Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
-        "in_window": true,
-        "in_raw_pool": true,
-        "in_ai_pool": true,
-        "superseded_by": null,
-        "event_ids": [
-          "be1_56de4d73bf39f1a37fe4ee13"
-        ],
-        "aggregation_status": "aggregated",
-        "reason_codes": [
-          "no_core_event"
-        ]
-      },
-      {
         "article_id": "7db25021a7405692dff99fca11188415a3aad046",
         "url": "https://the-decoder.com/terence-tao-sees-ai-ushering-in-big-math-but-calls-major-tech-firms-proofs-toxic-waste",
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-28T15:05:40.195889Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1299,7 +1241,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-28T18:05:31.659863Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1318,7 +1260,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-28T18:05:31.659863Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1337,7 +1279,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-28T19:05:28.786120Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1356,7 +1298,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-28T21:05:30.007851Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1375,7 +1317,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T00:05:30.446690Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1394,7 +1336,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T01:05:27.755837Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1413,7 +1355,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T01:05:27.755837Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": false,
         "in_ai_pool": false,
@@ -1436,7 +1378,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T01:35:31.092217Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1455,7 +1397,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T02:01:28.408874Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1474,7 +1416,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T02:01:28.408874Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1493,7 +1435,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T02:01:28.408874Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1512,7 +1454,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T02:01:28.408874Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": false,
         "in_ai_pool": false,
@@ -1531,7 +1473,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T02:01:28.408874Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": false,
@@ -1550,7 +1492,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T02:35:33.590397Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1569,7 +1511,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T03:05:30.763481Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1586,7 +1528,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T03:05:30.763481Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": false,
@@ -1605,7 +1547,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T04:05:40.962979Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1624,7 +1566,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T05:35:33.169668Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1643,7 +1585,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T05:35:33.169668Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1662,7 +1604,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T05:35:33.169668Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1681,7 +1623,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T05:35:33.169668Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1700,7 +1642,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T06:35:32.288312Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1719,7 +1661,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T06:35:32.288312Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1738,7 +1680,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T07:05:33.470146Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1757,7 +1699,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T10:05:31.655547Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1776,7 +1718,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T11:05:30.494693Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1795,7 +1737,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T11:05:30.494693Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1814,7 +1756,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T11:35:41.403121Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1833,7 +1775,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-28T20:05:35.728470Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1852,7 +1794,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T02:01:28.408874Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1871,7 +1813,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T02:35:33.590397Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1890,7 +1832,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T09:05:34.615076Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": false,
         "in_ai_pool": false,
@@ -1908,7 +1850,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T12:05:32.311163Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1927,7 +1869,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T13:05:30.780265Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1946,7 +1888,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T13:05:30.780265Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -1960,31 +1902,12 @@
         ]
       },
       {
-        "article_id": "55c0f5e4574db7230cfb5e290d36adf611bf1776",
-        "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPZGZENkl0MER4V2ZEd2oyUWFsSk1PNnctdHlqcWtnNGJXa2dZdE1OVF9TbnRMemlFbVcyQ3FZanBOeXpFR0lQc2NzaUZPajlBZUkxcWtvOUw0SFp3dmVTWTc1OVpIUzcxU1ZNSmxCS19tMmg3bG1lRkhhcWhXMWtNYW5yaGw?oc=5",
-        "fetch_observed": false,
-        "archived": true,
-        "first_seen_at": "2026-11-28T16:35:35.000263Z",
-        "last_seen_at": "2026-11-29T12:05:32.311163Z",
-        "in_window": true,
-        "in_raw_pool": true,
-        "in_ai_pool": true,
-        "superseded_by": null,
-        "event_ids": [
-          "be1_fb970e3c9c20465b36607815"
-        ],
-        "aggregation_status": "aggregated",
-        "reason_codes": [
-          "no_core_event"
-        ]
-      },
-      {
         "article_id": "c2575b2886402994b178206ae62d23e543e704ef",
         "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1wa0JrR3hEdmlRR1VjUzAzSkVUSFFmb1Y4UlkwUWtueTF2RGQ3UFBxdXRaWWJkeWJIeGhDMF80UUY1NGdHcjlQSTdNOUJTUQ?oc=5",
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-11-29T12:05:32.311163Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": false,
         "in_ai_pool": false,
@@ -1993,6 +1916,82 @@
         "aggregation_status": "not_in_event_projection",
         "reason_codes": [
           "ai_pool_source_limit",
+          "no_core_event"
+        ]
+      },
+      {
+        "article_id": "17bda18c686dbcc731b7fa4ca8308fb536268c91",
+        "url": "https://www.blocktempo.com/vietnam-mac-mini-rentals-resell-claude-credits-discount-chinese-bans",
+        "fetch_observed": true,
+        "archived": true,
+        "first_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
+        "in_window": true,
+        "in_raw_pool": true,
+        "in_ai_pool": true,
+        "superseded_by": null,
+        "event_ids": [
+          "be1_c6ee091da34afc2db6f75883"
+        ],
+        "aggregation_status": "aggregated",
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      {
+        "article_id": "1ebfc24ff5ee156a2f7e0b182648a28589382cb0",
+        "url": "https://www.blocktempo.com/leopold-aschenbrenner-asteroid-mining-gold-price-crash-needs-8000-tonnes",
+        "fetch_observed": true,
+        "archived": true,
+        "first_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
+        "in_window": true,
+        "in_raw_pool": true,
+        "in_ai_pool": true,
+        "superseded_by": null,
+        "event_ids": [
+          "be1_68a2db298d2b77993a7c843e"
+        ],
+        "aggregation_status": "aggregated",
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      {
+        "article_id": "09301837beaed3813a572346a44758a4891577bb",
+        "url": "https://www.blocktempo.com/burry-warns-ai-data-center-debt-oracle-default-risk-hsbc-loan-discount",
+        "fetch_observed": true,
+        "archived": true,
+        "first_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
+        "in_window": true,
+        "in_raw_pool": true,
+        "in_ai_pool": true,
+        "superseded_by": null,
+        "event_ids": [
+          "be1_f4e6e24d069612a04f448554"
+        ],
+        "aggregation_status": "aggregated",
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      {
+        "article_id": "3423ae1dde295fe122a3d28031d9424efcedf8d9",
+        "url": "https://www.blocktempo.com/youtube-restores-monetization-neuralink-als-patient-ai-recreated-voice-apology",
+        "fetch_observed": true,
+        "archived": true,
+        "first_seen_at": "2026-11-29T13:35:33.878832Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
+        "in_window": true,
+        "in_raw_pool": true,
+        "in_ai_pool": true,
+        "superseded_by": null,
+        "event_ids": [
+          "be1_70986cde4b58ebd10b5145f5"
+        ],
+        "aggregation_status": "aggregated",
+        "reason_codes": [
           "no_core_event"
         ]
       },
@@ -2185,75 +2184,18 @@
         ]
       },
       {
-        "article_id": "17bda18c686dbcc731b7fa4ca8308fb536268c91",
-        "url": "https://www.blocktempo.com/vietnam-mac-mini-rentals-resell-claude-credits-discount-chinese-bans",
+        "article_id": "a7b57a77aade3688042c0d888e4398acb0289a33",
+        "url": "https://the-decoder.com/philosopher-thomas-nagel-calls-the-idea-of-ai-consciousness-just-ridiculous",
         "fetch_observed": true,
         "archived": true,
-        "first_seen_at": "2026-11-29T13:35:33.878832Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
+        "first_seen_at": "2026-11-29T14:05:32.197521Z",
+        "last_seen_at": "2026-11-29T14:05:32.197521Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
         "superseded_by": null,
         "event_ids": [
-          "be1_c6ee091da34afc2db6f75883"
-        ],
-        "aggregation_status": "aggregated",
-        "reason_codes": [
-          "no_core_event"
-        ]
-      },
-      {
-        "article_id": "1ebfc24ff5ee156a2f7e0b182648a28589382cb0",
-        "url": "https://www.blocktempo.com/leopold-aschenbrenner-asteroid-mining-gold-price-crash-needs-8000-tonnes",
-        "fetch_observed": true,
-        "archived": true,
-        "first_seen_at": "2026-11-29T13:35:33.878832Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
-        "in_window": true,
-        "in_raw_pool": true,
-        "in_ai_pool": true,
-        "superseded_by": null,
-        "event_ids": [
-          "be1_68a2db298d2b77993a7c843e"
-        ],
-        "aggregation_status": "aggregated",
-        "reason_codes": [
-          "no_core_event"
-        ]
-      },
-      {
-        "article_id": "09301837beaed3813a572346a44758a4891577bb",
-        "url": "https://www.blocktempo.com/burry-warns-ai-data-center-debt-oracle-default-risk-hsbc-loan-discount",
-        "fetch_observed": true,
-        "archived": true,
-        "first_seen_at": "2026-11-29T13:35:33.878832Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
-        "in_window": true,
-        "in_raw_pool": true,
-        "in_ai_pool": true,
-        "superseded_by": null,
-        "event_ids": [
-          "be1_f4e6e24d069612a04f448554"
-        ],
-        "aggregation_status": "aggregated",
-        "reason_codes": [
-          "no_core_event"
-        ]
-      },
-      {
-        "article_id": "3423ae1dde295fe122a3d28031d9424efcedf8d9",
-        "url": "https://www.blocktempo.com/youtube-restores-monetization-neuralink-als-patient-ai-recreated-voice-apology",
-        "fetch_observed": true,
-        "archived": true,
-        "first_seen_at": "2026-11-29T13:35:33.878832Z",
-        "last_seen_at": "2026-11-29T13:35:33.878832Z",
-        "in_window": true,
-        "in_raw_pool": true,
-        "in_ai_pool": true,
-        "superseded_by": null,
-        "event_ids": [
-          "be1_70986cde4b58ebd10b5145f5"
+          "be1_20ae2624833a4b2cb2277bcd"
         ],
         "aggregation_status": "aggregated",
         "reason_codes": [
@@ -2366,21 +2308,21 @@
         "supplement_impact": null
       },
       {
-        "event_id": "be1_0ef675a3e30413f46d5be26c",
+        "event_id": "be1_20ae2624833a4b2cb2277bcd",
         "article_ids": [
-          "a79df7949334a673dc88e9990c33534ce1520f13"
+          "a7b57a77aade3688042c0d888e4398acb0289a33"
         ],
         "eligible": false,
         "selected": false,
         "selection_class": null,
         "featured_score": null,
-        "effective_at": "2026-11-28T14:00:00Z",
-        "expires_at": "2026-11-29T14:00:00Z",
+        "effective_at": "2026-11-29T14:00:22Z",
+        "expires_at": "2026-11-30T14:00:22Z",
         "reason_codes": [
           "no_current_qualified_article"
         ],
         "article_reasons": {
-          "a79df7949334a673dc88e9990c33534ce1520f13": [
+          "a7b57a77aade3688042c0d888e4398acb0289a33": [
             "no_core_event"
           ]
         },
@@ -2586,31 +2528,6 @@
           "f502f992ee3a0ea37f11d5b91ac9d1e6d4c0604c": [
             "no_core_event",
             "not_permitted_for_featured"
-          ]
-        },
-        "raw_record_count": 1,
-        "article_count": 1,
-        "independent_publisher_count": 1,
-        "qualified_publisher_count": 0,
-        "supplement_impact": null
-      },
-      {
-        "event_id": "be1_56de4d73bf39f1a37fe4ee13",
-        "article_ids": [
-          "706b0c39938474d548cf5604b9c5aedc9de494d1"
-        ],
-        "eligible": false,
-        "selected": false,
-        "selection_class": null,
-        "featured_score": null,
-        "effective_at": "2026-11-28T14:00:01Z",
-        "expires_at": "2026-11-29T14:00:01Z",
-        "reason_codes": [
-          "no_current_qualified_article"
-        ],
-        "article_reasons": {
-          "706b0c39938474d548cf5604b9c5aedc9de494d1": [
-            "no_core_event"
           ]
         },
         "raw_record_count": 1,
@@ -2975,31 +2892,6 @@
         ],
         "article_reasons": {
           "de713f8aa2d67acb2869ddee1438e83905fd8d33": [
-            "no_core_event"
-          ]
-        },
-        "raw_record_count": 1,
-        "article_count": 1,
-        "independent_publisher_count": 1,
-        "qualified_publisher_count": 0,
-        "supplement_impact": null
-      },
-      {
-        "event_id": "be1_97cad608a582b3176b84beff",
-        "article_ids": [
-          "dbe7ee2358744646b1e0fb07919a1acf98d412a4"
-        ],
-        "eligible": false,
-        "selected": false,
-        "selection_class": null,
-        "featured_score": null,
-        "effective_at": "2026-11-28T13:42:00Z",
-        "expires_at": "2026-11-29T13:42:00Z",
-        "reason_codes": [
-          "no_current_qualified_article"
-        ],
-        "article_reasons": {
-          "dbe7ee2358744646b1e0fb07919a1acf98d412a4": [
             "no_core_event"
           ]
         },
@@ -3479,33 +3371,6 @@
         "raw_record_count": 1,
         "article_count": 1,
         "independent_publisher_count": 1,
-        "qualified_publisher_count": 0,
-        "supplement_impact": null
-      },
-      {
-        "event_id": "be1_fb970e3c9c20465b36607815",
-        "article_ids": [
-          "55c0f5e4574db7230cfb5e290d36adf611bf1776"
-        ],
-        "eligible": false,
-        "selected": false,
-        "selection_class": null,
-        "featured_score": null,
-        "effective_at": "2026-11-28T14:05:08Z",
-        "expires_at": "2026-11-29T14:05:08Z",
-        "reason_codes": [
-          "no_current_qualified_article"
-        ],
-        "article_reasons": {
-          "55c0f5e4574db7230cfb5e290d36adf611bf1776": [
-            "no_core_event",
-            "publisher_identity_not_countable",
-            "not_permitted_for_featured"
-          ]
-        },
-        "raw_record_count": 1,
-        "article_count": 1,
-        "independent_publisher_count": 0,
         "qualified_publisher_count": 0,
         "supplement_impact": null
       }
