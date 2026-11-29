@@ -2,6 +2,12 @@
   "version": 1,
   "prompt_version": "zh-tw-news-summary-v3",
   "entries": {
+    "1904fe83ded4b0601ad177abb3f2fd71cfc3bad059d5aef906339f8b3c7803c1": {
+      "summary": "調查顯示61%上班族使用公司AI訂閱處理私事，企業在壓低AI成本時可能因此替員工私人用途買單。",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "created_at": "2026-11-29T23:50:20.937084Z"
+    },
     "7ffbbdd04bbf0fd96a66ca6a18acd2233c72934f635a0842919356ca382e822c": {
       "summary": "CNBC報導，美國限制晶片存取與模型蒸餾，或使美中AI模型差距在2027年前擴大。",
       "provider": "groq",
@@ -2995,15 +3001,21 @@
       "provider": "groq",
       "model": "qwen/qwen3.8-27b",
       "created_at": "2026-11-13T08:05:40.998501Z"
-    },
-    "d4553f2fe83e6ffbdade4449a5375ddd2f706d561b988e123cdf46f4974ac5a4": {
-      "summary": "三星電子傳出洽談收購美國散熱設備商Modine，Modine盤後股價暴漲近27%。",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "created_at": "2026-11-13T06:35:31.650851Z"
     }
   },
   "rejections": {
+    "677613ddf227c08219e022f9514288b74caff93746b570d337115478632530c5": {
+      "reason": "validation_length",
+      "created_at": "2026-11-29T23:50:20.937084Z"
+    },
+    "0023e545fa39c8622b213e91c3374143afe21c07a1724eb568a1d8384e03e677": {
+      "reason": "validation_numeric_grounding",
+      "created_at": "2026-11-29T18:05:31.121225Z"
+    },
+    "1ddded74144b337133afdf695a43a4bf375c83642682af0de79111fc0dfb01e9": {
+      "reason": "validation_numeric_grounding",
+      "created_at": "2026-11-29T09:05:34.615076Z"
+    },
     "4714e57539f7b195e7ca91c42d8ed552eebc757ed6ade9cf4503e30cc46965a7": {
       "reason": "validation_length",
       "created_at": "2026-11-28T22:05:39.574449Z"
@@ -4991,18 +5003,6 @@
     "06a5f3d2e6665c479914f8a5034eb7e6ce3112572b67e90b843ef90f09f05bbd": {
       "reason": "validation_length",
       "created_at": "2026-08-22T19:41:29.440019Z"
-    },
-    "efab6a3ce388b3899acdccc4314f1d8cea861ad7f7b30fd98e8f068b5ccbbe6a": {
-      "reason": "validation_length",
-      "created_at": "2026-08-22T16:35:24.409774Z"
-    },
-    "1ddded74144b337133afdf695a43a4bf375c83642682af0de79111fc0dfb01e9": {
-      "reason": "validation_numeric_grounding",
-      "created_at": "2026-11-29T09:05:34.615076Z"
-    },
-    "0023e545fa39c8622b213e91c3374143afe21c07a1724eb568a1d8384e03e677": {
-      "reason": "validation_numeric_grounding",
-      "created_at": "2026-11-29T18:05:31.121225Z"
     }
   }
 }
