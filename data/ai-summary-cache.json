@@ -2,6 +2,12 @@
   "version": 1,
   "prompt_version": "zh-tw-news-summary-v3",
   "entries": {
+    "19e9acb5f83f561b47acb9f50ae05103fa1ba2842d20a75ca96d27fcd6df0a74": {
+      "summary": "華爾街分析師稱AI股行情未結束，近期買入輝達，一週後股價回升。",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "created_at": "2026-11-29T05:35:33.169668Z"
+    },
     "63d8f3a182a89098fcc97d4bdae565fd2488532ac1d7f04a8672b20a22e5cd3e": {
       "summary": "OpenAI 反告蘋果，指控其竊取商業機密並阻擋硬體製造商接觸。",
       "provider": "groq",
@@ -2995,15 +3001,21 @@
       "provider": "groq",
       "model": "qwen/qwen3.8-27b",
       "created_at": "2026-11-12T18:35:48.502211Z"
-    },
-    "0675e10237003a0028bb08626743f97726e984ff6d8b71f9d7620d1481717464": {
-      "summary": "Hugging Face CEO承諾持續推動開源AI，Nvidia 129億美元收購案引發質疑。",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "created_at": "2026-11-12T18:00:16.403858Z"
     }
   },
   "rejections": {
+    "0023e545fa39c8622b213e91c3374143afe21c07a1724eb568a1d8384e03e677": {
+      "reason": "validation_numeric_grounding",
+      "created_at": "2026-11-29T05:35:33.169668Z"
+    },
+    "1ddded74144b337133afdf695a43a4bf375c83642682af0de79111fc0dfb01e9": {
+      "reason": "validation_numeric_grounding",
+      "created_at": "2026-11-29T02:35:33.590397Z"
+    },
+    "4714e57539f7b195e7ca91c42d8ed552eebc757ed6ade9cf4503e30cc46965a7": {
+      "reason": "validation_length",
+      "created_at": "2026-11-28T22:05:39.574449Z"
+    },
     "13a226b0eb8d5569ee5615315a9608c2b5e40c6582522d0268e8061da129bad5": {
       "reason": "validation_numeric_grounding",
       "created_at": "2026-11-27T00:05:29.801407Z"
@@ -4991,18 +5003,6 @@
     "efab6a3ce388b3899acdccc4314f1d8cea861ad7f7b30fd98e8f068b5ccbbe6a": {
       "reason": "validation_length",
       "created_at": "2026-08-22T16:35:24.409774Z"
-    },
-    "62f75a959a9a5e2aaddec1739ae8dcda79e22624f88bfc44132383d0c437fba4": {
-      "reason": "insufficient_context",
-      "created_at": "2026-08-22T14:55:15.057752Z"
-    },
-    "4714e57539f7b195e7ca91c42d8ed552eebc757ed6ade9cf4503e30cc46965a7": {
-      "reason": "validation_length",
-      "created_at": "2026-11-28T22:05:39.574449Z"
-    },
-    "1ddded74144b337133afdf695a43a4bf375c83642682af0de79111fc0dfb01e9": {
-      "reason": "validation_numeric_grounding",
-      "created_at": "2026-11-29T02:35:33.590397Z"
     }
   }
 }
