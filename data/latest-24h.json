@@ -1,33 +1,33 @@
 {
-  "generated_at": "2026-11-30T02:05:40.521277Z",
+  "generated_at": "2026-11-30T02:35:33.611156Z",
   "window_hours": 24,
-  "total_items": 58,
-  "total_items_ai_raw": 68,
-  "total_items_raw": 75,
-  "total_items_all_mode": 65,
+  "total_items": 66,
+  "total_items_ai_raw": 78,
+  "total_items_raw": 85,
+  "total_items_all_mode": 73,
   "topic_filter": "ai_relevance_scoring_v0_4",
   "ai_relevance_threshold": 0.65,
-  "archive_total": 8199,
+  "archive_total": 8187,
   "site_count": 14,
-  "source_count": 13,
+  "source_count": 16,
   "site_stats": [
     {
       "site_id": "curated_media",
       "site_name": "精選媒體",
-      "count": 30,
-      "raw_count": 30
+      "count": 36,
+      "raw_count": 36
     },
     {
       "site_id": "tw_media",
       "site_name": "台灣媒體",
-      "count": 22,
-      "raw_count": 24
+      "count": 24,
+      "raw_count": 26
     },
     {
       "site_id": "kr36_ai",
       "site_name": "36Kr AI (Watchlist)",
       "count": 4,
-      "raw_count": 14
+      "raw_count": 16
     },
     {
       "site_id": "opmlrss",
@@ -98,6 +98,104 @@
   ],
   "items": [
     {
+      "id": "646a37a18937d0b7c8eff1fdcb23d060263932db",
+      "published_at": "2026-11-30T08:11:00Z",
+      "first_seen_at": "2026-11-30T00:35:34.529271Z",
+      "site_id": "tw_media",
+      "site_name": "台灣媒體",
+      "source": "iThome",
+      "title": "逾2,300個日誌收集器缺乏身分驗證，攻擊者恐藉偽造日誌誤導AI資安調查",
+      "url": "https://www.ithome.com.tw/news/180849",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
+      "summary": "資安營運新創業者Brava Security公佈名為Ghost Feeds的研究，發現超過2,300個日誌收集器允許傳送端在未經身分驗證的情況下寫入資料，這些收集器分屬至少1,197個組織。攻擊者可能藉此將偽造的事件紀錄寫入安全資訊與事件管理（SIEM）系統，幹擾資安事件調查，甚至讓AI資安營運工具漏判可疑活動。",
+      "source_updated_at": "2026-11-30T08:11:00Z",
+      "ingress": {
+        "kind": "public_feed",
+        "site_id": "tw_media",
+        "source_id": "ithome",
+        "name": "iThome",
+        "feed_url": "https://www.ithome.com.tw/rss"
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "ithome",
+        "name": "iThome",
+        "domain": "www.ithome.com.tw",
+        "status": "identified",
+        "basis": [
+          "article_host"
+        ],
+        "evidence": {
+          "rss_source_name": null,
+          "rss_source_url": null,
+          "article_url": "https://www.ithome.com.tw/news/180849",
+          "article_host": "www.ithome.com.tw",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "security_topic": true,
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "fb695dde945d0f77a46a79428a2d70669c768e7585b22b08e849900fb6103622",
+        "scope_id": "ithome",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "professional_media",
+        "source_tier_label": "專業科技媒體",
+        "source_tier_rank": 1,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "article_key": "https://www.ithome.com.tw/news/180849",
+      "business_events": [
+        "security"
+      ],
+      "ai_is_related": true,
+      "ai_score": 0.67,
+      "ai_label": "ai_general",
+      "ai_relevance_reason": "matched_ai_signal",
+      "ai_signals": [],
+      "ai_noise": [],
+      "source_tier": "professional_media",
+      "source_tier_label": "專業科技媒體",
+      "source_tier_rank": 1,
+      "summary_zh": "資安營運新創業者Brava Security公佈名為Ghost Feeds的研究，發現超過2,300個日誌收集器允許傳送端在未經身分驗證的情況下寫入資料，這些收集器分屬至少1,197個組織。攻擊者可能藉此將偽造的事件紀錄寫入安全資訊與事件管理（SIEM）系統，幹擾資安事件調查，甚至讓AI資安營運工具漏判可疑活動。",
+      "title_original": "逾2,300個日誌收集器缺乏身分驗證，攻擊者恐藉偽造日誌誤導AI資安調查",
+      "title_en": null,
+      "title_zh": "逾2,300個日誌收集器缺乏身分驗證，攻擊者恐藉偽造日誌誤導AI資安調查",
+      "title_bilingual": "逾2,300個日誌收集器缺乏身分驗證，攻擊者恐藉偽造日誌誤導AI資安調查",
+      "corroboration_key": "publisher:ithome",
+      "corroboration_status": "identified",
+      "source_material": {
+        "title_original": "",
+        "title": "逾2,300個日誌收集器缺乏身分驗證，攻擊者恐藉偽造日誌誤導AI資安調查",
+        "summary": "資安營運新創業者Brava Security公布名為Ghost Feeds的研究，發現超過2,300個日誌收集器允許傳送端在未經身分驗證的情況下寫入資料，這些收集器分屬至少1,197個組織。攻擊者可能藉此將偽造的事件紀錄寫入安全資訊與事件管理（SIEM）系統，干擾資安事件調查，甚至讓AI資安營運工具漏判可疑活動。"
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [
+          {
+            "kind": "security",
+            "status": "insufficient",
+            "basis": "insufficient",
+            "spans": [],
+            "urls": []
+          }
+        ],
+        "reason_codes": [
+          "insufficient_evidence"
+        ]
+      },
+      "source_tier_weight": 0.7
+    },
+    {
       "id": "95ecffa144b2ec8e0ef11157fb7232ab8a16fb35",
       "published_at": "2026-11-29T19:04:31Z",
       "first_seen_at": "2026-11-29T19:35:33.219343Z",
@@ -106,7 +204,7 @@
       "source": "The Decoder AI News",
       "title": "An expert cryptography panel is preparing a statement as signs mount that AI labs cracked a theoretical barrier",
       "url": "https://the-decoder.com/a-21-member-cryptography-panel-is-preparing-a-statement-as-signs-mount-that-ai-labs-cracked-a-theoretical-barrier",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "Anthropic engineer Steve Weis shared a link to the Cryptography Incident Review Group, whose website lists a \"Forthcoming statement\" that hasn't been published yet. On his blog, computer scientist Scott Aaronson writes that AI labs will soon release a major breakthrough in theoretical cryptanalysis. He says it won't put current cryptosystems in immediate danger. The article An expert cryptography panel is preparing a statement as signs mount that AI labs cracked a theoretical barrier appeared first on The Decoder .",
       "publisher_links": [
         "https://the-decoder.com/a-21-member-cryptography-panel-is-preparing-a-statement-as-signs-mount-that-ai-labs-cracked-a-theoretical-barrier/",
@@ -205,7 +303,7 @@
       "source": "The Decoder AI News",
       "title": "Philosopher Thomas Nagel calls the idea of AI consciousness \"just ridiculous\"",
       "url": "https://the-decoder.com/philosopher-thomas-nagel-calls-the-idea-of-ai-consciousness-just-ridiculous",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "US philosopher Thomas Nagel, known for his essay \"What Is It Like to Be a Bat?\", calls any attribution of consciousness to AI systems \"just ridiculous.\" The 89-year-old considers Anthropic's concern for Claude's well-being \"completely idiotic.\" Data centers share nothing with biological nervous systems, so language models can't have an inner perspective, he argues. The article Philosopher Thomas Nagel calls the idea of AI consciousness \"just ridiculous\" appeared first on The Decoder .",
       "publisher_links": [
         "https://the-decoder.com/philosopher-thomas-nagel-calls-the-idea-of-ai-consciousness-just-ridiculous/",
@@ -299,7 +397,7 @@
       "source": "The Decoder AI News",
       "title": "Anthropic rejects claims that Claude sabotages coding work tied to AI development",
       "url": "https://the-decoder.com/anthropic-rejects-claims-that-claude-sabotages-coding-work-tied-to-ai-development",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "Several users accused Anthropic's Claude of intentionally sabotaging AI coding tasks. An independent study across 295 test sessions found no evidence of that, and Claude did more work when given AI context. Anthropic acknowledged that earlier hidden safeguards were a mistake and blamed the odd behavior on the model being overly cautious. The article Anthropic rejects claims that Claude sabotages coding work tied to AI development appeared first on The Decoder .",
       "publisher_links": [
         "https://the-decoder.com/anthropic-rejects-claims-that-claude-sabotages-coding-work-tied-to-ai-development/",
@@ -394,7 +492,7 @@
       "source": "The Decoder AI News",
       "title": "Some shoppers let AI agents spend more than $10,000 on Black Friday, Stripe data shows",
       "url": "https://the-decoder.com/some-shoppers-let-ai-agents-spend-more-than-10000-on-black-friday-stripe-data-shows",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "Black Friday was the busiest day yet for AI shopping agents, according to Stripe data. Transaction volume rose 36 percent from the previous record, while spending nearly doubled week over week. One-third of shoppers used an AI agent for the first time. The article Some shoppers let AI agents spend more than $10,000 on Black Friday, Stripe data shows appeared first on The Decoder .",
       "publisher_links": [
         "https://the-decoder.com/some-shoppers-let-ai-agents-spend-more-than-10000-on-black-friday-stripe-data-shows/",
@@ -488,7 +586,7 @@
       "source": "The Decoder AI News",
       "title": "AI's 22-minute archive find has historians wondering whether their math moment has arrived",
       "url": "https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-their-math-moment-has-arrived",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "GPT-6.2 Astra took 22 minutes to solve a historical puzzle that had stumped a Canadian historian for years. The AI model identified the artist behind an anonymous 1808 sketchbook and turned up a previously unknown travel diary along the way. Historians are now debating whether AI could reshape their field the way it has math. The article AI's 22-minute archive find has historians wondering whether their math moment has arrived appeared first on The Decoder .",
       "publisher_links": [
         "https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-their-math-moment-has-arrived/",
@@ -582,7 +680,7 @@
       "source": "The Decoder AI News",
       "title": "Amateur astronomers use OpenAI Codex to spot possible new exoplanets in old NASA data",
       "url": "https://the-decoder.com/amateur-astronomers-use-openai-codex-to-spot-possible-new-exoplanets-in-old-nasa-data",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "Two amateur astronomers use OpenAI's AI tools to search old NASA space telescope data for new planets. An expert independently confirms two of their finds, but it's still unclear whether any planets are actually there. The article Amateur astronomers use OpenAI Codex to spot possible new exoplanets in old NASA data appeared first on The Decoder .",
       "publisher_links": [
         "https://the-decoder.com/amateur-astronomers-use-openai-codex-to-spot-possible-new-exoplanets-in-old-nasa-data/",
@@ -669,6 +767,580 @@
       "source_tier_weight": 0.78
     },
     {
+      "id": "963d46448924d3406c789e299936aca1f25f7971",
+      "published_at": "2026-11-30T02:29:11Z",
+      "first_seen_at": "2026-11-30T02:35:33.611156Z",
+      "site_id": "curated_media",
+      "site_name": "精選媒體",
+      "source": "AIBASE",
+      "title": "韓國滿分考生 AI 作弊疑案調查升級：警方查扣其生前手機開展數字取證",
+      "url": "https://news.aibase.com/tw/news/32594",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
+      "summary": "韓聯社29日消息，韓國法學資格考試已故滿分考生李真祐被指利用AI作弊。首爾警方近日搜查其生前及家屬住所，查扣其生前智能手機，擬數字取證確認是否留有AI使用痕跡及有無外部人員協助。警方26日已啓動強制調查，查獲其遺物和去年高考試卷，着手還原作弊手法。",
+      "ingress": {
+        "kind": "public_adapter",
+        "site_id": "curated_media",
+        "source_id": "aibase",
+        "name": "AIBASE",
+        "feed_url": null
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "aibase",
+        "name": "AIBASE",
+        "domain": "news.aibase.com",
+        "status": "identified",
+        "basis": [
+          "explicit_group"
+        ],
+        "evidence": {
+          "rss_source_name": null,
+          "rss_source_url": null,
+          "article_url": "https://news.aibase.com/tw/news/32594",
+          "article_host": "news.aibase.com",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "aibase_article_id": "32594",
+      "field_languages": {
+        "title": "tw",
+        "url": "tw",
+        "summary": "tw"
+      },
+      "content_language": "tw",
+      "article_key": "https://news.aibase.com/tw/news/32594",
+      "security_topic": false,
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.76,
+      "ai_label": "ai_general",
+      "ai_relevance_reason": "curated_media_source_filter",
+      "ai_signals": [
+        "aibase"
+      ],
+      "ai_noise": [],
+      "source_tier": "advanced",
+      "source_tier_label": "次級AI媒體",
+      "source_tier_rank": 4,
+      "summary_zh": "韓聯社29日消息，韓國法學資格考試已故滿分考生李真祐被指利用AI作弊。首爾警方近日搜查其生前及家屬住所，查扣其生前智能手機，擬數字取證確認是否留有AI使用痕跡及有無外部人員協助。警方26日已啓動強制調查，查獲其遺物和去年高考試卷，着手還原作弊手法。",
+      "title_original": "韓國滿分考生 AI 作弊疑案調查升級：警方查扣其生前手機開展數字取證",
+      "title_en": null,
+      "title_zh": "韓國滿分考生 AI 作弊疑案調查升級：警方查扣其生前手機開展數字取證",
+      "title_bilingual": "韓國滿分考生 AI 作弊疑案調查升級：警方查扣其生前手機開展數字取證",
+      "corroboration_key": "cn_aggregator",
+      "corroboration_status": "identified",
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "fb695dde945d0f77a46a79428a2d70669c768e7585b22b08e849900fb6103622",
+        "scope_id": "aibase",
+        "publisher_kind": "aggregator",
+        "admission_status": "limited",
+        "source_tier": "advanced",
+        "source_tier_label": "次級AI媒體",
+        "source_tier_rank": 4,
+        "allow_general": true,
+        "allow_featured": false,
+        "allow_radar": false,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope",
+          "not_permitted_for_featured",
+          "not_permitted_for_radar"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "韓國滿分考生 AI 作弊疑案調查升級：警方查扣其生前手機開展數字取證",
+        "summary": "韓聯社29日消息，韓國法學資格考試已故滿分考生李真祐被指利用AI作弊。首爾警方近日搜查其生前及家屬住所，查扣其生前智能手機，擬數字取證確認是否留有AI使用痕跡及有無外部人員協助。警方26日已啓動強制調查，查獲其遺物和去年高考試卷，着手還原作弊手法。"
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [],
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      "source_tier_weight": 0.45
+    },
+    {
+      "id": "cf897bb459b09d1d0fd6fb38e6b5d0155d28e9a4",
+      "published_at": "2026-11-30T02:25:17Z",
+      "first_seen_at": "2026-11-30T02:35:33.611156Z",
+      "site_id": "curated_media",
+      "site_name": "精選媒體",
+      "source": "AIBASE",
+      "title": "用AI轉錄約會並生成“情報報告”後被封號，消費級AI的隱私與倫理邊界再受拷問",
+      "url": "https://news.aibase.com/tw/news/32593",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
+      "summary": "11月29日《紐約時報》報道，紐約二十多歲對衝基金經理凱爾長期用AI輔助約會：先借AI優化Hinge照片提高匹配率，約會時用Granola祕密錄音，再交Claude生成“約會後情報報告”。因常在一兩次約會後被斷聯，他遂將手機屏幕朝下。10月他遭Hinge封禁，Match旗下Tinder、The League等應用亦受波及。",
+      "ingress": {
+        "kind": "public_adapter",
+        "site_id": "curated_media",
+        "source_id": "aibase",
+        "name": "AIBASE",
+        "feed_url": null
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "aibase",
+        "name": "AIBASE",
+        "domain": "news.aibase.com",
+        "status": "identified",
+        "basis": [
+          "explicit_group"
+        ],
+        "evidence": {
+          "rss_source_name": null,
+          "rss_source_url": null,
+          "article_url": "https://news.aibase.com/tw/news/32593",
+          "article_host": "news.aibase.com",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "aibase_article_id": "32593",
+      "field_languages": {
+        "title": "tw",
+        "url": "tw",
+        "summary": "tw"
+      },
+      "content_language": "tw",
+      "article_key": "https://news.aibase.com/tw/news/32593",
+      "security_topic": false,
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.76,
+      "ai_label": "ai_general",
+      "ai_relevance_reason": "curated_media_source_filter",
+      "ai_signals": [
+        "aibase"
+      ],
+      "ai_noise": [],
+      "source_tier": "advanced",
+      "source_tier_label": "次級AI媒體",
+      "source_tier_rank": 4,
+      "summary_zh": "11月29日《紐約時報》報道，紐約二十多歲對衝基金經理凱爾長期用AI輔助約會：先借AI優化Hinge照片提高匹配率，約會時用Granola祕密錄音，再交Claude生成“約會後情報報告”。因常在一兩次約會後被斷聯，他遂將手機屏幕朝下。10月他遭Hinge封禁，Match旗下Tinder、The League等應用亦受波及。",
+      "title_original": "用AI轉錄約會並生成“情報報告”後被封號，消費級AI的隱私與倫理邊界再受拷問",
+      "title_en": null,
+      "title_zh": "用AI轉錄約會並生成“情報報告”後被封號，消費級AI的隱私與倫理邊界再受拷問",
+      "title_bilingual": "用AI轉錄約會並生成“情報報告”後被封號，消費級AI的隱私與倫理邊界再受拷問",
+      "corroboration_key": "cn_aggregator",
+      "corroboration_status": "identified",
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "fb695dde945d0f77a46a79428a2d70669c768e7585b22b08e849900fb6103622",
+        "scope_id": "aibase",
+        "publisher_kind": "aggregator",
+        "admission_status": "limited",
+        "source_tier": "advanced",
+        "source_tier_label": "次級AI媒體",
+        "source_tier_rank": 4,
+        "allow_general": true,
+        "allow_featured": false,
+        "allow_radar": false,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope",
+          "not_permitted_for_featured",
+          "not_permitted_for_radar"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "用AI轉錄約會並生成“情報報告”後被封號，消費級AI的隱私與倫理邊界再受拷問",
+        "summary": "11月29日《紐約時報》報道，紐約二十多歲對衝基金經理凱爾長期用AI輔助約會：先借AI優化Hinge照片提高匹配率，約會時用Granola祕密錄音，再交Claude生成“約會後情報報告”。因常在一兩次約會後被斷聯，他遂將手機屏幕朝下。10月他遭Hinge封禁，Match旗下Tinder、The League等應用亦受波及。"
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [],
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      "source_tier_weight": 0.45
+    },
+    {
+      "id": "c70fe113336913251b9eea8e56d66dd25d595fdc",
+      "published_at": "2026-11-30T02:22:00Z",
+      "first_seen_at": "2026-11-30T02:35:33.611156Z",
+      "site_id": "curated_media",
+      "site_name": "精選媒體",
+      "source": "Reuters AI (Google News)",
+      "title": "Australia's financial system faces rising risks from AI, central banker says - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPWGZ0WnJDTVhCb2hmcXJneXRsd21mbzNNWE5uUDJHWGRDVzBKLWl1WjY1ZURXb2VaVl9CVUZSb3NwNlc0YnZ4djk4MUtxdDVKdDlqUWVhWWlUTEpxc0sxT251VDZYd1Y1dnN5dEc5T1FteWlsMFlFMDdIRkVWeEkwYjdBUXpERy1GN3R3VVN5UjBCV0w3c2JOUm5fY1NFMzhaQjYwTzJNVjQxR3RpQ3BYdFNudlNVNmxmTWNwR1JfMA?oc=5",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
+      "summary": "Australia's financial system faces rising risks from AI, central banker says Reuters",
+      "publisher_links": [
+        "https://news.google.com/rss/articles/CBMivwFBVV95cUxPWGZ0WnJDTVhCb2hmcXJneXRsd21mbzNNWE5uUDJHWGRDVzBKLWl1WjY1ZURXb2VaVl9CVUZSb3NwNlc0YnZ4djk4MUtxdDVKdDlqUWVhWWlUTEpxc0sxT251VDZYd1Y1dnN5dEc5T1FteWlsMFlFMDdIRkVWeEkwYjdBUXpERy1GN3R3VVN5UjBCV0w3c2JOUm5fY1NFMzhaQjYwTzJNVjQxR3RpQ3BYdFNudlNVNmxmTWNwR1JfMA?oc=5"
+      ],
+      "source_updated_at": "2026-11-30T02:22:00Z",
+      "ingress": {
+        "kind": "google_news",
+        "site_id": "curated_media",
+        "source_id": "reuters_ai_news",
+        "name": "Reuters AI (Google News)",
+        "feed_url": "https://news.google.com/rss/search?q=site:reuters.com%20AI%20when:2d&hl=en-US&gl=US&ceid=US:en"
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "reuters",
+        "name": "Reuters",
+        "domain": "www.reuters.com",
+        "status": "identified",
+        "basis": [
+          "google_rss_source",
+          "configured_bridge"
+        ],
+        "evidence": {
+          "rss_source_name": "Reuters",
+          "rss_source_url": "https://www.reuters.com",
+          "article_url": null,
+          "article_host": "news.google.com",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "article_key": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPWGZ0WnJDTVhCb2hmcXJneXRsd21mbzNNWE5uUDJHWGRDVzBKLWl1WjY1ZURXb2VaVl9CVUZSb3NwNlc0YnZ4djk4MUtxdDVKdDlqUWVhWWlUTEpxc0sxT251VDZYd1Y1dnN5dEc5T1FteWlsMFlFMDdIRkVWeEkwYjdBUXpERy1GN3R3VVN5UjBCV0w3c2JOUm5fY1NFMzhaQjYwTzJNVjQxR3RpQ3BYdFNudlNVNmxmTWNwR1JfMA?oc=5",
+      "security_topic": false,
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.68,
+      "ai_label": "ai_product_update",
+      "ai_relevance_reason": "curated_media_source_filter",
+      "ai_signals": [],
+      "ai_noise": [],
+      "source_tier": "ai_media",
+      "source_tier_label": "精選AI媒體",
+      "source_tier_rank": 2,
+      "summary_zh": "澳洲金融體系面臨來自人工智慧日益增加的風險，中央銀行官員表示 - 路透社",
+      "title_original": "Australia's financial system faces rising risks from AI, central banker says - Reuters",
+      "title_en": "Australia's financial system faces rising risks from AI, central banker says - Reuters",
+      "title_zh": "澳洲金融體系面臨來自人工智慧日益增加的風險，中央銀行官員表示 - 路透社",
+      "title_bilingual": "澳洲金融體系面臨來自人工智慧日益增加的風險，中央銀行官員表示 - 路透社 / Australia's financial system faces rising risks from AI, central banker says - Reuters",
+      "corroboration_key": "publisher:reuters",
+      "corroboration_status": "identified",
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "fb695dde945d0f77a46a79428a2d70669c768e7585b22b08e849900fb6103622",
+        "scope_id": "reuters",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "ai_media",
+        "source_tier_label": "精選AI媒體",
+        "source_tier_rank": 2,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_bridge",
+          "limited_scope"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "Australia's financial system faces rising risks from AI, central banker says - Reuters",
+        "summary": "Australia's financial system faces rising risks from AI, central banker says Reuters"
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [],
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      "source_tier_weight": 0.58
+    },
+    {
+      "id": "36874bf90fb582d132defbbffc192b5beaede7c6",
+      "published_at": "2026-11-30T02:20:41Z",
+      "first_seen_at": "2026-11-30T02:35:33.611156Z",
+      "site_id": "curated_media",
+      "site_name": "精選媒體",
+      "source": "AIBASE",
+      "title": "ChatGPT 上線四週年：每週超 12 億人在用，從聊天框一路幹成“工作搭子”",
+      "url": "https://news.aibase.com/tw/news/32592",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
+      "summary": "2022年11月30日，OpenAI免費開放ChatGPT研究預覽版，將生成式AI帶入大衆視野；如今產品滿四週年，今年10月開發者日披露其周使用人數已破12億。早期演示支持貼代碼追問運行問題、多輪對話，但官方承認它有時會把錯誤答案講得頭頭是道。2023年9月起，看圖、語音對話等功能陸續上線。",
+      "ingress": {
+        "kind": "public_adapter",
+        "site_id": "curated_media",
+        "source_id": "aibase",
+        "name": "AIBASE",
+        "feed_url": null
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "aibase",
+        "name": "AIBASE",
+        "domain": "news.aibase.com",
+        "status": "identified",
+        "basis": [
+          "explicit_group"
+        ],
+        "evidence": {
+          "rss_source_name": null,
+          "rss_source_url": null,
+          "article_url": "https://news.aibase.com/tw/news/32592",
+          "article_host": "news.aibase.com",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "aibase_article_id": "32592",
+      "field_languages": {
+        "title": "tw",
+        "url": "tw",
+        "summary": "tw"
+      },
+      "content_language": "tw",
+      "article_key": "https://news.aibase.com/tw/news/32592",
+      "security_topic": false,
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.79,
+      "ai_label": "model_release",
+      "ai_relevance_reason": "curated_media_source_filter",
+      "ai_signals": [
+        "gpt"
+      ],
+      "ai_noise": [],
+      "source_tier": "advanced",
+      "source_tier_label": "次級AI媒體",
+      "source_tier_rank": 4,
+      "summary_zh": "2022年11月30日，OpenAI免費開放ChatGPT研究預覽版，將生成式AI帶入大衆視野；如今產品滿四週年，今年10月開發者日披露其周使用人數已破12億。早期演示支持貼代碼追問運行問題、多輪對話，但官方承認它有時會把錯誤答案講得頭頭是道。2023年9月起，看圖、語音對話等功能陸續上線。",
+      "title_original": "ChatGPT 上線四週年：每週超 12 億人在用，從聊天框一路幹成“工作搭子”",
+      "title_en": null,
+      "title_zh": "ChatGPT 上線四週年：每週超 12 億人在用，從聊天框一路幹成“工作搭子”",
+      "title_bilingual": "ChatGPT 上線四週年：每週超 12 億人在用，從聊天框一路幹成“工作搭子”",
+      "corroboration_key": "cn_aggregator",
+      "corroboration_status": "identified",
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "fb695dde945d0f77a46a79428a2d70669c768e7585b22b08e849900fb6103622",
+        "scope_id": "aibase",
+        "publisher_kind": "aggregator",
+        "admission_status": "limited",
+        "source_tier": "advanced",
+        "source_tier_label": "次級AI媒體",
+        "source_tier_rank": 4,
+        "allow_general": true,
+        "allow_featured": false,
+        "allow_radar": false,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope",
+          "not_permitted_for_featured",
+          "not_permitted_for_radar"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "ChatGPT 上線四週年：每週超 12 億人在用，從聊天框一路幹成“工作搭子”",
+        "summary": "2022年11月30日，OpenAI免費開放ChatGPT研究預覽版，將生成式AI帶入大衆視野；如今產品滿四週年，今年10月開發者日披露其周使用人數已破12億。早期演示支持貼代碼追問運行問題、多輪對話，但官方承認它有時會把錯誤答案講得頭頭是道。2023年9月起，看圖、語音對話等功能陸續上線。"
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [],
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      "source_tier_weight": 0.45
+    },
+    {
+      "id": "a32b4a1a89fb5430c993d050043d89d09c3c1778",
+      "published_at": "2026-11-30T02:20:18Z",
+      "first_seen_at": "2026-11-30T02:35:33.611156Z",
+      "site_id": "tw_media",
+      "site_name": "台灣媒體",
+      "source": "TechNews 科技新報",
+      "title": "不只為國安更要助製造業升級，Sakana AI 打造日本自研基礎模型 Sawara",
+      "url": "https://technews.tw/2026/11/30/sakana-ai-builds-sawara-for-japans-industry-and-security-needs",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
+      "summary": "日本 AI 新創 Sakana AI 正加速推進自家基礎模型計畫。公司共同創辦人暨執行長大衛·夏（David […]",
+      "source_updated_at": "2026-11-30T02:20:18Z",
+      "ingress": {
+        "kind": "public_feed",
+        "site_id": "tw_media",
+        "source_id": "technews_tw",
+        "name": "TechNews 科技新報",
+        "feed_url": "https://technews.tw/feed/"
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "technews",
+        "name": "TechNews 科技新報",
+        "domain": "technews.tw",
+        "status": "identified",
+        "basis": [
+          "article_host"
+        ],
+        "evidence": {
+          "rss_source_name": null,
+          "rss_source_url": null,
+          "article_url": "https://technews.tw/2026/11/30/sakana-ai-builds-sawara-for-japans-industry-and-security-needs",
+          "article_host": "technews.tw",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "article_key": "https://technews.tw/2026/11/30/sakana-ai-builds-sawara-for-japans-industry-and-security-needs",
+      "security_topic": false,
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.71,
+      "ai_label": "model_release",
+      "ai_relevance_reason": "matched_ai_signal",
+      "ai_signals": [
+        "基礎模型"
+      ],
+      "ai_noise": [],
+      "source_tier": "tw_media",
+      "source_tier_label": "台灣繁中媒體",
+      "source_tier_rank": 2,
+      "summary_zh": "日本 AI 新創 Sakana AI 正加速推進自家基礎模型計畫。公司共同創辦人暨執行長大衛·夏（David […]",
+      "title_original": "不只為國安更要助製造業升級，Sakana AI 打造日本自研基礎模型 Sawara",
+      "title_en": null,
+      "title_zh": "不只為國安更要助製造業升級，Sakana AI 打造日本自研基礎模型 Sawara",
+      "title_bilingual": "不只為國安更要助製造業升級，Sakana AI 打造日本自研基礎模型 Sawara",
+      "corroboration_key": "publisher:technews",
+      "corroboration_status": "identified",
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "fb695dde945d0f77a46a79428a2d70669c768e7585b22b08e849900fb6103622",
+        "scope_id": "technews",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "tw_media",
+        "source_tier_label": "台灣繁中媒體",
+        "source_tier_rank": 2,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "不只為國安更要助製造業升級，Sakana AI 打造日本自研基礎模型 Sawara",
+        "summary": "日本 AI 新創 Sakana AI 正加速推進自家基礎模型計畫。公司共同創辦人暨執行長大衛·夏（David […]"
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [],
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      "source_tier_weight": 0.56
+    },
+    {
+      "id": "c4513d814cff6a2d4a99b74388db6091b7cb536f",
+      "published_at": "2026-11-30T02:10:50Z",
+      "first_seen_at": "2026-11-30T02:35:33.611156Z",
+      "site_id": "curated_media",
+      "site_name": "精選媒體",
+      "source": "AIBASE",
+      "title": "MiniMax披露內部模型評估:調度2000個智能體，軟件逆向還原率超90%",
+      "url": "https://news.aibase.com/tw/news/32591",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
+      "summary": "MiniMax披露最新內部模型軟件逆向工程評估，稱其最智能模型已能對大規模複雜閉源軟件進行逆向分析與功能重構，在部分高強度代碼保護場景表現超過人類專家。該模型可自主編排多個智能體，端到端復刻複雜閉源軟件功能，並在隔離環境中用Rust重構一款知名閉源二進制分析軟件的大部分功能。",
+      "ingress": {
+        "kind": "public_adapter",
+        "site_id": "curated_media",
+        "source_id": "aibase",
+        "name": "AIBASE",
+        "feed_url": null
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "aibase",
+        "name": "AIBASE",
+        "domain": "news.aibase.com",
+        "status": "identified",
+        "basis": [
+          "explicit_group"
+        ],
+        "evidence": {
+          "rss_source_name": null,
+          "rss_source_url": null,
+          "article_url": "https://news.aibase.com/tw/news/32591",
+          "article_host": "news.aibase.com",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "aibase_article_id": "32591",
+      "field_languages": {
+        "title": "tw",
+        "url": "tw",
+        "summary": "tw"
+      },
+      "content_language": "tw",
+      "article_key": "https://news.aibase.com/tw/news/32591",
+      "security_topic": false,
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.79,
+      "ai_label": "model_release",
+      "ai_relevance_reason": "curated_media_source_filter",
+      "ai_signals": [
+        "智能體"
+      ],
+      "ai_noise": [],
+      "source_tier": "advanced",
+      "source_tier_label": "次級AI媒體",
+      "source_tier_rank": 4,
+      "summary_zh": "MiniMax披露最新內部模型軟件逆向工程評估，稱其最智能模型已能對大規模複雜閉源軟件進行逆向分析與功能重構，在部分高強度代碼保護場景表現超過人類專家。該模型可自主編排多個智能體，端到端復刻複雜閉源軟件功能，並在隔離環境中用Rust重構一款知名閉源二進制分析軟件的大部分功能。",
+      "title_original": "MiniMax披露內部模型評估:調度2000個智能體，軟件逆向還原率超90%",
+      "title_en": null,
+      "title_zh": "MiniMax披露內部模型評估:調度2000個智能體，軟件逆向還原率超90%",
+      "title_bilingual": "MiniMax披露內部模型評估:調度2000個智能體，軟件逆向還原率超90%",
+      "corroboration_key": "cn_aggregator",
+      "corroboration_status": "identified",
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "fb695dde945d0f77a46a79428a2d70669c768e7585b22b08e849900fb6103622",
+        "scope_id": "aibase",
+        "publisher_kind": "aggregator",
+        "admission_status": "limited",
+        "source_tier": "advanced",
+        "source_tier_label": "次級AI媒體",
+        "source_tier_rank": 4,
+        "allow_general": true,
+        "allow_featured": false,
+        "allow_radar": false,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope",
+          "not_permitted_for_featured",
+          "not_permitted_for_radar"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "MiniMax披露內部模型評估:調度2000個智能體，軟件逆向還原率超90%",
+        "summary": "MiniMax披露最新內部模型軟件逆向工程評估，稱其最智能模型已能對大規模複雜閉源軟件進行逆向分析與功能重構，在部分高強度代碼保護場景表現超過人類專家。該模型可自主編排多個智能體，端到端復刻複雜閉源軟件功能，並在隔離環境中用Rust重構一款知名閉源二進制分析軟件的大部分功能。"
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [],
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      "source_tier_weight": 0.45
+    },
+    {
       "id": "a3de64af1e0b7a75a17cda313634ff2b83779686",
       "published_at": "2026-11-30T01:57:06Z",
       "first_seen_at": "2026-11-30T02:05:40.521277Z",
@@ -677,7 +1349,7 @@
       "source": "AIBASE",
       "title": "SK 目標擴容 K-AI 聯盟至 100 家企業：打造 100 萬億韓元 AI 生態",
       "url": "https://news.aibase.com/tw/news/32590",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "SK AI委員會在首爾辦“K-AI聯盟首爾見面會2026”，宣佈擴軍：會員從54家增至100家，生態企業價值合計衝100萬億韓元（約4965億元）。該聯盟由SK電訊主導，2023年2月成立時僅7家，三年擴近八倍。委員長指出，AI飛輪目前靠資本投資驅動，動力限於基礎設施，未傳導到應用層。",
       "ingress": {
         "kind": "public_adapter",
@@ -711,27 +1383,7 @@
         "summary": "tw"
       },
       "content_language": "tw",
-      "article_key": "https://news.aibase.com/tw/news/32590",
       "security_topic": false,
-      "business_events": [],
-      "ai_is_related": true,
-      "ai_score": 0.76,
-      "ai_label": "ai_general",
-      "ai_relevance_reason": "curated_media_source_filter",
-      "ai_signals": [
-        "aibase"
-      ],
-      "ai_noise": [],
-      "source_tier": "advanced",
-      "source_tier_label": "次級AI媒體",
-      "source_tier_rank": 4,
-      "summary_zh": "SK AI委員會在首爾辦“K-AI聯盟首爾見面會2026”，宣佈擴軍：會員從54家增至100家，生態企業價值合計衝100萬億韓元（約4965億元）。該聯盟由SK電訊主導，2023年2月成立時僅7家，三年擴近八倍。委員長指出，AI飛輪目前靠資本投資驅動，動力限於基礎設施，未傳導到應用層。",
-      "title_original": "SK 目標擴容 K-AI 聯盟至 100 家企業：打造 100 萬億韓元 AI 生態",
-      "title_en": null,
-      "title_zh": "SK 目標擴容 K-AI 聯盟至 100 家企業：打造 100 萬億韓元 AI 生態",
-      "title_bilingual": "SK 目標擴容 K-AI 聯盟至 100 家企業：打造 100 萬億韓元 AI 生態",
-      "corroboration_key": "cn_aggregator",
-      "corroboration_status": "identified",
       "source_policy": {
         "schema_version": 1,
         "policy_id": "publisher-governance-v1",
@@ -752,6 +1404,26 @@
           "not_permitted_for_radar"
         ]
       },
+      "article_key": "https://news.aibase.com/tw/news/32590",
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.76,
+      "ai_label": "ai_general",
+      "ai_relevance_reason": "curated_media_source_filter",
+      "ai_signals": [
+        "aibase"
+      ],
+      "ai_noise": [],
+      "source_tier": "advanced",
+      "source_tier_label": "次級AI媒體",
+      "source_tier_rank": 4,
+      "summary_zh": "SK AI委員會在首爾辦“K-AI聯盟首爾見面會2026”，宣佈擴軍：會員從54家增至100家，生態企業價值合計衝100萬億韓元（約4965億元）。該聯盟由SK電訊主導，2023年2月成立時僅7家，三年擴近八倍。委員長指出，AI飛輪目前靠資本投資驅動，動力限於基礎設施，未傳導到應用層。",
+      "title_original": "SK 目標擴容 K-AI 聯盟至 100 家企業：打造 100 萬億韓元 AI 生態",
+      "title_en": null,
+      "title_zh": "SK 目標擴容 K-AI 聯盟至 100 家企業：打造 100 萬億韓元 AI 生態",
+      "title_bilingual": "SK 目標擴容 K-AI 聯盟至 100 家企業：打造 100 萬億韓元 AI 生態",
+      "corroboration_key": "cn_aggregator",
+      "corroboration_status": "identified",
       "source_material": {
         "title_original": "",
         "title": "SK 目標擴容 K-AI 聯盟至 100 家企業：打造 100 萬億韓元 AI 生態",
@@ -775,7 +1447,7 @@
       "source": "TechNews 科技新報",
       "title": "亞馬遜加速佈局自研 AI 晶片對外銷售，Trainium3 主打高價效比正面挑戰輝達",
       "url": "https://technews.tw/2026/11/30/amazon-angles-to-take-on-nvidia-with-its-own-ai-chip-business",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "亞馬遜（Amazon）正加速推進自研 AI 晶片業務，準備將原本主要供 AWS 內部使用的晶片，發展成為可對外 […]",
       "source_updated_at": "2026-11-30T01:50:56Z",
       "ingress": {
@@ -803,8 +1475,26 @@
           "conflicts": []
         }
       },
-      "article_key": "https://technews.tw/2026/11/30/amazon-angles-to-take-on-nvidia-with-its-own-ai-chip-business",
       "security_topic": false,
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "fb695dde945d0f77a46a79428a2d70669c768e7585b22b08e849900fb6103622",
+        "scope_id": "technews",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "tw_media",
+        "source_tier_label": "台灣繁中媒體",
+        "source_tier_rank": 2,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "article_key": "https://technews.tw/2026/11/30/amazon-angles-to-take-on-nvidia-with-its-own-ai-chip-business",
       "business_events": [],
       "ai_is_related": true,
       "ai_score": 0.7,
@@ -824,24 +1514,6 @@
       "title_bilingual": "亞馬遜加速佈局自研 AI 晶片對外銷售，Trainium3 主打高價效比正面挑戰輝達",
       "corroboration_key": "publisher:technews",
       "corroboration_status": "identified",
-      "source_policy": {
-        "schema_version": 1,
-        "policy_id": "publisher-governance-v1",
-        "registry_revision": "fb695dde945d0f77a46a79428a2d70669c768e7585b22b08e849900fb6103622",
-        "scope_id": "technews",
-        "publisher_kind": "media",
-        "admission_status": "limited",
-        "source_tier": "tw_media",
-        "source_tier_label": "台灣繁中媒體",
-        "source_tier_rank": 2,
-        "allow_general": true,
-        "allow_featured": true,
-        "allow_radar": true,
-        "reason_codes": [
-          "identified_host",
-          "limited_scope"
-        ]
-      },
       "source_material": {
         "title_original": "",
         "title": "亞馬遜加速布局自研 AI 晶片對外銷售，Trainium3 主打高性價比正面挑戰輝達",
@@ -857,6 +1529,98 @@
       "source_tier_weight": 0.56
     },
     {
+      "id": "9724b8d4d9366f27c8357852e78fd9a9db7ca85c",
+      "published_at": "2026-11-30T01:44:00Z",
+      "first_seen_at": "2026-11-30T02:35:33.611156Z",
+      "site_id": "curated_media",
+      "site_name": "精選媒體",
+      "source": "Reuters AI (Google News)",
+      "title": "Dollar hovers near 20-month high on AI rally, hawkish Fed bets - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRmVVWUZvcy1mZ0ptNVcwSlN4bDR3R19WRm9UeW9rMHhQcERDNXRlYVlCUkZ5V1RDSTVwcDZHX1RuTnF2NVIyMTFGX05kOXZoMTBSenlBMklNYlVLYWtudnVKcXdUNEFPVGZjLW1VWHpUR0xZTmc0dTh0RUFtMk1lcXh6VlRpalZSNmpYZnM4NkFpODJicnFnUmpJUVdwbWh4R190MC01Y3NmSW8?oc=5",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
+      "summary": "Dollar hovers near 20-month high on AI rally, hawkish Fed bets Reuters",
+      "publisher_links": [
+        "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRmVVWUZvcy1mZ0ptNVcwSlN4bDR3R19WRm9UeW9rMHhQcERDNXRlYVlCUkZ5V1RDSTVwcDZHX1RuTnF2NVIyMTFGX05kOXZoMTBSenlBMklNYlVLYWtudnVKcXdUNEFPVGZjLW1VWHpUR0xZTmc0dTh0RUFtMk1lcXh6VlRpalZSNmpYZnM4NkFpODJicnFnUmpJUVdwbWh4R190MC01Y3NmSW8?oc=5"
+      ],
+      "source_updated_at": "2026-11-30T01:44:00Z",
+      "ingress": {
+        "kind": "google_news",
+        "site_id": "curated_media",
+        "source_id": "reuters_ai_news",
+        "name": "Reuters AI (Google News)",
+        "feed_url": "https://news.google.com/rss/search?q=site:reuters.com%20AI%20when:2d&hl=en-US&gl=US&ceid=US:en"
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "reuters",
+        "name": "Reuters",
+        "domain": "www.reuters.com",
+        "status": "identified",
+        "basis": [
+          "google_rss_source",
+          "configured_bridge"
+        ],
+        "evidence": {
+          "rss_source_name": "Reuters",
+          "rss_source_url": "https://www.reuters.com",
+          "article_url": null,
+          "article_host": "news.google.com",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "article_key": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRmVVWUZvcy1mZ0ptNVcwSlN4bDR3R19WRm9UeW9rMHhQcERDNXRlYVlCUkZ5V1RDSTVwcDZHX1RuTnF2NVIyMTFGX05kOXZoMTBSenlBMklNYlVLYWtudnVKcXdUNEFPVGZjLW1VWHpUR0xZTmc0dTh0RUFtMk1lcXh6VlRpalZSNmpYZnM4NkFpODJicnFnUmpJUVdwbWh4R190MC01Y3NmSW8?oc=5",
+      "security_topic": false,
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.68,
+      "ai_label": "ai_product_update",
+      "ai_relevance_reason": "curated_media_source_filter",
+      "ai_signals": [],
+      "ai_noise": [],
+      "source_tier": "ai_media",
+      "source_tier_label": "精選AI媒體",
+      "source_tier_rank": 2,
+      "summary_zh": "受人工智慧漲勢與聯準會鷹派押注推動，美元徘徊在20個月高點附近 - 路透社",
+      "title_original": "Dollar hovers near 20-month high on AI rally, hawkish Fed bets - Reuters",
+      "title_en": "Dollar hovers near 20-month high on AI rally, hawkish Fed bets - Reuters",
+      "title_zh": "受人工智慧漲勢與聯準會鷹派押注推動，美元徘徊在20個月高點附近 - 路透社",
+      "title_bilingual": "受人工智慧漲勢與聯準會鷹派押注推動，美元徘徊在20個月高點附近 - 路透社 / Dollar hovers near 20-month high on AI rally, hawkish Fed bets - Reuters",
+      "corroboration_key": "publisher:reuters",
+      "corroboration_status": "identified",
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "fb695dde945d0f77a46a79428a2d70669c768e7585b22b08e849900fb6103622",
+        "scope_id": "reuters",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "ai_media",
+        "source_tier_label": "精選AI媒體",
+        "source_tier_rank": 2,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_bridge",
+          "limited_scope"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "Dollar hovers near 20-month high on AI rally, hawkish Fed bets - Reuters",
+        "summary": "Dollar hovers near 20-month high on AI rally, hawkish Fed bets Reuters"
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [],
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      "source_tier_weight": 0.58
+    },
+    {
       "id": "09bfa80af1f720e7784b7cf15a926ce37d120874",
       "published_at": "2026-11-30T01:33:34Z",
       "first_seen_at": "2026-11-30T02:05:40.521277Z",
@@ -865,7 +1629,7 @@
       "source": "AIBASE",
       "title": "玩家開發《RAM Altman》惡搞奧爾特曼：扮演 OpenAI CEO 挨家挨戶偷內存",
       "url": "https://news.aibase.com/tw/news/32589",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "Toms Hardware 11月28日報道，玩家CKx在itch.io上架惡搞遊戲。玩家操控OpenAI CEO奧爾特曼卡通形象，逐戶搬走內存條，衝高“RAM Altman”季度KPI。遊戲爲等距像素畫風，角色被車撞會掉內存，還需防工會小妖精偷走。作品充滿彩蛋和諷刺，可讓受害者讀服務條款等。",
       "ingress": {
         "kind": "public_adapter",
@@ -899,27 +1663,7 @@
         "summary": "tw"
       },
       "content_language": "tw",
-      "article_key": "https://news.aibase.com/tw/news/32589",
       "security_topic": false,
-      "business_events": [],
-      "ai_is_related": true,
-      "ai_score": 0.79,
-      "ai_label": "ai_product_update",
-      "ai_relevance_reason": "curated_media_source_filter",
-      "ai_signals": [
-        "openai"
-      ],
-      "ai_noise": [],
-      "source_tier": "advanced",
-      "source_tier_label": "次級AI媒體",
-      "source_tier_rank": 4,
-      "summary_zh": "Toms Hardware 11月28日報道，玩家CKx在itch.io上架惡搞遊戲。玩家操控OpenAI CEO奧爾特曼卡通形象，逐戶搬走內存條，衝高“RAM Altman”季度KPI。遊戲爲等距像素畫風，角色被車撞會掉內存，還需防工會小妖精偷走。作品充滿彩蛋和諷刺，可讓受害者讀服務條款等。",
-      "title_original": "玩家開發《RAM Altman》惡搞奧爾特曼：扮演 OpenAI CEO 挨家挨戶偷內存",
-      "title_en": null,
-      "title_zh": "玩家開發《RAM Altman》惡搞奧爾特曼：扮演 OpenAI CEO 挨家挨戶偷內存",
-      "title_bilingual": "玩家開發《RAM Altman》惡搞奧爾特曼：扮演 OpenAI CEO 挨家挨戶偷內存",
-      "corroboration_key": "cn_aggregator",
-      "corroboration_status": "identified",
       "source_policy": {
         "schema_version": 1,
         "policy_id": "publisher-governance-v1",
@@ -940,6 +1684,26 @@
           "not_permitted_for_radar"
         ]
       },
+      "article_key": "https://news.aibase.com/tw/news/32589",
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.79,
+      "ai_label": "ai_product_update",
+      "ai_relevance_reason": "curated_media_source_filter",
+      "ai_signals": [
+        "openai"
+      ],
+      "ai_noise": [],
+      "source_tier": "advanced",
+      "source_tier_label": "次級AI媒體",
+      "source_tier_rank": 4,
+      "summary_zh": "Toms Hardware 11月28日報道，玩家CKx在itch.io上架惡搞遊戲。玩家操控OpenAI CEO奧爾特曼卡通形象，逐戶搬走內存條，衝高“RAM Altman”季度KPI。遊戲爲等距像素畫風，角色被車撞會掉內存，還需防工會小妖精偷走。作品充滿彩蛋和諷刺，可讓受害者讀服務條款等。",
+      "title_original": "玩家開發《RAM Altman》惡搞奧爾特曼：扮演 OpenAI CEO 挨家挨戶偷內存",
+      "title_en": null,
+      "title_zh": "玩家開發《RAM Altman》惡搞奧爾特曼：扮演 OpenAI CEO 挨家挨戶偷內存",
+      "title_bilingual": "玩家開發《RAM Altman》惡搞奧爾特曼：扮演 OpenAI CEO 挨家挨戶偷內存",
+      "corroboration_key": "cn_aggregator",
+      "corroboration_status": "identified",
       "source_material": {
         "title_original": "",
         "title": "玩家開發《RAM Altman》惡搞奧爾特曼：扮演 OpenAI CEO 挨家挨戶偷內存",
@@ -963,7 +1727,7 @@
       "source": "AIBASE",
       "title": "谷歌電子電氣工程師年薪超 40 萬美元：AI 浪潮中被忽視的高薪硬件崗位",
       "url": "https://news.aibase.com/tw/news/32588",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "38歲的波相簿奇是谷歌電子電氣工程師，有約12年經驗，曾任職英特爾、微軟。她用賽車比喻軟硬體分工：軟體工程師是聚光燈下的車手，硬體工程師打造動力、冷卻與燃料系統；硬體過熱或缺油，再強車手也贏不了。她常以此向家人解釋工作。據《商業內幕》，AI越火硬體越吃緊，她目前在谷歌年度總薪酬可觀。",
       "ingress": {
         "kind": "public_adapter",
@@ -1061,7 +1825,7 @@
       "source": "AIBASE",
       "title": "蘋果收緊 Siri AI 使用額度，免費用戶單設備每日額度降至20次",
       "url": "https://news.aibase.com/tw/news/32587",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "蘋果在 iOS27.3Beta2 中收緊 Siri AI 每日使用額度。研究者 pdfu 發現，在已啓用新計量規則的地區，免費 iCloud 和 50GB iCloud+ 用戶單設備每日額度從 iOS27.2 的 320 個計量單位降至 20 個，降幅約 93.8%。2TB iCloud+ 用戶除每臺設備 20 個基礎單位外，同一訂閱還可額外獲得 80 個共享單位；以三臺設備爲例，舊版每日總額度爲 960 個單位。",
       "ingress": {
         "kind": "public_adapter",
@@ -1159,7 +1923,7 @@
       "source": "AIBASE",
       "title": "ChatGPT上線四週年周活達12億，Claude Code企業滲透率升至58%",
       "url": "https://news.aibase.com/tw/news/32586",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "ChatGPT上線四週年，截至2026年10月5日周活躍用戶達12億，自2022年11月作爲研究測試版推出後已建立龐大消費級壁壘。Anthropic旗下Claude及Claude Code憑藉高速增長和高企業滲透率加速追趕，推動全球生成式AI市場進入消費級巨頭與企業級黑馬正面交鋒的新階段。",
       "ingress": {
         "kind": "public_adapter",
@@ -1258,7 +2022,7 @@
       "source": "AIBASE",
       "title": "Claude 拒絕協助《GTA6》PC 移植，開發者轉向本地 AI",
       "url": "https://news.aibase.com/tw/news/32585",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "Anthropic 對 Claude 增設限制，禁止其協助重製現有電子遊戲，以及可能侵權的遊戲克隆、逆向工程等。受此影響，參與《GTA6》非官方 PC 移植的開發者無法再用 Claude 輔助。此前《GTA6》Xbox 安裝包泄露，有開發者嘗試逆向工程移植至 PC。X 用戶 Pixel VI 稱，Claude 已拒絕協助此類移植嘗試。",
       "ingress": {
         "kind": "public_adapter",
@@ -1356,7 +2120,7 @@
       "source": "AIBASE",
       "title": "Anthropic 封禁 Claude 協助遊戲逆向：《GTA 6》非官方 PC 移植開發者轉用本地 AI 續命",
       "url": "https://news.aibase.com/tw/news/32584",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "《GTA 6》泄露的 Xbox 安裝包在部分設備運行後，粉絲期待非官方 PC 版，開發者着手移植。但據 Pixel VI，Anthropic 收緊 Claude 政策，禁止重製現有電子遊戲，也不得協助可能侵權的克隆與逆向工程。移植成員發現無法再用 Claude 逆向該遊戲，面臨版權方與 AI 服務商雙重限制。",
       "ingress": {
         "kind": "public_adapter",
@@ -1455,7 +2219,7 @@
       "source": "AIBASE",
       "title": "一份技術報告專門闢出一節給芯片廠商提建議，英偉達 CEO 爲此親自登門",
       "url": "https://news.aibase.com/tw/news/32583",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "大模型技術報告專闢一節，向芯片廠商提出設計建議，引發關注。李開復在與《大西洋月刊》CEO對談時透露，英偉達CEO黃仁勳曾親自登門向DeepSeek請教，但未披露日期與內容。他稱建議從20個處理器說起，措辭委婉，但用過這些芯片的人能讀出另一層意思，涉及對英偉達芯片的隱含評價。",
       "ingress": {
         "kind": "public_adapter",
@@ -1554,7 +2318,7 @@
       "source": "AIBASE",
       "title": "OpenAI反訴蘋果非法向供應鏈施壓，指控其竊取商業機密",
       "url": "https://news.aibase.com/tw/news/32582",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "11月28日，OpenAI就蘋果今夏的商業機密竊取訴訟提起反訴，指控蘋果在進軍AI硬件市場之際，非法施壓供應商、設置就業限制，阻撓供應鏈合作與頂尖人才招募，並反控蘋果竊取OpenAI商業機密。彭博社與《金融時報》稱，此交鋒源於雙方AI硬件賽道碰撞；蘋果此前已起訴OpenAI首席硬件官唐坦等。",
       "ingress": {
         "kind": "public_adapter",
@@ -1652,7 +2416,7 @@
       "source": "AIBASE",
       "title": "沒有入局大模型，張朝陽:現在回頭看，搜狐這個決定是慶幸的",
       "url": "https://news.aibase.com/tw/news/32581",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "11月28日，張朝陽稱慶幸搜狐當年未跟進大模型，而是集中資源投入社交業務。他指出，大模型研發需持續承擔高額算力成本，單次投入難解長期運營，算力中心建設維護耗資巨大；若當時入局，資金消耗或很快超出承受範圍。2022年大模型突破後，國內外科技企業紛紛佈局，搜狐當時選擇謹慎觀望。",
       "ingress": {
         "kind": "public_adapter",
@@ -1750,7 +2514,7 @@
       "source": "TechNews 科技新報",
       "title": "特斯拉前工程師：AI 未必引發失業潮，反而可能催生更多「假工作」",
       "url": "https://technews.tw/2026/11/30/former-tesla-engineer-on-ai-and-work",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "特斯拉（Tesla）前機器學習工程師、現任 AI 基礎設施新創 Morph 創辦人 Tejas Bhakta […]",
       "source_updated_at": "2026-11-30T00:45:50Z",
       "ingress": {
@@ -1838,7 +2602,7 @@
       "source": "TechNews 科技新報",
       "title": "斷網也能偷偷溝通，研究發現 AI 模型可透過 GPU 捨入誤差傳遞訊息",
       "url": "https://technews.tw/2026/11/30/sandboxed-ai-models-can-signal-each-other-through-shared-servers",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "最新研究顯示，部署在同一臺 vLLM 推論伺服器上的兩個 AI 模型，即使被切斷網路、無法存取共享檔案，也仍可 […]",
       "source_updated_at": "2026-11-30T00:30:54Z",
       "ingress": {
@@ -1928,7 +2692,7 @@
       "source": "TechNews 科技新報",
       "title": "孩子答對了，還是 AI 提示得太好？",
       "url": "https://technews.tw/2026/11/30/the-evidence-base-on-ai-in-k-12",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "孩子跟著 AI 提示算出答案，家長看了放心，老師也知道作業完成了。如果把題目換個問法，孩子還會做嗎？ 教育部1 […]",
       "source_updated_at": "2026-11-30T00:20:43Z",
       "ingress": {
@@ -2016,7 +2780,7 @@
       "source": "TechNews 科技新報",
       "title": "35 美元起家、單月營收飆破 11.9 萬美元！19 歲創業者不談熱情，靠 AI 網紅媒合賺進六位數",
       "url": "https://technews.tw/2026/11/30/gen-z-entrepreneurship-mindset",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "19 歲的 Stavya Nilawar 憑藉一套與眾不同的務實創業思路，讓自己創辦的創作者行銷代理商 Nil […]",
       "source_updated_at": "2026-11-30T00:10:05Z",
       "ingress": {
@@ -2484,7 +3248,7 @@
       "source": "CNBC Technology",
       "title": "China-U.S. AI gap could widen as Washington cracks down on chip access",
       "url": "https://www.cnbc.com/2026/11/30/us-chip-curbs-china-ai-models.html",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "The restrictions, alongside efforts to curb model distillation, could widen the gap between leading U.S. and Chinese AI models through 2027.",
       "source_updated_at": "2026-11-29T23:03:44Z",
       "ingress": {
@@ -2771,7 +3535,7 @@
       "source": "TechCrunch AI",
       "title": "From smart contact lenses to smart bandages, tech is getting closer to the human body",
       "url": "https://techcrunch.com/2026/11/29/from-smart-contact-lenses-to-smart-bandages-tech-is-getting-closer-to-the-human-body",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "Two startups are exploring the next frontier of wearable technology, bringing electronics directly onto the human eye and skin.",
       "source_updated_at": "2026-11-29T21:54:57Z",
       "ingress": {
@@ -2861,7 +3625,7 @@
       "source": "TechCrunch AI",
       "title": "Whatever you do with AI, don’t use it to secretly record your dates",
       "url": "https://techcrunch.com/2026/11/29/whatever-you-do-with-ai-dont-use-it-to-secretly-record-your-dates",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "A hedge fund manager was so obsessed with optimizing his pursuit of romance that he secretly recorded his dates.",
       "source_updated_at": "2026-11-29T21:29:31Z",
       "ingress": {
@@ -2951,7 +3715,7 @@
       "source": "The Information (Google News)",
       "title": "Mercor Plans Asia Expansion as Demand for AI Training Data Grows - The Information",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPQVhxLURiaF9weGZfdlg1dzZ6M1haaW5DTklhelRsaXNPMDZ2a2NCWURoeUtwNVFKZE5IUXRURFdPcGVOazhUdGpzYTlZOU5MQlVWbjZjZHlJQjhMWDZqdzkyOXFWS3RDTFB1bFJaMnQzeTI0RHd1ZUJYUkFkTFNwUHVyX3dnc1NXSy1la291S0ZWT1ZjdFQ1ZGM3X2Uwdw?oc=5",
-      "last_seen_at": "2026-11-30T01:35:35.222169Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "Mercor Plans Asia Expansion as Demand for AI Training Data Grows The Information",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMingFBVV95cUxPQVhxLURiaF9weGZfdlg1dzZ6M1haaW5DTklhelRsaXNPMDZ2a2NCWURoeUtwNVFKZE5IUXRURFdPcGVOazhUdGpzYTlZOU5MQlVWbjZjZHlJQjhMWDZqdzkyOXFWS3RDTFB1bFJaMnQzeTI0RHd1ZUJYUkFkTFNwUHVyX3dnc1NXSy1la291S0ZWT1ZjdFQ1ZGM3X2Uwdw?oc=5"
@@ -3043,7 +3807,7 @@
       "source": "DeepSeek (Google News)",
       "title": "Best Free AI for Coding in 2026: DeepSeek V4 Pro, Qwen 3.6 & Kimi K2.6 Tested - Fello AI",
       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9OQ0wxTkJuMzZjN2toSklxNXFNVmJGVjZWUGxRc2NpWUU5U3FTaUhpNmhhT0o0Ujk3WEVxdGRnWDJ5QVNjaGRIVlM0OHNPbWlJOUJ5MW02dw?oc=5",
-      "last_seen_at": "2026-11-30T01:35:35.222169Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "Best Free AI for Coding in 2026: DeepSeek V4 Pro, Qwen 3.6 & Kimi K2.6 Tested Fello AI",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9OQ0wxTkJuMzZjN2toSklxNXFNVmJGVjZWUGxRc2NpWUU5U3FTaUhpNmhhT0o0Ujk3WEVxdGRnWDJ5QVNjaGRIVlM0OHNPbWlJOUJ5MW02dw?oc=5"
@@ -3163,7 +3927,7 @@
       "source": "TechCrunch AI",
       "title": "Rocket, an Indian rival to Lovable and Replit, is shutting down",
       "url": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "Backed by Accel and Salesforce Ventures, Rocket says it was left with just months of runway after investors canceled a planned funding round.",
       "source_updated_at": "2026-11-29T15:36:00Z",
       "ingress": {
@@ -3253,7 +4017,7 @@
       "source": "DeepSeek (Google News)",
       "title": "DeepSeek Harness log upload is on by default as users tie it to thefts - MLQ.ai",
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQWmRkenN3aFA1SjBhUWN1bDNTOU1McVQ0Vmg1VldQbjB4MXFNbUZkMjk2NmM2Mzk5TWJNSkVOdUozb09ockI4Y0NjVmZDREoxSWxjU1BsVjhZeGM4TjNSN3ZLbUFnSDhFU3gwSWgzTTd3ejRuR083LTd1VHlEamlBTDdwaFM2aVAxQmhfSjZ6V2xhektITEE?oc=5",
-      "last_seen_at": "2026-11-30T00:54:06.867029Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "DeepSeek Harness log upload is on by default as users tie it to thefts MLQ.ai",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMilgFBVV95cUxQWmRkenN3aFA1SjBhUWN1bDNTOU1McVQ0Vmg1VldQbjB4MXFNbUZkMjk2NmM2Mzk5TWJNSkVOdUozb09ockI4Y0NjVmZDREoxSWxjU1BsVjhZeGM4TjNSN3ZLbUFnSDhFU3gwSWgzTTd3ejRuR083LTd1VHlEamlBTDdwaFM2aVAxQmhfSjZ6V2xhektITEE?oc=5"
@@ -3633,7 +4397,7 @@
       "source": "CNBC Technology",
       "title": "AI is tackling one of healthcare’s least glamorous problems: The staff rota",
       "url": "https://www.cnbc.com/2026/11/29/ai-hospital-staff-scheduling-paperwork.html",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "Health-tech companies and hospitals are using AI to build staff schedules and cut the time clinicians spend on paperwork.",
       "source_updated_at": "2026-11-29T06:00:02Z",
       "ingress": {
@@ -3721,7 +4485,7 @@
       "source": "MarkTechPost Research",
       "title": "LlamaIndex Releases OCRia-nano-1: 8.1M-Parameter OCR Model for CPUs",
       "url": "https://www.marktechpost.com/2026/11/28/lamaindex-ocria-nano-1-cpu-document-parser",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "LlamaIndex released OCRia-nano-1, an 8.1M-parameter open-weights OCR model that runs inside LiteParse on CPU. It reads text, rebuilds tables and recovers layout, scoring 59.2 on ParseBench-2 at 426 ms per page. The post LlamaIndex Releases OCRia-nano-1: 8.1M-Parameter OCR Model for CPUs appeared first on MarkTechPost .",
       "publisher_links": [
         "https://www.marktechpost.com/2026/11/28/lamaindex-ocria-nano-1-cpu-document-parser/",
@@ -4321,94 +5085,6 @@
       "source_tier_weight": 0.3
     },
     {
-      "id": "1047b33be1a8e2d47935c931d4dc21b009d08768",
-      "published_at": "2026-11-29T02:30:22Z",
-      "first_seen_at": "2026-11-29T02:35:33.590397Z",
-      "site_id": "tw_media",
-      "site_name": "台灣媒體",
-      "source": "TechNews 科技新報",
-      "title": "研究：AI 訪談分析能抓大方向，卻易「併錯概念」忽略脈絡差異",
-      "url": "https://technews.tw/2026/11/29/ai-contextual-understanding-insufficient",
-      "last_seen_at": "2026-11-29T23:35:38.425620Z",
-      "summary": "密蘇裡大學研究人員以 32 份護理領域訪談測試主題建模工具 BERTopic，發現其雖能對應人類研究者找出的 […]",
-      "source_updated_at": "2026-11-29T02:30:22Z",
-      "ingress": {
-        "kind": "public_feed",
-        "site_id": "tw_media",
-        "source_id": "technews_tw",
-        "name": "TechNews 科技新報",
-        "feed_url": "https://technews.tw/feed/"
-      },
-      "publisher": {
-        "schema_version": 1,
-        "publisher_id": "technews",
-        "name": "TechNews 科技新報",
-        "domain": "technews.tw",
-        "status": "identified",
-        "basis": [
-          "article_host"
-        ],
-        "evidence": {
-          "rss_source_name": null,
-          "rss_source_url": null,
-          "article_url": "https://technews.tw/2026/11/29/ai-contextual-understanding-insufficient",
-          "article_host": "technews.tw",
-          "expected_publisher_id": null,
-          "conflicts": []
-        }
-      },
-      "security_topic": false,
-      "source_policy": {
-        "schema_version": 1,
-        "policy_id": "publisher-governance-v1",
-        "registry_revision": "fb695dde945d0f77a46a79428a2d70669c768e7585b22b08e849900fb6103622",
-        "scope_id": "technews",
-        "publisher_kind": "media",
-        "admission_status": "limited",
-        "source_tier": "tw_media",
-        "source_tier_label": "台灣繁中媒體",
-        "source_tier_rank": 2,
-        "allow_general": true,
-        "allow_featured": true,
-        "allow_radar": true,
-        "reason_codes": [
-          "identified_host",
-          "limited_scope"
-        ]
-      },
-      "article_key": "https://technews.tw/2026/11/29/ai-contextual-understanding-insufficient",
-      "business_events": [],
-      "ai_is_related": true,
-      "ai_score": 0.67,
-      "ai_label": "research_paper",
-      "ai_relevance_reason": "matched_ai_signal",
-      "ai_signals": [],
-      "ai_noise": [],
-      "source_tier": "tw_media",
-      "source_tier_label": "台灣繁中媒體",
-      "source_tier_rank": 2,
-      "summary_zh": "密蘇裡大學研究人員以 32 份護理領域訪談測試主題建模工具 BERTopic，發現其雖能對應人類研究者找出的 […]",
-      "title_original": "研究：AI 訪談分析能抓大方向，卻易「併錯概念」忽略脈絡差異",
-      "title_en": null,
-      "title_zh": "研究：AI 訪談分析能抓大方向，卻易「併錯概念」忽略脈絡差異",
-      "title_bilingual": "研究：AI 訪談分析能抓大方向，卻易「併錯概念」忽略脈絡差異",
-      "corroboration_key": "publisher:technews",
-      "corroboration_status": "identified",
-      "source_material": {
-        "title_original": "",
-        "title": "研究：AI 訪談分析能抓大方向，卻易「併錯概念」忽略脈絡差異",
-        "summary": "密蘇里大學研究人員以 32 份護理領域訪談測試主題建模工具 BERTopic，發現其雖能對應人類研究者找出的 […]"
-      },
-      "qualification": {
-        "scope": "in_scope",
-        "core_evidence": [],
-        "reason_codes": [
-          "no_core_event"
-        ]
-      },
-      "source_tier_weight": 0.56
-    },
-    {
       "id": "8330e6a0627a4d215100aaf717e5fd7763870ddb",
       "published_at": "2026-11-29T10:00:00Z",
       "first_seen_at": "2026-11-29T02:01:28.408874Z",
@@ -4417,7 +5093,7 @@
       "source": "InfoQ CN",
       "title": "Datadog 將生產環境實驗能力引入 AI 智慧體可觀測性",
       "url": "https://www.infoq.cn/article/xKUCY2MvJKSaJ4SkXkG7",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "點選檢視原文>",
       "publisher_links": [
         "https://www.infoq.cn/article/xKUCY2MvJKSaJ4SkXkG7?utm_source=rss&utm_medium=article"
@@ -4511,7 +5187,7 @@
       "source": "InfoQ CN",
       "title": "微軟給 AI 編碼智慧體配上“權威命令列”，但本地執行也可能改動雲端",
       "url": "https://www.infoq.cn/article/SIbrDUHW0RWVoNaKDGbA",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "點選檢視原文>",
       "publisher_links": [
         "https://www.infoq.cn/article/SIbrDUHW0RWVoNaKDGbA?utm_source=rss&utm_medium=article"
@@ -4586,6 +5262,100 @@
         "title_original": "",
         "title": "微软给 AI 编码智能体配上“权威命令行”，但本地运行也可能改动云端",
         "summary": "点击查看原文>"
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [],
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      "source_tier_weight": 0.3
+    },
+    {
+      "id": "3f02e01ba264367a3271b6c49b71d1bbafe176c6",
+      "published_at": "2026-11-30T01:10:00Z",
+      "first_seen_at": "2026-11-30T02:35:33.611156Z",
+      "site_id": "tw_media",
+      "site_name": "台灣媒體",
+      "source": "數位時代 (Google News)",
+      "title": "把這支筆賣給我！「華爾街之狼」成立AI語音新創Tone，能取代頂尖業務嗎？ - Meet創業小聚",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5fWmF5NmlzbjloaWVzREFUSDBuY0UwMmpHS0xIZEk2NkNPdFRHWWFaYmh1R2cwbTdEd2pzYUlrMHlSdVZPckJzZm1kOTJwQTRIR0J4LVNzaWs?oc=5",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
+      "summary": "把這支筆賣給我！「華爾街之狼」成立AI語音新創Tone，能取代頂尖業務嗎？ Meet創業小聚",
+      "publisher_links": [
+        "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5fWmF5NmlzbjloaWVzREFUSDBuY0UwMmpHS0xIZEk2NkNPdFRHWWFaYmh1R2cwbTdEd2pzYUlrMHlSdVZPckJzZm1kOTJwQTRIR0J4LVNzaWs?oc=5"
+      ],
+      "source_updated_at": "2026-11-30T01:10:00Z",
+      "ingress": {
+        "kind": "google_news",
+        "site_id": "tw_media",
+        "source_id": "bnext_news",
+        "name": "數位時代 (Google News)",
+        "feed_url": "https://news.google.com/rss/search?q=site%3Abnext.com.tw+%28AI+OR+%E4%BA%BA%E5%B7%A5%E6%99%BA%E6%85%A7+OR+%E5%A4%A7%E6%A8%A1%E5%9E%8B+OR+ChatGPT%29+when%3A7d&hl=zh-TW&gl=TW&ceid=TW%3Azh-Hant"
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "bnext",
+        "name": "Meet創業小聚",
+        "domain": "meet.bnext.com.tw",
+        "status": "identified",
+        "basis": [
+          "google_rss_source",
+          "configured_bridge"
+        ],
+        "evidence": {
+          "rss_source_name": "Meet創業小聚",
+          "rss_source_url": "https://meet.bnext.com.tw",
+          "article_url": null,
+          "article_host": "news.google.com",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "article_key": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5fWmF5NmlzbjloaWVzREFUSDBuY0UwMmpHS0xIZEk2NkNPdFRHWWFaYmh1R2cwbTdEd2pzYUlrMHlSdVZPckJzZm1kOTJwQTRIR0J4LVNzaWs?oc=5",
+      "security_topic": false,
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.67,
+      "ai_label": "ai_product_update",
+      "ai_relevance_reason": "matched_ai_signal",
+      "ai_signals": [],
+      "ai_noise": [],
+      "source_tier": "watchlist",
+      "source_tier_label": "未審來源",
+      "source_tier_rank": 6,
+      "summary_zh": "把這支筆賣給我！「華爾街之狼」成立AI語音新創Tone，能取代頂尖業務嗎？ Meet創業小聚",
+      "title_original": "把這支筆賣給我！「華爾街之狼」成立AI語音新創Tone，能取代頂尖業務嗎？ - Meet創業小聚",
+      "title_en": null,
+      "title_zh": "把這支筆賣給我！「華爾街之狼」成立AI語音新創Tone，能取代頂尖業務嗎？ - Meet創業小聚",
+      "title_bilingual": "把這支筆賣給我！「華爾街之狼」成立AI語音新創Tone，能取代頂尖業務嗎？ - Meet創業小聚",
+      "corroboration_key": "publisher:bnext",
+      "corroboration_status": "identified",
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "fb695dde945d0f77a46a79428a2d70669c768e7585b22b08e849900fb6103622",
+        "scope_id": "edition/meet.bnext.com.tw",
+        "publisher_kind": "media",
+        "admission_status": "unreviewed",
+        "source_tier": "watchlist",
+        "source_tier_label": "未審來源",
+        "source_tier_rank": 6,
+        "allow_general": true,
+        "allow_featured": false,
+        "allow_radar": false,
+        "reason_codes": [
+          "identified_bridge",
+          "unreviewed_publisher",
+          "not_permitted_for_featured",
+          "not_permitted_for_radar"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "把這支筆賣給我！「華爾街之狼」成立AI語音新創Tone，能取代頂尖業務嗎？ - Meet創業小聚",
+        "summary": "把這支筆賣給我！「華爾街之狼」成立AI語音新創Tone，能取代頂尖業務嗎？ Meet創業小聚"
       },
       "qualification": {
         "scope": "in_scope",
@@ -4887,7 +5657,7 @@
       "source": "Sulat Evaluation",
       "title": "GPT-6.2 Astra writes its own renderer to make motion design videos",
       "url": "https://news.sulat.com/2026/11/30/astra-motion-design",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "Chetas Lua says GPT-6.2 Astra makes slop unless you ask it to build a renderer. I ran a plain prompt and a renderer prompt on Astra and four other models.",
       "source_updated_at": "2026-11-29T21:00:00Z",
       "ingress": {
@@ -4972,20 +5742,20 @@
       "source_tier_weight": 0.3
     },
     {
-      "id": "74832cf0a3881fb033f4b3f575cf56b803bf3178",
-      "published_at": "2026-11-29T09:00:00Z",
-      "first_seen_at": "2026-11-30T01:35:35.222169Z",
+      "id": "37a789fe66f7525eb98f130e8f2db8fdd562b521",
+      "published_at": "2026-11-29T10:19:00Z",
+      "first_seen_at": "2026-11-30T02:35:33.611156Z",
       "site_id": "kr36_ai",
       "site_name": "36Kr AI (Watchlist)",
       "source": "36Kr",
-      "title": "圍攻英偉達 - 36Kr",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBTTFZHMzdqTzhUS3ZZZmNpcTB3dGRoOU5CcEphODgzakIydWJfaWliWEN6TV92cUhfX2E0R1Z6RFlXb2U0Y2lGWUo2dl8wdw?oc=5",
-      "last_seen_at": "2026-11-30T01:35:35.222169Z",
-      "summary": "圍攻英偉達 36Kr",
+      "title": "DeepSeek「夢女」忙搬家，AI角色扮演也走到了十字路口 - 36Kr",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBBY29tTXllWks4WHZ5V2o5NEpyNEs2a3FEYnZ6X0hTbnJXbHhlZ1ljdlprdER0THlxc0VhYllOS250LWdRcE5nSF9CQ1BqUQ?oc=5",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
+      "summary": "DeepSeek「夢女」忙搬家，AI角色扮演也走到了十字路口 36Kr",
       "publisher_links": [
-        "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBTTFZHMzdqTzhUS3ZZZmNpcTB3dGRoOU5CcEphODgzakIydWJfaWliWEN6TV92cUhfX2E0R1Z6RFlXb2U0Y2lGWUo2dl8wdw?oc=5"
+        "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBBY29tTXllWks4WHZ5V2o5NEpyNEs2a3FEYnZ6X0hTbnJXbHhlZ1ljdlprdER0THlxc0VhYllOS250LWdRcE5nSF9CQ1BqUQ?oc=5"
       ],
-      "source_updated_at": "2026-11-29T09:00:00Z",
+      "source_updated_at": "2026-11-29T10:19:00Z",
       "ingress": {
         "kind": "public_adapter",
         "site_id": "kr36_ai",
@@ -5011,7 +5781,27 @@
           "conflicts": []
         }
       },
+      "article_key": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBBY29tTXllWks4WHZ5V2o5NEpyNEs2a3FEYnZ6X0hTbnJXbHhlZ1ljdlprdER0THlxc0VhYllOS250LWdRcE5nSF9CQ1BqUQ?oc=5",
       "security_topic": false,
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.66,
+      "ai_label": "model_release",
+      "ai_relevance_reason": "matched_ai_signal",
+      "ai_signals": [
+        "deepseek"
+      ],
+      "ai_noise": [],
+      "source_tier": "watchlist",
+      "source_tier_label": "未審來源",
+      "source_tier_rank": 6,
+      "summary_zh": "DeepSeek「夢女」忙搬家，AI角色扮演也走到了十字路口 36Kr",
+      "title_original": "DeepSeek「夢女」忙搬家，AI角色扮演也走到了十字路口 - 36Kr",
+      "title_en": null,
+      "title_zh": "DeepSeek「夢女」忙搬家，AI角色扮演也走到了十字路口 - 36Kr",
+      "title_bilingual": "DeepSeek「夢女」忙搬家，AI角色扮演也走到了十字路口 - 36Kr",
+      "corroboration_key": "cn_aggregator",
+      "corroboration_status": "identified",
       "source_policy": {
         "schema_version": 1,
         "policy_id": "publisher-governance-v1",
@@ -5033,28 +5823,10 @@
           "not_permitted_for_radar"
         ]
       },
-      "article_key": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBTTFZHMzdqTzhUS3ZZZmNpcTB3dGRoOU5CcEphODgzakIydWJfaWliWEN6TV92cUhfX2E0R1Z6RFlXb2U0Y2lGWUo2dl8wdw?oc=5",
-      "business_events": [],
-      "ai_is_related": true,
-      "ai_score": 0.65,
-      "ai_label": "ai_product_update",
-      "ai_relevance_reason": "matched_ai_signal",
-      "ai_signals": [],
-      "ai_noise": [],
-      "source_tier": "watchlist",
-      "source_tier_label": "未審來源",
-      "source_tier_rank": 6,
-      "summary_zh": "圍攻輝達 36Kr",
-      "title_original": "圍攻英偉達 - 36Kr",
-      "title_en": null,
-      "title_zh": "圍攻輝達 - 36Kr",
-      "title_bilingual": "圍攻英偉達 - 36Kr",
-      "corroboration_key": "cn_aggregator",
-      "corroboration_status": "identified",
       "source_material": {
         "title_original": "",
-        "title": "围攻英伟达 - 36Kr",
-        "summary": "围攻英伟达 36Kr"
+        "title": "DeepSeek「梦女」忙搬家，AI角色扮演也走到了十字路口 - 36Kr",
+        "summary": "DeepSeek「梦女」忙搬家，AI角色扮演也走到了十字路口 36Kr"
       },
       "qualification": {
         "scope": "in_scope",
@@ -5074,7 +5846,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "越南興起 Claude 轉賣副業：API 額度七折賣、Mac mini 租中國客",
       "url": "https://www.blocktempo.com/vietnam-mac-mini-rentals-resell-claude-credits-discount-chinese-bans",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "越南有人出租 Mac mini，讓中國等地的客戶遠端跑 Claude Code，也有人把 Claude 額度打 […]",
       "ingress": {
         "kind": "public_json",
@@ -5164,7 +5936,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "AI 股神看衰黃金：2030 年若能開採小行星，金價會崩跌",
       "url": "https://www.blocktempo.com/leopold-aschenbrenner-asteroid-mining-gold-price-crash-needs-8000-tonnes",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "AI 股神 Leopold 在投資人信裡說，如果 2030 年代初挖得到小行星，黃金會變多、金價崩跌。他的論點 […]",
       "ingress": {
         "kind": "public_json",
@@ -5252,7 +6024,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "大賣空再示警 AI 債務風險：甲骨文違約率飆至 23%、匯豐折價拋售貸款..",
       "url": "https://www.blocktempo.com/burry-warns-ai-data-center-debt-oracle-default-risk-hsbc-loan-discount",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "Michael Burry 再示警 AI 資料中心債務風險，四項訊號同步惡化：甲骨文 5 年期違約機率由一年前 […]",
       "ingress": {
         "kind": "public_json",
@@ -5340,7 +6112,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "靠 AI 說話的漸凍症患者被 YouTube 停營利，炎上後官方火速道歉",
       "url": "https://www.blocktempo.com/youtube-restores-monetization-neuralink-als-patient-ai-recreated-voice-apology",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "漸凍症患者 Smith 靠 AI 重建的聲音說話，可頻道營利資格卻在感恩節當天被 YouTube 停掉，官方隔 […]",
       "ingress": {
         "kind": "public_json",
@@ -5428,7 +6200,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "他在 Anthropic 總部外絕食抗議，要求 AI 停止遞迴自我改進",
       "url": "https://www.blocktempo.com/anthropic-hunger-strike-recursive-self-improvement-protest-san-francisco-headquarters",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "Anthropic 舊金山總部外的絕食進入第 6 天，抗議者要公司停止讓 AI 自己設計、訓練下一代 AI。該 […]",
       "ingress": {
         "kind": "public_json",
@@ -5518,7 +6290,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "AI 股還能買嗎？老牌分析師買輝達、抱美光：1 月底見真章",
       "url": "https://www.blocktempo.com/veteran-analyst-says-ai-stock-rally-intact-buying-nvidia-dip",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "AI 股大跌那天，華爾街老牌分析師公開說行情沒有結束，近期重心放在買輝達。一週後回頭看，輝達股價真的回升，但推 […]",
       "ingress": {
         "kind": "public_json",
@@ -5608,7 +6380,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "AI 股神 167 頁長信：現在買 Anthropic 最划算、輝達撐不過幾年",
       "url": "https://www.blocktempo.com/leopold-aschenbrenner-investor-letter-quarterly-loss-bets-anthropic-doubts-nvidia",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "AI 股神第三季賠掉 65%，卻寄出 167 頁長信喊現在潛在報酬最高，預估 2027 年底 Anthropi […]",
       "ingress": {
         "kind": "public_json",
@@ -5692,6 +6464,104 @@
   ],
   "items_ai": [
     {
+      "id": "646a37a18937d0b7c8eff1fdcb23d060263932db",
+      "published_at": "2026-11-30T08:11:00Z",
+      "first_seen_at": "2026-11-30T00:35:34.529271Z",
+      "site_id": "tw_media",
+      "site_name": "台灣媒體",
+      "source": "iThome",
+      "title": "逾2,300個日誌收集器缺乏身分驗證，攻擊者恐藉偽造日誌誤導AI資安調查",
+      "url": "https://www.ithome.com.tw/news/180849",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
+      "summary": "資安營運新創業者Brava Security公佈名為Ghost Feeds的研究，發現超過2,300個日誌收集器允許傳送端在未經身分驗證的情況下寫入資料，這些收集器分屬至少1,197個組織。攻擊者可能藉此將偽造的事件紀錄寫入安全資訊與事件管理（SIEM）系統，幹擾資安事件調查，甚至讓AI資安營運工具漏判可疑活動。",
+      "source_updated_at": "2026-11-30T08:11:00Z",
+      "ingress": {
+        "kind": "public_feed",
+        "site_id": "tw_media",
+        "source_id": "ithome",
+        "name": "iThome",
+        "feed_url": "https://www.ithome.com.tw/rss"
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "ithome",
+        "name": "iThome",
+        "domain": "www.ithome.com.tw",
+        "status": "identified",
+        "basis": [
+          "article_host"
+        ],
+        "evidence": {
+          "rss_source_name": null,
+          "rss_source_url": null,
+          "article_url": "https://www.ithome.com.tw/news/180849",
+          "article_host": "www.ithome.com.tw",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "security_topic": true,
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "fb695dde945d0f77a46a79428a2d70669c768e7585b22b08e849900fb6103622",
+        "scope_id": "ithome",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "professional_media",
+        "source_tier_label": "專業科技媒體",
+        "source_tier_rank": 1,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "article_key": "https://www.ithome.com.tw/news/180849",
+      "business_events": [
+        "security"
+      ],
+      "ai_is_related": true,
+      "ai_score": 0.67,
+      "ai_label": "ai_general",
+      "ai_relevance_reason": "matched_ai_signal",
+      "ai_signals": [],
+      "ai_noise": [],
+      "source_tier": "professional_media",
+      "source_tier_label": "專業科技媒體",
+      "source_tier_rank": 1,
+      "summary_zh": "資安營運新創業者Brava Security公佈名為Ghost Feeds的研究，發現超過2,300個日誌收集器允許傳送端在未經身分驗證的情況下寫入資料，這些收集器分屬至少1,197個組織。攻擊者可能藉此將偽造的事件紀錄寫入安全資訊與事件管理（SIEM）系統，幹擾資安事件調查，甚至讓AI資安營運工具漏判可疑活動。",
+      "title_original": "逾2,300個日誌收集器缺乏身分驗證，攻擊者恐藉偽造日誌誤導AI資安調查",
+      "title_en": null,
+      "title_zh": "逾2,300個日誌收集器缺乏身分驗證，攻擊者恐藉偽造日誌誤導AI資安調查",
+      "title_bilingual": "逾2,300個日誌收集器缺乏身分驗證，攻擊者恐藉偽造日誌誤導AI資安調查",
+      "corroboration_key": "publisher:ithome",
+      "corroboration_status": "identified",
+      "source_material": {
+        "title_original": "",
+        "title": "逾2,300個日誌收集器缺乏身分驗證，攻擊者恐藉偽造日誌誤導AI資安調查",
+        "summary": "資安營運新創業者Brava Security公布名為Ghost Feeds的研究，發現超過2,300個日誌收集器允許傳送端在未經身分驗證的情況下寫入資料，這些收集器分屬至少1,197個組織。攻擊者可能藉此將偽造的事件紀錄寫入安全資訊與事件管理（SIEM）系統，干擾資安事件調查，甚至讓AI資安營運工具漏判可疑活動。"
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [
+          {
+            "kind": "security",
+            "status": "insufficient",
+            "basis": "insufficient",
+            "spans": [],
+            "urls": []
+          }
+        ],
+        "reason_codes": [
+          "insufficient_evidence"
+        ]
+      },
+      "source_tier_weight": 0.7
+    },
+    {
       "id": "95ecffa144b2ec8e0ef11157fb7232ab8a16fb35",
       "published_at": "2026-11-29T19:04:31Z",
       "first_seen_at": "2026-11-29T19:35:33.219343Z",
@@ -5700,7 +6570,7 @@
       "source": "The Decoder AI News",
       "title": "An expert cryptography panel is preparing a statement as signs mount that AI labs cracked a theoretical barrier",
       "url": "https://the-decoder.com/a-21-member-cryptography-panel-is-preparing-a-statement-as-signs-mount-that-ai-labs-cracked-a-theoretical-barrier",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "Anthropic engineer Steve Weis shared a link to the Cryptography Incident Review Group, whose website lists a \"Forthcoming statement\" that hasn't been published yet. On his blog, computer scientist Scott Aaronson writes that AI labs will soon release a major breakthrough in theoretical cryptanalysis. He says it won't put current cryptosystems in immediate danger. The article An expert cryptography panel is preparing a statement as signs mount that AI labs cracked a theoretical barrier appeared first on The Decoder .",
       "publisher_links": [
         "https://the-decoder.com/a-21-member-cryptography-panel-is-preparing-a-statement-as-signs-mount-that-ai-labs-cracked-a-theoretical-barrier/",
@@ -5799,7 +6669,7 @@
       "source": "The Decoder AI News",
       "title": "Philosopher Thomas Nagel calls the idea of AI consciousness \"just ridiculous\"",
       "url": "https://the-decoder.com/philosopher-thomas-nagel-calls-the-idea-of-ai-consciousness-just-ridiculous",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "US philosopher Thomas Nagel, known for his essay \"What Is It Like to Be a Bat?\", calls any attribution of consciousness to AI systems \"just ridiculous.\" The 89-year-old considers Anthropic's concern for Claude's well-being \"completely idiotic.\" Data centers share nothing with biological nervous systems, so language models can't have an inner perspective, he argues. The article Philosopher Thomas Nagel calls the idea of AI consciousness \"just ridiculous\" appeared first on The Decoder .",
       "publisher_links": [
         "https://the-decoder.com/philosopher-thomas-nagel-calls-the-idea-of-ai-consciousness-just-ridiculous/",
@@ -5893,7 +6763,7 @@
       "source": "The Decoder AI News",
       "title": "Anthropic rejects claims that Claude sabotages coding work tied to AI development",
       "url": "https://the-decoder.com/anthropic-rejects-claims-that-claude-sabotages-coding-work-tied-to-ai-development",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "Several users accused Anthropic's Claude of intentionally sabotaging AI coding tasks. An independent study across 295 test sessions found no evidence of that, and Claude did more work when given AI context. Anthropic acknowledged that earlier hidden safeguards were a mistake and blamed the odd behavior on the model being overly cautious. The article Anthropic rejects claims that Claude sabotages coding work tied to AI development appeared first on The Decoder .",
       "publisher_links": [
         "https://the-decoder.com/anthropic-rejects-claims-that-claude-sabotages-coding-work-tied-to-ai-development/",
@@ -5988,7 +6858,7 @@
       "source": "The Decoder AI News",
       "title": "Some shoppers let AI agents spend more than $10,000 on Black Friday, Stripe data shows",
       "url": "https://the-decoder.com/some-shoppers-let-ai-agents-spend-more-than-10000-on-black-friday-stripe-data-shows",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "Black Friday was the busiest day yet for AI shopping agents, according to Stripe data. Transaction volume rose 36 percent from the previous record, while spending nearly doubled week over week. One-third of shoppers used an AI agent for the first time. The article Some shoppers let AI agents spend more than $10,000 on Black Friday, Stripe data shows appeared first on The Decoder .",
       "publisher_links": [
         "https://the-decoder.com/some-shoppers-let-ai-agents-spend-more-than-10000-on-black-friday-stripe-data-shows/",
@@ -6082,7 +6952,7 @@
       "source": "The Decoder AI News",
       "title": "AI's 22-minute archive find has historians wondering whether their math moment has arrived",
       "url": "https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-their-math-moment-has-arrived",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "GPT-6.2 Astra took 22 minutes to solve a historical puzzle that had stumped a Canadian historian for years. The AI model identified the artist behind an anonymous 1808 sketchbook and turned up a previously unknown travel diary along the way. Historians are now debating whether AI could reshape their field the way it has math. The article AI's 22-minute archive find has historians wondering whether their math moment has arrived appeared first on The Decoder .",
       "publisher_links": [
         "https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-their-math-moment-has-arrived/",
@@ -6176,7 +7046,7 @@
       "source": "The Decoder AI News",
       "title": "Amateur astronomers use OpenAI Codex to spot possible new exoplanets in old NASA data",
       "url": "https://the-decoder.com/amateur-astronomers-use-openai-codex-to-spot-possible-new-exoplanets-in-old-nasa-data",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "Two amateur astronomers use OpenAI's AI tools to search old NASA space telescope data for new planets. An expert independently confirms two of their finds, but it's still unclear whether any planets are actually there. The article Amateur astronomers use OpenAI Codex to spot possible new exoplanets in old NASA data appeared first on The Decoder .",
       "publisher_links": [
         "https://the-decoder.com/amateur-astronomers-use-openai-codex-to-spot-possible-new-exoplanets-in-old-nasa-data/",
@@ -6263,6 +7133,580 @@
       "source_tier_weight": 0.78
     },
     {
+      "id": "963d46448924d3406c789e299936aca1f25f7971",
+      "published_at": "2026-11-30T02:29:11Z",
+      "first_seen_at": "2026-11-30T02:35:33.611156Z",
+      "site_id": "curated_media",
+      "site_name": "精選媒體",
+      "source": "AIBASE",
+      "title": "韓國滿分考生 AI 作弊疑案調查升級：警方查扣其生前手機開展數字取證",
+      "url": "https://news.aibase.com/tw/news/32594",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
+      "summary": "韓聯社29日消息，韓國法學資格考試已故滿分考生李真祐被指利用AI作弊。首爾警方近日搜查其生前及家屬住所，查扣其生前智能手機，擬數字取證確認是否留有AI使用痕跡及有無外部人員協助。警方26日已啓動強制調查，查獲其遺物和去年高考試卷，着手還原作弊手法。",
+      "ingress": {
+        "kind": "public_adapter",
+        "site_id": "curated_media",
+        "source_id": "aibase",
+        "name": "AIBASE",
+        "feed_url": null
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "aibase",
+        "name": "AIBASE",
+        "domain": "news.aibase.com",
+        "status": "identified",
+        "basis": [
+          "explicit_group"
+        ],
+        "evidence": {
+          "rss_source_name": null,
+          "rss_source_url": null,
+          "article_url": "https://news.aibase.com/tw/news/32594",
+          "article_host": "news.aibase.com",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "aibase_article_id": "32594",
+      "field_languages": {
+        "title": "tw",
+        "url": "tw",
+        "summary": "tw"
+      },
+      "content_language": "tw",
+      "article_key": "https://news.aibase.com/tw/news/32594",
+      "security_topic": false,
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.76,
+      "ai_label": "ai_general",
+      "ai_relevance_reason": "curated_media_source_filter",
+      "ai_signals": [
+        "aibase"
+      ],
+      "ai_noise": [],
+      "source_tier": "advanced",
+      "source_tier_label": "次級AI媒體",
+      "source_tier_rank": 4,
+      "summary_zh": "韓聯社29日消息，韓國法學資格考試已故滿分考生李真祐被指利用AI作弊。首爾警方近日搜查其生前及家屬住所，查扣其生前智能手機，擬數字取證確認是否留有AI使用痕跡及有無外部人員協助。警方26日已啓動強制調查，查獲其遺物和去年高考試卷，着手還原作弊手法。",
+      "title_original": "韓國滿分考生 AI 作弊疑案調查升級：警方查扣其生前手機開展數字取證",
+      "title_en": null,
+      "title_zh": "韓國滿分考生 AI 作弊疑案調查升級：警方查扣其生前手機開展數字取證",
+      "title_bilingual": "韓國滿分考生 AI 作弊疑案調查升級：警方查扣其生前手機開展數字取證",
+      "corroboration_key": "cn_aggregator",
+      "corroboration_status": "identified",
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "fb695dde945d0f77a46a79428a2d70669c768e7585b22b08e849900fb6103622",
+        "scope_id": "aibase",
+        "publisher_kind": "aggregator",
+        "admission_status": "limited",
+        "source_tier": "advanced",
+        "source_tier_label": "次級AI媒體",
+        "source_tier_rank": 4,
+        "allow_general": true,
+        "allow_featured": false,
+        "allow_radar": false,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope",
+          "not_permitted_for_featured",
+          "not_permitted_for_radar"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "韓國滿分考生 AI 作弊疑案調查升級：警方查扣其生前手機開展數字取證",
+        "summary": "韓聯社29日消息，韓國法學資格考試已故滿分考生李真祐被指利用AI作弊。首爾警方近日搜查其生前及家屬住所，查扣其生前智能手機，擬數字取證確認是否留有AI使用痕跡及有無外部人員協助。警方26日已啓動強制調查，查獲其遺物和去年高考試卷，着手還原作弊手法。"
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [],
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      "source_tier_weight": 0.45
+    },
+    {
+      "id": "cf897bb459b09d1d0fd6fb38e6b5d0155d28e9a4",
+      "published_at": "2026-11-30T02:25:17Z",
+      "first_seen_at": "2026-11-30T02:35:33.611156Z",
+      "site_id": "curated_media",
+      "site_name": "精選媒體",
+      "source": "AIBASE",
+      "title": "用AI轉錄約會並生成“情報報告”後被封號，消費級AI的隱私與倫理邊界再受拷問",
+      "url": "https://news.aibase.com/tw/news/32593",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
+      "summary": "11月29日《紐約時報》報道，紐約二十多歲對衝基金經理凱爾長期用AI輔助約會：先借AI優化Hinge照片提高匹配率，約會時用Granola祕密錄音，再交Claude生成“約會後情報報告”。因常在一兩次約會後被斷聯，他遂將手機屏幕朝下。10月他遭Hinge封禁，Match旗下Tinder、The League等應用亦受波及。",
+      "ingress": {
+        "kind": "public_adapter",
+        "site_id": "curated_media",
+        "source_id": "aibase",
+        "name": "AIBASE",
+        "feed_url": null
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "aibase",
+        "name": "AIBASE",
+        "domain": "news.aibase.com",
+        "status": "identified",
+        "basis": [
+          "explicit_group"
+        ],
+        "evidence": {
+          "rss_source_name": null,
+          "rss_source_url": null,
+          "article_url": "https://news.aibase.com/tw/news/32593",
+          "article_host": "news.aibase.com",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "aibase_article_id": "32593",
+      "field_languages": {
+        "title": "tw",
+        "url": "tw",
+        "summary": "tw"
+      },
+      "content_language": "tw",
+      "article_key": "https://news.aibase.com/tw/news/32593",
+      "security_topic": false,
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.76,
+      "ai_label": "ai_general",
+      "ai_relevance_reason": "curated_media_source_filter",
+      "ai_signals": [
+        "aibase"
+      ],
+      "ai_noise": [],
+      "source_tier": "advanced",
+      "source_tier_label": "次級AI媒體",
+      "source_tier_rank": 4,
+      "summary_zh": "11月29日《紐約時報》報道，紐約二十多歲對衝基金經理凱爾長期用AI輔助約會：先借AI優化Hinge照片提高匹配率，約會時用Granola祕密錄音，再交Claude生成“約會後情報報告”。因常在一兩次約會後被斷聯，他遂將手機屏幕朝下。10月他遭Hinge封禁，Match旗下Tinder、The League等應用亦受波及。",
+      "title_original": "用AI轉錄約會並生成“情報報告”後被封號，消費級AI的隱私與倫理邊界再受拷問",
+      "title_en": null,
+      "title_zh": "用AI轉錄約會並生成“情報報告”後被封號，消費級AI的隱私與倫理邊界再受拷問",
+      "title_bilingual": "用AI轉錄約會並生成“情報報告”後被封號，消費級AI的隱私與倫理邊界再受拷問",
+      "corroboration_key": "cn_aggregator",
+      "corroboration_status": "identified",
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "fb695dde945d0f77a46a79428a2d70669c768e7585b22b08e849900fb6103622",
+        "scope_id": "aibase",
+        "publisher_kind": "aggregator",
+        "admission_status": "limited",
+        "source_tier": "advanced",
+        "source_tier_label": "次級AI媒體",
+        "source_tier_rank": 4,
+        "allow_general": true,
+        "allow_featured": false,
+        "allow_radar": false,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope",
+          "not_permitted_for_featured",
+          "not_permitted_for_radar"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "用AI轉錄約會並生成“情報報告”後被封號，消費級AI的隱私與倫理邊界再受拷問",
+        "summary": "11月29日《紐約時報》報道，紐約二十多歲對衝基金經理凱爾長期用AI輔助約會：先借AI優化Hinge照片提高匹配率，約會時用Granola祕密錄音，再交Claude生成“約會後情報報告”。因常在一兩次約會後被斷聯，他遂將手機屏幕朝下。10月他遭Hinge封禁，Match旗下Tinder、The League等應用亦受波及。"
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [],
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      "source_tier_weight": 0.45
+    },
+    {
+      "id": "c70fe113336913251b9eea8e56d66dd25d595fdc",
+      "published_at": "2026-11-30T02:22:00Z",
+      "first_seen_at": "2026-11-30T02:35:33.611156Z",
+      "site_id": "curated_media",
+      "site_name": "精選媒體",
+      "source": "Reuters AI (Google News)",
+      "title": "Australia's financial system faces rising risks from AI, central banker says - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPWGZ0WnJDTVhCb2hmcXJneXRsd21mbzNNWE5uUDJHWGRDVzBKLWl1WjY1ZURXb2VaVl9CVUZSb3NwNlc0YnZ4djk4MUtxdDVKdDlqUWVhWWlUTEpxc0sxT251VDZYd1Y1dnN5dEc5T1FteWlsMFlFMDdIRkVWeEkwYjdBUXpERy1GN3R3VVN5UjBCV0w3c2JOUm5fY1NFMzhaQjYwTzJNVjQxR3RpQ3BYdFNudlNVNmxmTWNwR1JfMA?oc=5",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
+      "summary": "Australia's financial system faces rising risks from AI, central banker says Reuters",
+      "publisher_links": [
+        "https://news.google.com/rss/articles/CBMivwFBVV95cUxPWGZ0WnJDTVhCb2hmcXJneXRsd21mbzNNWE5uUDJHWGRDVzBKLWl1WjY1ZURXb2VaVl9CVUZSb3NwNlc0YnZ4djk4MUtxdDVKdDlqUWVhWWlUTEpxc0sxT251VDZYd1Y1dnN5dEc5T1FteWlsMFlFMDdIRkVWeEkwYjdBUXpERy1GN3R3VVN5UjBCV0w3c2JOUm5fY1NFMzhaQjYwTzJNVjQxR3RpQ3BYdFNudlNVNmxmTWNwR1JfMA?oc=5"
+      ],
+      "source_updated_at": "2026-11-30T02:22:00Z",
+      "ingress": {
+        "kind": "google_news",
+        "site_id": "curated_media",
+        "source_id": "reuters_ai_news",
+        "name": "Reuters AI (Google News)",
+        "feed_url": "https://news.google.com/rss/search?q=site:reuters.com%20AI%20when:2d&hl=en-US&gl=US&ceid=US:en"
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "reuters",
+        "name": "Reuters",
+        "domain": "www.reuters.com",
+        "status": "identified",
+        "basis": [
+          "google_rss_source",
+          "configured_bridge"
+        ],
+        "evidence": {
+          "rss_source_name": "Reuters",
+          "rss_source_url": "https://www.reuters.com",
+          "article_url": null,
+          "article_host": "news.google.com",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "article_key": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPWGZ0WnJDTVhCb2hmcXJneXRsd21mbzNNWE5uUDJHWGRDVzBKLWl1WjY1ZURXb2VaVl9CVUZSb3NwNlc0YnZ4djk4MUtxdDVKdDlqUWVhWWlUTEpxc0sxT251VDZYd1Y1dnN5dEc5T1FteWlsMFlFMDdIRkVWeEkwYjdBUXpERy1GN3R3VVN5UjBCV0w3c2JOUm5fY1NFMzhaQjYwTzJNVjQxR3RpQ3BYdFNudlNVNmxmTWNwR1JfMA?oc=5",
+      "security_topic": false,
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.68,
+      "ai_label": "ai_product_update",
+      "ai_relevance_reason": "curated_media_source_filter",
+      "ai_signals": [],
+      "ai_noise": [],
+      "source_tier": "ai_media",
+      "source_tier_label": "精選AI媒體",
+      "source_tier_rank": 2,
+      "summary_zh": "澳洲金融體系面臨來自人工智慧日益增加的風險，中央銀行官員表示 - 路透社",
+      "title_original": "Australia's financial system faces rising risks from AI, central banker says - Reuters",
+      "title_en": "Australia's financial system faces rising risks from AI, central banker says - Reuters",
+      "title_zh": "澳洲金融體系面臨來自人工智慧日益增加的風險，中央銀行官員表示 - 路透社",
+      "title_bilingual": "澳洲金融體系面臨來自人工智慧日益增加的風險，中央銀行官員表示 - 路透社 / Australia's financial system faces rising risks from AI, central banker says - Reuters",
+      "corroboration_key": "publisher:reuters",
+      "corroboration_status": "identified",
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "fb695dde945d0f77a46a79428a2d70669c768e7585b22b08e849900fb6103622",
+        "scope_id": "reuters",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "ai_media",
+        "source_tier_label": "精選AI媒體",
+        "source_tier_rank": 2,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_bridge",
+          "limited_scope"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "Australia's financial system faces rising risks from AI, central banker says - Reuters",
+        "summary": "Australia's financial system faces rising risks from AI, central banker says Reuters"
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [],
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      "source_tier_weight": 0.58
+    },
+    {
+      "id": "36874bf90fb582d132defbbffc192b5beaede7c6",
+      "published_at": "2026-11-30T02:20:41Z",
+      "first_seen_at": "2026-11-30T02:35:33.611156Z",
+      "site_id": "curated_media",
+      "site_name": "精選媒體",
+      "source": "AIBASE",
+      "title": "ChatGPT 上線四週年：每週超 12 億人在用，從聊天框一路幹成“工作搭子”",
+      "url": "https://news.aibase.com/tw/news/32592",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
+      "summary": "2022年11月30日，OpenAI免費開放ChatGPT研究預覽版，將生成式AI帶入大衆視野；如今產品滿四週年，今年10月開發者日披露其周使用人數已破12億。早期演示支持貼代碼追問運行問題、多輪對話，但官方承認它有時會把錯誤答案講得頭頭是道。2023年9月起，看圖、語音對話等功能陸續上線。",
+      "ingress": {
+        "kind": "public_adapter",
+        "site_id": "curated_media",
+        "source_id": "aibase",
+        "name": "AIBASE",
+        "feed_url": null
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "aibase",
+        "name": "AIBASE",
+        "domain": "news.aibase.com",
+        "status": "identified",
+        "basis": [
+          "explicit_group"
+        ],
+        "evidence": {
+          "rss_source_name": null,
+          "rss_source_url": null,
+          "article_url": "https://news.aibase.com/tw/news/32592",
+          "article_host": "news.aibase.com",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "aibase_article_id": "32592",
+      "field_languages": {
+        "title": "tw",
+        "url": "tw",
+        "summary": "tw"
+      },
+      "content_language": "tw",
+      "article_key": "https://news.aibase.com/tw/news/32592",
+      "security_topic": false,
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.79,
+      "ai_label": "model_release",
+      "ai_relevance_reason": "curated_media_source_filter",
+      "ai_signals": [
+        "gpt"
+      ],
+      "ai_noise": [],
+      "source_tier": "advanced",
+      "source_tier_label": "次級AI媒體",
+      "source_tier_rank": 4,
+      "summary_zh": "2022年11月30日，OpenAI免費開放ChatGPT研究預覽版，將生成式AI帶入大衆視野；如今產品滿四週年，今年10月開發者日披露其周使用人數已破12億。早期演示支持貼代碼追問運行問題、多輪對話，但官方承認它有時會把錯誤答案講得頭頭是道。2023年9月起，看圖、語音對話等功能陸續上線。",
+      "title_original": "ChatGPT 上線四週年：每週超 12 億人在用，從聊天框一路幹成“工作搭子”",
+      "title_en": null,
+      "title_zh": "ChatGPT 上線四週年：每週超 12 億人在用，從聊天框一路幹成“工作搭子”",
+      "title_bilingual": "ChatGPT 上線四週年：每週超 12 億人在用，從聊天框一路幹成“工作搭子”",
+      "corroboration_key": "cn_aggregator",
+      "corroboration_status": "identified",
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "fb695dde945d0f77a46a79428a2d70669c768e7585b22b08e849900fb6103622",
+        "scope_id": "aibase",
+        "publisher_kind": "aggregator",
+        "admission_status": "limited",
+        "source_tier": "advanced",
+        "source_tier_label": "次級AI媒體",
+        "source_tier_rank": 4,
+        "allow_general": true,
+        "allow_featured": false,
+        "allow_radar": false,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope",
+          "not_permitted_for_featured",
+          "not_permitted_for_radar"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "ChatGPT 上線四週年：每週超 12 億人在用，從聊天框一路幹成“工作搭子”",
+        "summary": "2022年11月30日，OpenAI免費開放ChatGPT研究預覽版，將生成式AI帶入大衆視野；如今產品滿四週年，今年10月開發者日披露其周使用人數已破12億。早期演示支持貼代碼追問運行問題、多輪對話，但官方承認它有時會把錯誤答案講得頭頭是道。2023年9月起，看圖、語音對話等功能陸續上線。"
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [],
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      "source_tier_weight": 0.45
+    },
+    {
+      "id": "a32b4a1a89fb5430c993d050043d89d09c3c1778",
+      "published_at": "2026-11-30T02:20:18Z",
+      "first_seen_at": "2026-11-30T02:35:33.611156Z",
+      "site_id": "tw_media",
+      "site_name": "台灣媒體",
+      "source": "TechNews 科技新報",
+      "title": "不只為國安更要助製造業升級，Sakana AI 打造日本自研基礎模型 Sawara",
+      "url": "https://technews.tw/2026/11/30/sakana-ai-builds-sawara-for-japans-industry-and-security-needs",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
+      "summary": "日本 AI 新創 Sakana AI 正加速推進自家基礎模型計畫。公司共同創辦人暨執行長大衛·夏（David […]",
+      "source_updated_at": "2026-11-30T02:20:18Z",
+      "ingress": {
+        "kind": "public_feed",
+        "site_id": "tw_media",
+        "source_id": "technews_tw",
+        "name": "TechNews 科技新報",
+        "feed_url": "https://technews.tw/feed/"
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "technews",
+        "name": "TechNews 科技新報",
+        "domain": "technews.tw",
+        "status": "identified",
+        "basis": [
+          "article_host"
+        ],
+        "evidence": {
+          "rss_source_name": null,
+          "rss_source_url": null,
+          "article_url": "https://technews.tw/2026/11/30/sakana-ai-builds-sawara-for-japans-industry-and-security-needs",
+          "article_host": "technews.tw",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "article_key": "https://technews.tw/2026/11/30/sakana-ai-builds-sawara-for-japans-industry-and-security-needs",
+      "security_topic": false,
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.71,
+      "ai_label": "model_release",
+      "ai_relevance_reason": "matched_ai_signal",
+      "ai_signals": [
+        "基礎模型"
+      ],
+      "ai_noise": [],
+      "source_tier": "tw_media",
+      "source_tier_label": "台灣繁中媒體",
+      "source_tier_rank": 2,
+      "summary_zh": "日本 AI 新創 Sakana AI 正加速推進自家基礎模型計畫。公司共同創辦人暨執行長大衛·夏（David […]",
+      "title_original": "不只為國安更要助製造業升級，Sakana AI 打造日本自研基礎模型 Sawara",
+      "title_en": null,
+      "title_zh": "不只為國安更要助製造業升級，Sakana AI 打造日本自研基礎模型 Sawara",
+      "title_bilingual": "不只為國安更要助製造業升級，Sakana AI 打造日本自研基礎模型 Sawara",
+      "corroboration_key": "publisher:technews",
+      "corroboration_status": "identified",
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "fb695dde945d0f77a46a79428a2d70669c768e7585b22b08e849900fb6103622",
+        "scope_id": "technews",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "tw_media",
+        "source_tier_label": "台灣繁中媒體",
+        "source_tier_rank": 2,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "不只為國安更要助製造業升級，Sakana AI 打造日本自研基礎模型 Sawara",
+        "summary": "日本 AI 新創 Sakana AI 正加速推進自家基礎模型計畫。公司共同創辦人暨執行長大衛·夏（David […]"
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [],
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      "source_tier_weight": 0.56
+    },
+    {
+      "id": "c4513d814cff6a2d4a99b74388db6091b7cb536f",
+      "published_at": "2026-11-30T02:10:50Z",
+      "first_seen_at": "2026-11-30T02:35:33.611156Z",
+      "site_id": "curated_media",
+      "site_name": "精選媒體",
+      "source": "AIBASE",
+      "title": "MiniMax披露內部模型評估:調度2000個智能體，軟件逆向還原率超90%",
+      "url": "https://news.aibase.com/tw/news/32591",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
+      "summary": "MiniMax披露最新內部模型軟件逆向工程評估，稱其最智能模型已能對大規模複雜閉源軟件進行逆向分析與功能重構，在部分高強度代碼保護場景表現超過人類專家。該模型可自主編排多個智能體，端到端復刻複雜閉源軟件功能，並在隔離環境中用Rust重構一款知名閉源二進制分析軟件的大部分功能。",
+      "ingress": {
+        "kind": "public_adapter",
+        "site_id": "curated_media",
+        "source_id": "aibase",
+        "name": "AIBASE",
+        "feed_url": null
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "aibase",
+        "name": "AIBASE",
+        "domain": "news.aibase.com",
+        "status": "identified",
+        "basis": [
+          "explicit_group"
+        ],
+        "evidence": {
+          "rss_source_name": null,
+          "rss_source_url": null,
+          "article_url": "https://news.aibase.com/tw/news/32591",
+          "article_host": "news.aibase.com",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "aibase_article_id": "32591",
+      "field_languages": {
+        "title": "tw",
+        "url": "tw",
+        "summary": "tw"
+      },
+      "content_language": "tw",
+      "article_key": "https://news.aibase.com/tw/news/32591",
+      "security_topic": false,
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.79,
+      "ai_label": "model_release",
+      "ai_relevance_reason": "curated_media_source_filter",
+      "ai_signals": [
+        "智能體"
+      ],
+      "ai_noise": [],
+      "source_tier": "advanced",
+      "source_tier_label": "次級AI媒體",
+      "source_tier_rank": 4,
+      "summary_zh": "MiniMax披露最新內部模型軟件逆向工程評估，稱其最智能模型已能對大規模複雜閉源軟件進行逆向分析與功能重構，在部分高強度代碼保護場景表現超過人類專家。該模型可自主編排多個智能體，端到端復刻複雜閉源軟件功能，並在隔離環境中用Rust重構一款知名閉源二進制分析軟件的大部分功能。",
+      "title_original": "MiniMax披露內部模型評估:調度2000個智能體，軟件逆向還原率超90%",
+      "title_en": null,
+      "title_zh": "MiniMax披露內部模型評估:調度2000個智能體，軟件逆向還原率超90%",
+      "title_bilingual": "MiniMax披露內部模型評估:調度2000個智能體，軟件逆向還原率超90%",
+      "corroboration_key": "cn_aggregator",
+      "corroboration_status": "identified",
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "fb695dde945d0f77a46a79428a2d70669c768e7585b22b08e849900fb6103622",
+        "scope_id": "aibase",
+        "publisher_kind": "aggregator",
+        "admission_status": "limited",
+        "source_tier": "advanced",
+        "source_tier_label": "次級AI媒體",
+        "source_tier_rank": 4,
+        "allow_general": true,
+        "allow_featured": false,
+        "allow_radar": false,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope",
+          "not_permitted_for_featured",
+          "not_permitted_for_radar"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "MiniMax披露內部模型評估:調度2000個智能體，軟件逆向還原率超90%",
+        "summary": "MiniMax披露最新內部模型軟件逆向工程評估，稱其最智能模型已能對大規模複雜閉源軟件進行逆向分析與功能重構，在部分高強度代碼保護場景表現超過人類專家。該模型可自主編排多個智能體，端到端復刻複雜閉源軟件功能，並在隔離環境中用Rust重構一款知名閉源二進制分析軟件的大部分功能。"
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [],
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      "source_tier_weight": 0.45
+    },
+    {
       "id": "a3de64af1e0b7a75a17cda313634ff2b83779686",
       "published_at": "2026-11-30T01:57:06Z",
       "first_seen_at": "2026-11-30T02:05:40.521277Z",
@@ -6271,7 +7715,7 @@
       "source": "AIBASE",
       "title": "SK 目標擴容 K-AI 聯盟至 100 家企業：打造 100 萬億韓元 AI 生態",
       "url": "https://news.aibase.com/tw/news/32590",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "SK AI委員會在首爾辦“K-AI聯盟首爾見面會2026”，宣佈擴軍：會員從54家增至100家，生態企業價值合計衝100萬億韓元（約4965億元）。該聯盟由SK電訊主導，2023年2月成立時僅7家，三年擴近八倍。委員長指出，AI飛輪目前靠資本投資驅動，動力限於基礎設施，未傳導到應用層。",
       "ingress": {
         "kind": "public_adapter",
@@ -6305,27 +7749,7 @@
         "summary": "tw"
       },
       "content_language": "tw",
-      "article_key": "https://news.aibase.com/tw/news/32590",
       "security_topic": false,
-      "business_events": [],
-      "ai_is_related": true,
-      "ai_score": 0.76,
-      "ai_label": "ai_general",
-      "ai_relevance_reason": "curated_media_source_filter",
-      "ai_signals": [
-        "aibase"
-      ],
-      "ai_noise": [],
-      "source_tier": "advanced",
-      "source_tier_label": "次級AI媒體",
-      "source_tier_rank": 4,
-      "summary_zh": "SK AI委員會在首爾辦“K-AI聯盟首爾見面會2026”，宣佈擴軍：會員從54家增至100家，生態企業價值合計衝100萬億韓元（約4965億元）。該聯盟由SK電訊主導，2023年2月成立時僅7家，三年擴近八倍。委員長指出，AI飛輪目前靠資本投資驅動，動力限於基礎設施，未傳導到應用層。",
-      "title_original": "SK 目標擴容 K-AI 聯盟至 100 家企業：打造 100 萬億韓元 AI 生態",
-      "title_en": null,
-      "title_zh": "SK 目標擴容 K-AI 聯盟至 100 家企業：打造 100 萬億韓元 AI 生態",
-      "title_bilingual": "SK 目標擴容 K-AI 聯盟至 100 家企業：打造 100 萬億韓元 AI 生態",
-      "corroboration_key": "cn_aggregator",
-      "corroboration_status": "identified",
       "source_policy": {
         "schema_version": 1,
         "policy_id": "publisher-governance-v1",
@@ -6346,6 +7770,26 @@
           "not_permitted_for_radar"
         ]
       },
+      "article_key": "https://news.aibase.com/tw/news/32590",
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.76,
+      "ai_label": "ai_general",
+      "ai_relevance_reason": "curated_media_source_filter",
+      "ai_signals": [
+        "aibase"
+      ],
+      "ai_noise": [],
+      "source_tier": "advanced",
+      "source_tier_label": "次級AI媒體",
+      "source_tier_rank": 4,
+      "summary_zh": "SK AI委員會在首爾辦“K-AI聯盟首爾見面會2026”，宣佈擴軍：會員從54家增至100家，生態企業價值合計衝100萬億韓元（約4965億元）。該聯盟由SK電訊主導，2023年2月成立時僅7家，三年擴近八倍。委員長指出，AI飛輪目前靠資本投資驅動，動力限於基礎設施，未傳導到應用層。",
+      "title_original": "SK 目標擴容 K-AI 聯盟至 100 家企業：打造 100 萬億韓元 AI 生態",
+      "title_en": null,
+      "title_zh": "SK 目標擴容 K-AI 聯盟至 100 家企業：打造 100 萬億韓元 AI 生態",
+      "title_bilingual": "SK 目標擴容 K-AI 聯盟至 100 家企業：打造 100 萬億韓元 AI 生態",
+      "corroboration_key": "cn_aggregator",
+      "corroboration_status": "identified",
       "source_material": {
         "title_original": "",
         "title": "SK 目標擴容 K-AI 聯盟至 100 家企業：打造 100 萬億韓元 AI 生態",
@@ -6369,7 +7813,7 @@
       "source": "TechNews 科技新報",
       "title": "亞馬遜加速佈局自研 AI 晶片對外銷售，Trainium3 主打高價效比正面挑戰輝達",
       "url": "https://technews.tw/2026/11/30/amazon-angles-to-take-on-nvidia-with-its-own-ai-chip-business",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "亞馬遜（Amazon）正加速推進自研 AI 晶片業務，準備將原本主要供 AWS 內部使用的晶片，發展成為可對外 […]",
       "source_updated_at": "2026-11-30T01:50:56Z",
       "ingress": {
@@ -6397,8 +7841,26 @@
           "conflicts": []
         }
       },
-      "article_key": "https://technews.tw/2026/11/30/amazon-angles-to-take-on-nvidia-with-its-own-ai-chip-business",
       "security_topic": false,
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "fb695dde945d0f77a46a79428a2d70669c768e7585b22b08e849900fb6103622",
+        "scope_id": "technews",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "tw_media",
+        "source_tier_label": "台灣繁中媒體",
+        "source_tier_rank": 2,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "article_key": "https://technews.tw/2026/11/30/amazon-angles-to-take-on-nvidia-with-its-own-ai-chip-business",
       "business_events": [],
       "ai_is_related": true,
       "ai_score": 0.7,
@@ -6418,24 +7880,6 @@
       "title_bilingual": "亞馬遜加速佈局自研 AI 晶片對外銷售，Trainium3 主打高價效比正面挑戰輝達",
       "corroboration_key": "publisher:technews",
       "corroboration_status": "identified",
-      "source_policy": {
-        "schema_version": 1,
-        "policy_id": "publisher-governance-v1",
-        "registry_revision": "fb695dde945d0f77a46a79428a2d70669c768e7585b22b08e849900fb6103622",
-        "scope_id": "technews",
-        "publisher_kind": "media",
-        "admission_status": "limited",
-        "source_tier": "tw_media",
-        "source_tier_label": "台灣繁中媒體",
-        "source_tier_rank": 2,
-        "allow_general": true,
-        "allow_featured": true,
-        "allow_radar": true,
-        "reason_codes": [
-          "identified_host",
-          "limited_scope"
-        ]
-      },
       "source_material": {
         "title_original": "",
         "title": "亞馬遜加速布局自研 AI 晶片對外銷售，Trainium3 主打高性價比正面挑戰輝達",
@@ -6451,6 +7895,98 @@
       "source_tier_weight": 0.56
     },
     {
+      "id": "9724b8d4d9366f27c8357852e78fd9a9db7ca85c",
+      "published_at": "2026-11-30T01:44:00Z",
+      "first_seen_at": "2026-11-30T02:35:33.611156Z",
+      "site_id": "curated_media",
+      "site_name": "精選媒體",
+      "source": "Reuters AI (Google News)",
+      "title": "Dollar hovers near 20-month high on AI rally, hawkish Fed bets - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRmVVWUZvcy1mZ0ptNVcwSlN4bDR3R19WRm9UeW9rMHhQcERDNXRlYVlCUkZ5V1RDSTVwcDZHX1RuTnF2NVIyMTFGX05kOXZoMTBSenlBMklNYlVLYWtudnVKcXdUNEFPVGZjLW1VWHpUR0xZTmc0dTh0RUFtMk1lcXh6VlRpalZSNmpYZnM4NkFpODJicnFnUmpJUVdwbWh4R190MC01Y3NmSW8?oc=5",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
+      "summary": "Dollar hovers near 20-month high on AI rally, hawkish Fed bets Reuters",
+      "publisher_links": [
+        "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRmVVWUZvcy1mZ0ptNVcwSlN4bDR3R19WRm9UeW9rMHhQcERDNXRlYVlCUkZ5V1RDSTVwcDZHX1RuTnF2NVIyMTFGX05kOXZoMTBSenlBMklNYlVLYWtudnVKcXdUNEFPVGZjLW1VWHpUR0xZTmc0dTh0RUFtMk1lcXh6VlRpalZSNmpYZnM4NkFpODJicnFnUmpJUVdwbWh4R190MC01Y3NmSW8?oc=5"
+      ],
+      "source_updated_at": "2026-11-30T01:44:00Z",
+      "ingress": {
+        "kind": "google_news",
+        "site_id": "curated_media",
+        "source_id": "reuters_ai_news",
+        "name": "Reuters AI (Google News)",
+        "feed_url": "https://news.google.com/rss/search?q=site:reuters.com%20AI%20when:2d&hl=en-US&gl=US&ceid=US:en"
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "reuters",
+        "name": "Reuters",
+        "domain": "www.reuters.com",
+        "status": "identified",
+        "basis": [
+          "google_rss_source",
+          "configured_bridge"
+        ],
+        "evidence": {
+          "rss_source_name": "Reuters",
+          "rss_source_url": "https://www.reuters.com",
+          "article_url": null,
+          "article_host": "news.google.com",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "article_key": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRmVVWUZvcy1mZ0ptNVcwSlN4bDR3R19WRm9UeW9rMHhQcERDNXRlYVlCUkZ5V1RDSTVwcDZHX1RuTnF2NVIyMTFGX05kOXZoMTBSenlBMklNYlVLYWtudnVKcXdUNEFPVGZjLW1VWHpUR0xZTmc0dTh0RUFtMk1lcXh6VlRpalZSNmpYZnM4NkFpODJicnFnUmpJUVdwbWh4R190MC01Y3NmSW8?oc=5",
+      "security_topic": false,
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.68,
+      "ai_label": "ai_product_update",
+      "ai_relevance_reason": "curated_media_source_filter",
+      "ai_signals": [],
+      "ai_noise": [],
+      "source_tier": "ai_media",
+      "source_tier_label": "精選AI媒體",
+      "source_tier_rank": 2,
+      "summary_zh": "受人工智慧漲勢與聯準會鷹派押注推動，美元徘徊在20個月高點附近 - 路透社",
+      "title_original": "Dollar hovers near 20-month high on AI rally, hawkish Fed bets - Reuters",
+      "title_en": "Dollar hovers near 20-month high on AI rally, hawkish Fed bets - Reuters",
+      "title_zh": "受人工智慧漲勢與聯準會鷹派押注推動，美元徘徊在20個月高點附近 - 路透社",
+      "title_bilingual": "受人工智慧漲勢與聯準會鷹派押注推動，美元徘徊在20個月高點附近 - 路透社 / Dollar hovers near 20-month high on AI rally, hawkish Fed bets - Reuters",
+      "corroboration_key": "publisher:reuters",
+      "corroboration_status": "identified",
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "fb695dde945d0f77a46a79428a2d70669c768e7585b22b08e849900fb6103622",
+        "scope_id": "reuters",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "ai_media",
+        "source_tier_label": "精選AI媒體",
+        "source_tier_rank": 2,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_bridge",
+          "limited_scope"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "Dollar hovers near 20-month high on AI rally, hawkish Fed bets - Reuters",
+        "summary": "Dollar hovers near 20-month high on AI rally, hawkish Fed bets Reuters"
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [],
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      "source_tier_weight": 0.58
+    },
+    {
       "id": "09bfa80af1f720e7784b7cf15a926ce37d120874",
       "published_at": "2026-11-30T01:33:34Z",
       "first_seen_at": "2026-11-30T02:05:40.521277Z",
@@ -6459,7 +7995,7 @@
       "source": "AIBASE",
       "title": "玩家開發《RAM Altman》惡搞奧爾特曼：扮演 OpenAI CEO 挨家挨戶偷內存",
       "url": "https://news.aibase.com/tw/news/32589",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "Toms Hardware 11月28日報道，玩家CKx在itch.io上架惡搞遊戲。玩家操控OpenAI CEO奧爾特曼卡通形象，逐戶搬走內存條，衝高“RAM Altman”季度KPI。遊戲爲等距像素畫風，角色被車撞會掉內存，還需防工會小妖精偷走。作品充滿彩蛋和諷刺，可讓受害者讀服務條款等。",
       "ingress": {
         "kind": "public_adapter",
@@ -6493,27 +8029,7 @@
         "summary": "tw"
       },
       "content_language": "tw",
-      "article_key": "https://news.aibase.com/tw/news/32589",
       "security_topic": false,
-      "business_events": [],
-      "ai_is_related": true,
-      "ai_score": 0.79,
-      "ai_label": "ai_product_update",
-      "ai_relevance_reason": "curated_media_source_filter",
-      "ai_signals": [
-        "openai"
-      ],
-      "ai_noise": [],
-      "source_tier": "advanced",
-      "source_tier_label": "次級AI媒體",
-      "source_tier_rank": 4,
-      "summary_zh": "Toms Hardware 11月28日報道，玩家CKx在itch.io上架惡搞遊戲。玩家操控OpenAI CEO奧爾特曼卡通形象，逐戶搬走內存條，衝高“RAM Altman”季度KPI。遊戲爲等距像素畫風，角色被車撞會掉內存，還需防工會小妖精偷走。作品充滿彩蛋和諷刺，可讓受害者讀服務條款等。",
-      "title_original": "玩家開發《RAM Altman》惡搞奧爾特曼：扮演 OpenAI CEO 挨家挨戶偷內存",
-      "title_en": null,
-      "title_zh": "玩家開發《RAM Altman》惡搞奧爾特曼：扮演 OpenAI CEO 挨家挨戶偷內存",
-      "title_bilingual": "玩家開發《RAM Altman》惡搞奧爾特曼：扮演 OpenAI CEO 挨家挨戶偷內存",
-      "corroboration_key": "cn_aggregator",
-      "corroboration_status": "identified",
       "source_policy": {
         "schema_version": 1,
         "policy_id": "publisher-governance-v1",
@@ -6534,6 +8050,26 @@
           "not_permitted_for_radar"
         ]
       },
+      "article_key": "https://news.aibase.com/tw/news/32589",
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.79,
+      "ai_label": "ai_product_update",
+      "ai_relevance_reason": "curated_media_source_filter",
+      "ai_signals": [
+        "openai"
+      ],
+      "ai_noise": [],
+      "source_tier": "advanced",
+      "source_tier_label": "次級AI媒體",
+      "source_tier_rank": 4,
+      "summary_zh": "Toms Hardware 11月28日報道，玩家CKx在itch.io上架惡搞遊戲。玩家操控OpenAI CEO奧爾特曼卡通形象，逐戶搬走內存條，衝高“RAM Altman”季度KPI。遊戲爲等距像素畫風，角色被車撞會掉內存，還需防工會小妖精偷走。作品充滿彩蛋和諷刺，可讓受害者讀服務條款等。",
+      "title_original": "玩家開發《RAM Altman》惡搞奧爾特曼：扮演 OpenAI CEO 挨家挨戶偷內存",
+      "title_en": null,
+      "title_zh": "玩家開發《RAM Altman》惡搞奧爾特曼：扮演 OpenAI CEO 挨家挨戶偷內存",
+      "title_bilingual": "玩家開發《RAM Altman》惡搞奧爾特曼：扮演 OpenAI CEO 挨家挨戶偷內存",
+      "corroboration_key": "cn_aggregator",
+      "corroboration_status": "identified",
       "source_material": {
         "title_original": "",
         "title": "玩家開發《RAM Altman》惡搞奧爾特曼：扮演 OpenAI CEO 挨家挨戶偷內存",
@@ -6557,7 +8093,7 @@
       "source": "AIBASE",
       "title": "谷歌電子電氣工程師年薪超 40 萬美元：AI 浪潮中被忽視的高薪硬件崗位",
       "url": "https://news.aibase.com/tw/news/32588",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "38歲的波相簿奇是谷歌電子電氣工程師，有約12年經驗，曾任職英特爾、微軟。她用賽車比喻軟硬體分工：軟體工程師是聚光燈下的車手，硬體工程師打造動力、冷卻與燃料系統；硬體過熱或缺油，再強車手也贏不了。她常以此向家人解釋工作。據《商業內幕》，AI越火硬體越吃緊，她目前在谷歌年度總薪酬可觀。",
       "ingress": {
         "kind": "public_adapter",
@@ -6655,7 +8191,7 @@
       "source": "AIBASE",
       "title": "蘋果收緊 Siri AI 使用額度，免費用戶單設備每日額度降至20次",
       "url": "https://news.aibase.com/tw/news/32587",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "蘋果在 iOS27.3Beta2 中收緊 Siri AI 每日使用額度。研究者 pdfu 發現，在已啓用新計量規則的地區，免費 iCloud 和 50GB iCloud+ 用戶單設備每日額度從 iOS27.2 的 320 個計量單位降至 20 個，降幅約 93.8%。2TB iCloud+ 用戶除每臺設備 20 個基礎單位外，同一訂閱還可額外獲得 80 個共享單位；以三臺設備爲例，舊版每日總額度爲 960 個單位。",
       "ingress": {
         "kind": "public_adapter",
@@ -6753,7 +8289,7 @@
       "source": "AIBASE",
       "title": "ChatGPT上線四週年周活達12億，Claude Code企業滲透率升至58%",
       "url": "https://news.aibase.com/tw/news/32586",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "ChatGPT上線四週年，截至2026年10月5日周活躍用戶達12億，自2022年11月作爲研究測試版推出後已建立龐大消費級壁壘。Anthropic旗下Claude及Claude Code憑藉高速增長和高企業滲透率加速追趕，推動全球生成式AI市場進入消費級巨頭與企業級黑馬正面交鋒的新階段。",
       "ingress": {
         "kind": "public_adapter",
@@ -6852,7 +8388,7 @@
       "source": "AIBASE",
       "title": "Claude 拒絕協助《GTA6》PC 移植，開發者轉向本地 AI",
       "url": "https://news.aibase.com/tw/news/32585",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "Anthropic 對 Claude 增設限制，禁止其協助重製現有電子遊戲，以及可能侵權的遊戲克隆、逆向工程等。受此影響，參與《GTA6》非官方 PC 移植的開發者無法再用 Claude 輔助。此前《GTA6》Xbox 安裝包泄露，有開發者嘗試逆向工程移植至 PC。X 用戶 Pixel VI 稱，Claude 已拒絕協助此類移植嘗試。",
       "ingress": {
         "kind": "public_adapter",
@@ -6950,7 +8486,7 @@
       "source": "AIBASE",
       "title": "Anthropic 封禁 Claude 協助遊戲逆向：《GTA 6》非官方 PC 移植開發者轉用本地 AI 續命",
       "url": "https://news.aibase.com/tw/news/32584",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "《GTA 6》泄露的 Xbox 安裝包在部分設備運行後，粉絲期待非官方 PC 版，開發者着手移植。但據 Pixel VI，Anthropic 收緊 Claude 政策，禁止重製現有電子遊戲，也不得協助可能侵權的克隆與逆向工程。移植成員發現無法再用 Claude 逆向該遊戲，面臨版權方與 AI 服務商雙重限制。",
       "ingress": {
         "kind": "public_adapter",
@@ -7049,7 +8585,7 @@
       "source": "AIBASE",
       "title": "一份技術報告專門闢出一節給芯片廠商提建議，英偉達 CEO 爲此親自登門",
       "url": "https://news.aibase.com/tw/news/32583",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "大模型技術報告專闢一節，向芯片廠商提出設計建議，引發關注。李開復在與《大西洋月刊》CEO對談時透露，英偉達CEO黃仁勳曾親自登門向DeepSeek請教，但未披露日期與內容。他稱建議從20個處理器說起，措辭委婉，但用過這些芯片的人能讀出另一層意思，涉及對英偉達芯片的隱含評價。",
       "ingress": {
         "kind": "public_adapter",
@@ -7148,7 +8684,7 @@
       "source": "AIBASE",
       "title": "OpenAI反訴蘋果非法向供應鏈施壓，指控其竊取商業機密",
       "url": "https://news.aibase.com/tw/news/32582",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "11月28日，OpenAI就蘋果今夏的商業機密竊取訴訟提起反訴，指控蘋果在進軍AI硬件市場之際，非法施壓供應商、設置就業限制，阻撓供應鏈合作與頂尖人才招募，並反控蘋果竊取OpenAI商業機密。彭博社與《金融時報》稱，此交鋒源於雙方AI硬件賽道碰撞；蘋果此前已起訴OpenAI首席硬件官唐坦等。",
       "ingress": {
         "kind": "public_adapter",
@@ -7246,7 +8782,7 @@
       "source": "AIBASE",
       "title": "沒有入局大模型，張朝陽:現在回頭看，搜狐這個決定是慶幸的",
       "url": "https://news.aibase.com/tw/news/32581",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "11月28日，張朝陽稱慶幸搜狐當年未跟進大模型，而是集中資源投入社交業務。他指出，大模型研發需持續承擔高額算力成本，單次投入難解長期運營，算力中心建設維護耗資巨大；若當時入局，資金消耗或很快超出承受範圍。2022年大模型突破後，國內外科技企業紛紛佈局，搜狐當時選擇謹慎觀望。",
       "ingress": {
         "kind": "public_adapter",
@@ -7344,7 +8880,7 @@
       "source": "TechNews 科技新報",
       "title": "特斯拉前工程師：AI 未必引發失業潮，反而可能催生更多「假工作」",
       "url": "https://technews.tw/2026/11/30/former-tesla-engineer-on-ai-and-work",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "特斯拉（Tesla）前機器學習工程師、現任 AI 基礎設施新創 Morph 創辦人 Tejas Bhakta […]",
       "source_updated_at": "2026-11-30T00:45:50Z",
       "ingress": {
@@ -7432,7 +8968,7 @@
       "source": "TechNews 科技新報",
       "title": "斷網也能偷偷溝通，研究發現 AI 模型可透過 GPU 捨入誤差傳遞訊息",
       "url": "https://technews.tw/2026/11/30/sandboxed-ai-models-can-signal-each-other-through-shared-servers",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "最新研究顯示，部署在同一臺 vLLM 推論伺服器上的兩個 AI 模型，即使被切斷網路、無法存取共享檔案，也仍可 […]",
       "source_updated_at": "2026-11-30T00:30:54Z",
       "ingress": {
@@ -7522,7 +9058,7 @@
       "source": "TechNews 科技新報",
       "title": "孩子答對了，還是 AI 提示得太好？",
       "url": "https://technews.tw/2026/11/30/the-evidence-base-on-ai-in-k-12",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "孩子跟著 AI 提示算出答案，家長看了放心，老師也知道作業完成了。如果把題目換個問法，孩子還會做嗎？ 教育部1 […]",
       "source_updated_at": "2026-11-30T00:20:43Z",
       "ingress": {
@@ -7610,7 +9146,7 @@
       "source": "TechNews 科技新報",
       "title": "35 美元起家、單月營收飆破 11.9 萬美元！19 歲創業者不談熱情，靠 AI 網紅媒合賺進六位數",
       "url": "https://technews.tw/2026/11/30/gen-z-entrepreneurship-mindset",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "19 歲的 Stavya Nilawar 憑藉一套與眾不同的務實創業思路，讓自己創辦的創作者行銷代理商 Nil […]",
       "source_updated_at": "2026-11-30T00:10:05Z",
       "ingress": {
@@ -8078,7 +9614,7 @@
       "source": "CNBC Technology",
       "title": "China-U.S. AI gap could widen as Washington cracks down on chip access",
       "url": "https://www.cnbc.com/2026/11/30/us-chip-curbs-china-ai-models.html",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "The restrictions, alongside efforts to curb model distillation, could widen the gap between leading U.S. and Chinese AI models through 2027.",
       "source_updated_at": "2026-11-29T23:03:44Z",
       "ingress": {
@@ -8365,7 +9901,7 @@
       "source": "TechCrunch AI",
       "title": "From smart contact lenses to smart bandages, tech is getting closer to the human body",
       "url": "https://techcrunch.com/2026/11/29/from-smart-contact-lenses-to-smart-bandages-tech-is-getting-closer-to-the-human-body",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "Two startups are exploring the next frontier of wearable technology, bringing electronics directly onto the human eye and skin.",
       "source_updated_at": "2026-11-29T21:54:57Z",
       "ingress": {
@@ -8455,7 +9991,7 @@
       "source": "TechCrunch AI",
       "title": "Whatever you do with AI, don’t use it to secretly record your dates",
       "url": "https://techcrunch.com/2026/11/29/whatever-you-do-with-ai-dont-use-it-to-secretly-record-your-dates",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "A hedge fund manager was so obsessed with optimizing his pursuit of romance that he secretly recorded his dates.",
       "source_updated_at": "2026-11-29T21:29:31Z",
       "ingress": {
@@ -8545,7 +10081,7 @@
       "source": "The Information (Google News)",
       "title": "Mercor Plans Asia Expansion as Demand for AI Training Data Grows - The Information",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPQVhxLURiaF9weGZfdlg1dzZ6M1haaW5DTklhelRsaXNPMDZ2a2NCWURoeUtwNVFKZE5IUXRURFdPcGVOazhUdGpzYTlZOU5MQlVWbjZjZHlJQjhMWDZqdzkyOXFWS3RDTFB1bFJaMnQzeTI0RHd1ZUJYUkFkTFNwUHVyX3dnc1NXSy1la291S0ZWT1ZjdFQ1ZGM3X2Uwdw?oc=5",
-      "last_seen_at": "2026-11-30T01:35:35.222169Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "Mercor Plans Asia Expansion as Demand for AI Training Data Grows The Information",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMingFBVV95cUxPQVhxLURiaF9weGZfdlg1dzZ6M1haaW5DTklhelRsaXNPMDZ2a2NCWURoeUtwNVFKZE5IUXRURFdPcGVOazhUdGpzYTlZOU5MQlVWbjZjZHlJQjhMWDZqdzkyOXFWS3RDTFB1bFJaMnQzeTI0RHd1ZUJYUkFkTFNwUHVyX3dnc1NXSy1la291S0ZWT1ZjdFQ1ZGM3X2Uwdw?oc=5"
@@ -8637,7 +10173,7 @@
       "source": "DeepSeek (Google News)",
       "title": "Best Free AI for Coding in 2026: DeepSeek V4 Pro, Qwen 3.6 & Kimi K2.6 Tested - Fello AI",
       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9OQ0wxTkJuMzZjN2toSklxNXFNVmJGVjZWUGxRc2NpWUU5U3FTaUhpNmhhT0o0Ujk3WEVxdGRnWDJ5QVNjaGRIVlM0OHNPbWlJOUJ5MW02dw?oc=5",
-      "last_seen_at": "2026-11-30T01:35:35.222169Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "Best Free AI for Coding in 2026: DeepSeek V4 Pro, Qwen 3.6 & Kimi K2.6 Tested Fello AI",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9OQ0wxTkJuMzZjN2toSklxNXFNVmJGVjZWUGxRc2NpWUU5U3FTaUhpNmhhT0o0Ujk3WEVxdGRnWDJ5QVNjaGRIVlM0OHNPbWlJOUJ5MW02dw?oc=5"
@@ -8757,7 +10293,7 @@
       "source": "TechCrunch AI",
       "title": "Rocket, an Indian rival to Lovable and Replit, is shutting down",
       "url": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "Backed by Accel and Salesforce Ventures, Rocket says it was left with just months of runway after investors canceled a planned funding round.",
       "source_updated_at": "2026-11-29T15:36:00Z",
       "ingress": {
@@ -8847,7 +10383,7 @@
       "source": "DeepSeek (Google News)",
       "title": "DeepSeek Harness log upload is on by default as users tie it to thefts - MLQ.ai",
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQWmRkenN3aFA1SjBhUWN1bDNTOU1McVQ0Vmg1VldQbjB4MXFNbUZkMjk2NmM2Mzk5TWJNSkVOdUozb09ockI4Y0NjVmZDREoxSWxjU1BsVjhZeGM4TjNSN3ZLbUFnSDhFU3gwSWgzTTd3ejRuR083LTd1VHlEamlBTDdwaFM2aVAxQmhfSjZ6V2xhektITEE?oc=5",
-      "last_seen_at": "2026-11-30T00:54:06.867029Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "DeepSeek Harness log upload is on by default as users tie it to thefts MLQ.ai",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMilgFBVV95cUxQWmRkenN3aFA1SjBhUWN1bDNTOU1McVQ0Vmg1VldQbjB4MXFNbUZkMjk2NmM2Mzk5TWJNSkVOdUozb09ockI4Y0NjVmZDREoxSWxjU1BsVjhZeGM4TjNSN3ZLbUFnSDhFU3gwSWgzTTd3ejRuR083LTd1VHlEamlBTDdwaFM2aVAxQmhfSjZ6V2xhektITEE?oc=5"
@@ -9227,7 +10763,7 @@
       "source": "CNBC Technology",
       "title": "AI is tackling one of healthcare’s least glamorous problems: The staff rota",
       "url": "https://www.cnbc.com/2026/11/29/ai-hospital-staff-scheduling-paperwork.html",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "Health-tech companies and hospitals are using AI to build staff schedules and cut the time clinicians spend on paperwork.",
       "source_updated_at": "2026-11-29T06:00:02Z",
       "ingress": {
@@ -9315,7 +10851,7 @@
       "source": "MarkTechPost Research",
       "title": "LlamaIndex Releases OCRia-nano-1: 8.1M-Parameter OCR Model for CPUs",
       "url": "https://www.marktechpost.com/2026/11/28/lamaindex-ocria-nano-1-cpu-document-parser",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "LlamaIndex released OCRia-nano-1, an 8.1M-parameter open-weights OCR model that runs inside LiteParse on CPU. It reads text, rebuilds tables and recovers layout, scoring 59.2 on ParseBench-2 at 426 ms per page. The post LlamaIndex Releases OCRia-nano-1: 8.1M-Parameter OCR Model for CPUs appeared first on MarkTechPost .",
       "publisher_links": [
         "https://www.marktechpost.com/2026/11/28/lamaindex-ocria-nano-1-cpu-document-parser/",
@@ -9915,94 +11451,6 @@
       "source_tier_weight": 0.3
     },
     {
-      "id": "1047b33be1a8e2d47935c931d4dc21b009d08768",
-      "published_at": "2026-11-29T02:30:22Z",
-      "first_seen_at": "2026-11-29T02:35:33.590397Z",
-      "site_id": "tw_media",
-      "site_name": "台灣媒體",
-      "source": "TechNews 科技新報",
-      "title": "研究：AI 訪談分析能抓大方向，卻易「併錯概念」忽略脈絡差異",
-      "url": "https://technews.tw/2026/11/29/ai-contextual-understanding-insufficient",
-      "last_seen_at": "2026-11-29T23:35:38.425620Z",
-      "summary": "密蘇裡大學研究人員以 32 份護理領域訪談測試主題建模工具 BERTopic，發現其雖能對應人類研究者找出的 […]",
-      "source_updated_at": "2026-11-29T02:30:22Z",
-      "ingress": {
-        "kind": "public_feed",
-        "site_id": "tw_media",
-        "source_id": "technews_tw",
-        "name": "TechNews 科技新報",
-        "feed_url": "https://technews.tw/feed/"
-      },
-      "publisher": {
-        "schema_version": 1,
-        "publisher_id": "technews",
-        "name": "TechNews 科技新報",
-        "domain": "technews.tw",
-        "status": "identified",
-        "basis": [
-          "article_host"
-        ],
-        "evidence": {
-          "rss_source_name": null,
-          "rss_source_url": null,
-          "article_url": "https://technews.tw/2026/11/29/ai-contextual-understanding-insufficient",
-          "article_host": "technews.tw",
-          "expected_publisher_id": null,
-          "conflicts": []
-        }
-      },
-      "security_topic": false,
-      "source_policy": {
-        "schema_version": 1,
-        "policy_id": "publisher-governance-v1",
-        "registry_revision": "fb695dde945d0f77a46a79428a2d70669c768e7585b22b08e849900fb6103622",
-        "scope_id": "technews",
-        "publisher_kind": "media",
-        "admission_status": "limited",
-        "source_tier": "tw_media",
-        "source_tier_label": "台灣繁中媒體",
-        "source_tier_rank": 2,
-        "allow_general": true,
-        "allow_featured": true,
-        "allow_radar": true,
-        "reason_codes": [
-          "identified_host",
-          "limited_scope"
-        ]
-      },
-      "article_key": "https://technews.tw/2026/11/29/ai-contextual-understanding-insufficient",
-      "business_events": [],
-      "ai_is_related": true,
-      "ai_score": 0.67,
-      "ai_label": "research_paper",
-      "ai_relevance_reason": "matched_ai_signal",
-      "ai_signals": [],
-      "ai_noise": [],
-      "source_tier": "tw_media",
-      "source_tier_label": "台灣繁中媒體",
-      "source_tier_rank": 2,
-      "summary_zh": "密蘇裡大學研究人員以 32 份護理領域訪談測試主題建模工具 BERTopic，發現其雖能對應人類研究者找出的 […]",
-      "title_original": "研究：AI 訪談分析能抓大方向，卻易「併錯概念」忽略脈絡差異",
-      "title_en": null,
-      "title_zh": "研究：AI 訪談分析能抓大方向，卻易「併錯概念」忽略脈絡差異",
-      "title_bilingual": "研究：AI 訪談分析能抓大方向，卻易「併錯概念」忽略脈絡差異",
-      "corroboration_key": "publisher:technews",
-      "corroboration_status": "identified",
-      "source_material": {
-        "title_original": "",
-        "title": "研究：AI 訪談分析能抓大方向，卻易「併錯概念」忽略脈絡差異",
-        "summary": "密蘇里大學研究人員以 32 份護理領域訪談測試主題建模工具 BERTopic，發現其雖能對應人類研究者找出的 […]"
-      },
-      "qualification": {
-        "scope": "in_scope",
-        "core_evidence": [],
-        "reason_codes": [
-          "no_core_event"
-        ]
-      },
-      "source_tier_weight": 0.56
-    },
-    {
       "id": "8330e6a0627a4d215100aaf717e5fd7763870ddb",
       "published_at": "2026-11-29T10:00:00Z",
       "first_seen_at": "2026-11-29T02:01:28.408874Z",
@@ -10011,7 +11459,7 @@
       "source": "InfoQ CN",
       "title": "Datadog 將生產環境實驗能力引入 AI 智慧體可觀測性",
       "url": "https://www.infoq.cn/article/xKUCY2MvJKSaJ4SkXkG7",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "點選檢視原文>",
       "publisher_links": [
         "https://www.infoq.cn/article/xKUCY2MvJKSaJ4SkXkG7?utm_source=rss&utm_medium=article"
@@ -10105,7 +11553,7 @@
       "source": "InfoQ CN",
       "title": "微軟給 AI 編碼智慧體配上“權威命令列”，但本地執行也可能改動雲端",
       "url": "https://www.infoq.cn/article/SIbrDUHW0RWVoNaKDGbA",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "點選檢視原文>",
       "publisher_links": [
         "https://www.infoq.cn/article/SIbrDUHW0RWVoNaKDGbA?utm_source=rss&utm_medium=article"
@@ -10180,6 +11628,100 @@
         "title_original": "",
         "title": "微软给 AI 编码智能体配上“权威命令行”，但本地运行也可能改动云端",
         "summary": "点击查看原文>"
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [],
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      "source_tier_weight": 0.3
+    },
+    {
+      "id": "3f02e01ba264367a3271b6c49b71d1bbafe176c6",
+      "published_at": "2026-11-30T01:10:00Z",
+      "first_seen_at": "2026-11-30T02:35:33.611156Z",
+      "site_id": "tw_media",
+      "site_name": "台灣媒體",
+      "source": "數位時代 (Google News)",
+      "title": "把這支筆賣給我！「華爾街之狼」成立AI語音新創Tone，能取代頂尖業務嗎？ - Meet創業小聚",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5fWmF5NmlzbjloaWVzREFUSDBuY0UwMmpHS0xIZEk2NkNPdFRHWWFaYmh1R2cwbTdEd2pzYUlrMHlSdVZPckJzZm1kOTJwQTRIR0J4LVNzaWs?oc=5",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
+      "summary": "把這支筆賣給我！「華爾街之狼」成立AI語音新創Tone，能取代頂尖業務嗎？ Meet創業小聚",
+      "publisher_links": [
+        "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5fWmF5NmlzbjloaWVzREFUSDBuY0UwMmpHS0xIZEk2NkNPdFRHWWFaYmh1R2cwbTdEd2pzYUlrMHlSdVZPckJzZm1kOTJwQTRIR0J4LVNzaWs?oc=5"
+      ],
+      "source_updated_at": "2026-11-30T01:10:00Z",
+      "ingress": {
+        "kind": "google_news",
+        "site_id": "tw_media",
+        "source_id": "bnext_news",
+        "name": "數位時代 (Google News)",
+        "feed_url": "https://news.google.com/rss/search?q=site%3Abnext.com.tw+%28AI+OR+%E4%BA%BA%E5%B7%A5%E6%99%BA%E6%85%A7+OR+%E5%A4%A7%E6%A8%A1%E5%9E%8B+OR+ChatGPT%29+when%3A7d&hl=zh-TW&gl=TW&ceid=TW%3Azh-Hant"
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "bnext",
+        "name": "Meet創業小聚",
+        "domain": "meet.bnext.com.tw",
+        "status": "identified",
+        "basis": [
+          "google_rss_source",
+          "configured_bridge"
+        ],
+        "evidence": {
+          "rss_source_name": "Meet創業小聚",
+          "rss_source_url": "https://meet.bnext.com.tw",
+          "article_url": null,
+          "article_host": "news.google.com",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "article_key": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5fWmF5NmlzbjloaWVzREFUSDBuY0UwMmpHS0xIZEk2NkNPdFRHWWFaYmh1R2cwbTdEd2pzYUlrMHlSdVZPckJzZm1kOTJwQTRIR0J4LVNzaWs?oc=5",
+      "security_topic": false,
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.67,
+      "ai_label": "ai_product_update",
+      "ai_relevance_reason": "matched_ai_signal",
+      "ai_signals": [],
+      "ai_noise": [],
+      "source_tier": "watchlist",
+      "source_tier_label": "未審來源",
+      "source_tier_rank": 6,
+      "summary_zh": "把這支筆賣給我！「華爾街之狼」成立AI語音新創Tone，能取代頂尖業務嗎？ Meet創業小聚",
+      "title_original": "把這支筆賣給我！「華爾街之狼」成立AI語音新創Tone，能取代頂尖業務嗎？ - Meet創業小聚",
+      "title_en": null,
+      "title_zh": "把這支筆賣給我！「華爾街之狼」成立AI語音新創Tone，能取代頂尖業務嗎？ - Meet創業小聚",
+      "title_bilingual": "把這支筆賣給我！「華爾街之狼」成立AI語音新創Tone，能取代頂尖業務嗎？ - Meet創業小聚",
+      "corroboration_key": "publisher:bnext",
+      "corroboration_status": "identified",
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "fb695dde945d0f77a46a79428a2d70669c768e7585b22b08e849900fb6103622",
+        "scope_id": "edition/meet.bnext.com.tw",
+        "publisher_kind": "media",
+        "admission_status": "unreviewed",
+        "source_tier": "watchlist",
+        "source_tier_label": "未審來源",
+        "source_tier_rank": 6,
+        "allow_general": true,
+        "allow_featured": false,
+        "allow_radar": false,
+        "reason_codes": [
+          "identified_bridge",
+          "unreviewed_publisher",
+          "not_permitted_for_featured",
+          "not_permitted_for_radar"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "把這支筆賣給我！「華爾街之狼」成立AI語音新創Tone，能取代頂尖業務嗎？ - Meet創業小聚",
+        "summary": "把這支筆賣給我！「華爾街之狼」成立AI語音新創Tone，能取代頂尖業務嗎？ Meet創業小聚"
       },
       "qualification": {
         "scope": "in_scope",
@@ -10481,7 +12023,7 @@
       "source": "Sulat Evaluation",
       "title": "GPT-6.2 Astra writes its own renderer to make motion design videos",
       "url": "https://news.sulat.com/2026/11/30/astra-motion-design",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "Chetas Lua says GPT-6.2 Astra makes slop unless you ask it to build a renderer. I ran a plain prompt and a renderer prompt on Astra and four other models.",
       "source_updated_at": "2026-11-29T21:00:00Z",
       "ingress": {
@@ -10566,20 +12108,20 @@
       "source_tier_weight": 0.3
     },
     {
-      "id": "74832cf0a3881fb033f4b3f575cf56b803bf3178",
-      "published_at": "2026-11-29T09:00:00Z",
-      "first_seen_at": "2026-11-30T01:35:35.222169Z",
+      "id": "37a789fe66f7525eb98f130e8f2db8fdd562b521",
+      "published_at": "2026-11-29T10:19:00Z",
+      "first_seen_at": "2026-11-30T02:35:33.611156Z",
       "site_id": "kr36_ai",
       "site_name": "36Kr AI (Watchlist)",
       "source": "36Kr",
-      "title": "圍攻英偉達 - 36Kr",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBTTFZHMzdqTzhUS3ZZZmNpcTB3dGRoOU5CcEphODgzakIydWJfaWliWEN6TV92cUhfX2E0R1Z6RFlXb2U0Y2lGWUo2dl8wdw?oc=5",
-      "last_seen_at": "2026-11-30T01:35:35.222169Z",
-      "summary": "圍攻英偉達 36Kr",
+      "title": "DeepSeek「夢女」忙搬家，AI角色扮演也走到了十字路口 - 36Kr",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBBY29tTXllWks4WHZ5V2o5NEpyNEs2a3FEYnZ6X0hTbnJXbHhlZ1ljdlprdER0THlxc0VhYllOS250LWdRcE5nSF9CQ1BqUQ?oc=5",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
+      "summary": "DeepSeek「夢女」忙搬家，AI角色扮演也走到了十字路口 36Kr",
       "publisher_links": [
-        "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBTTFZHMzdqTzhUS3ZZZmNpcTB3dGRoOU5CcEphODgzakIydWJfaWliWEN6TV92cUhfX2E0R1Z6RFlXb2U0Y2lGWUo2dl8wdw?oc=5"
+        "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBBY29tTXllWks4WHZ5V2o5NEpyNEs2a3FEYnZ6X0hTbnJXbHhlZ1ljdlprdER0THlxc0VhYllOS250LWdRcE5nSF9CQ1BqUQ?oc=5"
       ],
-      "source_updated_at": "2026-11-29T09:00:00Z",
+      "source_updated_at": "2026-11-29T10:19:00Z",
       "ingress": {
         "kind": "public_adapter",
         "site_id": "kr36_ai",
@@ -10605,7 +12147,27 @@
           "conflicts": []
         }
       },
+      "article_key": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBBY29tTXllWks4WHZ5V2o5NEpyNEs2a3FEYnZ6X0hTbnJXbHhlZ1ljdlprdER0THlxc0VhYllOS250LWdRcE5nSF9CQ1BqUQ?oc=5",
       "security_topic": false,
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.66,
+      "ai_label": "model_release",
+      "ai_relevance_reason": "matched_ai_signal",
+      "ai_signals": [
+        "deepseek"
+      ],
+      "ai_noise": [],
+      "source_tier": "watchlist",
+      "source_tier_label": "未審來源",
+      "source_tier_rank": 6,
+      "summary_zh": "DeepSeek「夢女」忙搬家，AI角色扮演也走到了十字路口 36Kr",
+      "title_original": "DeepSeek「夢女」忙搬家，AI角色扮演也走到了十字路口 - 36Kr",
+      "title_en": null,
+      "title_zh": "DeepSeek「夢女」忙搬家，AI角色扮演也走到了十字路口 - 36Kr",
+      "title_bilingual": "DeepSeek「夢女」忙搬家，AI角色扮演也走到了十字路口 - 36Kr",
+      "corroboration_key": "cn_aggregator",
+      "corroboration_status": "identified",
       "source_policy": {
         "schema_version": 1,
         "policy_id": "publisher-governance-v1",
@@ -10627,28 +12189,10 @@
           "not_permitted_for_radar"
         ]
       },
-      "article_key": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBTTFZHMzdqTzhUS3ZZZmNpcTB3dGRoOU5CcEphODgzakIydWJfaWliWEN6TV92cUhfX2E0R1Z6RFlXb2U0Y2lGWUo2dl8wdw?oc=5",
-      "business_events": [],
-      "ai_is_related": true,
-      "ai_score": 0.65,
-      "ai_label": "ai_product_update",
-      "ai_relevance_reason": "matched_ai_signal",
-      "ai_signals": [],
-      "ai_noise": [],
-      "source_tier": "watchlist",
-      "source_tier_label": "未審來源",
-      "source_tier_rank": 6,
-      "summary_zh": "圍攻輝達 36Kr",
-      "title_original": "圍攻英偉達 - 36Kr",
-      "title_en": null,
-      "title_zh": "圍攻輝達 - 36Kr",
-      "title_bilingual": "圍攻英偉達 - 36Kr",
-      "corroboration_key": "cn_aggregator",
-      "corroboration_status": "identified",
       "source_material": {
         "title_original": "",
-        "title": "围攻英伟达 - 36Kr",
-        "summary": "围攻英伟达 36Kr"
+        "title": "DeepSeek「梦女」忙搬家，AI角色扮演也走到了十字路口 - 36Kr",
+        "summary": "DeepSeek「梦女」忙搬家，AI角色扮演也走到了十字路口 36Kr"
       },
       "qualification": {
         "scope": "in_scope",
@@ -10668,7 +12212,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "越南興起 Claude 轉賣副業：API 額度七折賣、Mac mini 租中國客",
       "url": "https://www.blocktempo.com/vietnam-mac-mini-rentals-resell-claude-credits-discount-chinese-bans",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "越南有人出租 Mac mini，讓中國等地的客戶遠端跑 Claude Code，也有人把 Claude 額度打 […]",
       "ingress": {
         "kind": "public_json",
@@ -10758,7 +12302,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "AI 股神看衰黃金：2030 年若能開採小行星，金價會崩跌",
       "url": "https://www.blocktempo.com/leopold-aschenbrenner-asteroid-mining-gold-price-crash-needs-8000-tonnes",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "AI 股神 Leopold 在投資人信裡說，如果 2030 年代初挖得到小行星，黃金會變多、金價崩跌。他的論點 […]",
       "ingress": {
         "kind": "public_json",
@@ -10846,7 +12390,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "大賣空再示警 AI 債務風險：甲骨文違約率飆至 23%、匯豐折價拋售貸款..",
       "url": "https://www.blocktempo.com/burry-warns-ai-data-center-debt-oracle-default-risk-hsbc-loan-discount",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "Michael Burry 再示警 AI 資料中心債務風險，四項訊號同步惡化：甲骨文 5 年期違約機率由一年前 […]",
       "ingress": {
         "kind": "public_json",
@@ -10934,7 +12478,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "靠 AI 說話的漸凍症患者被 YouTube 停營利，炎上後官方火速道歉",
       "url": "https://www.blocktempo.com/youtube-restores-monetization-neuralink-als-patient-ai-recreated-voice-apology",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "漸凍症患者 Smith 靠 AI 重建的聲音說話，可頻道營利資格卻在感恩節當天被 YouTube 停掉，官方隔 […]",
       "ingress": {
         "kind": "public_json",
@@ -11022,7 +12566,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "他在 Anthropic 總部外絕食抗議，要求 AI 停止遞迴自我改進",
       "url": "https://www.blocktempo.com/anthropic-hunger-strike-recursive-self-improvement-protest-san-francisco-headquarters",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "Anthropic 舊金山總部外的絕食進入第 6 天，抗議者要公司停止讓 AI 自己設計、訓練下一代 AI。該 […]",
       "ingress": {
         "kind": "public_json",
@@ -11112,7 +12656,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "AI 股還能買嗎？老牌分析師買輝達、抱美光：1 月底見真章",
       "url": "https://www.blocktempo.com/veteran-analyst-says-ai-stock-rally-intact-buying-nvidia-dip",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "AI 股大跌那天，華爾街老牌分析師公開說行情沒有結束，近期重心放在買輝達。一週後回頭看，輝達股價真的回升，但推 […]",
       "ingress": {
         "kind": "public_json",
@@ -11202,7 +12746,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "AI 股神 167 頁長信：現在買 Anthropic 最划算、輝達撐不過幾年",
       "url": "https://www.blocktempo.com/leopold-aschenbrenner-investor-letter-quarterly-loss-bets-anthropic-doubts-nvidia",
-      "last_seen_at": "2026-11-30T02:05:40.521277Z",
+      "last_seen_at": "2026-11-30T02:35:33.611156Z",
       "summary": "AI 股神第三季賠掉 65%，卻寄出 167 頁長信喊現在潛在報酬最高，預估 2027 年底 Anthropi […]",
       "ingress": {
         "kind": "public_json",
@@ -11292,10 +12836,10 @@
     "schema_version": 2,
     "policy_id": "publisher-governance-v1",
     "registry_revision": "fb695dde945d0f77a46a79428a2d70669c768e7585b22b08e849900fb6103622",
-    "generated_at": "2026-11-30T02:05:40.521277Z",
-    "brief_generation_id": "bg1_17bc9ea1cbfe50c8eb93748e",
-    "brief_state_revision": "b9f43a574299ba741d014393705bc788f97bcc0ca7ec04dbe17ace8a8bf59db9",
-    "generation_id": "pg2_e34e9a8737c0702094ed1e3a",
+    "generated_at": "2026-11-30T02:35:33.611156Z",
+    "brief_generation_id": "bg1_89c640e0ee489abae54afac5",
+    "brief_state_revision": "484d9b27c7996a9beaea2ad62dbdeda3a6b3bab7c91124652829c1e3c7a6b856",
+    "generation_id": "pg2_7a4ebc8a80b92c32d8564109",
     "status": "ready",
     "selection_policy": "impact-v4-personnel-capital",
     "default_visible_limit": 5
