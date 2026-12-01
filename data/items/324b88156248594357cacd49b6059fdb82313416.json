@@ -1,0 +1,56 @@
+{
+  "id": "324b88156248594357cacd49b6059fdb82313416",
+  "published_at": "2026-12-01T00:55:50Z",
+  "first_seen_at": "2026-12-01T03:35:36.343763Z",
+  "site_id": "tw_media",
+  "site_name": "TW Media",
+  "source": "CyberQ 賽博客",
+  "title": "地端跑大型語言模型要多少記憶體？參數量、量化與 KV cache 一次算清楚（附 12GB 與 16GB 顯示卡實測）",
+  "url": "https://cyberq.tw/2026/12/01/how-much-memory-is-needed-to-run-a-large",
+  "last_seen_at": "2026-12-01T03:35:36.343763Z",
+  "summary": "地端跑大型語言模型的記憶體門檻是權重、KV cache 與執行期緩衝三者相加，只看 GGUF 檔大小會低估。CyberQ 逐項核對 llama.cpp 官方數據與模型架構，並用 RTX 3060 12GB 與 RTX 5060 Ti 16GB 實測 Qwen3 8B 與 14B：8B 開 32K 脈絡佔用接近檔案的兩倍，14B 在 12GB 卡上 16K 就放不下、16GB 卡則可開到 32K，KV cache 改 q8_0 可省下近一半空間。",
+  "ingress": {
+    "kind": "public_feed",
+    "site_id": "tw_media",
+    "source_id": "cyberq",
+    "name": "CyberQ 賽博客",
+    "feed_url": "https://cyberq.tw/feed/"
+  },
+  "publisher": {
+    "schema_version": 1,
+    "publisher_id": null,
+    "name": null,
+    "domain": "cyberq.tw",
+    "status": "unknown",
+    "basis": [],
+    "evidence": {
+      "rss_source_name": null,
+      "rss_source_url": null,
+      "article_url": null,
+      "article_host": "cyberq.tw",
+      "expected_publisher_id": null,
+      "conflicts": []
+    }
+  },
+  "security_topic": false,
+  "source_policy": {
+    "schema_version": 1,
+    "policy_id": "publisher-governance-v1",
+    "registry_revision": "fb695dde945d0f77a46a79428a2d70669c768e7585b22b08e849900fb6103622",
+    "scope_id": "cyberq",
+    "publisher_kind": "media",
+    "admission_status": "unreviewed",
+    "source_tier": "watchlist",
+    "source_tier_label": "未審來源",
+    "source_tier_rank": 6,
+    "allow_general": true,
+    "allow_featured": false,
+    "allow_radar": false,
+    "reason_codes": [
+      "missing_identity",
+      "unreviewed_publisher",
+      "not_permitted_for_featured",
+      "not_permitted_for_radar"
+    ]
+  }
+}
