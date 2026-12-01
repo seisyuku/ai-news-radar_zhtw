@@ -29,6 +29,7 @@ const state = {
   generatedAt: null,
   dailyBrief: null,
   storiesMerged: null,
+  officialMaterial: new Map(),
   storiesDataUrl: "data/stories-merged.json",
   activeSection: "hot",
   briefView: "hot",
@@ -85,6 +86,7 @@ const marketSignalsMetaEl = document.getElementById("marketSignalsMeta");
 const llmRadarWrapEl = document.getElementById("llmRadarWrap");
 const llmRadarListEl = document.getElementById("llmRadarList");
 const llmRadarMetaEl = document.getElementById("llmRadarMeta");
+const officialMaterialDialog = document.getElementById("officialMaterialDialog");
 
 const SOURCE_KINDS = {
   official_ai: { label: "官方", tone: "official" },
@@ -1762,6 +1764,9 @@ function scheduleReaderRefresh() {
   for (const event of resolveBriefProjection().projection?.events || []) {
     if (event.eligible) deadlines.push(Date.parse(event.expires_at));
   }
+  for (const [entry] of state.officialMaterial?.values() || []) {
+    deadlines.push(Date.parse(entry.expires_at));
+  }
   for (const model of [...state.llmRadar, ...state.modelReleases24h]) {
     deadlines.push(Date.parse(model.effective_at || model.published_at || model.first_seen_at) + 86400000);
   }
@@ -1972,7 +1977,7 @@ function buildBriefFollowupPanel(rows, topCount, usesStories) {
   visibleRows.forEach((row, index) => {
     const rank = topCount + index + 1;
     list.appendChild(row.story
-      ? buildStoryCard(row.story, rank)
+      ? withOfficialMaterial(buildStoryCard(row.story, rank), row.story.primary_item)
       : buildBriefTimelineRow(row, rank));
   });
   panel.appendChild(list);
@@ -2057,7 +2062,7 @@ function renderBriefPicks({ animate = true } = {}) {
     briefPicksListEl.appendChild(empty);
   } else {
     top.forEach((row, index) => {
-      briefPicksListEl.appendChild(buildTopStoryCard(row, index + 1));
+      briefPicksListEl.appendChild(withOfficialMaterial(buildTopStoryCard(row, index + 1), row.item));
     });
   }
 
@@ -2385,6 +2390,48 @@ function buildCopyNewsUrlButton(item) {
   return button;
 }
 
+function buildOfficialMaterialButton(item) {
+  if (!officialMaterialDialog?.showModal || !state.officialMaterial.get(item?.id)?.length) return null;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "official-material-button";
+  button.textContent = "官方材料";
+  button.setAttribute("aria-label", `查看「${itemTitleText(item)}」的官方材料`);
+  button.setAttribute("aria-haspopup", "dialog");
+  button.addEventListener("click", () => {
+    const entries = AiRadarGovernance.readOfficialMaterial(state).get(item.id);
+    if (!entries?.length || officialMaterialDialog.open) return;
+    officialMaterialDialog.dataset.articleId = item.id;
+    officialMaterialDialog.querySelector("h2").textContent = itemTitleText(item);
+    const original = officialMaterialDialog.querySelector(".original-link");
+    original.href = item.url;
+    const list = officialMaterialDialog.querySelector("ul");
+    list.replaceChildren(...entries.map(entry => {
+      const row = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = entry.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = `${entry.label} ↗`;
+      const detail = document.createElement("p");
+      detail.textContent = entry.detail;
+      row.append(link, detail);
+      return row;
+    }));
+    officialMaterialDialog.showModal();
+  });
+  return button;
+}
+
+function withOfficialMaterial(link, item) {
+  const button = buildOfficialMaterialButton(item);
+  if (!button) return link;
+  const group = document.createElement("div");
+  group.className = "event-with-material";
+  group.append(link, button);
+  return group;
+}
+
 function renderItemNode(item, context = {}) {
   const node = itemTpl.content.firstElementChild.cloneNode(true);
   const metaRow = node.querySelector(".meta-row");
@@ -2444,6 +2491,8 @@ function renderItemNode(item, context = {}) {
   const copyUrlButton = buildCopyNewsUrlButton(item);
   const cardActions = node.querySelector(".card-actions");
   cardActions.appendChild(originalLink);
+  const officialMaterialButton = buildOfficialMaterialButton(item);
+  if (officialMaterialButton) cardActions.appendChild(officialMaterialButton);
   if (copyUrlButton) cardActions.appendChild(copyUrlButton);
 
   const titleEl = node.querySelector(".title");
@@ -2996,10 +3045,21 @@ function renderLlmRadar() {
 }
 
 function renderGovernedViews() {
+  const oldMaterial = state.officialMaterial;
+  const material = typeof AiRadarGovernance !== "undefined" && AiRadarGovernance.readOfficialMaterial
+    ? AiRadarGovernance.readOfficialMaterial(state) : new Map();
+  const sameEntries = (id, entries) => entries.length === material.get(id)?.length
+    && entries.every((entry, i) => entry === material.get(id)[i]);
+  const materialChanged = oldMaterial.size !== material.size || [...oldMaterial].some(([id, entries]) => !sameEntries(id, entries));
+  state.officialMaterial = material;
+  if (officialMaterialDialog?.open) {
+    const id = officialMaterialDialog.dataset.articleId;
+    if (!sameEntries(id, oldMaterial.get(id) || [])) officialMaterialDialog.close();
+  }
   renderBriefPicks({ animate: false });
   renderLlmRadar();
   setStats();
-  if (state.activeSection === "models") renderList();
+  if (state.activeSection === "models" || materialChanged) renderList();
 }
 
 function refreshGovernedViews() {

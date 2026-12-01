@@ -427,6 +427,44 @@
         && (tracking || (e.qualification?.scope === "in_scope" && supported(e).includes("model_release")));
     });
   }
+
+  const officialMaterialUrls = new Map([
+    ["aws_license", "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-license.html"],
+    ["openai_changelog", "https://developers.openai.com/api/docs/changelog"],
+    ["openai_deprecations", "https://developers.openai.com/api/docs/deprecations"],
+  ]);
+
+  function readOfficialMaterial(state, now = Date.now()) {
+    const matches = new Map();
+    const bundle = currentBundle(state, now);
+    const report = state.storiesMerged?.official_material;
+    if (!bundle || bundle.cached || !report) return matches;
+    const { brief_events: projection, publisher_governance: governance } = bundle.parent;
+    const checked = Date.parse(report.checked_at);
+    if (report.schema_version !== 1 || report.record_type !== "official_material_projection"
+      || report.generated_at !== governance.generated_at
+      || report.brief_generation_id !== projection.generation_id || report.brief_state_revision !== projection.state_revision
+      || report.publisher_generation_id !== governance.generation_id || report.registry_revision !== governance.registry_revision
+      || !Number.isFinite(checked) || checked < Date.parse(report.generated_at) || checked > now
+      || !Array.isArray(report.items) || report.items.length > 10000) return matches;
+    const byId = new Map(projection.events.filter(event => event.eligible).map(event => [event.brief_event_id, event]));
+    for (const item of report.items) {
+      if (!item || !officialMaterialUrls.has(item.source) || officialMaterialUrls.get(item.source) !== item.url
+        || typeof item.label !== "string" || !item.label || item.label.length > 100
+        || typeof item.detail !== "string" || !item.detail || item.detail.length > 500
+        || !/^[a-f0-9]{64}$/.test(item.sha256 || "") || !/^[a-f0-9]{40}$/.test(item.article_id || "")) continue;
+      const event = byId.get(item.event_id);
+      const expiry = Date.parse(item.expires_at);
+      if (!event || event.active_phase_id !== item.phase_id || event.expires_at !== item.expires_at
+        || !event.member_article_ids.includes(item.article_id)
+        || !event.sources.some(ref => ref.id === item.article_id && ref.role === "active_phase"
+          && ref.phase_id === item.phase_id && ref.source_policy.allow_general)
+        || !(Date.parse(event.effective_at) <= checked && checked <= now && now < expiry)) continue;
+      const entries = matches.get(item.article_id) || [];
+      if (!entries.some(entry => entry.url === item.url)) matches.set(item.article_id, [...entries, item]);
+    }
+    return matches;
+  }
   // Earlier app assets call these combined entry points during rendering.
   function resolve(state, now = Date.now()) {
     update(state, now);
@@ -438,5 +476,5 @@
     return readRadarEvents(events, meta, state, now);
   }
 
-  return { valid, update, read, readRadarEvents, resolve, view, metaMatches, radarEvents, rank, impactScore, selectionTier, selectionPool, selectIds };
+  return { valid, update, read, readRadarEvents, readOfficialMaterial, resolve, view, metaMatches, radarEvents, rank, impactScore, selectionTier, selectionPool, selectIds };
 });

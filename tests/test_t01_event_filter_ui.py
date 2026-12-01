@@ -77,11 +77,12 @@ console.log(JSON.stringify([before, briefEventMatchesFilters(story)]));
 
 def test_ordinary_card_shows_event_badge_without_repeated_model_tag_and_keeps_link():
     code = extract_declarations("BUSINESS_EVENT_LABELS", "TAG_SYNONYM_SUPPRESS",
-                                "businessEventBadges", "businessEventChip")
+                                "businessEventBadges", "businessEventChip", "buildOfficialMaterialButton")
     source = Path("assets/app.js").read_text(encoding="utf-8")
     start = source.index("function renderItemNode(")
     code += "\n" + source[start:source.index("\nconst SOURCE_ITEM_INITIAL_LIMIT", start)]
     result = run_js(code + """
+const officialMaterialDialog = null;
 class Element {
   constructor(cls='') {this.className=cls;this.children=[];this.textContent='';this.hidden=false;this.classList={add:()=>{}};}
   appendChild(el) {this.children.push(el);el.parent=this;return el;}

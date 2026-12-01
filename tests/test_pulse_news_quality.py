@@ -217,6 +217,33 @@ def test_monitor_traces_control_exclusion_versions_material_gap_and_selected_sta
     assert any(r['article_id']==JUYA for r in report['review_leads'])
 
 
+def test_license_threshold_has_its_own_review_lead_and_does_not_require_a_financial_period():
+    license_term = 'AI providers with over $20 million in revenue need a separate agreement.'
+    record = dict(row(NEW), id='license-term', title='Amazon releases its open-weight AI model Ergo',
+                  summary=f'{license_term} {license_term}', publisher_links=[])
+    record.pop('title_original', None)
+    diagnostic = q.build([record], [record], [record], {}, {'generated_at': u.iso(NOW)}, now=NOW)
+    leads = diagnostic['review_leads']
+    assert len(leads) == 1 and leads[0]['lead_kind'] == 'license_threshold'
+    assert leads[0]['signal'] == license_term and leads[0]['search_query'].endswith('official model license')
+    assert not any(reason.startswith('financial_') for reason in leads[0]['reason_codes'])
+
+    reported = 'Amazon reported AI cloud revenue above $20 million during a pending separate agreement.'
+    for summary in (reported, f'{reported} {license_term}'):
+        record['summary'] = summary
+        gaps = q.material_gaps(record, {})
+        assert 'financial_period_missing' in gaps
+        assert any(kind == 'primary_material' for _, _, kind in q.article_review_hints(record))
+
+
+def test_review_leads_dedupe_a_native_headline_and_its_syndicated_summary():
+    title = 'Apple pays publishers from a revenue pool to improve its Siri AI news answers'
+    record = {'title': f'{title} - The Information', 'summary': f'{title} The Information'}
+    assert len(q.article_review_hints(record)) == 1
+    record['summary'] += '\nOpenAI adds API credits to its subscription plan.'
+    assert len(q.article_review_hints(record)) == 2
+
+
 def official_results():
     return dict(id='official-result', site_id='official_ai', site_name='官方更新', source='Official Text Fixture',
         title='Alphabet Announces Third Quarter 2026 Results',

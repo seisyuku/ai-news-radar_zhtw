@@ -10,16 +10,67 @@ except ModuleNotFoundError:
     import publisher_material
 
 
+_LICENSE_CONTEXT = re.compile(
+    r"\blicen[cs](?:e[sd]?|ing)\b|\bseparate (?:written )?agreement\b|"
+    r"\bModel as a Service\b|授權條款|授权条款|另行簽約|另行签约", re.I,
+)
+_THRESHOLD = re.compile(r"\b(?:over|above|exceeds?|more than|at least|threshold)\b|超過|超过|達到|达到|門檻|门槛", re.I)
+_CURRENCY_VALUE = re.compile(r"\$\s*\d|\bUSD\s*\d|\d[\d.,億亿萬万 ]*美元", re.I)
+_REPORTED_RESULTS = re.compile(
+    r"\b(?:reported|posted|recorded|generated)\b.{0,45}\b(?:revenue|earnings|financial results)\b|"
+    r"(?:公布|公佈|錄得|录得).{0,30}(?:營收|营收|財報|财报)", re.I,
+)
+
+
+def hint_key(text):
+    return " ".join(re.sub(r"(?<=\s)[-–—](?=\s)", "", text).casefold().split())
+
+
+def split_license_thresholds(text):
+    """Separate revenue-based license conditions from actual financial material."""
+    remaining, conditions = [], []
+    for clause in re.split(r"\r?\n|(?<=[.!?])\s+|(?<=[。！？；;])", text):
+        clause = clause.strip()
+        if not clause:
+            continue
+        if (versions.FINANCE.search(clause) and _LICENSE_CONTEXT.search(clause)
+                and _THRESHOLD.search(clause) and _CURRENCY_VALUE.search(clause)
+                and not _REPORTED_RESULTS.search(clause)):
+            conditions.append(clause)
+        else:
+            remaining.append(clause)
+    return "\n".join(remaining) if conditions else text, conditions
+
+
+def article_review_hints(row):
+    title = str(row.get("title_original") or row.get("title") or "")
+    text = title + "\n" + str(row.get("summary") or "")
+    ordinary, license_conditions = split_license_thresholds(text)
+    candidates = ([(clause[:400], f"{title[:350]} official model license", "license_threshold")
+                   for clause in license_conditions]
+                  + [(hint, hint, "primary_material") for hint in signals(ordinary)])
+    unique = {}
+    for hint, query, kind in candidates:
+        unique.setdefault(hint_key(hint), (hint, query, kind))
+    return list(unique.values())[:3]
+
+
 def signals(text):
     """Research leads only: never articles, evidence votes, or automatic approval."""
-    parts = re.split(r"[；;\n]", text)
-    return [p.strip()[:400] for p in parts if (
-        re.search(r"(?:API|訂閱|订阅|subscription).{0,45}(?:credits?|額度|额度|價格|价格)|(?:credits?|額度|额度).{0,35}(?:API|訂閱|订阅)", p, re.I)
-        or versions.FINANCE.search(p) and re.search(r"AI|Alphabet|Google|Microsoft|OpenAI|Nvidia|TPU|Azure|Cloud|微軟|谷歌|輝達", p, re.I))][:3]
+    hints = {}
+    for part in re.split(r"[；;\n]", text):
+        if (re.search(r"(?:API|訂閱|订阅|subscription).{0,45}(?:credits?|額度|额度|價格|价格)|(?:credits?|額度|额度).{0,35}(?:API|訂閱|订阅)", part, re.I)
+                or versions.FINANCE.search(part) and re.search(r"AI|Alphabet|Google|Microsoft|OpenAI|Nvidia|TPU|Azure|Cloud|微軟|谷歌|輝達", part, re.I)):
+            hint = part.strip()[:400]
+            hints.setdefault(hint_key(hint), hint)
+            if len(hints) == 3:
+                break
+    return list(hints.values())
 
 
 def material_gaps(row, qualification):
     text = str(row.get("title_original") or row.get("title") or "") + "\n" + str(row.get("summary") or "")
+    text, _ = split_license_thresholds(text)
     gaps = list(qualification.get("reason_codes") or [])
     if versions.stale_summary(row) or row.get("summary_quality") == "stale_preview":
         gaps.append("summary_describes_pre_announcement")
@@ -113,9 +164,9 @@ def build(archive, raw_pool, ai_pool, merged, status, *, now, window_hours=24, f
     leads = []
     for row in recent:
         if row['id'] in ai_ids and any(decisions.get(e, {}).get('featured_eligible') for e in membership[row['id']]): continue
-        for hint in signals(str(row.get('title') or '') + '\n' + str(row.get('summary') or '')):
+        for hint, query, kind in article_review_hints(row):
             leads.append({'article_id': row['id'], 'signal': hint, 'evidence_status': 'needs_primary_source',
-                'search_query': hint, 'publisher_links': row.get('publisher_links', []),
+                'search_query': query, 'lead_kind': kind, 'publisher_links': row.get('publisher_links', []),
                 'reason_codes': next(r['reason_codes'] for r in rows if r['article_id'] == row['id'])})
     event_keys = defaultdict(set)
     for event in events:

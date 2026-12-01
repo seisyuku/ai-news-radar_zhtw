@@ -32,7 +32,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 try:
-    from scripts import archive_output, source_health, corroboration, brief_events, publisher_identity, publisher_policy, publisher_governance, signal_selection, reader_excerpts, article_versions, news_quality, evidence_policy, security_topics, blocktempo_source
+    from scripts import archive_output, source_health, corroboration, brief_events, publisher_identity, publisher_policy, publisher_governance, signal_selection, reader_excerpts, article_versions, news_quality, evidence_policy, security_topics, blocktempo_source, review_official_material
 except ModuleNotFoundError:  # pragma: no cover - direct script invocation
     import archive_output
     import source_health
@@ -48,6 +48,7 @@ except ModuleNotFoundError:  # pragma: no cover - direct script invocation
     import evidence_policy
     import security_topics
     import blocktempo_source
+    import review_official_material
 
 # Keep these existing imports callable by maintainers and regression tests.
 Archive = archive_output.Archive
@@ -5832,6 +5833,22 @@ def write_brief_event_bundle(result, daily, merged, *, state_path, merged_path, 
     return result
 
 
+def attach_official_material(archive, status, merged):
+    try:
+        with requests.Session() as session:
+            session.trust_env = False
+            projection = review_official_material.reader_projection(
+                archive, status, merged,
+                get_page=lambda key, deadline: review_official_material.fetch_page(session, key, deadline),
+            )
+    except (KeyError, TypeError, ValueError, OSError) as error:
+        print(f"Optional official material unavailable ({type(error).__name__}).")
+        return
+    if projection:
+        merged["official_material"] = projection
+    print(f'Official material: {len(projection["items"]) if projection else 0} reader entries.')
+
+
 def build_model_releases_24h_items(
     archive: dict[str, dict[str, Any]],
     now: datetime,
@@ -6024,6 +6041,8 @@ def main() -> int:
     parser.add_argument("--output-dir", default="data", help="Directory for output JSON files")
     parser.add_argument("--window-hours", type=int, default=24, help="24h window size")
     parser.add_argument("--archive-days", type=int, default=21, help="Keep archive for N days")
+    parser.add_argument("--official-material-reports", action="store_true",
+                        help="Opt in to bounded official material links in the event snapshot")
     parser.add_argument(
         "--translate-max-new",
         type=int,
@@ -6394,12 +6413,14 @@ def main() -> int:
             public_payload["publisher_governance_meta"] = daily_brief_payload["publisher_governance_meta"]
         atomic_write_text(latest_path, json.dumps(sanitize_public_payload(latest_payload), ensure_ascii=False, indent=2))
         atomic_write_text(latest_all_path, json.dumps(sanitize_public_payload(latest_all_payload), ensure_ascii=False, separators=(",", ":")))
-        write_brief_projections(stories_merged_path, stories_merged_payload, daily_brief_path, daily_brief_payload)
         status_payload["brief_events"] = brief_result.diagnostics
         status_payload["brief_selection"] = daily_brief_payload["selection_diagnostics"]
         status_payload["news_quality"] = news_quality.build(list(archive.values()), latest_items_all_dedup,
             latest_items_ai_dedup, stories_merged_payload, status_payload, now=now,
             window_hours=args.window_hours, fetched_ids=fetched_ids, reader_exclusions=reader_exclusions)
+        if args.official_material_reports:
+            attach_official_material(archive_payload, status_payload, stories_merged_payload)
+        write_brief_projections(stories_merged_path, stories_merged_payload, daily_brief_path, daily_brief_payload)
         resolver_count = write_item_resolvers(output_dir, archive, prune=False)
         html_adapter_count = write_item_html_adapters(output_dir, archive, prune=False)
         atomic_write_text(

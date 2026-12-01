@@ -1345,7 +1345,7 @@ summary:focus-visible {
   padding: 14px 18px 18px;
 }
 
-.top-stories-grid > .top-story-card:first-child {
+.top-stories-grid > :is(.top-story-card, .event-with-material):first-child {
   grid-column: 1 / -1;
 }
 
@@ -2308,9 +2308,62 @@ summary:focus-visible {
 .card-actions {
   grid-area: actions;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   min-height: 24px;
+}
+
+.event-with-material {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.official-material-button {
+  justify-self: start;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-soft);
+  color: var(--accent);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.official-material-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.official-material-dialog {
+  box-sizing: border-box;
+  width: min(38rem, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.official-material-dialog::backdrop {
+  background: #17171788;
+}
+
+.official-material-dialog form {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.official-material-dialog ul {
+  padding-inline-start: 20px;
+}
+
+.official-material-dialog li p {
+  margin: 4px 0 12px;
 }
 
 .title {

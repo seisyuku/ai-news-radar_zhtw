@@ -12,6 +12,7 @@ from scripts import update_news as u, market_sensors as sensors, signal_selectio
 from tests.js_bridge import run_js
 from tests.test_market_sensors import price_payload
 from tests.test_publisher_governance import article, NOW
+from tests.test_review_official_material import AWS_HTML
 
 
 @pytest.fixture
@@ -79,6 +80,81 @@ def browser_result(output):
         + "allGovernanceMeta:all.publisher_governance_meta,llmRadarGovernanceMeta:radar.publisher_governance_meta};"
         + "const r=G.resolve(state,now);console.log(JSON.stringify({ready:!!r.projection,"
         + "count:r.projection?.events.length||0,radar:G.radarEvents(radar.events,radar.publisher_governance_meta,state,now).length}));")
+
+
+@pytest.mark.parametrize("mode", ["off", "on", "failed"])
+def test_official_material_is_opt_in_and_keeps_public_event_bundle_valid(generation, monkeypatch, mode):
+    output, *_ = generation
+    archive = read(output, "archive.json")
+    archive["items"].append(article(
+        "c" * 40, title="Amazon releases its open-weight AI model Ergo",
+        summary="AI providers with more than $20 million in revenue need a separate agreement with Amazon.",
+        url="https://the-decoder.com/amazon-ergo/", source="The Decoder", site_id="curated_media",
+        site_name="The Decoder", last_seen_at=u.iso(NOW),
+    ))
+    (output / "archive.json").write_text(json.dumps(archive))
+    assert u.main() == 0  # Seed the event history before testing a normal refresh.
+    refresh_at = NOW + timedelta(minutes=1)
+    monkeypatch.setattr(u, "utc_now", lambda: refresh_at)
+    project = u.review_official_material.reader_projection
+    monkeypatch.setattr(u.review_official_material, "reader_projection",
+                        lambda *args, **kwargs: project(*args, **kwargs, now=refresh_at))
+    requests = []
+
+    def load(_session, key, _deadline):
+        requests.append(key)
+        if mode == "failed":
+            raise TimeoutError()
+        return AWS_HTML.encode()
+
+    monkeypatch.setattr(u.review_official_material, "fetch_page", load)
+    if mode != "off":
+        monkeypatch.setattr(sys, "argv", sys.argv + ["--official-material-reports"])
+
+    assert u.main() == 0
+    merged = read(output, "stories-merged.json")
+    assert browser_result(output)["ready"]
+    assert requests == ([] if mode == "off" else ["aws_license"])
+    if mode == "on":
+        entry, = merged["official_material"]["items"]
+        assert entry["article_id"] == "c" * 40
+        assert "20,000,000" in entry["detail"]
+        assert "quote" not in entry
+        assert merged["official_material"]["publisher_generation_id"] == merged["publisher_governance"]["generation_id"]
+        checks = run_js("const G=require('./assets/publisher-governance.js');"
+            + "const parent=" + json.dumps(merged) + ";"
+            + "const now=Date.parse(parent.generated_at), g=parent.publisher_governance;"
+            + "const state={storiesMerged:parent,generatedAt:g.generated_at,latestGovernanceMeta:g};"
+            + "G.update(state,now);"
+            + """const baseline = parent.official_material;
+const entry = baseline.items[0];
+const counts = {};
+for (const [key,payload] of Object.entries({
+  same: baseline,
+  missing: undefined,
+  wrong_generation: {...baseline, publisher_generation_id: "old"},
+  wrong_state: {...baseline, brief_state_revision: "old"},
+  wrong_registry: {...baseline, registry_revision: "old"},
+  wrong_phase: {...baseline, items: [{...entry, phase_id: "old"}]},
+  wrong_article: {...baseline, items: [{...entry, article_id: "9".repeat(40)}]},
+  malicious_url: {...baseline, items: [{...entry, url: "javascript:alert(1)"}]},
+  wrong_path: {...baseline, items: [{...entry, url: entry.url + "?next=elsewhere"}]},
+  future_check: {...baseline, checked_at: new Date(now + 1000).toISOString()},
+})) {
+  parent.official_material = payload;
+  counts[key] = G.readOfficialMaterial(state, now).size;
+}
+parent.official_material = baseline;
+counts.expired = G.readOfficialMaterial(state, Date.parse(entry.expires_at)).size;
+state.storiesMerged = null;
+G.update(state, now);
+counts.cached = G.readOfficialMaterial(state, now).size;
+console.log(JSON.stringify(counts));""")
+        assert checks == {"same": 1, "missing": 0, "wrong_generation": 0, "wrong_state": 0, "wrong_registry": 0,
+                          "wrong_phase": 0, "wrong_article": 0, "malicious_url": 0, "wrong_path": 0, "future_check": 0,
+                          "expired": 0, "cached": 0}
+    else:
+        assert "official_material" not in merged
 
 
 @pytest.mark.parametrize("case", ["healthy", "degraded", "mixed-all"])

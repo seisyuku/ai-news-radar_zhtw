@@ -167,6 +167,12 @@ Radar的update-news、watchdog、外部heartbeat、Pages及公開daily-brief持�
 
 維護者結案記錄回報與資料時間、快照 SHA、來源入口、文章或事件 ID、各閱讀層級結果、根因與證據限制、變更、測試及發布狀態。`review_leads` 供人工檢視來源缺口，例行刷新只使用已設定入口提供的材料。
 
+### 事件詳情的官方材料
+
+正式刷新使用 `--official-material-reports`。同輪按線索查 Amazon Ergo 授權及 OpenAI Changelog／Deprecations 固定入口，最多兩頁。只有本輪符合一般收錄政策、仍在當前階段的事件文章可以帶入可讀材料。發布投影置於 `stories-merged.json.official_material`，包含短說明、固定官方原文及材料雜湊，並綁定文章、事件、階段、治理版本和原有到期時間。
+
+網頁沿用原有事件快照請求。缺資料、配對失效、到期或舊版資料時，維持原文入口。移除旗標後下一輪省略投影。發布及回退準則沿用現有資料生成和 Pages 驗收流程。
+
 ## Pre-push source boundary fixes (2026-10-03)
 
 OPML uses the existing grouped-feed validator, preserving valid empty feeds and
