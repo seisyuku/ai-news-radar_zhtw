@@ -7,7 +7,7 @@
   "source": "CyberQ 賽博客",
   "title": "地端跑大型語言模型要多少記憶體？參數量、量化與 KV cache 一次算清楚（附 12GB 與 16GB 顯示卡實測）",
   "url": "https://cyberq.tw/2026/12/01/how-much-memory-is-needed-to-run-a-large",
-  "last_seen_at": "2026-12-01T05:35:32.877345Z",
+  "last_seen_at": "2026-12-01T06:05:36.643421Z",
   "summary": "地端跑大型語言模型的記憶體門檻是權重、KV cache 與執行期緩衝三者相加，只看 GGUF 檔大小會低估。CyberQ 逐項核對 llama.cpp 官方數據與模型架構，並用 RTX 3060 12GB 與 RTX 5060 Ti 16GB 實測 Qwen3 8B 與 14B：8B 開 32K 脈絡佔用接近檔案的兩倍，14B 在 12GB 卡上 16K 就放不下、16GB 卡則可開到 32K，KV cache 改 q8_0 可省下近一半空間。",
   "ingress": {
     "kind": "public_feed",
