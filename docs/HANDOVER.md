@@ -1,6 +1,12 @@
 # AI News Radar 交接摘要
 
-更新：2026-11-28（臺北）。本頁保留目前有效狀態與 2026-11-19 起的交接紀錄。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
+更新：2026-12-02（臺北）。本頁保留目前有效狀態與 2026-11-23 起的交接紀錄。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
+
+## 12/02 官方材料入口正式發布
+
+程式 `e0fba4c9a73b` 整合最新 master，沿用正常刷新啟用三個固定官方入口，每輪最多兩頁。發布候選 2,452 項測試通過，Claude Code Releases 與 OpenRouter 候選另留本機。第一輪正常刷新產生 `4d9088046c6d`，臺北 07:42:38 快照共 202 篇一般 AI 新聞、14 個來源成功、失敗及降級皆 0。正式站 14 檔與生成提交逐位元一致。[離線 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46772249387)、[正常刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46772275048)、[資料 Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46772518616)
+
+Chrome 桌機及手機實際開啟 Amazon Ergo 的「官方材料」，核對 AWS 授權與新聞原文，事件資料各請求一次。讀回雜湊、瀏覽器結果與截圖位於 `/Users/lordmi/Downloads/ai-news-radar-official-reader-20261202/release/`。例行讀回建議 GPT-6.2 Sol／Medium。[正式站](https://seisyuku.github.io/ai-news-radar_zhtw/)
 
 ## 11/28 全系統狀態機重構 R12 正式發布驗收
 
@@ -75,10 +81,6 @@
 R01 以 11/20 的三份連續正式快照固定種子和兩輪時鐘。兩組離線回放每輪均走生成入口，16,434／16,402 個輸出逐檔一致。重點 1 → 0 與當時正式選集相符。收件與供應商使用固定條件；公開資料與模擬差異見證據目錄的 comparison.json。11/27 21:35:35 正式快照的首頁、健康檔和 daily brief 與 GitHub 提交一致。
 
 交接及比較命令位於 `/Users/lordmi/Downloads/ai-news-radar-refactor-r01-20261127/HANDOFF.md`。[交接模板](TASK_HANDOFF_TEMPLATE.md)
-
-## 11/20 Anthropic News 列表修復（已發布並驗收）
-
-已修復官方新聞列表解析及置頂卡片掩蓋列表故障的健康誤報，並納入官網 Newsroom 列出的 Claude 模型發布頁。依裁決，Claude Desktop 更新頻道不收錄。程式 `f51deb13cf18` 已推送 master，臺北 11/20 11:09:30 快照 `f90593a6f071` 收到 Anthropic News 18 篇、Claude Product Updates 12 篇。正式站 17 檔與生成提交相同，四篇指標公告封存、讀者資料及來源健康驗證完成。 [來源覆蓋](SOURCE_COVERAGE.md#2026-11-20-anthropic-news-列表修復與模型公告收錄)
 
 ## 人工查漏參考
 
