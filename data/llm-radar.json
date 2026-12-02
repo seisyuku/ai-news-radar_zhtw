@@ -1,17 +1,105 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T21:35:42.759183Z",
+  "generated_at": "2026-12-02T22:05:38.909540Z",
   "window_hours": 24,
-  "total_events": 0,
-  "events": [],
+  "total_events": 1,
+  "events": [
+    {
+      "id": "model_release::glm-5.4",
+      "kind": "model_release",
+      "category": "model_release",
+      "verification_status": "tracked",
+      "verification_label": "模型追蹤",
+      "title": "Zhipu AI 發布 GLM-5.4 模型",
+      "summary": "",
+      "provider": "Zhipu AI",
+      "product": "GLM-5.4",
+      "detected_at": "2026-12-02T22:05:38.909540Z",
+      "effective_at": "2026-12-02T00:00:00Z",
+      "source_name": "LLM Stats Model Releases",
+      "source_url": "https://llm-stats.com/models/glm-5.4",
+      "evidence_url": "https://llm-stats.com/models/glm-5.4",
+      "ingress": {
+        "kind": "public_adapter",
+        "site_id": "llm_stats_models",
+        "source_id": "llm_stats_models",
+        "name": "LLM Stats Model Releases",
+        "feed_url": null
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "llm_stats",
+        "name": "LLM Stats",
+        "domain": "llm-stats.com",
+        "status": "identified",
+        "basis": [
+          "article_host"
+        ],
+        "evidence": {
+          "rss_source_name": null,
+          "rss_source_url": null,
+          "article_url": "https://llm-stats.com/models/glm-5.4",
+          "article_host": "llm-stats.com",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "ab2597ea069f869f75c2010088eed7d02f1785d53acd3419bc01a081d406c8e6",
+        "scope_id": "llm_stats",
+        "publisher_kind": "aggregator",
+        "admission_status": "limited",
+        "source_tier": "watchlist",
+        "source_tier_label": "模型查漏源",
+        "source_tier_rank": 6,
+        "allow_general": true,
+        "allow_featured": false,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope",
+          "not_permitted_for_featured"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "Zhipu AI 發布 GLM-5.4 模型",
+        "summary": ""
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [
+          {
+            "kind": "model_release",
+            "status": "supported",
+            "basis": "editorial_report",
+            "spans": [
+              {
+                "field": "title",
+                "start": 0,
+                "end": 22,
+                "text": "Zhipu AI 發布 GLM-5.4 模型"
+              }
+            ],
+            "urls": [
+              "https://llm-stats.com/models/glm-5.4"
+            ]
+          }
+        ],
+        "reason_codes": []
+      }
+    }
+  ],
   "publisher_governance_meta": {
     "schema_version": 2,
     "policy_id": "publisher-governance-v1",
     "registry_revision": "ab2597ea069f869f75c2010088eed7d02f1785d53acd3419bc01a081d406c8e6",
-    "generated_at": "2026-12-02T21:35:42.759183Z",
-    "brief_generation_id": "bg1_23c54d1116739242b1a839f0",
-    "brief_state_revision": "329d74d63ef9bc3e373ac968c2f1154b4aab10085c7794b40160e031a1545de7",
-    "generation_id": "pg2_059ac8c4d1704810686366b7",
+    "generated_at": "2026-12-02T22:05:38.909540Z",
+    "brief_generation_id": "bg1_281646da80c3e1c59a4d4a86",
+    "brief_state_revision": "b7b5e6b88ca0dba46a4989277d31474facb0043c3fc7ad80e2484295105e668e",
+    "generation_id": "pg2_8371d889b2595c696d53649f",
     "status": "ready",
     "selection_policy": "impact-v4-personnel-capital",
     "default_visible_limit": 5
