@@ -127,3 +127,15 @@ def test_workflow_configures_optional_groq_qwen_summary_runtime():
     assert "GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}" in workflow
     assert "qwen/qwen3.8-27b" in workflow
     assert "GROQ_SUMMARY_MAX_NEW" in workflow
+
+
+def test_source_summary_omits_links_and_google_news_headline_echo():
+    result = run_js(f'''{SOURCE_SUMMARY_DECLARATIONS}
+      const item = {{title: 'Model 2 launches', title_zh: '模型 2 上市', source: 'Vendor (Google News)'}};
+      console.log(JSON.stringify([
+        itemSummaryText({{...item, summary: '點選檢視原文>'}}),
+        itemSummaryText({{...item, summary: 'Model 2 launches Vendor', summary_zh: '模型 2 上市'}}, 400),
+        itemSummaryText({{...item, summary: 'Model 2 launches for paid plans.', summary_zh: '模型 2 適用於付費方案。'}}),
+        itemSummaryText({{...item, summary: 'Available until March 26.', summary_zh: '模型 2 上市'}})
+      ]));''')
+    assert result == ["", "", "模型 2 適用於付費方案。", "Available until March 26."]

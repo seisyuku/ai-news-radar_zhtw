@@ -5,7 +5,7 @@ from tests.js_bridge import extract_declarations, run_js
 def harness():
     return extract_declarations(
         'appendSignalLabels', 'storySourceRefs', 'storySourceCount', 'storySourceCountLabel', 'buildStoryCard', 'sourceChip',
-        'sourceDisplayName', 'readerSiteName', 'readerSiteId', 'storyScore',
+        'sourceDisplayName', 'readerSiteName', 'readerSiteId', 'storyScore', 'stripSummaryAttribution', 'itemSummaryText',
     ) + r'''
 class Element {
   constructor() { this.children=[]; this.dataset={}; this.textContent=''; }

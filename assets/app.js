@@ -984,7 +984,22 @@ function stripSummaryAttribution(text, sourceText = "") {
 }
 
 function itemSummaryText(item, maxLength = 180) {
-  const text = stripSummaryAttribution(String(item?.summary_zh || item?.summary || item?.reader_summary || "").replace(/\s+/g, " ").trim(), item?.summary || item?.reader_summary || "");
+  const normalize = (value) => String(value || "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  const titles = [item?.title, item?.title_original, item?.title_zh, item?.title_en].map(normalize).filter(Boolean);
+  const publishers = [item?.publisher?.name, item?.source, item?.source_name].map((value) =>
+    normalize(String(value || "").replace(/\s*\(Google News\)\s*$/i, ""))).filter(Boolean);
+  const useful = (text) => {
+    if (/^(?:點選|點擊|点击)?\s*(?:查看|檢視|检视|閱讀|阅读)?\s*(?:全文|原文)[\s>＞»。…]*$/u.test(text)) return false;
+    const key = normalize(text);
+    return key && !publishers.includes(key) && !titles.some((title) =>
+      key === title || publishers.some((publisher) => key === title + publisher || key === publisher + title));
+  };
+  const raw = String(item?.summary || item?.reader_summary || "").replace(/\s+/g, " ").trim();
+  const original = stripSummaryAttribution(raw);
+  if (original && !useful(original)) return "";
+  const translated = stripSummaryAttribution(String(item?.summary_zh || "").replace(/\s+/g, " ").trim(), raw);
+  if (String(item?.summary_zh || "").trim() && !translated) return "";
+  const text = useful(translated) ? translated : original;
   if (!text) return "";
   return text.length > maxLength ? `${text.slice(0, maxLength - 1).trim()}…` : text;
 }
@@ -1522,10 +1537,11 @@ function buildStoryCard(story, rank) {
   body.appendChild(title);
 
   const generatedSummary = storyNewsSummaryText(story);
-  if (generatedSummary) {
+  const sourceSummary = generatedSummary ? "" : itemSummaryText(primary);
+  if (generatedSummary || sourceSummary) {
     const summary = document.createElement("p");
     summary.className = "story-ai-summary";
-    summary.textContent = `AI 摘要 · ${generatedSummary}`;
+    summary.textContent = generatedSummary ? `AI 摘要 · ${generatedSummary}` : `來源摘要 · ${sourceSummary}`;
     body.appendChild(summary);
   }
 
@@ -1986,7 +2002,7 @@ function buildBriefFollowupPanel(rows, topCount, usesStories) {
   visibleRows.forEach((row, index) => {
     const rank = topCount + index + 1;
     list.appendChild(row.story
-      ? withOfficialMaterial(buildStoryCard(row.story, rank), row.story.primary_item)
+      ? withReaderDetails(buildStoryCard(row.story, rank), row.story.primary_item, !storyNewsSummaryText(row.story))
       : buildBriefTimelineRow(row, rank));
   });
   panel.appendChild(list);
@@ -2071,7 +2087,7 @@ function renderBriefPicks({ animate = true } = {}) {
     briefPicksListEl.appendChild(empty);
   } else {
     top.forEach((row, index) => {
-      briefPicksListEl.appendChild(withOfficialMaterial(buildTopStoryCard(row, index + 1), row.item));
+      briefPicksListEl.appendChild(withReaderDetails(buildTopStoryCard(row, index + 1), row.item, !newsSummaryText(row)));
     });
   }
 
@@ -2432,12 +2448,30 @@ function buildOfficialMaterialButton(item) {
   return button;
 }
 
-function withOfficialMaterial(link, item) {
+function buildSourceSummaryDetails(item) {
+  if (!item?.summary_zh) return null;
+  const displayed = itemSummaryText(item, Infinity);
+  const original = itemSummaryText({ ...item, summary_zh: "" }, Infinity);
+  if (!displayed || !original || displayed === original) return null;
+  const details = document.createElement("details");
+  details.className = "source-summary-original";
+  const label = document.createElement("summary");
+  label.textContent = "來源原文摘要";
+  const text = document.createElement("p");
+  text.textContent = original;
+  details.append(label, text);
+  return details;
+}
+
+function withReaderDetails(link, item, showSourceSummary) {
   const button = buildOfficialMaterialButton(item);
-  if (!button) return link;
+  const summary = showSourceSummary ? buildSourceSummaryDetails(item) : null;
+  if (!button && !summary) return link;
   const group = document.createElement("div");
   group.className = "event-with-material";
-  group.append(link, button);
+  group.append(link);
+  if (summary) group.append(summary);
+  if (button) group.append(button);
   return group;
 }
 
@@ -2521,7 +2555,11 @@ function renderItemNode(item, context = {}) {
   }
   titleEl.href = item.url;
   const summaryEl = node.querySelector(".news-summary");
-  if (summaryEl) summaryEl.textContent = feedSummaryText(item);
+  if (summaryEl) {
+    summaryEl.textContent = feedSummaryText(item);
+    const original = item.summary_zh ? buildSourceSummaryDetails(item) : null;
+    if (original) summaryEl.appendChild(original);
+  }
   return node;
 }
 
