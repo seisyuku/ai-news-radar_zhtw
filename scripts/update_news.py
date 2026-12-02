@@ -32,7 +32,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 try:
-    from scripts import archive_output, source_health, corroboration, brief_events, publisher_identity, publisher_policy, publisher_governance, signal_selection, reader_excerpts, article_versions, news_quality, evidence_policy, security_topics, blocktempo_source, claude_code_source, review_official_material
+    from scripts import archive_output, source_health, corroboration, brief_events, publisher_identity, publisher_policy, publisher_governance, signal_selection, reader_excerpts, article_versions, news_quality, evidence_policy, security_topics, blocktempo_source, claude_code_source, openrouter_models, review_official_material
 except ModuleNotFoundError:  # pragma: no cover - direct script invocation
     import archive_output
     import source_health
@@ -49,6 +49,7 @@ except ModuleNotFoundError:  # pragma: no cover - direct script invocation
     import security_topics
     import blocktempo_source
     import claude_code_source
+    import openrouter_models
     import review_official_material
 
 # Keep these existing imports callable by maintainers and regression tests.
@@ -1718,6 +1719,7 @@ def create_session() -> requests.Session:
     session.mount(GEMINI_API_ORIGIN, HTTPAdapter(max_retries=0))
     # This optional source makes one request per refresh, including on 429.
     session.mount(claude_code_source.API_URL, HTTPAdapter(max_retries=0))
+    session.mount(openrouter_models.MODELS_URL, HTTPAdapter(max_retries=0))
     session.headers.update({"User-Agent": BROWSER_UA, "Accept-Language": "zh-CN,zh;q=0.9"})
     return session
 
@@ -6059,6 +6061,8 @@ def main() -> int:
     parser.add_argument("--output-dir", default="data", help="Directory for output JSON files")
     parser.add_argument("--window-hours", type=int, default=24, help="24h window size")
     parser.add_argument("--archive-days", type=int, default=21, help="Keep archive for N days")
+    parser.add_argument("--openrouter-model-lifecycle", action="store_true",
+                        help="Opt in to a separate OpenRouter model lifecycle snapshot")
     parser.add_argument("--official-material-reports", action="store_true",
                         help="Opt in to bounded official material links in the event snapshot")
     parser.add_argument(
@@ -6117,6 +6121,12 @@ def main() -> int:
             previous_market_signals,
         )
         statuses.extend(market_sensor_statuses)
+        openrouter_status = None
+        if args.openrouter_model_lifecycle:
+            sensor_now = utc_now()
+            openrouter_path = output_dir / openrouter_models.STATE_FILE
+            openrouter_status = openrouter_models.refresh(session, sensor_now, openrouter_path)
+            market_signals_payload["model_lifecycle_signals"] = openrouter_models.visible_signals(openrouter_path, sensor_now)
 
     rss_feed_statuses: list[dict[str, Any]] = []
     with phase_timer("opml") as phase:
@@ -6363,6 +6373,8 @@ def main() -> int:
             ),
         }
 
+        if openrouter_status is not None:
+            statuses.append(openrouter_status)
         persistent_failures = apply_source_health_history(statuses, previous_source_status, now)
 
         status_payload = {

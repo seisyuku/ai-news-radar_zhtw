@@ -1,6 +1,7 @@
 """Exercise D+ through the real generator, sensor parsers and output writes."""
 import hashlib
 import json
+import shutil
 import sys
 import subprocess
 from datetime import timedelta
@@ -11,6 +12,7 @@ import pytest
 from scripts import update_news as u, market_sensors as sensors, signal_selection as selection
 from tests.js_bridge import run_js
 from tests.test_market_sensors import price_payload
+from tests.test_openrouter_models import Session as OpenRouterSession, catalog as model_catalog, model
 from tests.test_publisher_governance import article, NOW
 from tests.test_review_official_material import AWS_HTML
 
@@ -200,6 +202,60 @@ def test_main_writes_one_v2_bundle_and_preserves_price_sensor(generation):
     assert status["ai_summaries"]["enabled"] is False
     assert status['news_quality']['counts']['selected_events'] == len(daily['items'])
     assert len(list((output/"items").glob("*.json"))) == 2
+
+
+def test_openrouter_experiment_is_opt_in_and_isolated_from_public_lanes(generation, monkeypatch):
+    output, *_ = generation
+    candidate = output.parent / "candidate" / "data"
+    failed = output.parent / "failed" / "data"
+    shutil.copytree(output, candidate)
+    shutil.copytree(output, failed)
+    original = u.create_session
+    first_model = model("one", expiration_date=None)
+    catalog = OpenRouterSession(model_catalog(first_model, model("two", expiration_date=None)), NOW)
+
+    class Session(original):
+        def get(self, url, **kwargs):
+            if url in (u.openrouter_models.MODELS_URL, u.openrouter_models.COUNT_URL):
+                return catalog.get(url, **kwargs)
+            return super().get(url, **kwargs)
+
+    monkeypatch.setattr(u, "create_session", Session)
+    assert u.main() == 0
+    state_path = output / u.openrouter_models.STATE_FILE
+    assert catalog.calls == [] and not state_path.exists()
+    files = ("market-sensor-state.json", "latest-24h.json", "daily-brief.json", "llm-radar.json")
+    baseline = {name: (output / name).read_bytes() for name in files}
+    price_baseline = read(output, "market-signals.json")
+    assert "model_lifecycle_signals" not in price_baseline
+
+    def run_openrouter(target):
+        monkeypatch.setattr(sys, "argv", ["update_news.py", "--output-dir", str(target),
+                                         "--translate-max-new", "0", "--openrouter-model-lifecycle"])
+        assert u.main() == 0
+
+    state_path = candidate / u.openrouter_models.STATE_FILE
+    earlier = NOW - timedelta(minutes=30)
+    seed = OpenRouterSession(model_catalog(first_model), earlier)
+    assert u.openrouter_models.refresh(seed, earlier, state_path)["ok"]
+    run_openrouter(candidate)
+    health = read(candidate, "source-status.json")
+    assert next(s for s in health["sites"] if s["site_id"] == u.openrouter_models.SOURCE_ID)["ok"]
+    market = read(candidate, "market-signals.json")
+    lifecycle = market.pop("model_lifecycle_signals")
+    assert [(row["event_type"], row["model_id"]) for row in lifecycle] == [("MODEL_ADDED", "example/two")]
+    assert market == price_baseline
+    previous = state_path.read_bytes()
+    assert catalog.calls == [u.openrouter_models.MODELS_URL]
+    assert {name: (candidate / name).read_bytes() for name in files} == baseline
+
+    catalog.code = 429
+    shutil.copy2(state_path, failed / state_path.name)
+    run_openrouter(failed)
+    assert (failed / state_path.name).read_bytes() == previous
+    assert u.openrouter_models.SOURCE_ID in read(failed, "source-status.json")["failed_sites"]
+    assert read(failed, "market-signals.json") == {**price_baseline, "model_lifecycle_signals": lifecycle}
+    assert {name: (failed / name).read_bytes() for name in files} == baseline
 
 
 @pytest.mark.parametrize("failure", ["build", "state_write"])

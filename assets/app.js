@@ -38,6 +38,7 @@ const state = {
   signalLevelFilter: "",
   businessEventFilter: "",
   marketSignals: [],
+  openRouterSignals: [],
   marketSignalsGeneratedAt: null,
   llmRadar: [],
   llmRadarGeneratedAt: null,
@@ -83,6 +84,10 @@ const viewAllAiBtnEl = document.getElementById("viewAllAiBtn");
 const marketSignalsWrapEl = document.getElementById("marketSignalsWrap");
 const marketSignalsListEl = document.getElementById("marketSignalsList");
 const marketSignalsMetaEl = document.getElementById("marketSignalsMeta");
+const marketPriceGroupEl = document.getElementById("marketPriceGroup");
+const openRouterMarketGroupEl = document.getElementById("openRouterMarketGroup");
+const openRouterMarketListEl = document.getElementById("openRouterMarketList");
+const openRouterMarketMetaEl = document.getElementById("openRouterMarketMeta");
 const llmRadarWrapEl = document.getElementById("llmRadarWrap");
 const llmRadarListEl = document.getElementById("llmRadarList");
 const llmRadarMetaEl = document.getElementById("llmRadarMeta");
@@ -1770,6 +1775,9 @@ function scheduleReaderRefresh() {
   for (const model of [...state.llmRadar, ...state.modelReleases24h]) {
     deadlines.push(Date.parse(model.effective_at || model.published_at || model.first_seen_at) + 86400000);
   }
+  for (const signal of state.openRouterSignals || []) {
+    deadlines.push(Date.parse(signal?.observed_at) + 86400000);
+  }
   const next = Math.min(...deadlines.filter(time => time > now));
   if (!Number.isFinite(next)) return;
   state.readerRefreshTimer = setTimeout(refreshReaderTime, Math.min(2147483647, next - now));
@@ -1780,6 +1788,7 @@ function refreshReaderTime() {
   if (!document.hidden) {
     renderStaleBanner();
     renderGovernedViews();
+    if (state.openRouterSignals?.length) renderMarketSignals();
   }
   scheduleReaderRefresh();
 }
@@ -3015,17 +3024,46 @@ function renderCompactSignalGroup(wrap, list, meta, signals, emptyMeta, sortMode
   meta.textContent = `${fmtNumber(ordered.length)} 則`;
 }
 
+function openRouterMarketItem(signal, now) {
+  const observed = Date.parse(signal?.observed_at);
+  const confirmed = Date.parse(signal?.confirmed_at);
+  const name = typeof signal?.model_name === "string" ? signal.model_name.trim() : "";
+  if (!name || !(observed <= confirmed && confirmed <= now && now < observed + 86400000)) return null;
+
+  const isoDay = /^\d{4}-\d{2}-\d{2}$/;
+  const oldDate = typeof signal.old_value === "string" && isoDay.test(signal.old_value) ? signal.old_value : null;
+  const newDate = typeof signal.new_value === "string" && isoDay.test(signal.new_value) ? signal.new_value : null;
+  const labels = {
+    MODEL_ADDED: "上架",
+    MODEL_REMOVED: "移出目錄",
+    EXPIRATION_ADDED: newDate && `預定到期 ${newDate}`,
+    EXPIRATION_CHANGED: oldDate && newDate && `預定到期改為 ${newDate}（原 ${oldDate}）`,
+    EXPIRATION_REMOVED: oldDate && `撤回預定到期（原 ${oldDate}）`,
+  };
+  if (!Object.hasOwn(labels, signal.event_type) || !labels[signal.event_type]) return null;
+  return { title: `${name} · ${labels[signal.event_type]}`, detected_at: signal.observed_at,
+    evidence_url: "https://openrouter.ai/api/v1/models" };
+}
+
 function renderMarketSignals() {
   const signals = (Array.isArray(state.marketSignals) ? state.marketSignals : [])
-    .filter((signal) => signal.category === "price");
+    .filter((signal) => signal?.category === "price");
+  const priceGroup = marketPriceGroupEl || marketSignalsWrapEl;
   renderCompactSignalGroup(
-    marketSignalsWrapEl,
+    priceGroup,
     marketSignalsListEl,
     marketSignalsMetaEl,
     signals,
     "目前沒有新的價格變更",
     "importance",
   );
+  if (openRouterMarketGroupEl) {
+    const now = Date.now();
+    const lifecycle = (state.openRouterSignals || []).map(signal => openRouterMarketItem(signal, now)).filter(Boolean);
+    renderCompactSignalGroup(openRouterMarketGroupEl, openRouterMarketListEl, openRouterMarketMetaEl,
+      lifecycle, "目前沒有新的 OpenRouter 目錄異動");
+    marketSignalsWrapEl.hidden = priceGroup.hidden && openRouterMarketGroupEl.hidden;
+  }
 }
 
 function renderLlmRadar() {
@@ -3148,9 +3186,16 @@ async function init() {
   });
   void loadMarketSignalsData().then((signals) => {
     state.marketSignals = signals.signals || [];
+    state.openRouterSignals = Array.isArray(signals.model_lifecycle_signals) ? signals.model_lifecycle_signals : [];
     state.marketSignalsGeneratedAt = signals.generated_at || null;
     renderMarketSignals();
-  }, () => { state.marketSignals = []; });
+    scheduleReaderRefresh();
+  }, () => {
+    state.marketSignals = [];
+    state.openRouterSignals = [];
+    renderMarketSignals();
+    scheduleReaderRefresh();
+  });
   void loadLlmRadarData().then((radar) => {
     state.llmRadar = radar.events || [];
     state.llmRadarGeneratedAt = radar.generated_at || null;

@@ -783,8 +783,7 @@ watchdog／external heartbeat 三層排程影響。
 
 產物：
 
-- `data/market-signals.json`：前端公開讀取；價格事件只保留過去 24 小時，
-  與主新聞及 LLM 雷達一致。舊 Canary 卡片不再沿用。
+- `data/market-signals.json` 是「模型市場動態」共用資料。`signals` 為價格變更，`model_lifecycle_signals` 為 OpenRouter 目錄異動。兩組採 24 小時窗口。沒有新欄位的舊資料仍可顯示價格。
 - `data/llm-radar.json`：首頁讀者層的 24 小時模型發布雷達；模型僅標示
   偵測證據層級。價格只保留在 `market-signals.json`，不影響新聞排序。
 - `data/market-sensor-state.json` 是最後一次成功比較或初始化的價格基線。缺檔或舊格式尚無價格資料時，由第一份有效價格目錄建立基線。既有檔讀取失敗、格式無效、抓取失敗或觸發目錄縮水門檻時，原檔保留。退役 Canary seen IDs 隨下一次成功寫入移除。
@@ -793,11 +792,9 @@ watchdog／external heartbeat 三層排程影響。
 
 暫時性讀取失敗排除後，刷新會與原檔比較。檔案內容確實損壞時，從最後一個可驗證的正常生成提交取回同一路徑的基線，先核對版本與價格目錄，再依既有發布流程修復。記下取回的提交及檔案雜湊，並在下一輪核對價差及來源健康。當前價格目錄只有在基線首次有效建立時才作初始化用途。
 
-首頁只呈現 `price` 事件於「價格變更」，以約 3–4 列高的可捲動標題框
-保留完整清單，沒有新事件時整區隱藏。前端對舊資料也只接受 `price`，
-避免退役的 Usage policy Canary 候選重新顯示。
+「模型市場動態」在同一板塊以可捲動清單呈現兩組異動，各組有訊號時才顯示。經確認的目錄變動依首次觀測時間到期，價格組只讀 `price` 類別。
 
-A04 退役 `market_free_tier` 自動 fetch／diff。舊基準保留於 state，頂層 `updated_at` 記錄最後一次成功寫入價格狀態的時間。活躍的 status／failed_sites／persistent_failures 只涵蓋價格感測器。
+A04 退役 `market_free_tier` 自動 fetch／diff。舊基準保留於 state，頂層 `updated_at` 記錄最後一次成功寫入價格狀態的時間。
 原payload先封存於Downloads；當期payload及舊JSON前端過濾不呈現free-tier卡片，不生成供應商全部退場通知。
 回復發布者計數批次時保留免費額度與 Canary 的退役；不得因回復而恢復舊來源。價格的失敗隔離與24小時窗口維持。
 
@@ -810,6 +807,12 @@ A04 退役 `market_free_tier` 自動 fetch／diff。舊基準保留於 state，�
 cron。現行 30 分鐘輪詢已使抓取成本接近零，品質成本主要是誤報覆核，而非
 網路或運算資源。
 
+
+### OpenRouter 模型生命週期
+
+在隔離的輸出目錄使用 `scripts/update_news.py --output-dir <隔離資料目錄> --openrouter-model-lifecycle` 啟用。本機產物 `openrouter-model-lifecycle.json` 以一次原子寫入保存基線、暫未出現在目錄的模型及近 24 小時訊號。首輪查核型錄和總數後建立基線。一般觀測一次匿名請求，建基線或發現模型缺失時加查官方總數，兩個端點各最多一次。關掉旗標即可停止此感測，現有價格資料維持原有路徑。[OpenRouter 型錄契約](https://openrouter.ai/docs/api/api-reference/models/list-all-models-and-their-properties)
+
+採相隔至少 15 分鐘的兩次完整觀測確認移除，保留首次觀測與確認時間。到期日缺欄位時保留已知值，明示 `null` 才可能形成撤回。到期日是 OpenRouter 預定日期，模型移除是平台目錄觀測。過期快取、不完整型錄、限流及狀態讀寫失敗均保留原檔。啟用時 `source-status.json` 可查 `openrouter_models`，市場資料只沿用仍在窗口內的已確認訊號。正式站沿用既有刷新流程啟用感測。
 
 ## Generation duration observations
 

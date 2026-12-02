@@ -889,6 +889,29 @@ summary:focus-visible {
   white-space: nowrap;
 }
 
+.market-signal-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+}
+
+.market-signal-subhead h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.market-signal-subhead > span {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.market-sensor-wrap .compact-signal-link {
+  overflow-wrap: anywhere;
+}
+
 .sensor-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
