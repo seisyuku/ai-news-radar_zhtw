@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "policy_id": "publisher-governance-v1",
-  "revision": "fb695dde945d0f77a46a79428a2d70669c768e7585b22b08e849900fb6103622",
+  "revision": "ab2597ea069f869f75c2010088eed7d02f1785d53acd3419bc01a081d406c8e6",
   "default": {
     "publisher_kind": "unknown",
     "admission_status": "unreviewed",
@@ -194,6 +194,31 @@
       "retained_source_keys": [
         "official_ai/anthropic_news",
         "official_ai/claude_product_announcements"
+      ]
+    },
+    {
+      "scope_id": "anthropic_claude_code_releases",
+      "publisher_id": "anthropic",
+      "publisher_kind": "official",
+      "hosts": [
+        {
+          "host": "github.com",
+          "path_prefix": "/anthropics/claude-code/releases/tag/"
+        }
+      ],
+      "admission_status": "limited",
+      "source_tier": "official",
+      "source_tier_label": "官方一手源",
+      "source_tier_rank": 0,
+      "allow_general": true,
+      "allow_featured": false,
+      "allow_radar": false,
+      "notes": "Official stable Claude Code release notes with material changes, general news only. Shares Anthropic publisher identity and corroboration key.",
+      "authority": [
+        "docs/SOURCE_COVERAGE.md"
+      ],
+      "retained_source_keys": [
+        "official_ai/claude_code_releases"
       ]
     },
     {
@@ -1430,6 +1455,11 @@
     {
       "source_key": "official_ai/aws_news",
       "publisher_id": "amazon",
+      "action": "retain"
+    },
+    {
+      "source_key": "official_ai/claude_code_releases",
+      "publisher_id": "anthropic",
       "action": "retain"
     },
     {

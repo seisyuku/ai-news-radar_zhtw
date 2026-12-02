@@ -32,7 +32,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 try:
-    from scripts import archive_output, source_health, corroboration, brief_events, publisher_identity, publisher_policy, publisher_governance, signal_selection, reader_excerpts, article_versions, news_quality, evidence_policy, security_topics, blocktempo_source, review_official_material
+    from scripts import archive_output, source_health, corroboration, brief_events, publisher_identity, publisher_policy, publisher_governance, signal_selection, reader_excerpts, article_versions, news_quality, evidence_policy, security_topics, blocktempo_source, claude_code_source, review_official_material
 except ModuleNotFoundError:  # pragma: no cover - direct script invocation
     import archive_output
     import source_health
@@ -48,6 +48,7 @@ except ModuleNotFoundError:  # pragma: no cover - direct script invocation
     import evidence_policy
     import security_topics
     import blocktempo_source
+    import claude_code_source
     import review_official_material
 
 # Keep these existing imports callable by maintainers and regression tests.
@@ -1652,6 +1653,7 @@ def publisher_feed_configs():
     adapters = [
         ("official_ai", "Anthropic News", "anthropic_news"),
         ("official_ai", "Claude Product Announcements", "claude_product_announcements"),
+        ("official_ai", claude_code_source.SOURCE_NAME, claude_code_source.SOURCE_ID),
         ("official_ai", "Tencent Newsroom", "tencent_newsroom"),
         ("official_ai", "OpenAI Codex Changelog", "openai_codex_changelog"),
         ("curated_media", "AIBASE", "aibase"), ("aibase", "AIBASE", "aibase"),
@@ -1714,6 +1716,8 @@ def create_session() -> requests.Session:
     # 45-second provider call into a hidden multi-minute request and prevent
     # the translation loop from enforcing that budget.
     session.mount(GEMINI_API_ORIGIN, HTTPAdapter(max_retries=0))
+    # This optional source makes one request per refresh, including on 429.
+    session.mount(claude_code_source.API_URL, HTTPAdapter(max_retries=0))
     session.headers.update({"User-Agent": BROWSER_UA, "Accept-Language": "zh-CN,zh;q=0.9"})
     return session
 
@@ -2585,6 +2589,16 @@ def fetch_official_ai_updates_with_status(
 
     items, status = _group_subsource_status(
         "claude_product_announcements", lambda: fetch_claude_product_announcements(session, now),
+    )
+    out.extend(items)
+    subsources.append(status)
+
+    items, status = _group_subsource_status(
+        claude_code_source.SOURCE_ID,
+        lambda: [RawItem(site_id="official_ai", site_name="Official AI Updates",
+                         source=claude_code_source.SOURCE_NAME, title=row["title"], url=row["url"],
+                         published_at=row["published_at"], meta={"summary": row["summary"]})
+                 for row in claude_code_source.fetch_releases(session, now)],
     )
     out.extend(items)
     subsources.append(status)
@@ -5292,6 +5306,10 @@ def title_entities(title: str) -> tuple[set[str], set[str]]:
 
 
 def story_titles_can_merge(a: str, b: str) -> bool:
+    claude_release_a = claude_code_source.version_in_title(a)
+    claude_release_b = claude_code_source.version_in_title(b)
+    if claude_release_a and claude_release_b and claude_release_a != claude_release_b:
+        return False
     vendors_a, models_a = title_entities(a)
     vendors_b, models_b = title_entities(b)
     if vendors_a and vendors_b and vendors_a.isdisjoint(vendors_b):

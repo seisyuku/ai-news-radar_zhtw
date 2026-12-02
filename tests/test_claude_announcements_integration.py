@@ -18,6 +18,7 @@ URL = "https://claude.com/resources/articles/message-threads"
 
 def session(index=None, *, anthropic=None):
     return Session({
+        u.claude_code_source.API_URL: b"[]",
         u.CLAUDE_PRODUCT_ANNOUNCEMENTS_URL: page().encode() if index is None else index,
         "https://www.anthropic.com/news": (
             b'<a href="/news/previous"><h3>Previous Anthropic announcement</h3>'

@@ -10,6 +10,11 @@ import re
 from typing import Any
 from urllib.parse import urlsplit
 
+try:
+    from scripts.claude_code_source import is_release_url
+except ModuleNotFoundError:  # direct generator CLI
+    from claude_code_source import is_release_url
+
 
 LABELS = {
     "OpenAI News": "openai", "OpenAI Codex Changelog": "openai", "OpenAI Skills": "openai",
@@ -87,6 +92,8 @@ def _legacy_identity(item: dict[str, Any]) -> tuple[str | None, str]:
     if host == "github.com" and (parsed.path.rstrip("/") == "/openai/skills"
                                  or parsed.path.startswith("/openai/skills/")):
         by_host = "openai"
+    if host == "github.com" and is_release_url(str(item.get("url") or "")):
+        by_host = "anthropic"
     # Private OPML labels are not authority. A known public article host is.
     by_label = LABELS.get(source) if site in CONFIGURED_SITES else None
     is_google = host == "news.google.com"

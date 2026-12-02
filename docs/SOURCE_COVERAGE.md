@@ -1,5 +1,13 @@
 # Source Coverage
 
+## 2026-12-01 Claude Code Releases P1
+
+來源入口為 `official_ai/claude_code_releases`。每輪透過 [GitHub Releases API](https://api.github.com/repos/anthropics/claude-code/releases?per_page=8) 讀取固定一頁，最多 8 筆與 1 MB，回補窗為七天。只收正式發布且有具體功能、權限、相容性、成本、工作流或重大修正的版本。每個版本保留官方連結、`published_at` 和最多三項原始版本說明。一次請求，遇限流或逾時由既有子來源健康記錄。相同版本重抓保留文章 ID；同一窗口中的不同版本分別保留。
+
+來源範圍限 `github.com/anthropics/claude-code/releases/tag/` 的正式版網址，沿用 Anthropic 身分與同一佐證鍵。此範圍為官方 rank 0，使用權限限一般新聞。兩份實網樣本與實際收件入口均解析出 `v2.1.333`、`v2.1.332`。
+
+以臺北 12/1 17:51:25 正式快照 `1aacd8ad55775` 隔離回放，封存 8,174→8,176 篇，一般 AI 202→203 篇，全量 227→228 篇。只有 `v2.1.333` 在 24 小時窗口。既有文章順序、203 個既有事件的 ID／時鐘、今日重點、模型雷達及價格訊號一致。模擬 HTTP 429 時，新增子來源回報失敗，既有資料仍可生成。Python 2,441 項與三組讀者治理驗證通過。
+
 ## 2026-11-28 Sulat Evaluation 一般新聞來源
 
 依維護者裁決接入 `curated_media/sulat_evaluation`。例行收件只讀 [Sulat Evaluation RSS](https://news.sulat.com/category/ai/evaluation/feed/)，每輪最多接收 8 篇 `news.sulat.com` 文章。沿用未審來源 rank 6，僅供一般新聞，適用既有去重、範圍與時間窗。
