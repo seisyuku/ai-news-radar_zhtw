@@ -8,6 +8,8 @@
 
 以臺北 12/1 17:51:25 正式快照 `1aacd8ad55775` 隔離回放，封存 8,174→8,176 篇，一般 AI 202→203 篇，全量 227→228 篇。只有 `v2.1.333` 在 24 小時窗口。既有文章順序、203 個既有事件的 ID／時鐘、今日重點、模型雷達及價格訊號一致。模擬 HTTP 429 時，新增子來源回報失敗，既有資料仍可生成。Python 2,441 項與三組讀者治理驗證通過。
 
+正式提交 `f4e2fde7d1c8`。臺北 12/2 09:49:49 正常刷新收件 `v2.1.334`、`v2.1.333`，前者進一般 AI 清單。兩個版本的封存 ID 與永久連結均各自保留，兩者未進重點支持或模型雷達。[正式刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46790259472)
+
 ## 2026-11-28 Sulat Evaluation 一般新聞來源
 
 依維護者裁決接入 `curated_media/sulat_evaluation`。例行收件只讀 [Sulat Evaluation RSS](https://news.sulat.com/category/ai/evaluation/feed/)，每輪最多接收 8 篇 `news.sulat.com` 文章。沿用未審來源 rank 6，僅供一般新聞，適用既有去重、範圍與時間窗。

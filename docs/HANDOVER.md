@@ -2,6 +2,12 @@
 
 更新：2026-12-02（臺北）。本頁保留目前有效狀態與 2026-11-23 起的交接紀錄。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
 
+## 12/02 P1 與 P2 正式發布
+
+Claude Code Releases `f4e2fde7d1c8` 與 OpenRouter 模型市場動態 `2d194f43c99e` 分別提交並推送 master。整合候選 2,485 項測試通過。臺北 09:49:49 快照 `197f10b65df2` 共 213 篇一般 AI 新聞，15 個來源成功，失敗及降級皆 0。P1 收到 `v2.1.334` 與 `v2.1.333`，其中較新的 `v2.1.334` 進 24 小時一般清單，兩版各自有永久連結。[離線 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46789843505) · [正常刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46790259472) · [資料 Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46790520570)
+
+OpenRouter 初次刷新拒收型錄。重跑確認官方型錄與總數同為 469，建立 439 模型基線，其中 18 個有預定到期日，首輪目錄異動 0。正式站 20 檔與生成提交逐位元一致，Chrome 桌機及手機通過。當期價格與目錄異動均為 0，板塊依設計隱藏。以固定資料驗證兩組異動可同時呈現與鍵盤操作。證據存於 `/Users/lordmi/Downloads/ai-news-radar-p1-p2-release-20261202/`。例行讀回建議 GPT-6.2 Sol／Medium。[首次刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46789867523) · [資產檢查](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46789843445)
+
 ## 12/02 官方材料入口正式發布
 
 程式 `e0fba4c9a73b` 整合最新 master，沿用正常刷新啟用三個固定官方入口，每輪最多兩頁。發布候選 2,452 項測試通過，Claude Code Releases 與 OpenRouter 候選另留本機。第一輪正常刷新產生 `4d9088046c6d`，臺北 07:42:38 快照共 202 篇一般 AI 新聞、14 個來源成功、失敗及降級皆 0。正式站 14 檔與生成提交逐位元一致。[離線 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46772249387)、[正常刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46772275048)、[資料 Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46772518616)
