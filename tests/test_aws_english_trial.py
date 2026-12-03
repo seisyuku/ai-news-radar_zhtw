@@ -90,6 +90,7 @@ def test_trial_enters_only_general_and_references_existing_cards(generation, mon
     daybreak_url = url("openai-daybreak-red-6-cyber-blue-6-sol-luna-on-amazon-bedrock")
     factories_url = url("ai-factories-frontiermodels-on-premises")
     managed_url = url("claude-managed-agents-amazon-bedrock-preview")
+    same_url = url("bedrock-existing-model")
     mark = NOW - timedelta(minutes=10)
     excerpts = [
         ("d" * 40, "Sam Altman 現身！AWS 與 OpenAI 擴大合作，引進 GPT-6 Cyber、提供雲端額度",
@@ -102,6 +103,11 @@ def test_trial_enters_only_general_and_references_existing_cards(generation, mon
             row_id, url=address, title=title, summary=summary, site_id="curated_media",
             source="Test Publisher", site_name="Synthetic media", last_seen_at=u.iso(NOW),
         ))
+    original["items"].append(article(
+        "a" * 40, url=same_url, title="Amazon Bedrock now offers Cedar AI for developers",
+        summary="Cedar is a new large language model on Amazon Bedrock.", source="AWS News",
+        last_seen_at=u.iso(NOW),
+    ))
 
     incoming = [
         ("Daybreak Red: GPT-6 Cyber is now available on Amazon Bedrock", daybreak_url,
@@ -110,6 +116,8 @@ def test_trial_enters_only_general_and_references_existing_cards(generation, mon
          "Organizations can use Claude and OpenAI frontier AI models on their premises."),
         ("Claude Managed Agents for Amazon Bedrock is now available in preview", managed_url,
          "The AI agent service can use tools to execute tasks and manage workflows."),
+        ("Amazon Bedrock releases the Cedar AI foundation model for developers", same_url,
+         "The generative AI large language model supports tool calling and new AI agents on Amazon Bedrock."),
     ]
     attempts = []
     timeout = False
@@ -150,6 +158,8 @@ def test_trial_enters_only_general_and_references_existing_cards(generation, mon
     assert {row["id"]: row["aws_announcement_url"] for row in active_items if "aws_announcement_url" in row} == {
         "d" * 40: daybreak_url, "f" * 40: factories_url,
     }
+    assert any(row["id"] == "a" * 40 for row in active_items)
+    assert read(enabled, "source-status.json")["aws_english_trial"]["overlaps"] == 3
     added, = [row for row in active_items if trial.is_trial(row)]
     assert added["url"] == managed_url.rstrip("/")
     assert added["publisher"]["publisher_id"] == "amazon"

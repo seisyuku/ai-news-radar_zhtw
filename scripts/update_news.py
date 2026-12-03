@@ -5825,9 +5825,9 @@ def build_brief_event_payloads(stories, archive_records, previous_state, now, wi
                 "importance_breakdown": importance["breakdown"], "category": category,
                 "importance_label": importance_label(category), "reasons": story_reasons(scored, score, count)}
 
-    archive_records = [add_publisher_identity_fields(record) for record in article_versions.project(archive_records)
-                       if not aws_english_trial.is_trial(record)
-                       and publisher_identity.public_url(record.get("url"))[0]
+    non_trial_records = (record for record in archive_records if not aws_english_trial.is_trial(record))
+    archive_records = [add_publisher_identity_fields(record) for record in article_versions.project(non_trial_records)
+                       if publisher_identity.public_url(record.get("url"))[0]
                        and record.get("source_material_status") != "superseded_unverified"
                        and not evidence_policy.exclusion_reason(record)]
     result = brief_events.build_brief_events(stories=stories, archive_records=archive_records,
@@ -6291,7 +6291,15 @@ def main() -> int:
         latest_items_all: list[dict[str, Any]] = []
         reader_exclusions = {}
         aws_trial_items = []
-        reader_archive = {r["id"]: r for r in article_versions.project(archive.values())}
+        # Trial copies may share a URL with current articles. Project versions
+        # separately so a later trial observation cannot replace a current ID.
+        ordinary_records, trial_records = [], []
+        for record in archive.values():
+            (trial_records if aws_english_trial.is_trial(record) else ordinary_records).append(record)
+        projected_records = article_versions.project(ordinary_records)
+        if aws_trial_active:
+            projected_records += article_versions.project(trial_records)
+        reader_archive = {row["id"]: row for row in projected_records}
         for record in reader_archive.values():
             if not publisher_identity.public_url(record.get("url"))[0]:
                 reader_exclusions[record["id"]] = ["original_source_link_missing"]
