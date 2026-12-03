@@ -1,6 +1,58 @@
 # AI News Radar 交接摘要
 
-更新：2026-12-03（臺北）。本頁保留目前有效狀態與 2026-11-24 起的交接紀錄。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
+更新：2026-12-04（臺北）。本頁保留目前有效狀態與 2026-11-25 起的交接紀錄。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
+
+## 12/04 隱式狀態機正式發布
+
+S00–S06 已部署到正式站。保留驗收基準之後的 34 筆自動快照，依序發布後端 `ba9b3a7a96e4`、正常刷新資料 `cdf7419341a5` 與前端 `467bbf315fbb`。六份共同資產版本為 `20261203-reader-retry`。[後端 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/47220464826) · [正常刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/47220503601) · [資料 Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/47220848607) · [前端 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/47221071807) · [資產版本](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/47221071825) · [前端 Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/47221067871)
+
+臺北 12/04 06:44:48 快照有 195 篇一般 AI 新聞、237 篇全量新聞。前端換版前後各從正式站讀回 22 檔，首頁、資產、公開資料與兩篇文章的雙格式永久連結均與各自部署提交逐位元一致。桌面與手機尺寸 Chrome 切換一般及全量新聞均成功，各取全量資料一次，無頁面執行錯誤。本機完整離線測試 2,515 項通過。刷新有 13 個來源成功、2 個失敗、0 個降級；發布前已出現的 AIBase 雙語索引缺清單與 OpenRouter 型錄驗證失敗持續出現。
+
+本次發布完成。重現命令及檔案雜湊保存在 `/Users/lordmi/Downloads/ai-news-radar-refactor-release-20261204/HANDOFF.md`。
+
+## 12/04 S06 整合與回退
+
+S00–S06 本機驗收完成。從 S01 固定種子重生兩輪，16,327 與 16,321 檔分別和 S01、S05 對照，各輪只有來源健康檔的耗時差異。完整離線測試 2,515 項通過。新舊讀者五組驗收中，混代時一般與全量新聞仍可讀，重點與雷達依治理狀態收起。桌面及手機尺寸的 Chrome 共通過 12 案。
+
+雙 clone 執行實際刷新工作流的發布步驟。另一份 clone 單獨推進 OpenRouter 狀態時，舊候選遭拒，新提交保留。另驗 daily 寫入中斷，以及事件狀態失敗時先保留兩種永久連結、成功輪再清理。從最後成功快照先回退前端、再回退生成器後重跑，8,153 篇文章 ID、436 篇的修訂歷史、3,380 個事件及 3,382 個階段的時間均保留，價格基線由 2.50 接到 2.75。
+
+完整交接、候選差異、重現命令及回退證據在 `/Users/lordmi/Downloads/ai-news-radar-refactor-s06-20261204/HANDOFF.md`。正式發布結果見本頁的[發布交接](#1204-隱式狀態機正式發布)。
+
+## 12/03 S05 全量載入與官方材料
+
+全量資料成功取得後，通知失敗會顯示重試提示。實際首頁重按全量後，累計取件一次、通知兩次，回到可操作的新聞卡。並行重試共用同一次通知。官方材料晚到時原文可先閱讀，材料到期會關窗。手動關閉回到原按鈕，原按鈕因重畫消失則回到所屬區塊標題。
+
+完整本機交接與請求、通知、畫面時間線在 `/Users/lordmi/Downloads/ai-news-radar-refactor-s05-20261203/HANDOFF.md`。
+
+## 12/03 S04 市場面板到期
+
+長開頁面以 `detected_at` 判斷價格，恰滿 24 小時仍保留，下一毫秒隱藏。目錄依 `observed_at` 滿 24 小時即隱藏。桌面及手機尺寸的 Chrome 共驗 12 案，涵蓋單組、兩組並存、舊資料、分頁恢復及 persisted pageshow。到期重繪沒有新增資料請求。共用資產版號為 `20261203-market-expiry`。
+
+本機交接、時鐘腳本及驗證證據在 `/Users/lordmi/Downloads/ai-news-radar-refactor-s04-20261203/HANDOFF.md`。
+
+## 12/03 S03 OpenRouter 跨輪一致性
+
+移出自確認時間起滿 21 天仍記得該模型，超過後再現產生一則上架訊號。第 21 天前一秒、恰滿、後一秒與第 22 天，有無中間刷新均得相同結果。另一輪在解鎖後寫入時，本輪的來源健康與公開目錄訊號仍對應。成功、重複回應與限流皆由生成器入口驗收。
+
+以 S02 的 v1 狀態跑 34 次模擬刷新，保留每次狀態雜湊、新增量與可見訊號。完整離線 2,511 項通過，兩輪 32,648 檔除來源耗時外與 S02 一致。本機證據在 `/Users/lordmi/Downloads/ai-news-radar-refactor-s03-20261203/HANDOFF.md`。
+
+## 12/03 S02 OPML 收件與封存
+
+OPML 並行收件後按訂閱順序合併，後列訂閱決定同 ID 的最終內容。固定正逆兩種完成順序各跑兩輪，文章 ID、摘要、修訂、兩種 resolver、讀者清單與健康結果一致。AWS 試行切換與 Claude Code 草稿轉正式已驗收。S01 兩輪共 32,648 檔只有來源健康的耗時差異，兩輪讀者端治理正常。
+
+本機完整交接在 `/Users/lordmi/Downloads/ai-news-radar-refactor-s02-20261203/HANDOFF.md`。
+
+## 12/03 S01 兩輪離線基準
+
+從公開種子 `c718ef115815` 經生成器同時啟用 AWS 英文、官方材料和 OpenRouter。兩組各連續跑兩輪，固定臺北 13:35:47、14:05:47 的生成時鐘，感測器和材料檢查各另有固定時間。逐檔比對 16,327／16,321 檔，扣除來源健康 13 個耗時欄位後全數一致。第二輪保留當輪新增的文章修訂歷史、事件與階段身分，AWS 英文逾時後仍顯示封存卡片，OpenRouter 從首次未見進到確認移出。四份快照用出貨 JavaScript 核對同代治理與官方材料到期。64 項相關測試通過。
+
+本機交接與重跑命令在 `/Users/lordmi/Downloads/ai-news-radar-refactor-s01-20261203/HANDOFF.md`。
+
+## 12/03 隱式狀態機盤點與重構交接
+
+S00 在 `b190951be880` 完成本機全碼掃描。逐檔清冊涵蓋 173 個程式、測試、介面及工作流檔，另解析 8,159 個生成 HTML。[30 組狀態清單](STATE_MACHINES.md#2026-12-03-全碼盤點)涵蓋前輪已驗收契約與後續增量。固定資料重現 OPML 完成順序改寫同 ID 摘要、OpenRouter 移出 22 天後再現的結果受中間觀測影響、長開頁面保留過期價格，以及全量載入回呼例外後的重試落差。完整離線 2,493 項通過。
+
+S00 本機證據在 `/Users/lordmi/Downloads/ai-news-radar-state-audit-20261203-b190951/HANDOFF.md`。原 AWS 正式收件觀察照既有入口續接。
 
 ## 12/03 AWS 英文 RSS 定向試行
 

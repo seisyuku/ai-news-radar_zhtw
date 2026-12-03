@@ -29,6 +29,12 @@ GitHub Actions refresh jobs, and GitHub Pages publishing.
 
 ## Conversation Output and Candidate Lists
 
+- At the end of each step in a multi-step task, state the next step, its
+  recommended model and reasoning effort, and a brief reason in the
+  user-facing reply and the step handoff. If the current step needs more
+  work, give the recommendation for resuming it. When all steps are
+  complete, state that the task is complete.
+
 - Keep task ledgers and handoff documents current, retaining only current
   status and items/history from the last ten days in Taipei time. Remove older
   entries rather than accumulating them in separate handoff archives.
