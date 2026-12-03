@@ -89,7 +89,8 @@ def run_js(script: str) -> dict:
     failing scenario inside the JS harness shows up as a normal pytest
     failure."""
     proc = subprocess.run(
-        ["node", "-e", script],
+        ["node", "-"],
+        input=script,
         capture_output=True,
         text=True,
         timeout=30,
