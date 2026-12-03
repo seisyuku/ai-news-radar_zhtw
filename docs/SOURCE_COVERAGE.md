@@ -6,7 +6,7 @@
 
 定向範圍含 Bedrock（含 AgentCore）、Ergo、SageMaker JumpStart／HyperPod、Greenlight、AI Factories、Agent Registry、Bedrock 上的 Claude Managed Agents 與 Daybreak，以及 Amplify 的產品重推公告。收錄仍須符合現有一般新聞範圍及 AI 門檻。英文沿用 Amazon 出版者身分，獨有事件顯示在「全部 AI 新聞」。可確認同事件時，AWS 公告連至既有卡片。試行期間保留原有卡片、排序、事件時鐘、精選新聞、全量模式、今日重點、模型雷達與市場訊號的用途邊界。
 
-既有刷新以 `--aws-english-trial-until 2026-12-11` 啟用，臺北 12/11 00:00 屆期。從 `source-status.json` 的英文子來源讀健康與單輪收件量，`aws_english_trial` 記錄當期合格、獨有、同事件與原卡補證數。屆期停收並移出一般讀者窗口，封存依原週期保留。依正常發布週的證據另行裁決是否長留。
+依維護者裁決，既有正式刷新以 `--aws-english-trial` 持續啟用，累積足夠的平日資料後再決定是否取消。從 `source-status.json` 的英文子來源讀健康與單輪收件量，`aws_english_trial` 記錄當期合格、獨有、同事件與原卡補證數。評估時按 AWS 公告網址合併跨輪重複計數。
 
 ## 2026-12-01 Claude Code Releases P1
 

@@ -6181,14 +6181,17 @@ def main() -> int:
         default=80,
         help="Max EN->ZH title/RSS-summary translation candidates per run",
     )
-    parser.add_argument("--aws-english-trial-until", type=date.fromisoformat,
-                        help="Enable the AWS English RSS trial until this exclusive Taipei date")
+    aws_trial = parser.add_mutually_exclusive_group()
+    aws_trial.add_argument("--aws-english-trial", action="store_true",
+                           help="Enable the AWS English RSS trial for each refresh")
+    aws_trial.add_argument("--aws-english-trial-until", type=date.fromisoformat,
+                           help="Enable the AWS English RSS trial until this exclusive Taipei date")
     parser.add_argument("--rss-opml", default="", help="Optional OPML file path to include RSS sources")
     parser.add_argument("--rss-max-feeds", type=int, default=0, help="Optional max OPML RSS feeds to fetch (0 means all)")
     args = parser.parse_args()
 
     now = utc_now()
-    aws_trial_active = aws_english_trial.enabled(args.aws_english_trial_until, now)
+    aws_trial_active = args.aws_english_trial or aws_english_trial.enabled(args.aws_english_trial_until, now)
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 

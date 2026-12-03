@@ -189,9 +189,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_TRANSLATE_API_KEY }}
         run: |
           if [ -f feeds/follow.opml ]; then
-            python scripts/update_news.py --output-dir data --window-hours 24 --archive-days 21 --openrouter-model-lifecycle --official-material-reports --aws-english-trial-until 2026-12-11 --rss-opml feeds/follow.opml --rss-max-feeds "${RSS_MAX_FEEDS:-10}"
+            python scripts/update_news.py --output-dir data --window-hours 24 --archive-days 21 --openrouter-model-lifecycle --official-material-reports --aws-english-trial --rss-opml feeds/follow.opml --rss-max-feeds "${RSS_MAX_FEEDS:-10}"
           else
-            python scripts/update_news.py --output-dir data --window-hours 24 --archive-days 21 --openrouter-model-lifecycle --official-material-reports --aws-english-trial-until 2026-12-11
+            python scripts/update_news.py --output-dir data --window-hours 24 --archive-days 21 --openrouter-model-lifecycle --official-material-reports --aws-english-trial
           fi
 
       - name: Commit and push changes

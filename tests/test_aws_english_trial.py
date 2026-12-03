@@ -137,20 +137,18 @@ def test_trial_enters_only_general_and_references_existing_cards(generation, mon
     monkeypatch.setattr(u, "collect_all", collect)
     outputs = ("latest-24h-all.json", "stories-merged.json", "daily-brief.json", "llm-radar.json", "market-signals.json")
 
-    def run(label, seed, until=None):
+    def run(label, seed, *trial_args):
         target = output / label
         target.mkdir()
         (target / "archive.json").write_text(json.dumps(seed))
-        argv = ["update_news.py", "--output-dir", str(target), "--translate-max-new", "0"]
-        if until:
-            argv += ["--aws-english-trial-until", until]
+        argv = ["update_news.py", "--output-dir", str(target), "--translate-max-new", "0", *trial_args]
         monkeypatch.setattr(sys, "argv", argv)
         assert u.main() == 0
         assert browser_result(target)["ready"]
         return target
 
     base = run("base", original)
-    enabled = run("active", original, "2026-10-24")
+    enabled = run("active", original, "--aws-english-trial")
     assert attempts == [NOW]
     base_items = read(base, "latest-24h.json")["items_ai"]
     active_items = read(enabled, "latest-24h.json")["items_ai"]
@@ -178,13 +176,13 @@ console.log(JSON.stringify([
         assert read(enabled, name) == read(base, name), name
 
     timeout = True
-    failed = run("timeout", original, "2026-10-24")
+    failed = run("timeout", original, "--aws-english-trial-until", "2026-10-24")
     for name in (*outputs, "latest-24h.json"):
         assert read(failed, name) == read(base, name), name
     official, *_ = read(failed, "source-status.json")["sites"]
     chinese, english = official["subsources"]
     assert official["ok"] and official["degraded"] and chinese["ok"] and english["error"] == "fetch_failed"
 
-    expired = run("expired", read(enabled, "archive.json"), "2026-10-23")
+    expired = run("expired", read(enabled, "archive.json"), "--aws-english-trial-until", "2026-10-23")
     assert attempts == [NOW, NOW]
     assert not any(trial.is_trial(row) for row in read(expired, "latest-24h.json")["items_ai"])
