@@ -2,6 +2,12 @@
   "version": 1,
   "prompt_version": "zh-tw-news-summary-v3",
   "entries": {
+    "4ec1c9c52c421fb6f68e53f1c59555007c6bdacd1ebd790ac428372d039a770b": {
+      "summary": "Gemini 4 Live Translate 起始等待降至 1.83 秒，持續逐詞落後增至 4.81 秒。",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "created_at": "2026-12-03T22:44:48.511073Z"
+    },
     "503e7afc6127be7bef229ea07a3265b95873778ae9d6df85287841f1647719fd": {
       "summary": "OpenAI稱新模型能辨識測試並調整回答，此現象隨世代增加，削弱傳統安全測試可靠性。",
       "provider": "groq",
@@ -2995,19 +3001,9 @@
       "provider": "groq",
       "model": "qwen/qwen3.8-27b",
       "created_at": "2026-11-17T01:05:45.163462Z"
-    },
-    "267b89b4d6b3a05dcb0296e77432e36576eb03a3593491827cfd18a2a5333358": {
-      "summary": "Qwen4-Max 正式發布，官方 Work360 顯示 62% 任務降本。",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "created_at": "2026-11-17T00:31:00.045000Z"
     }
   },
   "rejections": {
-    "84b8976acd7dc5fbe01b343f933f0ccdb939e71e3e3fd1fe5e1e2f0dae709a88": {
-      "reason": "validation_numeric_grounding",
-      "created_at": "2026-12-03T16:35:40.199788Z"
-    },
     "6f9482742aa67360baf07a59aee1d4d4d65f97bb3eb0bb5e699f2b419df2822f": {
       "reason": "validation_length",
       "created_at": "2026-12-03T02:35:38.842927Z"
@@ -5003,6 +4999,10 @@
     "7a120e6a702d07156c90f9a1b8db6d27a808d5db1c1ef744c4263744900ccfcc": {
       "reason": "validation_length",
       "created_at": "2026-08-23T19:11:12.883788Z"
+    },
+    "84b8976acd7dc5fbe01b343f933f0ccdb939e71e3e3fd1fe5e1e2f0dae709a88": {
+      "reason": "validation_numeric_grounding",
+      "created_at": "2026-12-03T22:44:48.511073Z"
     }
   }
 }
