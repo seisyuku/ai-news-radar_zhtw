@@ -8,6 +8,7 @@ from requests import HTTPError
 
 from scripts import brief_events, claude_code_source as source, corroboration, update_news as u
 from tests.test_claude_announcements_integration import session as official_session
+from tests.test_signal_integration import generation, read
 
 
 NOW = datetime(2026, 12, 1, 9, 51, tzinfo=timezone.utc)
@@ -105,6 +106,7 @@ def test_normal_collection_keeps_article_id_and_uses_anthropic_general_scope(mon
     rows = [row for row in archive.values() if row["ingress"].get("source_id") == source.SOURCE_ID]
     assert len(rows) == 1 and rows[0]["published_at"] == PUBLISHED
     assert "approvals" in rows[0]["summary"]
+    assert [revision["summary"] for revision in rows[0]["article_history"]] == [FEATURE]
     row = u.add_reader_source_policy_fields(rows[0])
     policy = row["source_policy"]
     assert row["publisher"]["publisher_id"] == "anthropic"
@@ -116,6 +118,38 @@ def test_normal_collection_keeps_article_id_and_uses_anthropic_general_scope(mon
     for url in (source.RELEASE_URL_PREFIX + "v2.1.333-preview", source.RELEASE_URL_PREFIX + "v2.1.333/other",
                 "https://github.com/anthropics/claude-code/issues/12"):
         assert corroboration.identity({**row, "url": url})[0] is None
+
+
+def test_draft_becomes_stable_in_generator_without_entering_featured_or_radar(generation, monkeypatch):
+    output, *_ = generation
+    stable = release()
+    address = stable["html_url"]
+
+    for index, draft in enumerate((True, False)):
+        now = NOW + timedelta(minutes=30 * index)
+        payload = [{**stable, "draft": draft}, release("v2.1.334-preview.1", 2, prerelease=True)]
+        items, details, child = fetch_group(monkeypatch, ReleaseResponse(json.dumps(payload).encode()), now)
+        assert child["ok"] and child["item_count"] == index
+        monkeypatch.setattr(u, "utc_now", lambda: now)
+        monkeypatch.setattr(u, "collect_all", lambda *_: (items, [
+            {"site_id": "official_ai", "site_name": "Official AI Updates", "item_count": len(items), **details},
+        ]))
+        assert u.main() == 0
+        archive = read(output, "archive.json")["items"]
+        archived = [r for r in archive if r.get("ingress", {}).get("source_id") == source.SOURCE_ID]
+        assert [r["url"] for r in archived] == ([address] if index else [])
+        for filename, key in (("latest-24h.json", "items_ai"), ("latest-24h-all.json", "items_all")):
+            releases = [r for r in read(output, filename)[key] if r["url"].startswith(source.RELEASE_URL_PREFIX)]
+            assert [r["id"] for r in releases] == [r["id"] for r in archived]
+        brief = read(output, "stories-merged.json")["brief_events"]
+        assert brief["status"] == ("ready" if index else "recovered")
+        if archived:
+            article_id = archived[0]["id"]
+            events = [e for e in brief["events"] if article_id in e["member_article_ids"]]
+            assert events and all(e["brief_event_id"] not in brief["selected_event_ids"] for e in events)
+            assert read(output / "items", article_id + ".json")["url"] == address
+            assert address in (output.parent / "item" / article_id / "index.html").read_text()
+        assert not any(r.get("url") == address for r in read(output, "llm-radar.json")["events"])
 
 
 @pytest.mark.parametrize("response,error", [

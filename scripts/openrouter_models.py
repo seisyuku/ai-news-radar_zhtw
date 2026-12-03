@@ -121,14 +121,17 @@ def load_state(path: Path):
 def visible_signals(path, now):
     """Project recent confirmed changes from the last committed sensor state."""
     try:
-        state = load_state(path)
-        if not state or timestamp(state["observed_at"]) > now:
-            return []
-        return [signal for signal in state["signals"]
-                if now - SIGNAL_WINDOW < timestamp(signal["observed_at"])
-                <= timestamp(signal["confirmed_at"]) <= now]
+        return signals_from_state(load_state(path), now)
     except (OSError, ValueError, KeyError, TypeError, RecursionError):
         return []
+
+
+def signals_from_state(state, now):
+    if not state or timestamp(state["observed_at"]) > now:
+        return []
+    return [signal for signal in state["signals"]
+            if now - SIGNAL_WINDOW < timestamp(signal["observed_at"])
+            <= timestamp(signal["confirmed_at"]) <= now]
 
 
 def make_signal(kind, model_id, model, before, after, observed_at, confirmed_at, digest):
@@ -147,11 +150,11 @@ def transition(previous, models, now, response_at, digest):
     old = previous.get("models", {})
     missing, removed, fresh = {}, {}, []
     for key, when in previous.get("removed", {}).items():
-        if now - REMOVAL_HISTORY <= timestamp(when) and key not in models:
+        if now - REMOVAL_HISTORY <= timestamp(when):
             removed[key] = when
     active = dict(models)
     for key in sorted(models.keys() - old.keys()):
-        if previous and key not in previous["removed"]:
+        if previous and removed.pop(key, None) is None:
             fresh.append(make_signal("MODEL_ADDED", key, models[key], "absent", "listed", observed, observed, digest))
     for key in sorted(models.keys() & old.keys()):
         model, before = models[key], old[key]
@@ -201,20 +204,27 @@ def fetch_json(session, url, now, deadline, limit):
 
 
 def refresh(session, now, path):
-    """Write baseline and rolling signals atomically; report optional failures."""
+    """Return source health for callers that only need the refresh status."""
+    status, _ = refresh_with_signals(session, now, path)
+    return status
+
+
+def refresh_with_signals(session, now, path):
+    """Return source health and visible signals for the same observation."""
     started = monotonic()
     status = {"site_id": SOURCE_ID, "site_name": "OpenRouter Model Catalog", "ok": False,
               "item_count": 0, "signal_count": 0, "error": None}
+    state = None
     try:
         with state_lock(path):
             try:
-                previous = load_state(path)
-                if previous and timestamp(previous["observed_at"]) > now:
+                state = load_state(path)
+                if state and timestamp(state["observed_at"]) > now:
                     raise ValueError("future_state")
             except (OSError, ValueError, KeyError, TypeError, RecursionError):
                 status["error"] = "lifecycle_state_unavailable"
-                return status
-            total, signals = observe(session, now, path, previous, started + 18)
+                return status, []
+            total, signals, state = observe(session, now, path, state, started + 18)
             status.update(ok=True, item_count=total, signal_count=signals)
     except (requests.RequestException, TimeoutError):
         status["error"] = "fetch_failed"
@@ -226,7 +236,9 @@ def refresh(session, now, path):
         status["error"] = "lifecycle_write_failed"
     finally:
         status["duration_ms"] = round((monotonic() - started) * 1_000)
-    return status
+    # Without the directory lock we can still read one atomically committed v1 file.
+    visible = visible_signals(path, now) if state is None else signals_from_state(state, now)
+    return status, visible
 
 
 @contextmanager
@@ -250,7 +262,7 @@ def observe(session, now, path, previous, deadline):
         if response_at < last_response or (response_at == last_response and digest != previous["catalog_sha256"]):
             raise ValueError("older_catalog_response")
         if response_at == last_response or now <= timestamp(previous["observed_at"]):
-            return total, 0
+            return total, 0, previous
     if not previous or previous["models"].keys() - models.keys():
         count, _, _ = fetch_json(session, COUNT_URL, now, deadline, 4_096)
         count = count.get("data") if isinstance(count, dict) else None
@@ -261,4 +273,4 @@ def observe(session, now, path, previous, deadline):
     if len(text.encode()) > MAX_BYTES or len(state["removed"]) > MAX_MODELS:
         raise ValueError("lifecycle_state_too_large")
     atomic_write_text(path, text)
-    return total, signals
+    return total, signals, state

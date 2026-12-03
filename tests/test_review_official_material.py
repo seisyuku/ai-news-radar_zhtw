@@ -102,11 +102,17 @@ def test_round_budget_cache_and_original_binding(snapshot):
 
 @pytest.mark.parametrize("error", [requests.HTTPError("429"), requests.Timeout(), ValueError("invalid MIME")])
 def test_fetch_failure_uses_budget_and_never_retries_same_page(snapshot, error):
+    path = snapshot / "source-status.json"
+    source = json.loads(path.read_text())
+    leads = source["news_quality"]["review_leads"]
+    leads.insert(1, leads[0])
+    path.write_text(json.dumps(source))
     fetch = Mock(side_effect=error)
     report = review.review(snapshot, get_page=fetch)
-    assert fetch.call_count == 2
+    assert [call.args[0] for call in fetch.call_args_list] == ["aws_license", "openai_changelog"]
     assert [row["status"] for row in report["results"]] == [
-        "official_page_unavailable", "official_page_unavailable", "page_budget_exhausted", "unapproved_subject",
+        "official_page_unavailable", "official_page_unavailable", "official_page_unavailable",
+        "page_budget_exhausted", "unapproved_subject",
     ]
     assert "沒有找到" in review.render_report(report)
 

@@ -166,6 +166,79 @@ def test_corrupt_state_locked_state_and_write_failure_fail_closed(tmp_path, monk
     assert path.read_bytes() == previous
 
 
+@pytest.mark.parametrize(("failure", "error"), [
+    ("lock", "lifecycle_lock_unavailable"), ("write", "lifecycle_write_failed"),
+    ("corrupt", "lifecycle_state_unavailable"), ("future", "lifecycle_state_unavailable"),
+])
+def test_failed_refresh_projects_committed_signals_and_recovers(tmp_path, monkeypatch, failure, error):
+    path = tmp_path / o.STATE_FILE
+    a, b, c = model("a"), model("b"), model("c")
+    assert o.refresh(Session(catalog(a), NOW), NOW, path)["ok"]
+    added_at = NOW + timedelta(minutes=1)
+    status, previous_signals = o.refresh_with_signals(Session(catalog(a, b), added_at), added_at, path)
+    assert status["signal_count"] == 1
+    valid_state = path.read_bytes()
+    later = added_at + timedelta(minutes=1)
+    at = NOW if failure == "future" else later
+    session = Session(catalog(a, b, c), at)
+    if failure == "corrupt":
+        path.write_bytes(b"incomplete")
+    before_failure = path.read_bytes()
+    if failure == "lock":
+        with o.state_lock(path):
+            status, visible = o.refresh_with_signals(session, at, path)
+    else:
+        with monkeypatch.context() as patch:
+            if failure == "write":
+                def fail_write(*_args):
+                    raise OSError("write failed")
+                patch.setattr(o, "atomic_write_text", fail_write)
+            status, visible = o.refresh_with_signals(session, at, path)
+    assert status["error"] == error and not status["ok"] and status["signal_count"] == 0
+    assert visible == (previous_signals if failure in ("lock", "write") else [])
+    assert session.calls == ([o.MODELS_URL] if failure == "write" else [])
+    assert path.read_bytes() == before_failure
+
+    if failure == "corrupt":
+        path.write_bytes(valid_state)
+    recovered, visible = o.refresh_with_signals(Session(catalog(a, b, c), later), later, path)
+    assert recovered["ok"] and recovered["signal_count"] == 1
+    assert [s["model_id"] for s in visible] == [b["id"], c["id"]]
+    assert visible == o.visible_signals(path, later)
+
+
+@pytest.mark.parametrize("extra_observation", [False, True], ids=["direct", "with-intermediate"])
+@pytest.mark.parametrize("offset_seconds", [-1, 0, 1, 86400],
+                         ids=["before-21d", "exactly-21d", "after-21d", "day-22"])
+def test_relisting_depends_on_time_since_confirmed_removal(tmp_path, extra_observation, offset_seconds):
+    path = tmp_path / o.STATE_FILE
+    a, b = model("a"), model("b")
+
+    def refresh(at, *models):
+        report = o.refresh(Session(catalog(*models), at), at, path)
+        assert report["ok"]
+        return report["signal_count"]
+
+    first_missing = NOW + timedelta(minutes=1)
+    confirmed = first_missing + timedelta(minutes=15)
+    assert refresh(NOW, a, b) == 0
+    assert refresh(first_missing, a) == 0
+    assert refresh(confirmed - timedelta(seconds=1), a) == 0
+    assert refresh(confirmed, a) == 1
+    assert o.load_state(path)["removed"] == {b["id"]: o.stamp(confirmed)}
+
+    returned = confirmed + timedelta(days=21, seconds=offset_seconds)
+    if extra_observation:
+        assert refresh(returned - timedelta(seconds=1), a) == 0
+    expected = [("MODEL_ADDED", b["id"])] if offset_seconds > 0 else []
+    assert refresh(returned, a, b) == len(expected)
+    state = o.load_state(path)
+    assert state["removed"] == {} and b["id"] in state["models"]
+    assert [(s["event_type"], s["model_id"]) for s in o.visible_signals(path, returned)] == expected
+    assert refresh(returned, a, b) == 0
+    assert o.load_state(path) == state
+
+
 def test_openrouter_uses_bounded_no_retry_transport():
     with u.create_session() as session:
         assert session.get_adapter(o.MODELS_URL).max_retries.total == 0

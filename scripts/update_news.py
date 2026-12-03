@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from functools import partial
 from email.utils import parseaddr
@@ -3349,9 +3349,9 @@ def fetch_opml_rss(
     if resolved_feeds:
         worker_count = min(20, max(4, len(resolved_feeds)))
         with ThreadPoolExecutor(max_workers=worker_count) as executor:
-            futures = [executor.submit(fetch_single_feed, feed) for feed in resolved_feeds]
-            for future in as_completed(futures):
-                items, status = future.result()
+            # Fetch concurrently, then merge in OPML order. The later
+            # subscription supplies the final content when article IDs collide.
+            for items, status in executor.map(fetch_single_feed, resolved_feeds):
                 out.extend(items)
                 feed_statuses.append(status)
 
@@ -6243,8 +6243,8 @@ def main() -> int:
         if args.openrouter_model_lifecycle:
             sensor_now = utc_now()
             openrouter_path = output_dir / openrouter_models.STATE_FILE
-            openrouter_status = openrouter_models.refresh(session, sensor_now, openrouter_path)
-            market_signals_payload["model_lifecycle_signals"] = openrouter_models.visible_signals(openrouter_path, sensor_now)
+            openrouter_status, lifecycle_signals = openrouter_models.refresh_with_signals(session, sensor_now, openrouter_path)
+            market_signals_payload["model_lifecycle_signals"] = lifecycle_signals
 
     rss_feed_statuses: list[dict[str, Any]] = []
     with phase_timer("opml") as phase:

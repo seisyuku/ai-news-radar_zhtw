@@ -4,6 +4,7 @@ import json
 import shutil
 import sys
 import subprocess
+from contextlib import contextmanager
 from datetime import timedelta
 from pathlib import Path
 
@@ -256,6 +257,57 @@ def test_openrouter_experiment_is_opt_in_and_isolated_from_public_lanes(generati
     assert u.openrouter_models.SOURCE_ID in read(failed, "source-status.json")["failed_sites"]
     assert read(failed, "market-signals.json") == {**price_baseline, "model_lifecycle_signals": lifecycle}
     assert {name: (failed / name).read_bytes() for name in files} == baseline
+
+
+@pytest.mark.parametrize("observation", ["fresh", "duplicate", "fetch_failure"])
+def test_openrouter_publication_survives_another_writer_after_unlock(generation, monkeypatch, observation):
+    output, *_ = generation
+    sensor = u.openrouter_models
+    path = output / sensor.STATE_FILE
+    a, b, c = model("a"), model("b"), model("c")
+    seed_at = NOW - timedelta(minutes=1)
+    assert sensor.refresh(OpenRouterSession(model_catalog(a), seed_at), seed_at, path)["ok"]
+    current = OpenRouterSession(model_catalog(a, b), NOW)
+    if observation != "fresh":
+        previous_at = NOW - timedelta(seconds=15)
+        assert sensor.refresh(OpenRouterSession(model_catalog(a, b), previous_at), previous_at, path)["ok"]
+        if observation == "duplicate":
+            current.response_at = previous_at
+        else:
+            current.code = 429
+
+    original_session = u.create_session
+
+    class Session(original_session):
+        def get(self, url, **kwargs):
+            if url in (sensor.MODELS_URL, sensor.COUNT_URL):
+                return current.get(url, **kwargs)
+            return super().get(url, **kwargs)
+
+    original_lock = sensor.state_lock
+
+    @contextmanager
+    def interleave(target):
+        try:
+            with original_lock(target):
+                yield
+        finally:
+            # A second refresh commits after the first unlocks, before main publishes.
+            monkeypatch.setattr(sensor, "state_lock", original_lock)
+            later = NOW + timedelta(seconds=1)
+            second = sensor.refresh(OpenRouterSession(model_catalog(a, b, c), later), later, target)
+            assert second["signal_count"] == 1
+
+    monkeypatch.setattr(sensor, "state_lock", interleave)
+    monkeypatch.setattr(u, "create_session", Session)
+    monkeypatch.setattr(sys, "argv", [*sys.argv, "--openrouter-model-lifecycle"])
+    assert u.main() == 0
+    assert [s["model_id"] for s in sensor.load_state(path)["signals"]] == [b["id"], c["id"]]
+    status = next(s for s in read(output, "source-status.json")["sites"] if s["site_id"] == sensor.SOURCE_ID)
+    assert status["ok"] == (observation != "fetch_failure")
+    assert status["signal_count"] == int(observation == "fresh")
+    signals = read(output, "market-signals.json")["model_lifecycle_signals"]
+    assert [s["model_id"] for s in signals] == [b["id"]]
 
 
 @pytest.mark.parametrize("failure", ["build", "state_write"])

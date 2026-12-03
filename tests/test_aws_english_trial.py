@@ -186,3 +186,21 @@ console.log(JSON.stringify([
     expired = run("expired", read(enabled, "archive.json"), "--aws-english-trial-until", "2026-10-23")
     assert attempts == [NOW, NOW]
     assert not any(trial.is_trial(row) for row in read(expired, "latest-24h.json")["items_ai"])
+    assert added["id"] in {row["id"] for row in read(expired, "archive.json")["items"]}
+    for name in outputs:
+        assert read(expired, name) == read(base, name), name
+
+    # Re-enable with a failed fetch. Eligible archived English records can
+    # return to the general view without creating a different article ID.
+    reopened = run("reopened", read(expired, "archive.json"), "--aws-english-trial")
+    assert attempts == [NOW, NOW, NOW]
+    assert read(reopened, "latest-24h.json") == read(enabled, "latest-24h.json")
+    for name in outputs:
+        assert read(reopened, name) == read(base, name), name
+
+    timeout = False
+    recovered = run("recovered", read(reopened, "archive.json"), "--aws-english-trial")
+    assert attempts == [NOW, NOW, NOW, NOW]
+    assert read(recovered, "latest-24h.json") == read(enabled, "latest-24h.json")
+    for name in outputs:
+        assert read(recovered, name) == read(base, name), name
