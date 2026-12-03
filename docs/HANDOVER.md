@@ -8,7 +8,9 @@
 
 實作版以相同三段窗口重播實抓 RSS。每輪英文請求各一次，候選 1／10／1 筆，合格一般新聞 0／3／1 筆。Claude Managed Agents 與 AgentCore 保留為獨有卡片，Daybreak 與 AI Factories 各合入原卡。既有一般卡片及順序保留，全量、事件、重點、模型雷達與市場資料一致。最近窗口模擬英文逾時後，六份讀者 JSON 都與基準相同，中文來源正常。完整 Python 2,493 項、讀者資產版本與 JS 語法檢查通過。
 
-既有排程已在候選版本接入，試行於臺北 12/11 00:00 自動停止。下一步建議 GPT-6.2 Sol／High，完成首輪公開刷新與同代 Pages 讀回。用 `source-status.json` 的 `official_ai/aws_news_en` 及 `aws_english_trial` 統計收件、去重、補證與獨有事件，觀察正常發布週再裁決長留。發布前的比較樣本集中於 re:Invent，無法用以估計平日收錄增益。[試行範圍](SOURCE_COVERAGE.md#2026-12-03-aws-英文-rss-定向試行)
+試行程式 `224d5af71374` 與同網址保護 `d10bd1ce0040` 已發布。Linux 離線測試因 Node 單一參數大小限制失敗，`0b7241edb5ce` 改由標準輸入傳遞測試快照後通過，前端資產檢查亦通過。例行刷新未在預期時段啟動，首輪驗收透過既有新鮮度檢查觸發。臺北 12:38:35 的正式快照 `f671a76d7a77`，中、英子來源各收 100／1 筆且皆成功。唯一合格英文公告合入原有 TechCrunch 的 AI Factories 卡片，一般新聞 172 篇，新增英文卡 0，重點與雷達各 0。首頁、讀者程式及七份公開 JSON 共九檔與生成提交一致，治理為 ready。[離線 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/47036014950) · [資產檢查](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/47035151177) · [正式刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/47036695040) · [資料部署](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/47036943274)
+
+試行於臺北 12/11 00:00 自動停止。下一步建議 GPT-6.2 Sol／Medium，以 `source-status.json` 的 `official_ai/aws_news_en` 及 `aws_english_trial` 核對日常刷新，再按公告網址合併跨輪重複計數，評估平日新增事件、補證及收件穩定性，供長留裁決。發布前的比較樣本集中於 re:Invent，無法用以估計平日收錄增益。[試行範圍](SOURCE_COVERAGE.md#2026-12-03-aws-英文-rss-定向試行)
 
 ## 12/02 P1 與 P2 正式發布
 
