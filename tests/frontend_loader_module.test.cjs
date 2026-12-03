@@ -6,13 +6,13 @@ const vm = require("node:vm");
 const { test } = require("node:test");
 const loader = require("../assets/loader.js");
 
-function fixture(fetchImpl) {
+function fixture(fetchImpl, onAllDataLoaded) {
   const state = { itemsAi: [{ id: "ai" }], allDataLoaded: false,
     allDataPromise: null, allDataUrl: "data/latest-24h-all.json",
     storiesDataUrl: "data/stories-merged.json" };
   const timers = [];
   const cleared = [];
-  const api = loader.createLoader({ state, fetchImpl, now: () => 123,
+  const api = loader.createLoader({ state, fetchImpl, onAllDataLoaded, now: () => 123,
     setTimeoutFn(callback, delay) { timers.push({ callback, delay }); return timers.length; },
     clearTimeoutFn(id) { cleared.push(id); } });
   return { api, state, timers, cleared };
@@ -135,4 +135,23 @@ test("legacy all-mode fallback preserves AI items and existing count semantics",
   assert.equal(env.state.itemsAllRaw, env.state.itemsAi);
   assert.equal(env.state.totalRaw, 1);
   assert.equal(env.state.totalAllMode, 1);
+});
+
+test("a failed notification retries from cached rows and concurrent callers share the retry", async () => {
+  let requests = 0, notifications = 0;
+  const rows = [{ id: "retained" }];
+  const env = fixture(async () => {
+    requests++;
+    return { ok: true, json: async () => ({ items_all: rows }) };
+  }, () => {
+    notifications++;
+    if (notifications === 1) throw new Error("render failed");
+  });
+  const failed = await Promise.allSettled([env.api.loadAllModeData(), env.api.loadAllModeData()]);
+  assert.deepEqual(failed.map(result => result.status), ["rejected", "rejected"]);
+  assert.equal(env.state.itemsAll, rows);
+  await Promise.all([env.api.loadAllModeData(), env.api.loadAllModeData()]);
+  await env.api.loadAllModeData();
+  assert.equal(notifications, 2);
+  assert.equal(requests, 1);
 });

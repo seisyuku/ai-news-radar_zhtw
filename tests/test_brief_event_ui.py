@@ -8,7 +8,7 @@ def harness():
     return extract_declarations('validBriefProjection', 'resolveBriefProjection',
         'currentStoryPools', 'briefEventMatchesFilters', 'storySourceCount',
         'formatStoryTime', 'storyDurationLabel', 'scheduleReaderRefresh', 'refreshReaderTime',
-        'STALE_DATA_WARN_HOURS', 'STALE_DATA_BAD_HOURS',
+        'STALE_DATA_WARN_HOURS', 'STALE_DATA_BAD_HOURS', 'MARKET_SIGNAL_WINDOW_MS',
         'sourceDisplayName', 'readerSiteName', 'readerSiteId') + r'''
 const epoch=Date.parse('2026-10-22T12:00:00Z'); let now=epoch;
 Date.now=()=>now;

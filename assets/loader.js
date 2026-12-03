@@ -56,24 +56,27 @@
       return fetchJson("./data/latest-24h.json", "AI 新聞", PRIMARY_FETCH_TIMEOUT_MS);
     }
 
+    let allDataNeedsNotification = false;
+
+    async function fetchAllModeRows() {
+      const payload = await fetchJson(`./${state.allDataUrl}`, "全部收錄內容", PRIMARY_FETCH_TIMEOUT_MS);
+      state.itemsAllRaw = payload.items_all_raw || payload.items_all || state.itemsAi;
+      state.itemsAll = payload.items_all || state.itemsAi;
+      state.totalRaw = payload.total_items_raw || state.itemsAllRaw.length;
+      state.totalAllMode = payload.total_items_all_mode || state.itemsAll.length;
+      state.allGovernanceMeta = payload.publisher_governance_meta || null;
+      state.allDataLoaded = true;
+      allDataNeedsNotification = true;
+    }
+
     async function loadAllModeData() {
-      if (state.allDataLoaded) return;
-      if (!state.allDataPromise) {
-        state.allDataPromise = fetchJson(`./${state.allDataUrl}`, "全部收錄內容", PRIMARY_FETCH_TIMEOUT_MS)
-          .then((payload) => {
-            state.itemsAllRaw = payload.items_all_raw || payload.items_all || state.itemsAi;
-            state.itemsAll = payload.items_all || state.itemsAi;
-            state.totalRaw = payload.total_items_raw || state.itemsAllRaw.length;
-            state.totalAllMode = payload.total_items_all_mode || state.itemsAll.length;
-            state.allGovernanceMeta = payload.publisher_governance_meta || null;
-            state.allDataLoaded = true;
-            onAllDataLoaded?.();
-          })
-          .catch((err) => {
-            state.allDataPromise = null;
-            throw err;
-          });
-      }
+      if (state.allDataPromise) return state.allDataPromise;
+      if (state.allDataLoaded && !allDataNeedsNotification) return;
+      const ready = state.allDataLoaded ? Promise.resolve() : fetchAllModeRows();
+      state.allDataPromise = ready
+        .then(() => onAllDataLoaded?.())
+        .then(() => { allDataNeedsNotification = false; })
+        .finally(() => { state.allDataPromise = null; });
       return state.allDataPromise;
     }
 

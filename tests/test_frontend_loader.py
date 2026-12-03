@@ -27,7 +27,7 @@ def test_auxiliary_rejection_does_not_hide_news(asset):
 
 
 @pytest.mark.parametrize("scenario", [
-    "main-fail", "all-race", "all-error-race", "all-retry", "all-pending-render",
+    "main-fail", "all-race", "all-error-race", "all-retry", "all-notify-retry", "all-pending-render",
     "timeout-abort", "timeout-json", "stories-url", "all-ai-all", "stale-boundaries",
 ])
 def test_loader_scenarios(scenario):

@@ -33,9 +33,13 @@ Ordinary methods return parsed payloads. All-mode keeps its existing state
 contract: it reads `allDataLoaded`, `allDataPromise`, `allDataUrl` and `itemsAi`,
 then writes `itemsAllRaw`, `itemsAll`, `totalRaw`, `totalAllMode` and
 `allDataLoaded` on success. It retains the existing legacy field and count
-fallbacks. Concurrent consumers share one underlying request. On failure or
-timeout, `allDataPromise` becomes null, leaving the next explicit user click
-free to retry. Already-loaded all-mode data causes no new request.
+fallbacks. Concurrent consumers share the in-flight promise for acquisition and
+notification. After the rows and governance metadata are stored, the loader runs
+the optional `onAllDataLoaded` callback. A fetch failure permits a new request.
+A callback failure keeps the rows and leaves the notification pending for the
+next explicit all-mode click. A successful notification runs once. The loader
+clears `allDataPromise` when either operation settles. Data seeded in the main
+payload can be displayed directly.
 Its returned promise resolves after state updates, rather than returning a
 payload; async callers need not receive the same promise object.
 

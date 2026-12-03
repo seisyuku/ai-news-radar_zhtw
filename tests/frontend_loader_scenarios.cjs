@@ -309,6 +309,20 @@ async function main() {
     assert.equal(env.observed.list, 4);
     assert.equal(env.state.briefExpanded, true);
     assert.equal(env.state.siteGroupsExpanded, true);
+  } else if (scenario === "all-notify-retry") {
+    const env = environment();
+    let notifications = 0;
+    env.context.renderGovernedViews = () => {
+      if (++notifications === 1) throw new Error("injected notification failure");
+    };
+    await env.modeAllBtnEl.click();
+    assert.equal(env.state.allDataLoaded, true);
+    assert.ok(env.state.allModeError);
+    await env.modeAllBtnEl.click();
+    assert.equal(env.state.allModeError, null);
+    assert.equal(notifications, 2);
+    assert.equal(env.calls.length, 1);
+    assert.equal(env.state.itemsAll[0].id, "all");
   } else if (scenario === "all-pending-render") {
     const key = "./data/latest-24h-all.json";
     const env = environment({ pending: [key] });

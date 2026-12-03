@@ -280,6 +280,7 @@ function fmtDate(iso) {
 // inlined) so a future retune only touches this one spot.
 const STALE_DATA_WARN_HOURS = 2;
 const STALE_DATA_BAD_HOURS = 6;
+const MARKET_SIGNAL_WINDOW_MS = 24 * 60 * 60 * 1000;
 
 // generated_at is an ISO 8601 string with an explicit UTC "Z" suffix (see
 // scripts/update_news.py's payload assembly), and Date.now() is UTC epoch ms
@@ -1792,8 +1793,11 @@ function scheduleReaderRefresh() {
   for (const model of [...state.llmRadar, ...state.modelReleases24h]) {
     deadlines.push(Date.parse(model.effective_at || model.published_at || model.first_seen_at) + 86400000);
   }
+  if (Array.isArray(state.marketSignals)) {
+    for (const signal of state.marketSignals) deadlines.push(priceSignalExpiresAt(signal));
+  }
   for (const signal of state.openRouterSignals || []) {
-    deadlines.push(Date.parse(signal?.observed_at) + 86400000);
+    deadlines.push(Date.parse(signal?.observed_at) + MARKET_SIGNAL_WINDOW_MS);
   }
   const next = Math.min(...deadlines.filter(time => time > now));
   if (!Number.isFinite(next)) return;
@@ -1805,7 +1809,7 @@ function refreshReaderTime() {
   if (!document.hidden) {
     renderStaleBanner();
     renderGovernedViews();
-    if (state.openRouterSignals?.length) renderMarketSignals();
+    if (state.marketSignals?.length || state.openRouterSignals?.length) renderMarketSignals();
   }
   scheduleReaderRefresh();
 }
@@ -2428,6 +2432,7 @@ function buildOfficialMaterialButton(item) {
     const entries = AiRadarGovernance.readOfficialMaterial(state).get(item.id);
     if (!entries?.length || officialMaterialDialog.open) return;
     officialMaterialDialog.dataset.articleId = item.id;
+    officialMaterialDialog.dataset.returnHeading = button.closest("#briefPicksWrap") ? "topStoriesTitle" : "listTitle";
     officialMaterialDialog.querySelector("h2").textContent = itemTitleText(item);
     const original = officialMaterialDialog.querySelector(".original-link");
     original.href = item.url;
@@ -2835,7 +2840,7 @@ function renderList() {
   newsListEl.innerHTML = "";
   const token = ++_renderListToken;
 
-  if (state.mode === "all" && !state.allDataLoaded) {
+  if (state.mode === "all" && (!state.allDataLoaded || state.allModeError)) {
     const notice = document.createElement("div");
     notice.className = "empty";
     notice.textContent = state.allModeError || "正在載入全部收錄內容...";
@@ -3074,11 +3079,17 @@ function renderCompactSignalGroup(wrap, list, meta, signals, emptyMeta, sortMode
   meta.textContent = `${fmtNumber(ordered.length)} 則`;
 }
 
+function priceSignalExpiresAt(signal) {
+  if (signal?.category !== "price") return NaN;
+  // Prices still display at exactly 24 hours.
+  return Date.parse(signal.detected_at) + MARKET_SIGNAL_WINDOW_MS + 1;
+}
+
 function openRouterMarketItem(signal, now) {
   const observed = Date.parse(signal?.observed_at);
   const confirmed = Date.parse(signal?.confirmed_at);
   const name = typeof signal?.model_name === "string" ? signal.model_name.trim() : "";
-  if (!name || !(observed <= confirmed && confirmed <= now && now < observed + 86400000)) return null;
+  if (!name || !(observed <= confirmed && confirmed <= now && now < observed + MARKET_SIGNAL_WINDOW_MS)) return null;
 
   const isoDay = /^\d{4}-\d{2}-\d{2}$/;
   const oldDate = typeof signal.old_value === "string" && isoDay.test(signal.old_value) ? signal.old_value : null;
@@ -3096,8 +3107,9 @@ function openRouterMarketItem(signal, now) {
 }
 
 function renderMarketSignals() {
+  const now = Date.now();
   const signals = (Array.isArray(state.marketSignals) ? state.marketSignals : [])
-    .filter((signal) => signal?.category === "price");
+    .filter((signal) => now < priceSignalExpiresAt(signal));
   const priceGroup = marketPriceGroupEl || marketSignalsWrapEl;
   renderCompactSignalGroup(
     priceGroup,
@@ -3108,7 +3120,6 @@ function renderMarketSignals() {
     "importance",
   );
   if (openRouterMarketGroupEl) {
-    const now = Date.now();
     const lifecycle = (state.openRouterSignals || []).map(signal => openRouterMarketItem(signal, now)).filter(Boolean);
     renderCompactSignalGroup(openRouterMarketGroupEl, openRouterMarketListEl, openRouterMarketMetaEl,
       lifecycle, "目前沒有新的 OpenRouter 目錄異動");
@@ -3323,18 +3334,15 @@ modeAllBtnEl.addEventListener("click", async () => {
   const requestId = ++state.allModeRequestId;
   state.mode = "all";
   state.allModeError = null;
-  if (state.allDataLoaded) {
-    rerenderCurrentView({ resetExpansion: false });
-    return;
-  }
-  renderList();
+  if (!state.allDataLoaded) renderList();
   try {
     await loadAllModeData();
     if (state.mode !== "all" || requestId !== state.allModeRequestId) return;
     rerenderCurrentView({ resetExpansion: false });
   } catch (err) {
     if (state.mode !== "all" || requestId !== state.allModeRequestId) return;
-    state.allModeError = err.message;
+    state.allModeError = state.allDataLoaded
+      ? "資料已載入，請再按一次「全部收錄內容」以重新顯示。" : err.message;
     renderList();
   }
 });
@@ -3371,6 +3379,12 @@ function renderAppVersion() {
 }
 
 renderAppVersion();
+officialMaterialDialog?.addEventListener("close", () => {
+  // A list rebuild can remove the opener before the native dialog restores focus.
+  if (!officialMaterialDialog.open && document.activeElement === document.body) {
+    document.getElementById(officialMaterialDialog.dataset.returnHeading)?.focus();
+  }
+});
 document.addEventListener?.("visibilitychange", refreshReaderTime);
 globalThis.addEventListener?.("pageshow", (event) => {
   if (event.persisted) refreshReaderTime();
