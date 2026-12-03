@@ -650,6 +650,7 @@ function highPriorityScore(item) {
 }
 
 function isHighPriorityItem(item) {
+  if (item.ingress?.site_id === "official_ai" && item.ingress?.source_id === "aws_news_en") return false;
   return highPriorityScore(item) >= 75 || itemPriorityScore(item) >= 82 || sourceTierPercent(item) === 100;
 }
 
@@ -2534,6 +2535,17 @@ function renderItemNode(item, context = {}) {
   const copyUrlButton = buildCopyNewsUrlButton(item);
   const cardActions = node.querySelector(".card-actions");
   cardActions.appendChild(originalLink);
+  const awsAnnouncementUrl = item.aws_announcement_url;
+  if (typeof awsAnnouncementUrl === "string"
+    && /^https:\/\/aws\.amazon\.com\/about-aws\/whats-new\/\d{4}\/(?:0[1-9]|1[0-2])\/[a-z0-9][a-z0-9-]*\/$/.test(awsAnnouncementUrl)) {
+    const evidenceLink = document.createElement("a");
+    evidenceLink.className = "original-link";
+    evidenceLink.href = awsAnnouncementUrl;
+    evidenceLink.target = "_blank";
+    evidenceLink.rel = "noopener noreferrer";
+    evidenceLink.textContent = "AWS 官方公告 ↗";
+    cardActions.appendChild(evidenceLink);
+  }
   const officialMaterialButton = buildOfficialMaterialButton(item);
   if (officialMaterialButton) cardActions.appendChild(officialMaterialButton);
   if (copyUrlButton) cardActions.appendChild(copyUrlButton);

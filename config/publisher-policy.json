@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "policy_id": "publisher-governance-v1",
-  "revision": "ab2597ea069f869f75c2010088eed7d02f1785d53acd3419bc01a081d406c8e6",
+  "revision": "b633a2cd581b95d8621784f435f14ee248c94a19a99d61a4cd5d7e685662daac",
   "default": {
     "publisher_kind": "unknown",
     "admission_status": "unreviewed",
@@ -129,7 +129,11 @@
         "docs/SOURCE_GOVERNANCE_A03_DECISIONS_20261022.md"
       ],
       "retained_source_keys": [
-        "official_ai/aws_news"
+        "official_ai/aws_news",
+        "official_ai/aws_news_en"
+      ],
+      "general_only_source_keys": [
+        "official_ai/aws_news_en"
       ]
     },
     {
@@ -1454,6 +1458,11 @@
     },
     {
       "source_key": "official_ai/aws_news",
+      "publisher_id": "amazon",
+      "action": "retain"
+    },
+    {
+      "source_key": "official_ai/aws_news_en",
       "publisher_id": "amazon",
       "action": "retain"
     },

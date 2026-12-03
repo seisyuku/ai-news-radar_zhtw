@@ -66,6 +66,11 @@ class Registry:
                 raise ValueError("invalid_publisher_policy_publisher_id")
             if scope["admission_status"] in {"approved", "limited"} and not pid:
                 raise ValueError("missing_publisher_policy_identity")
+            general_only = scope.get("general_only_source_keys", [])
+            if (not isinstance(general_only, list) or any(
+                    not isinstance(key, str) or key not in scope.get("retained_source_keys", [])
+                    for key in general_only)):
+                raise ValueError("invalid_general_only_source_keys")
             rules = scope.get("hosts")
             if not isinstance(rules, list) or not 1 <= len(rules) <= 32:
                 raise ValueError("invalid_publisher_policy_hosts")
@@ -174,6 +179,11 @@ def policy_for(record: dict[str, Any], registry: Registry) -> dict[str, Any]:
             reasons.append("scope_mismatch")
     else:
         reasons.append("scope_unknown")
+    ingress = record["ingress"]
+    source_key = f'{ingress.get("site_id")}/{ingress.get("source_id")}'
+    if source_key in base.get("general_only_source_keys", ()):
+        base = {**base, "allow_featured": False, "allow_radar": False}
+        reasons.append("general_only_source")
     reasons.append({"approved": "approved_scope", "limited": "limited_scope", "excluded": "excluded_scope", "unreviewed": "unreviewed_publisher"}[base["admission_status"]])
     if not base["allow_featured"]:
         reasons.append("not_permitted_for_featured")

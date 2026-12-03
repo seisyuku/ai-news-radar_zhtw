@@ -1,5 +1,13 @@
 # Source Coverage
 
+## 2026-12-03 AWS 英文 RSS 定向試行
+
+核准的新子來源為 `official_ai/aws_news_en`。現有中文 AWS 來源與其請求方式照常運作。英文以 `en-US` 單次讀取同一 [AWS 官方 RSS](https://aws.amazon.com/about-aws/whats-new/recent/feed/)，僅接受原站當期公告網址及近 24 小時有效刊日。每輪最多一次，回應非 200、逾時、跳轉或內容格式無效，均由英文子來源個別回報。資料採 RSS 原文與現有可用翻譯快取。
+
+定向範圍含 Bedrock（含 AgentCore）、Ergo、SageMaker JumpStart／HyperPod、Greenlight、AI Factories、Agent Registry、Bedrock 上的 Claude Managed Agents 與 Daybreak，以及 Amplify 的產品重推公告。收錄仍須符合現有一般新聞範圍及 AI 門檻。英文沿用 Amazon 出版者身分，獨有事件顯示在「全部 AI 新聞」。可確認同事件時，AWS 公告連至既有卡片。試行期間保留原有卡片、排序、事件時鐘、精選新聞、全量模式、今日重點、模型雷達與市場訊號的用途邊界。
+
+既有刷新以 `--aws-english-trial-until 2026-12-11` 啟用，臺北 12/11 00:00 屆期。從 `source-status.json` 的英文子來源讀健康與單輪收件量，`aws_english_trial` 記錄當期合格、獨有、同事件與原卡補證數。屆期停收並移出一般讀者窗口，封存依原週期保留。依正常發布週的證據另行裁決是否長留。
+
 ## 2026-12-01 Claude Code Releases P1
 
 來源入口為 `official_ai/claude_code_releases`。每輪透過 [GitHub Releases API](https://api.github.com/repos/anthropics/claude-code/releases?per_page=8) 讀取固定一頁，最多 8 筆與 1 MB，回補窗為七天。只收正式發布且有具體功能、權限、相容性、成本、工作流或重大修正的版本。每個版本保留官方連結、`published_at` 和最多三項原始版本說明。一次請求，遇限流或逾時由既有子來源健康記錄。相同版本重抓保留文章 ID；同一窗口中的不同版本分別保留。

@@ -32,7 +32,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 try:
-    from scripts import archive_output, source_health, corroboration, brief_events, publisher_identity, publisher_policy, publisher_governance, signal_selection, reader_excerpts, article_versions, news_quality, evidence_policy, security_topics, blocktempo_source, claude_code_source, openrouter_models, review_official_material
+    from scripts import archive_output, source_health, corroboration, brief_events, publisher_identity, publisher_policy, publisher_governance, signal_selection, reader_excerpts, article_versions, news_quality, evidence_policy, security_topics, blocktempo_source, claude_code_source, openrouter_models, review_official_material, aws_english_trial
 except ModuleNotFoundError:  # pragma: no cover - direct script invocation
     import archive_output
     import source_health
@@ -51,6 +51,7 @@ except ModuleNotFoundError:  # pragma: no cover - direct script invocation
     import claude_code_source
     import openrouter_models
     import review_official_material
+    import aws_english_trial
 
 # Keep these existing imports callable by maintainers and regression tests.
 Archive = archive_output.Archive
@@ -1647,6 +1648,10 @@ def publisher_feed_configs():
     feeds = [(site, feed) for site, group in (
         ("official_ai", OFFICIAL_AI_FEEDS), ("curated_media", CURATED_AI_MEDIA_FEEDS),
         ("tw_media", TW_MEDIA_FEEDS)) for feed in group]
+    feeds.append((aws_english_trial.SITE_ID, {
+        "title": aws_english_trial.SOURCE_NAME, "source_id": aws_english_trial.SOURCE_ID,
+        "xml_url": aws_english_trial.FEED_URL,
+    }))
     feeds.extend((feed.get("site_id", "official_ai"), {"source_id": key, **feed})
                  for key, feed in ADMITTED_SOURCE_FEEDS.items())
     feeds.extend((site, {"source_id": site, **feed}) for site, feed in (
@@ -2606,6 +2611,67 @@ def fetch_official_ai_updates_with_status(
     subsources.append(status)
 
     return out, _group_source_details(subsources)
+
+
+def fetch_aws_english_trial(now: datetime) -> list[RawItem]:
+    # An independent session keeps the normal Chinese request's retry policy.
+    # The English endpoint is fixed and direct, with no redirect or retry.
+    with requests.Session() as session:
+        session.trust_env = False
+        deadline = time.monotonic() + 8
+        with session.get(
+            aws_english_trial.FEED_URL, stream=True, allow_redirects=False, timeout=(3, 4),
+            headers={"User-Agent": BROWSER_UA, "Accept-Language": "en-US,en;q=0.9",
+                     "Accept": "application/rss+xml, application/xml, text/xml, */*"},
+        ) as response:
+            if response.status_code != 200:
+                raise requests.HTTPError("AWS English feed returned an unexpected status")
+            mime = response.headers.get("Content-Type", "")
+            evidence_policy.validate_text_mime(mime, feed=True)
+            data = bytearray()
+            for chunk in response.iter_content(16_384):
+                if time.monotonic() >= deadline:
+                    raise requests.Timeout("AWS English feed exceeded its read budget")
+                if len(data) + len(chunk) > 2 * 1024 * 1024:
+                    raise ValueError("AWS English feed exceeded its size limit")
+                data.extend(chunk)
+
+    content = evidence_policy.validate_text_bytes(bytes(data), mime, feed=True)
+    out, seen = [], set()
+    dated_official_items = 0
+    for entry in parse_group_feed_entries(content, now):
+        title, link, published = feed_entry_title_link_published(entry, now)
+        url = aws_english_trial.announcement_url(link)
+        if not title or not url or not published:
+            continue
+        dated_official_items += 1
+        if (url in seen or not aws_english_trial.in_scope(title)
+                or not now - timedelta(hours=24) < published <= now):
+            continue
+        seen.add(url)
+        out.append(RawItem(
+            site_id=aws_english_trial.SITE_ID, site_name="Official AI Updates",
+            source=aws_english_trial.SOURCE_NAME, title=title, url=url, published_at=published,
+            meta={"feed_url": aws_english_trial.FEED_URL, "feed_home": aws_english_trial.HOME_URL,
+                  **feed_entry_evidence(entry)},
+        ))
+    if not dated_official_items:
+        raise ValueError("No dated English AWS announcements")
+    return out
+
+
+def collect_aws_english_trial(now, statuses):
+    items, status = _group_subsource_status(
+        aws_english_trial.SOURCE_ID, lambda: fetch_aws_english_trial(now))
+    group = next(row for row in statuses if row["site_id"] == aws_english_trial.SITE_ID)
+    subsources = [*group.get("subsources", []), status]
+    if group["ok"]:
+        group.update(_group_source_details(subsources))
+    else:
+        # A healthy pilot must not conceal a failure of the existing group.
+        group["subsources"] = subsources
+    group["item_count"] += len(items)
+    return items
 
 
 def fetch_official_ai_updates(session: requests.Session, now: datetime) -> list[RawItem]:
@@ -5760,7 +5826,8 @@ def build_brief_event_payloads(stories, archive_records, previous_state, now, wi
                 "importance_label": importance_label(category), "reasons": story_reasons(scored, score, count)}
 
     archive_records = [add_publisher_identity_fields(record) for record in article_versions.project(archive_records)
-                       if publisher_identity.public_url(record.get("url"))[0]
+                       if not aws_english_trial.is_trial(record)
+                       and publisher_identity.public_url(record.get("url"))[0]
                        and record.get("source_material_status") != "superseded_unverified"
                        and not evidence_policy.exclusion_reason(record)]
     result = brief_events.build_brief_events(stories=stories, archive_records=archive_records,
@@ -6035,6 +6102,49 @@ def build_llm_radar_payload(
     }
 
 
+def apply_aws_trial_to_general(existing, candidates):
+    """Never replace a current card or pass trial additions to event scoring."""
+    counts = {"qualified": len(candidates), "unique": 0, "overlaps": 0, "supplements": 0}
+    if not candidates:
+        return existing, counts
+
+    references = {}
+    new_cards = []
+    seen_urls = set()
+    existing_by_time = [(row, event_time(row)) for row in existing]
+    for candidate in sorted(candidates, key=event_time, reverse=True):
+        url = aws_english_trial.announcement_url(candidate.get("url"))
+        if not url or url in seen_urls:
+            continue
+        seen_urls.add(url)
+        when = event_time(candidate)
+        match = next((row for row, timestamp in existing_by_time
+                      if aws_english_trial.overlaps(candidate, row, when, timestamp)), None)
+        if match is None:
+            new_cards.append(candidate)
+        else:
+            counts["overlaps"] += 1
+            if match["url"].rstrip("/") != url.rstrip("/"):
+                references.setdefault(match["id"], url)
+
+    counts["unique"] = len(new_cards)
+    counts["supplements"] = len(references)
+    items = []
+    remaining = iter(new_cards)
+    next_card = next(remaining, None)
+    for row, when in existing_by_time:
+        while next_card is not None and when is not None and event_time(next_card) > when:
+            items.append(next_card)
+            next_card = next(remaining, None)
+        if row["id"] in references:
+            row = dict(row, aws_announcement_url=references[row["id"]])
+        items.append(row)
+    if next_card is not None:
+        items.append(next_card)
+    items.extend(remaining)
+    return items, counts
+
+
 def build_latest_payloads(latest_payload: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
     """Split initial AI payload from bulky all-mode lists for lazy browser loading."""
     slim_payload = dict(latest_payload)
@@ -6071,11 +6181,14 @@ def main() -> int:
         default=80,
         help="Max EN->ZH title/RSS-summary translation candidates per run",
     )
+    parser.add_argument("--aws-english-trial-until", type=date.fromisoformat,
+                        help="Enable the AWS English RSS trial until this exclusive Taipei date")
     parser.add_argument("--rss-opml", default="", help="Optional OPML file path to include RSS sources")
     parser.add_argument("--rss-max-feeds", type=int, default=0, help="Optional max OPML RSS feeds to fetch (0 means all)")
     args = parser.parse_args()
 
     now = utc_now()
+    aws_trial_active = aws_english_trial.enabled(args.aws_english_trial_until, now)
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -6112,6 +6225,8 @@ def main() -> int:
 
     with phase_timer("collect") as phase:
         raw_items, statuses = collect_all(session, now)
+        if aws_trial_active:
+            raw_items.extend(collect_aws_english_trial(now, statuses))
 
     with phase_timer("sensors") as phase:
         market_signals_payload, market_sensor_state, market_sensor_statuses = run_market_sensors(
@@ -6175,6 +6290,7 @@ def main() -> int:
         # 24h view
         latest_items_all: list[dict[str, Any]] = []
         reader_exclusions = {}
+        aws_trial_items = []
         reader_archive = {r["id"]: r for r in article_versions.project(archive.values())}
         for record in reader_archive.values():
             if not publisher_identity.public_url(record.get("url"))[0]:
@@ -6199,7 +6315,11 @@ def main() -> int:
                 normalized["business_events"] = business_event_score(normalized)
                 normalized = add_ai_relevance_fields(normalized)
                 normalized = add_source_tier_fields(normalized)
-                latest_items_all.append(normalized)
+                if aws_english_trial.is_trial(normalized):
+                    if aws_trial_active and normalized["ai_is_related"]:
+                        aws_trial_items.append(normalized)
+                else:
+                    latest_items_all.append(normalized)
 
         latest_items_all.sort(key=lambda x: event_time(x) or datetime.min.replace(tzinfo=UTC), reverse=True)
         latest_items = [record for record in latest_items_all if record.get("ai_is_related", is_ai_related_record(record))]
@@ -6236,6 +6356,11 @@ def main() -> int:
             now=now,
         )
         phase["provider_request_count"] = int(translation_status.get("request_count") or 0)
+        if aws_trial_items:
+            aws_trial_items, _, _ = add_bilingual_fields(
+                aws_trial_items, [], session, title_cache, max_new_translations=0,
+                now=now, gemini_api_key="",
+            )
 
     with phase_timer("aggregation") as phase:
         # Copy current views; archive rows keep their historical schema.
@@ -6298,6 +6423,15 @@ def main() -> int:
             if (row := add_general_reader_fields(item, reader_archive))["source_policy"]["allow_general"] and row["qualification"]["scope"] != "out_of_scope"]
         latest_items_all_dedup = [row for item in latest_items_all_dedup
             if (row := add_general_reader_fields(item, reader_archive))["source_policy"]["allow_general"] and row["qualification"]["scope"] != "out_of_scope"]
+
+        aws_trial_counts = None
+        if aws_trial_active:
+            aws_trial_items = [row for item in aws_trial_items
+                if (row := add_general_reader_fields(item, reader_archive))["source_policy"]["allow_general"]
+                and row["qualification"]["scope"] != "out_of_scope"]
+            latest_items_ai_dedup, aws_trial_counts = apply_aws_trial_to_general(
+                latest_items_ai_dedup, aws_trial_items)
+            latest_items_ai_raw_count += aws_trial_counts["unique"]
 
         # source-status.json embeds `statuses` (fetch-time site_name, set by
         # collect_all()/individual fetchers) directly - normalize in place here so
@@ -6426,6 +6560,8 @@ def main() -> int:
             "reader_excerpts": reader_excerpt_status,
         }
 
+        if aws_trial_counts is not None:
+            status_payload["aws_english_trial"] = aws_trial_counts
         status_payload["evidence_policy"] = {"version": evidence_policy.VERSION,
             "allowed_primary_formats": sorted(evidence_policy.TEXT_FORMATS),
             "archive_hold_counts": text_evidence_holds, "incoming_hold_counts": incoming_format_holds}
@@ -6445,8 +6581,10 @@ def main() -> int:
         atomic_write_text(latest_all_path, json.dumps(sanitize_public_payload(latest_all_payload), ensure_ascii=False, separators=(",", ":")))
         status_payload["brief_events"] = brief_result.diagnostics
         status_payload["brief_selection"] = daily_brief_payload["selection_diagnostics"]
-        status_payload["news_quality"] = news_quality.build(list(archive.values()), latest_items_all_dedup,
-            latest_items_ai_dedup, stories_merged_payload, status_payload, now=now,
+        status_payload["news_quality"] = news_quality.build(
+            [record for record in archive.values() if not aws_english_trial.is_trial(record)],
+            latest_items_all_dedup, [row for row in latest_items_ai_dedup if not aws_english_trial.is_trial(row)],
+            stories_merged_payload, status_payload, now=now,
             window_hours=args.window_hours, fetched_ids=fetched_ids, reader_exclusions=reader_exclusions)
         if args.official_material_reports:
             attach_official_material(archive_payload, status_payload, stories_merged_payload)

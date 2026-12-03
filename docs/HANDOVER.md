@@ -1,6 +1,14 @@
 # AI News Radar 交接摘要
 
-更新：2026-12-02（臺北）。本頁保留目前有效狀態與 2026-11-23 起的交接紀錄。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
+更新：2026-12-03（臺北）。本頁保留目前有效狀態與 2026-11-24 起的交接紀錄。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
+
+## 12/03 AWS 英文 RSS 定向試行
+
+12/01–12/03 的公開快照比較顯示，英文定向收錄會新增四張一般卡片。逐件覆核為兩件獨有事件及兩件既有事件的官方補證。維護者已核准定向試行。保留中文，英文使用相同的 AWS 原廠 RSS、每輪一次直連，逾時跳過。Bedrock／AgentCore、SageMaker 模型入口與其餘窄範圍公告僅進一般新聞，沿用原有來源及 AI 相關度門檻。Daybreak 與 AI Factories 的已確認同事件，將 AWS 公告放在原卡；同出版者身分共用 Amazon 的資格。
+
+實作版以相同三段窗口重播實抓 RSS。每輪英文請求各一次，候選 1／10／1 筆，合格一般新聞 0／3／1 筆。Claude Managed Agents 與 AgentCore 保留為獨有卡片，Daybreak 與 AI Factories 各合入原卡。既有一般卡片及順序保留，全量、事件、重點、模型雷達與市場資料一致。最近窗口模擬英文逾時後，六份讀者 JSON 都與基準相同，中文來源正常。完整 Python 2,493 項、讀者資產版本與 JS 語法檢查通過。
+
+既有排程已在候選版本接入，試行於臺北 12/11 00:00 自動停止。下一步建議 GPT-6.2 Sol／High，完成首輪公開刷新與同代 Pages 讀回。用 `source-status.json` 的 `official_ai/aws_news_en` 及 `aws_english_trial` 統計收件、去重、補證與獨有事件，觀察正常發布週再裁決長留。發布前的比較樣本集中於 re:Invent，無法用以估計平日收錄增益。[試行範圍](SOURCE_COVERAGE.md#2026-12-03-aws-英文-rss-定向試行)
 
 ## 12/02 P1 與 P2 正式發布
 
