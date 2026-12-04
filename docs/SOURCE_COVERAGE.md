@@ -1,5 +1,7 @@
 # Source Coverage
 
+InfoQ CN 的原站 RSS 限 AI 與相關工程報導；GitHub 官方部落格兩個網域共用發布者，repo 的一手資格依正式入口與文章路徑判定。
+
 AIBase 已退出正式自動採集。歷史文章沿用原有 ID 與永久連結。
 
 ## 2026-12-03 AWS 英文 RSS 定向試行

@@ -5620,6 +5620,15 @@ def build_story_record(
     }
 
 
+def deepseek_wire_headline(item):
+    title = str(item.get("title_original") or item.get("title") or "")
+    if "deepseek" not in title.lower():
+        return ""
+    # Preserve the whole native headline. Only strip explicit wire attribution.
+    match = re.fullmatch(r"(.+?)(?: by Reuters(?: [-–—] .+)?| [-–—] Reuters)", title, re.I)
+    return " ".join(match[1].lower().split()) if match else ""
+
+
 def deepseek_policy_report(item):
     """Match reports of the open-weight release restriction, not model evaluations."""
     title = str(item.get("title_original") or item.get("title") or "")
@@ -5655,14 +5664,16 @@ def merge_story_items(
         elif title_is_mergeable(title):
             for candidate_id, candidate_title in group_titles.items():
                 candidate_time = group_times.get(candidate_id)
-                if item_time and candidate_time:
-                    delta_hours = abs((item_time - candidate_time).total_seconds()) / 3600
-                    if delta_hours > title_window_hours:
-                        continue
-                sim = title_similarity(title, candidate_title)
+                if item_time and candidate_time and abs((item_time - candidate_time).total_seconds()) > max(24, title_window_hours) * 3600:
+                    continue
+                wire = deepseek_wire_headline(item)
+                same_wire = wire and any(deepseek_wire_headline(member) == wire for member in groups[candidate_id])
                 same_policy = (deepseek_policy_report(item)
                                and all(deepseek_policy_report(member) for member in groups[candidate_id]))
-                if ((same_policy or sim >= title_threshold and story_titles_can_merge(title, candidate_title)) and
+                within_title_window = (not item_time or not candidate_time or
+                    abs((item_time - candidate_time).total_seconds()) <= title_window_hours * 3600)
+                if ((same_wire or same_policy or within_title_window and
+                     title_similarity(title, candidate_title) >= title_threshold and story_titles_can_merge(title, candidate_title)) and
                         (can_merge_items is None or all(can_merge_items(item, member)
                                                         for member in groups[candidate_id]))):
                     story_id = candidate_id

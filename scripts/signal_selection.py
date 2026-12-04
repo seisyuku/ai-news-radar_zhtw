@@ -136,7 +136,7 @@ def access_rollout_key(decision):
 
 
 def select(decisions, *, limit=20, target=DEFAULT_VISIBLE_LIMIT):
-    """Primary news first; use at most two fallbacks only when none qualify."""
+    """Keep primary priority and fill up to three seats with at most two fallbacks."""
     if not 0 <= target <= limit <= 20:
         raise ValueError("invalid_selection_bounds")
     eligible = [d for d in decisions if d["featured_eligible"]]
