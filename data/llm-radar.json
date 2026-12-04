@@ -1,17 +1,105 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T16:05:46.672730Z",
+  "generated_at": "2026-12-04T16:27:58.532201Z",
   "window_hours": 24,
-  "total_events": 0,
-  "events": [],
+  "total_events": 1,
+  "events": [
+    {
+      "id": "model_release::qwen4-35b-a3b",
+      "kind": "model_release",
+      "category": "model_release",
+      "verification_status": "tracked",
+      "verification_label": "模型追蹤",
+      "title": "Alibaba Cloud / Qwen Team 發布 Qwen4-35B-A3B 模型",
+      "summary": "",
+      "provider": "Alibaba Cloud / Qwen Team",
+      "product": "Qwen4-35B-A3B",
+      "detected_at": "2026-12-04T16:27:58.532201Z",
+      "effective_at": "2026-12-04T00:00:00Z",
+      "source_name": "LLM Stats Model Releases",
+      "source_url": "https://llm-stats.com/models/qwen4-35b-a3b",
+      "evidence_url": "https://llm-stats.com/models/qwen4-35b-a3b",
+      "ingress": {
+        "kind": "public_adapter",
+        "site_id": "llm_stats_models",
+        "source_id": "llm_stats_models",
+        "name": "LLM Stats Model Releases",
+        "feed_url": null
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "llm_stats",
+        "name": "LLM Stats",
+        "domain": "llm-stats.com",
+        "status": "identified",
+        "basis": [
+          "article_host"
+        ],
+        "evidence": {
+          "rss_source_name": null,
+          "rss_source_url": null,
+          "article_url": "https://llm-stats.com/models/qwen4-35b-a3b",
+          "article_host": "llm-stats.com",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+        "scope_id": "llm_stats",
+        "publisher_kind": "aggregator",
+        "admission_status": "limited",
+        "source_tier": "watchlist",
+        "source_tier_label": "模型查漏源",
+        "source_tier_rank": 6,
+        "allow_general": true,
+        "allow_featured": false,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope",
+          "not_permitted_for_featured"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "Alibaba Cloud / Qwen Team 發布 Qwen4-35B-A3B 模型",
+        "summary": ""
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [
+          {
+            "kind": "model_release",
+            "status": "supported",
+            "basis": "editorial_report",
+            "spans": [
+              {
+                "field": "title",
+                "start": 0,
+                "end": 45,
+                "text": "Alibaba Cloud / Qwen Team 發布 Qwen4-35B-A3B 模型"
+              }
+            ],
+            "urls": [
+              "https://llm-stats.com/models/qwen4-35b-a3b"
+            ]
+          }
+        ],
+        "reason_codes": []
+      }
+    }
+  ],
   "publisher_governance_meta": {
     "schema_version": 2,
     "policy_id": "publisher-governance-v1",
     "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
-    "generated_at": "2026-12-04T16:05:46.672730Z",
-    "brief_generation_id": "bg1_6083a537d8a54335d131f33f",
-    "brief_state_revision": "12753d7a844d774b0434cd5185a2d950eaba2f30fa3f9acf413da33016b693de",
-    "generation_id": "pg2_89db81e6de3b1c775912bb43",
+    "generated_at": "2026-12-04T16:27:58.532201Z",
+    "brief_generation_id": "bg1_89dfa24965d94df20a203d77",
+    "brief_state_revision": "654fe72713dbefd659aba1da8803e8dad3e5fcadcd187e4e1b00c859a87d6def",
+    "generation_id": "pg2_19550410f7242ac77576fd9a",
     "status": "ready",
     "selection_policy": "impact-v5.1-product-access",
     "default_visible_limit": 5
