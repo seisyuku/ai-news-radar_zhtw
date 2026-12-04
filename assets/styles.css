@@ -2607,8 +2607,20 @@ summary:focus-visible {
     min-height: 38px;
   }
 
-  .time {
-    margin-left: 0;
+  .news-card {
+    grid-template-areas:
+      "time"
+      "title"
+      "meta"
+      "summary"
+      "actions";
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .news-card > .time {
+    margin: 0;
+    font-size: 12px;
+    white-space: normal;
   }
 
   .brief-picks-head {
