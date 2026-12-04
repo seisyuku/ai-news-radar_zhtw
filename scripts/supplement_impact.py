@@ -77,12 +77,23 @@ ACCESS_DEPLOY = re.compile(r"自有資料中心|地端部署|本地部署|on.pre
 ACCESS_MODEL = re.compile(r"has released|已發布|已釋出", re.I)
 ACCESS_BENCHMARK = re.compile(r"(?:index|benchmark|評測).{0,90}(?:ties with|ranks|排名|並列)", re.I)
 
+RELEASE_AVAILABLE = re.compile(r"開源.{0,40}(?:框架|工具|套件)|開放(?:權重)?模型|開放.{0,16}(?:預覽|測試)|in public preview|open[- ]source (?:AI |agent )?(?:framework|toolkit|library)|open[- ]weight model", re.I)
+RELEASE_SHIPPED = re.compile(r"推出|發布|釋出|上線|released?|launched?|can now|now available", re.I)
+RELEASE_USE = re.compile(r"供.{1,35}開發者.{0,40}(?:建置|開發|使用)|新增.{1,16}工具呼叫|讓.{0,15}開發人員可|developers can (?:build|run|deploy|install)|can now (?:flag|scan|install|run|deploy)", re.I)
+
+
 def access_scores(title, summary, axes, model_release):
     i, p, e, c = axes
     if ACCESS_BLOCKED.search(title + " " + summary):
         return axes
     if model_release and ACCESS_MODEL.search(summary) and ACCESS_BENCHMARK.search(summary):
         return i, p, 20, c
+    # A versioned or named AI release can establish access without a known brand.
+    if (c == 20 and RELEASE_AVAILABLE.search(summary) and RELEASE_SHIPPED.search(summary)
+            and RELEASE_USE.search(summary.replace(title, ""))
+            and re.search(r"[A-Z][A-Za-z]{2,}", title)
+            and any(word in summary for word in re.findall(r"[A-Z][A-Za-z]{2,}", title))):
+        return max(i, 5), 20, 20, c
     if not ACCESS_PRODUCT.search(title):
         return axes
     clauses = [title, *re.split(r"[。！？\n]|(?<=\.)\s+", summary)]

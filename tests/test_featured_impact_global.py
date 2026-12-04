@@ -90,3 +90,17 @@ def test_concrete_model_release_detail_stays_bound_to_native_material(summary, e
     code = ("const G=require('./assets/publisher-governance.js');"
             "console.log(JSON.stringify(G.impactScore(" + json.dumps(native) + ",'supported_core',null,true)));")
     assert run_js(code) == result
+
+
+@pytest.mark.parametrize("availability,expected", [
+    ("推出開源AI開發框架", True),
+    ("將於明年推出開源AI開發框架", False),
+    ("評估開源AI開發框架", False),
+])
+def test_new_product_access_uses_native_release_and_usage(availability, expected):
+    native = {"title": "Vendor Cedar AI agent platform",
+              "summary": f"Vendor {availability} Cedar，供Java開發者在自己的環境中建置應用。"}
+    result = impact.score(native, "industry_news")
+    assert (result["total"] >= 65) == expected
+    code = "const G=require('./assets/publisher-governance.js');console.log(JSON.stringify(G.impactScore("
+    assert run_js(code + json.dumps(native) + ",'industry_news')));") == result

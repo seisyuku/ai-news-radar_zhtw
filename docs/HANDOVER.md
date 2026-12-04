@@ -2,6 +2,10 @@
 
 更新：2026-12-04（臺北）。本頁保留目前有效狀態與 2026-11-25 起的交接紀錄。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
 
+## 12/04 今日重點與來源治理
+
+今日重點依收件原文辨認已開放的 AI 功能、部署與產品用途；主要不足三席時補至多兩則候補。OpenRouter 清單與計數不一致時保留最後有效基線，原因記於來源健康。AWS 英文 RSS 維持正式收件。
+
 ## 12/04 隱式狀態機正式發布
 
 S00–S06 已部署到正式站。保留驗收基準之後的 34 筆自動快照，依序發布後端 `ba9b3a7a96e4`、正常刷新資料 `cdf7419341a5` 與前端 `467bbf315fbb`。六份共同資產版本為 `20261203-reader-retry`。[後端 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/47220464826) · [正常刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/47220503601) · [資料 Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/47220848607) · [前端 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/47221071807) · [資產版本](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/47221071825) · [前端 Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/47221067871)

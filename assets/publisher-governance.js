@@ -5,7 +5,8 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
   const POLICY = "publisher-governance-v1";
-  const CURRENT_POLICY = "impact-v5-product-access";
+  const CURRENT_POLICY = "impact-v5.1-product-access";
+  const V5 = "impact-v5-product-access";
   const V4 = "impact-v4-personnel-capital";
   const kinds = ["earnings", "market", "security", "pricing", "benchmark", "model_release"];
   const ordered = (x) => Array.isArray(x) ? x.map(ordered) : x && typeof x === "object"
@@ -59,7 +60,7 @@
       || !unique(s.qualifiers) || !subset(s.qualifiers, ["provider_claim", "unreleased"])
       || !validSpans(s, ref) || !Array.isArray(ref.source_links) || ref.source_links.length > 24
       || ref.source_links.some((u) => !safeUrl(u)) || typeof ref.source_site_name !== "string") return false;
-    if (Object.hasOwn(s, "personnel_impact") && (![V4, CURRENT_POLICY].includes(selectionPolicy)
+    if (Object.hasOwn(s, "personnel_impact") && (![V4, V5, CURRENT_POLICY].includes(selectionPolicy)
       || s.kind !== "industry_news" || ![15, 20, 30].includes(s.personnel_impact))) return false;
     if (s.kind === null) return !s.spans.length && !s.urls.length && !s.qualifiers.length;
     if (a.qualification.scope !== "in_scope" || !s.spans.length || a.qualification.core_evidence.some((e) => e.status === "conflict")) return false;
@@ -97,7 +98,7 @@
     return ref.corroboration_key === (["aibase", "kr36", "juya"].includes(pid) ? "cn_aggregator" : `publisher:${pid}`);
   }
 
-  function impactScore(native, basis, personnelImpact, modelRelease = false, current = true, access = true) {
+  function impactScore(native, basis, personnelImpact, modelRelease = false, current = true, access = true, generalAccess = true) {
     const bounded = (s) => Array.from(String(s || "").split(/延伸閱讀|延伸阅读|相關文章|相关文章|read more|related articles/i)[0]).slice(0, 1600).join("");
     const title = bounded(native?.title_original || native?.title), summary = bounded(native?.summary);
     if (!title) return { i: 0, p: 0, e: 0, c: 0, total: 0, passes: false };
@@ -170,6 +171,14 @@
       : basis === "capability_disclosure" || /(?<![A-Za-z])(?:AI|LLM|GPT|Claude|Copilot|LiteLLM|OpenAI|Anthropic|Nvidia|Meta|Qwen)(?![A-Za-z])|\bmodel\b|人工智慧|模型|機器學習/i.test(text) ? 20 : 0;
     if (c < 20) i = Math.min(15, i);
     if (access && !content && !funding && !capital && !/傳聞|據傳|暫不開放|不再支援|否認開放|not yet available|denies launching|預計|將於|即將|計畫|尚未開放|未來.{0,12}(?:開放|預覽)|rumou?r|plans? to|will launch|coming soon|how to|懶人包|總整理|raises? .{0,15}million|募資|融資/i.test(text)) {
+      const names = title.match(/[A-Z][A-Za-z]{2,}/g) || [];
+      if (generalAccess && c === 20 && names.some(name => summary.includes(name))
+        && /開源.{0,40}(?:框架|工具|套件)|開放(?:權重)?模型|開放.{0,16}(?:預覽|測試)|in public preview|open[- ]source (?:AI |agent )?(?:framework|toolkit|library)|open[- ]weight model/i.test(summary) && /推出|發布|釋出|上線|released?|launched?|can now|now available/i.test(summary)
+        && /供.{1,35}開發者.{0,40}(?:建置|開發|使用)|新增.{1,16}工具呼叫|讓.{0,15}開發人員可|developers can (?:build|run|deploy|install)|can now (?:flag|scan|install|run|deploy)/i.test(summary.split(title).join(""))) {
+        i = Math.max(i, 5);
+        p = 20;
+        e = 20;
+      }
       const product = /Gemini(?: Notebook| Tasks)?|ChatGPT(?: Dots)?|Claude(?: Artifacts)?|AWS Marketplace|AWS(?=.{0,12}開放)|AI Factories|Amazon Bedrock|OpenAI|Anthropic|Copilot|SageMaker|Perplexity/i, action = /開放|开放|上線|上线|首度支援|開始支援|免費提供|免费提供|現在都能|推出.{0,35}預覽版|now available|generally available|rolls? out/i, scope = /歐洲經濟區|歐盟|英國|瑞士|[0-9]+\s*個國家|全球.{0,8}(?:網站|用戶|使用者)|免費用戶|付費用戶|\bPlus\b|\bEnterprise\b|自有資料中心|地端部署|本地部署|API|MCP|桌面 App|AWS Marketplace/i;
       if (modelRelease && /has released|已發布|已釋出/i.test(summary) && /(?:index|benchmark|評測).{0,90}(?:ties with|ranks|排名|並列)/i.test(summary)) e = 20;
       if (product.test(title) && [title, ...summary.split(/[。！？\n]|(?<=\.)\s+/)].some(v => product.test(v) && action.test(v) && scope.test(v))) {
@@ -240,7 +249,7 @@
     try {
       const g = parent?.publisher_governance, p = parent?.brief_events;
       if (!g || !p || g.record_type !== "publisher_governance_projection" || g.schema_version !== 2
-        || !["impact-v3-empty-fallback", V4, CURRENT_POLICY].includes(g.selection_policy) || g.default_visible_limit !== 5
+        || !["impact-v3-empty-fallback", V4, V5, CURRENT_POLICY].includes(g.selection_policy) || g.default_visible_limit !== 5
         || g.policy_id !== POLICY || g.status !== "ready" || !/^[0-9a-f]{64}$/.test(g.registry_revision || "")
         || !/^pg2_[0-9a-f]{24}$/.test(g.generation_id || "") || !/^bg1_[0-9a-f]{24}$/.test(p.generation_id || "")
         || !/^[0-9a-f]{64}$/.test(p.state_revision || "") || !["ready", "recovered"].includes(p.status)
@@ -321,16 +330,16 @@
             || articles.get(a).source_policy.source_tier_rank - articles.get(b).source_policy.source_tier_rank || compareIds(a, b));
           const s = articles.get(rid).supplement_evidence;
           const impact = d.supplement_impact;
-          const access = g.selection_policy === CURRENT_POLICY;
+          const access = [V5, CURRENT_POLICY].includes(g.selection_policy);
           const current = access || g.selection_policy === V4;
           if (!same(impact, impactScore(primary.source_material, d.eligibility_basis, s.personnel_impact,
-            core.length > 0 && allowedKinds(event, articles.get(rid)).includes("model_release"), current, access))
+            core.length > 0 && allowedKinds(event, articles.get(rid)).includes("model_release"), current, access, g.selection_policy === CURRENT_POLICY))
             || d.selection_tier !== selectionTier(impact)) return false;
           for (const id of expectedSupport) {
             const evidence = articles.get(id).supplement_evidence;
             const basis = core.length ? "supported_core" : evidence.kind;
             const modelRelease = core.length > 0 && allowedKinds(event, articles.get(id)).includes("model_release");
-            const expectedScore = rank(impactScore(refs.get(id).source_material, basis, evidence.personnel_impact, modelRelease, current, access), d.selection_class, event.effective_at, Date.parse(g.generated_at));
+            const expectedScore = rank(impactScore(refs.get(id).source_material, basis, evidence.personnel_impact, modelRelease, current, access, g.selection_policy === CURRENT_POLICY), d.selection_class, event.effective_at, Date.parse(g.generated_at));
             if (scores.get(id) !== expectedScore) return false;
           }
           if (ranked[0] !== rid || d.featured_score !== scores.get(rid)
@@ -349,7 +358,7 @@
       return setSame([...refIds], [...articles.keys()]) && setSame(eligible, g.featured_event_ids)
         && unique(g.daily_selected_event_ids) && g.daily_selected_event_ids.length <= 20
         && subset(g.daily_selected_event_ids, eligible) && same(g.daily_selected_event_ids, p.selected_event_ids)
-        && same(g.daily_selected_event_ids, selectIds(g.events, 20, 5, g.selection_policy === CURRENT_POLICY));
+        && same(g.daily_selected_event_ids, selectIds(g.events, 20, 5, [V5, CURRENT_POLICY].includes(g.selection_policy)));
     } catch { return false; }
   }
 
@@ -386,7 +395,7 @@
       || daily.selection_diagnostics?.score_gate !== null
       || daily.selection_diagnostics?.selection_policy !== g.selection_policy
       || daily.selection_diagnostics?.default_visible_limit !== 5
-      || daily.selection_diagnostics?.core_count !== selectionPool(g.events, g.selection_policy === CURRENT_POLICY).filter((d) => d.selection_class === "core").length
+      || daily.selection_diagnostics?.core_count !== selectionPool(g.events, [V5, CURRENT_POLICY].includes(g.selection_policy)).filter((d) => d.selection_class === "core").length
       || daily.selection_diagnostics?.supplement_candidate_count !== g.events.filter((d) => d.featured_eligible && d.selection_class === "supplement").length) return false;
     const decisions = new Map(g.events.map((d) => [d.brief_event_id, d]));
     const events = new Map(p.events.map((e) => [e.brief_event_id, e]));
@@ -445,7 +454,7 @@
     // Decide globally before reader filters. An unavailable incoming bundle
     // may reuse primary news, but must not activate fallback from cache.
     const eligible = active.map(e => decisions.get(e.brief_event_id));
-    const mixed = g.selection_policy === CURRENT_POLICY;
+    const mixed = [V5, CURRENT_POLICY].includes(g.selection_policy);
     const chosen = new Set(selectIds(eligible, 20, 5, mixed));
     const pool = selectionPool(eligible, mixed).filter(d => !mixed || d.selection_tier === "primary" || chosen.has(d.brief_event_id));
     const ids = new Set(pool.filter(d => !cached || d.selection_tier === "primary").map(d => d.brief_event_id));
