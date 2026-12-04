@@ -1,5 +1,7 @@
 # Source Coverage
 
+AIBase 已退出正式自動採集。歷史文章沿用原有 ID 與永久連結。
+
 ## 2026-12-03 AWS 英文 RSS 定向試行
 
 核准的新子來源為 `official_ai/aws_news_en`。現有中文 AWS 來源與其請求方式照常運作。英文以 `en-US` 單次讀取同一 [AWS 官方 RSS](https://aws.amazon.com/about-aws/whats-new/recent/feed/)，僅接受原站當期公告網址及近 24 小時有效刊日。每輪最多一次，回應非 200、逾時、跳轉或內容格式無效，均由英文子來源個別回報。資料採 RSS 原文與現有可用翻譯快取。

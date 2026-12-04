@@ -2982,7 +2982,6 @@ def collect_all(session: requests.Session, now: datetime) -> tuple[list[RawItem]
         ("llm_stats_models", "LLM Stats 模型查漏", fetch_llm_stats_model_releases),
         ("llm_rumors", "LLM Rumors 模型分析", fetch_llm_rumors),
         ("runtimewire", "RuntimeWire AI媒體", fetch_runtimewire_models),
-        ("aibase", "AIBASE", fetch_aibase),
         ("tw_media", "TW Media", fetch_tw_media),
         ("kr36_ai", "36Kr AI (Watchlist)", fetch_kr36_ai),
         (JUYA_DAILY_SITE_ID, "橘鴉AI早報 (Watchlist)", fetch_juya_daily),
@@ -2999,9 +2998,7 @@ def collect_all(session: requests.Session, now: datetime) -> tuple[list[RawItem]
         source_details: dict[str, Any] = {}
         items: list[RawItem] = []
         try:
-            if site_id == "aibase":
-                items, source_details = fetch_aibase_with_status(session, now)
-            elif site_id in {"official_ai", "curated_media", "tw_media"}:
+            if site_id in {"official_ai", "curated_media", "tw_media"}:
                 group_fetch = {
                     "official_ai": fetch_official_ai_updates_with_status,
                     "curated_media": fetch_curated_ai_media_with_status,
