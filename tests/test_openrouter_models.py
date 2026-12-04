@@ -124,7 +124,7 @@ def test_failed_observations_keep_last_baseline_and_pending_removal(tmp_path, pr
     if problem == "429": session.code = 429
     status = o.refresh(session, now, path)
     assert not status["ok"] and status["signal_count"] == 0 and path.read_bytes() == prior
-    assert status["error"] == ("fetch_failed" if problem == "429" else "invalid_catalog")
+    assert status["error"] == {"429": "fetch_failed", "count": "catalog_count_mismatch", "stale": "stale_catalog_response"}.get(problem, "invalid_catalog")
     assert o.refresh(Session(catalog(a,b), now), now, path)["ok"]
     assert o.load_state(path)["missing"] == {} and o.load_state(path)["signals"] == []
 

@@ -180,10 +180,11 @@ def transition(previous, models, now, response_at, digest):
     return state, len(fresh)
 
 
-def fetch_json(session, url, now, deadline, limit):
+def fetch_json(session, url, now, deadline, limit, observation=None):
     if monotonic() >= deadline:
         raise TimeoutError("openrouter_deadline")
-    with session.get(url, timeout=(4, 6), stream=True, allow_redirects=False,
+    params = {"observation": observation} if observation else None
+    with session.get(url, params=params, timeout=(4, 6), stream=True, allow_redirects=False,
                      headers={"Accept": "application/json", "Cache-Control": "no-cache"}) as response:
         response.raise_for_status()
         if response.status_code != 200 or response.headers.get("Content-Type", "").split(";", 1)[0].strip().lower() != "application/json":
@@ -224,12 +225,20 @@ def refresh_with_signals(session, now, path):
             except (OSError, ValueError, KeyError, TypeError, RecursionError):
                 status["error"] = "lifecycle_state_unavailable"
                 return status, []
-            total, signals, state = observe(session, now, path, state, started + 18)
+            deadline = started + 18
+            try:
+                total, signals, state = observe(session, now, path, state, deadline)
+            except ValueError as exc:
+                if str(exc) not in {"catalog_count_mismatch", "stale_catalog_response"}:
+                    raise
+                # Request both endpoints under a fresh cache key within the same deadline.
+                total, signals, state = observe(session, now, path, state, deadline, int(now.timestamp()))
             status.update(ok=True, item_count=total, signal_count=signals)
     except (requests.RequestException, TimeoutError):
         status["error"] = "fetch_failed"
-    except (ValueError, KeyError, TypeError, RecursionError):
-        status["error"] = "invalid_catalog"
+    except (ValueError, KeyError, TypeError, RecursionError) as exc:
+        reason = str(exc)
+        status["error"] = reason if reason in {"catalog_count_mismatch", "stale_catalog_response"} else "invalid_catalog"
     except (BlockingIOError, ImportError):
         status["error"] = "lifecycle_lock_unavailable"
     except OSError:
@@ -254,8 +263,8 @@ def state_lock(path):
         os.close(directory)
 
 
-def observe(session, now, path, previous, deadline):
-    payload, response_at, digest = fetch_json(session, MODELS_URL, now, deadline, MAX_BYTES)
+def observe(session, now, path, previous, deadline, observation=None):
+    payload, response_at, digest = fetch_json(session, MODELS_URL, now, deadline, MAX_BYTES, observation)
     models, total = parse_catalog(payload)
     if previous:
         last_response = timestamp(previous["response_at"])
@@ -264,7 +273,7 @@ def observe(session, now, path, previous, deadline):
         if response_at == last_response or now <= timestamp(previous["observed_at"]):
             return total, 0, previous
     if not previous or previous["models"].keys() - models.keys():
-        count, _, _ = fetch_json(session, COUNT_URL, now, deadline, 4_096)
+        count, _, _ = fetch_json(session, COUNT_URL, now, deadline, 4_096, observation)
         count = count.get("data") if isinstance(count, dict) else None
         if not isinstance(count, dict) or type(count.get("count")) is not int or count["count"] != total:
             raise ValueError("catalog_count_mismatch")
