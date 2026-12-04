@@ -77,7 +77,8 @@ console.log(JSON.stringify([before, briefEventMatchesFilters(story)]));
 
 def test_ordinary_card_shows_event_badge_without_repeated_model_tag_and_keeps_link():
     code = extract_declarations("BUSINESS_EVENT_LABELS", "TAG_SYNONYM_SUPPRESS",
-                                "businessEventBadges", "businessEventChip", "buildOfficialMaterialButton")
+                                "businessEventBadges", "businessEventChip", "buildOfficialMaterialButton",
+                                "fmtArticleTime")
     source = Path("assets/app.js").read_text(encoding="utf-8")
     start = source.index("function renderItemNode(")
     code += "\n" + source[start:source.index("\nconst SOURCE_ITEM_INITIAL_LIMIT", start)]
@@ -110,11 +111,15 @@ const fmtTime=()=> '10:00',buildCopyNewsUrlButton=()=>null;
 const itemTitleText=x=>x.title,itemOriginalTitleText=()=>'',feedSummaryText=()=> '摘要';
 const node=renderItemNode({title:'測試消息',url:'https://example.com/story',
  published_at:'2026-10-25T02:00:00Z',business_events:['model_release','benchmark']});
+const withoutPublished=renderItemNode({title:'缺少發布時間',url:'https://example.com/other',
+ first_seen_at:'2026-10-25T02:00:00Z'});
 const meta=node.querySelector('.meta-row').children;
 console.log(JSON.stringify({tags:meta.filter(x=>x.className.startsWith('signal-tag')).map(x=>x.textContent),
  source:node.querySelector('.source').textContent,time:node.querySelector('.time').textContent,
+ firstSeen:withoutPublished.querySelector('.time').textContent,
  link:node.querySelector('.card-actions').children[0].href,
  linkText:node.querySelector('.card-actions').children[0].textContent}));
 """)
     assert result == {"tags": ["模型發布", "評測", "開發者"], "source": "Example",
-                      "time": "發布 10:00", "link": "https://example.com/story", "linkText": "檢視原文 ↗"}
+                      "time": "發布於 10:00", "firstSeen": "首次收錄 10:00",
+                      "link": "https://example.com/story", "linkText": "檢視原文 ↗"}

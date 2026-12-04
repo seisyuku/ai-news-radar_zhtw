@@ -266,6 +266,11 @@ function fmtTime(iso) {
   }).format(d);
 }
 
+function fmtArticleTime(item, iso = item.published_at || item.first_seen_at) {
+  const label = item.published_at && iso === item.published_at ? "發布於" : "首次收錄";
+  return `${label} ${fmtTime(iso)}`;
+}
+
 function fmtDate(iso) {
   if (!iso) return "未知日期";
   const d = new Date(`${iso}T00:00:00`);
@@ -1412,7 +1417,7 @@ function buildBriefTimelineRow(row, rank) {
 
   const time = document.createElement("time");
   time.className = "brief-row-time";
-  time.textContent = fmtTime(timelineIso(item));
+  time.textContent = fmtArticleTime(item, timelineIso(item));
 
   const body = document.createElement("div");
   body.className = "brief-row-body";
@@ -2237,7 +2242,12 @@ function buildTopStoryCard(row, rank) {
   // "時間未知" when the story itself has a verified latest/earliest timestamp.
   const storyTimeline = row.story?.latest_at || row.story?.earliest_at || "";
   const eventTime = row.story?.brief_event_id ? formatStoryTime(row.story) : null;
-  time.textContent = eventTime ? `${eventTime.rangeLabel} ${eventTime.reportedDay ? "" : fmtTime(eventTime.latest)}`.trim() : fmtTime(timelineIso(item) || storyTimeline);
+  if (eventTime) {
+    time.textContent = `${eventTime.rangeLabel} ${eventTime.reportedDay ? "" : fmtTime(eventTime.latest)}`.trim();
+  } else {
+    const articleTime = timelineIso(item);
+    time.textContent = articleTime ? fmtArticleTime(item, articleTime) : fmtTime(storyTimeline);
+  }
   const primarySource = itemSourceRefs(item, row)[0];
   const sourceCount = document.createElement("span");
   sourceCount.className = "source-count";
@@ -2302,7 +2312,7 @@ function buildIntelCard(item, rank) {
   rankEl.className = "intel-card-rank";
   rankEl.textContent = `#${rank}`;
   const time = document.createElement("time");
-  time.textContent = fmtTime(timelineIso(item));
+  time.textContent = fmtArticleTime(item, timelineIso(item));
   const score = scorePercent(item);
   const scoreEl = document.createElement("strong");
   scoreEl.className = `intel-score ${scoreTone(score)}`;
@@ -2530,7 +2540,7 @@ function renderItemNode(item, context = {}) {
       metaRow.insertBefore(itemTagChip(label), sourceEl);
     });
 
-  node.querySelector(".time").textContent = `${item.published_at ? "發布" : "首次收錄"} ${fmtTime(item.published_at || item.first_seen_at)}`;
+  node.querySelector(".time").textContent = fmtArticleTime(item);
   const originalLink = document.createElement("a");
   originalLink.className = "original-link";
   originalLink.href = item.url || "#";
