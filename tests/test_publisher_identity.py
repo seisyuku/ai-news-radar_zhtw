@@ -182,7 +182,7 @@ def test_epoch_fixed_bridge_cannot_silently_accept_another_publisher():
 
 def test_openai_skills_host_and_path_are_direct_article_evidence():
     item = u.add_publisher_identity_fields(row(site_id="official_ai", source="OpenAI Skills",
-        url="https://github.com/openai/skills/commit/example"))
+        url="https://github.com/openai/skills/commit/abcdef"))
     assert item["publisher"]["basis"] == ["article_host"]
     assert item["publisher"]["evidence"]["article_url"] == item["url"]
 

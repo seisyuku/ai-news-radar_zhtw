@@ -40,7 +40,7 @@ def policy(item):
     ("https://blog.modelcontextprotocol.io/example", "mcp_blog", 0),
     ("https://mistral.ai/news/example", "mistral", 0),
     ("https://developers.openai.com/codex/changelog/example", "openai", 0),
-    ("https://github.com/openai/skills/commit/abc", "openai", 0),
+    ("https://blog.github.com/changelog/example", "github", 0),
 ])
 def test_existing_scoped_decisions_and_pg01_errata_are_preserved(url, scope, rank):
     got = policy(row(url))
@@ -280,3 +280,10 @@ def test_offline_generation_filters_forbidden_general_scopes_but_retains_archive
     assert (out / "items" / (excluded["id"] + ".json")).exists()
     assert all(s["ok"] for s in read("source-status.json")["sites"])
     assert read("stories-merged.json")["publisher_governance"]["status"] == "ready"
+
+def test_github_hosting_requires_matching_source_and_release_path():
+    url = "https://github.com/openai/skills/commit/abcdef"
+    assert policy(row(url, site_id="official_ai", source="OpenAI Skills"))["scope_id"] == "openai"
+    for link in (url, "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+                 "https://github.com/openai/skills/issues/31"):
+        assert policy(row(link, site_id="opmlrss"))["source_tier_rank"] == 6

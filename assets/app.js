@@ -373,6 +373,7 @@ function sourceDisplayName(item) {
       try {
         const article = new URL(item?.url || "");
         const host = article.hostname.toLowerCase();
+        if (host === "github.com") return "發布者待辨識";
         if (["http:", "https:"].includes(article.protocol) && !article.username && !article.password
           && host && host !== "news.google.com" && host === publisher.domain?.toLowerCase()) {
           const ingress = item?.ingress;
@@ -416,7 +417,7 @@ const READER_PUBLISHERS = [
   ["NVIDIA", "original", ["nvidia.com"], ["NVIDIA Blog"]],
   ["AWS", "original", ["aws.amazon.com"], ["AWS News"]],
   ["Hugging Face", "original", ["huggingface.co"], ["Hugging Face Blog"]],
-  ["GitHub", "original", ["github.blog"], ["GitHub AI & ML", "GitHub Changelog"]],
+  ["GitHub", "original", ["github.blog", "blog.github.com"], ["GitHub AI & ML", "GitHub Changelog"]],
   ["Thinking Machines Lab", "original", ["thinkingmachines.ai"], []],
   ["ARC Prize", "original", ["arcprize.org"], []],
   ["Tencent", "original", ["tencent.com"], ["Tencent Newsroom"]],
@@ -457,6 +458,7 @@ function generalReaderSource(item) {
   try { host = new URL(item.url || "").hostname.toLowerCase(); } catch { /* no URL */ }
   const source = String(item.source || "").trim();
   const identity = item.publisher;
+  if (host === "github.com") return { level: "other", publisher: "發布者待辨識" };
   if (identity?.schema_version === 1 && ["reported", "unknown", "conflict"].includes(identity.status)) {
     return { level: "other", publisher: sourceDisplayName(item) };
   }

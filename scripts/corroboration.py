@@ -89,11 +89,14 @@ def _legacy_identity(item: dict[str, Any]) -> tuple[str | None, str]:
         return None, "unknown"
     by_host = next((pub for domain, pub in HOSTS.items()
                     if host == domain or host.endswith("." + domain)), None)
-    if host == "github.com" and (parsed.path.rstrip("/") == "/openai/skills"
-                                 or parsed.path.startswith("/openai/skills/")):
-        by_host = "openai"
-    if host == "github.com" and is_release_url(str(item.get("url") or "")):
-        by_host = "anthropic"
+    if host == "blog.github.com":
+        by_host = "github"
+    if host == "github.com" and site == "official_ai":
+        if source == "OpenAI Skills" and (parsed.path == "/openai/skills/commits/main.atom"
+                or re.fullmatch(r"/openai/skills/commit/[0-9a-f]{3,64}", parsed.path)):
+            by_host = "openai"
+        if source == "Claude Code Releases" and is_release_url(str(item.get("url") or "")):
+            by_host = "anthropic"
     # Private OPML labels are not authority. A known public article host is.
     by_label = LABELS.get(source) if site in CONFIGURED_SITES else None
     is_google = host == "news.google.com"

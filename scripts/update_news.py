@@ -5327,6 +5327,8 @@ def canonical_story_url(raw_url: str) -> str:
         parsed = urlparse(normalized)
     except Exception:
         return normalized
+    if parsed.netloc.lower() == "blog.github.com":
+        parsed = parsed._replace(netloc="github.blog")
     query_pairs = parse_qsl(parsed.query, keep_blank_values=True)
     if query_pairs:
         identity_keys = {"id", "item", "p"}
