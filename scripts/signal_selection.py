@@ -19,7 +19,7 @@ except ModuleNotFoundError:
     import supplement_impact
 
 b, policy, corroboration = legacy.b, legacy.policy, legacy.corroboration
-SCHEMA_VERSION, SELECTION_POLICY, DEFAULT_VISIBLE_LIMIT = 2, "impact-v4-personnel-capital", 5
+SCHEMA_VERSION, SELECTION_POLICY, DEFAULT_VISIBLE_LIMIT = 2, "impact-v5-product-access", 5
 MAX_BYTES, MAX_EVENTS, MAX_ARTICLES = legacy.MAX_BYTES, legacy.MAX_EVENTS, legacy.MAX_ARTICLES
 BASES = {"supported_core", "industry_news", "capability_disclosure"}
 REASONS = legacy.REASONS | BASES
@@ -110,7 +110,29 @@ def selection_tier(impact):
 def selection_pool(decisions):
     eligible = [d for d in decisions if d["featured_eligible"]]
     primary = [d for d in eligible if selection_tier(d["supplement_impact"]) == "primary"]
-    return primary or [d for d in eligible if selection_tier(d["supplement_impact"]) == "fallback"]
+    fallback = [d for d in eligible if selection_tier(d["supplement_impact"]) == "fallback"]
+    return primary + fallback if len(primary) < 3 else primary
+
+
+def newly_admitted(decision):
+    """Keep existing fallback seats before newly recognized access reports."""
+    impact = decision["supplement_impact"]
+    native = decision["featured_primary_item"].get("source_material")
+    if impact["passes"] or not native or not decision.get("eligibility_basis"):
+        return False
+    previous = supplement_impact.score(native, decision["eligibility_basis"], access=False,
+        model_release="model_release" in decision.get("featured_business_events", []))
+    return selection_tier(previous) is None and previous != impact
+
+
+def access_rollout_key(decision):
+    native = decision["featured_primary_item"].get("source_material") or {}
+    title = native.get("title_original") or native.get("title") or ""
+    product = re.search(r"ChatGPT Dots|Gemini Tasks", title, re.I)
+    if (product and re.search(r"歐洲經濟區|歐盟|英國|瑞士", title)
+            and re.search(r"開放|上線|擴大", title)):
+        return product.group().lower(), "europe-access"
+    return None
 
 
 def select(decisions, *, limit=20, target=DEFAULT_VISIBLE_LIMIT):
@@ -122,14 +144,20 @@ def select(decisions, *, limit=20, target=DEFAULT_VISIBLE_LIMIT):
         raise ValueError("duplicate_event")
     selected, counts = [], defaultdict(int)
     remaining = selection_pool(eligible)
-    if remaining and selection_tier(remaining[0]["supplement_impact"]) == "fallback":
-        target = min(target, 2)
+    primaries = sum(d["supplement_impact"]["passes"] for d in remaining)
+    target = min(target, max(primaries, min(3, primaries + 2)))
+    seen_rollouts = set()
     while remaining and len(selected) < min(limit, target):
         def key(d):
             primary = d["featured_primary_item"]
             return primary.get("corroboration_key") or "publisher:" + primary["publisher"]["publisher_id"]
-        remaining.sort(key=lambda d: (-d["featured_score"] + .03 * counts[key(d)], d["brief_event_id"]))
+        remaining.sort(key=lambda d: (not d["supplement_impact"]["passes"], newly_admitted(d),
+                                      -d["featured_score"] + .03 * counts[key(d)], d["brief_event_id"]))
         chosen = remaining.pop(0)
+        rollout = access_rollout_key(chosen)
+        if rollout and rollout in seen_rollouts:
+            continue
+        seen_rollouts.add(rollout)
         selected.append(chosen["brief_event_id"])
         counts[key(chosen)] += 1
     return selected

@@ -22,13 +22,14 @@ def primary_row(n=0):
         url=f"https://the-decoder.com/primary-{n}", source="The Decoder AI News", site_id="curated_media")
 
 
-@pytest.mark.parametrize("main,fallback,expected,tier", [(3,2,3,"primary"), (1,3,1,"primary"), (0,3,2,"fallback"), (0,1,1,"fallback"), (0,0,0,None)])
+@pytest.mark.parametrize("main,fallback,expected,tier", [(3,2,3,"primary"), (1,3,3,"primary"), (0,3,2,"fallback"), (0,1,1,"fallback"), (0,0,0,None)])
 def test_python_and_browser_select_the_same_global_tier(main, fallback, expected, tier):
     rows = [primary_row(i) for i in range(main)] + [fallback_row(i) for i in range(fallback)]
     parent, daily, _ = bundle(rows or [article()])
     schema_validator().validate(parent["publisher_governance"])
     assert len(daily["items"]) == expected
-    assert all(item["selection_tier"] == tier for item in daily["items"])
+    tiers = [item["selection_tier"] for item in daily["items"]]
+    assert tiers == ["primary"] * min(main, expected) + ["fallback"] * max(0, expected - main)
     assert selection.validate(parent["publisher_governance"], parent["brief_events"])
     result = run_js(harness(parent, daily) + '''
       const resolved=G.resolve(state);
@@ -36,7 +37,7 @@ def test_python_and_browser_select_the_same_global_tier(main, fallback, expected
         visible:resolved.projection?.events.map(e=>e.selection_tier)}));''')
     assert result["valid"]
     assert result["ids"] == [item["brief_event_id"] for item in daily["items"]]
-    assert set(result["visible"]) == ({tier} if tier else set())
+    assert set(result["visible"]) == set(tiers)
 
 
 @pytest.mark.parametrize("axes", [
@@ -77,7 +78,7 @@ def test_old_policy_or_forged_tier_is_rejected(mutation):
 def test_new_primary_replaces_fallback_without_changing_event_clocks():
     first, _, result = bundle([fallback_row()])
     second, daily, _ = bundle([fallback_row(), primary_row()], previous=brief_events.StateInput("valid", result.next_state))
-    assert [item["selection_tier"] for item in daily["items"]] == ["primary"]
+    assert [item["selection_tier"] for item in daily["items"]] == ["primary", "fallback"]
     before=first["brief_events"]["events"][0]
     after=next(e for e in second["brief_events"]["events"] if e["brief_event_id"]==before["brief_event_id"])
     assert (after["effective_at"],after["expires_at"]) == (before["effective_at"],before["expires_at"])

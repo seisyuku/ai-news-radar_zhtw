@@ -5,7 +5,8 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
   const POLICY = "publisher-governance-v1";
-  const CURRENT_POLICY = "impact-v4-personnel-capital";
+  const CURRENT_POLICY = "impact-v5-product-access";
+  const V4 = "impact-v4-personnel-capital";
   const kinds = ["earnings", "market", "security", "pricing", "benchmark", "model_release"];
   const ordered = (x) => Array.isArray(x) ? x.map(ordered) : x && typeof x === "object"
     ? Object.fromEntries(Object.keys(x).sort().map((k) => [k, ordered(x[k])])) : x;
@@ -58,7 +59,7 @@
       || !unique(s.qualifiers) || !subset(s.qualifiers, ["provider_claim", "unreleased"])
       || !validSpans(s, ref) || !Array.isArray(ref.source_links) || ref.source_links.length > 24
       || ref.source_links.some((u) => !safeUrl(u)) || typeof ref.source_site_name !== "string") return false;
-    if (Object.hasOwn(s, "personnel_impact") && (selectionPolicy !== CURRENT_POLICY
+    if (Object.hasOwn(s, "personnel_impact") && (![V4, CURRENT_POLICY].includes(selectionPolicy)
       || s.kind !== "industry_news" || ![15, 20, 30].includes(s.personnel_impact))) return false;
     if (s.kind === null) return !s.spans.length && !s.urls.length && !s.qualifiers.length;
     if (a.qualification.scope !== "in_scope" || !s.spans.length || a.qualification.core_evidence.some((e) => e.status === "conflict")) return false;
@@ -96,7 +97,7 @@
     return ref.corroboration_key === (["aibase", "kr36", "juya"].includes(pid) ? "cn_aggregator" : `publisher:${pid}`);
   }
 
-  function impactScore(native, basis, personnelImpact, modelRelease = false, current = true) {
+  function impactScore(native, basis, personnelImpact, modelRelease = false, current = true, access = true) {
     const bounded = (s) => Array.from(String(s || "").split(/延伸閱讀|延伸阅读|相關文章|相关文章|read more|related articles/i)[0]).slice(0, 1600).join("");
     const title = bounded(native?.title_original || native?.title), summary = bounded(native?.summary);
     if (!title) return { i: 0, p: 0, e: 0, c: 0, total: 0, passes: false };
@@ -160,14 +161,25 @@
       && (clauses.some(clause => sameModel(clause)
         && /\b(?:now (?:generally )?available|generally available|available now)\b.{0,90}\b(?:API|Copilot|ChatGPT|Codex|Bedrock|Vertex AI|AI Studio|Azure)\b|(?:正式|現已|现已).{0,14}(?:開放|开放|上[線线]).{0,50}(?:API|Copilot|ChatGPT|Codex|Bedrock|Vertex AI)/i.test(clause))
         || (sameModel(summary) && /\b(?:benchmark|index|leaderboard)\b.{0,90}\b(?:ranks?|placed|ranked)\s+(?:first|second|third|fourth|fifth|#?\d+)(?![A-Za-z0-9])/i.test(summary)));
-    const e = ((newWords.size >= 5 || cjkDetail) && detail || releaseDetail || actualChange) && !content ? 20 : 10;
+    let e = ((newWords.size >= 5 || cjkDetail) && detail || releaseDetail || actualChange) && !content ? 20 : 10;
     if (basis === "industry_news" && [15, 20, 30].includes(personnelImpact)) {
       const total = personnelImpact + 20 + e + 20;
       return { i: personnelImpact, p: 20, e, c: 20, total, passes: total >= 70 };
     }
-    const c = content ? 0 : /\b(?:refinery|oil|bank|hospital|factory|manufacturer)\b|煉油廠|銀行|醫院|製造/i.test(industryTitle) && deployment || capital && /(?:AI|OpenAI|Anthropic)[ -]backed|(?:AI|人工智慧).{0,6}(?:支持|支援|投資)/i.test(title) && !/\b(?:model|LLM|inference)\b|模型|推理/i.test(title) ? 10
+    let c = content ? 0 : /\b(?:refinery|oil|bank|hospital|factory|manufacturer)\b|煉油廠|銀行|醫院|製造/i.test(industryTitle) && deployment || capital && /(?:AI|OpenAI|Anthropic)[ -]backed|(?:AI|人工智慧).{0,6}(?:支持|支援|投資)/i.test(title) && !/\b(?:model|LLM|inference)\b|模型|推理/i.test(title) ? 10
       : basis === "capability_disclosure" || /(?<![A-Za-z])(?:AI|LLM|GPT|Claude|Copilot|LiteLLM|OpenAI|Anthropic|Nvidia|Meta|Qwen)(?![A-Za-z])|\bmodel\b|人工智慧|模型|機器學習/i.test(text) ? 20 : 0;
     if (c < 20) i = Math.min(15, i);
+    if (access && !content && !funding && !capital && !/傳聞|據傳|暫不開放|不再支援|否認開放|not yet available|denies launching|預計|將於|即將|計畫|尚未開放|未來.{0,12}(?:開放|預覽)|rumou?r|plans? to|will launch|coming soon|how to|懶人包|總整理|raises? .{0,15}million|募資|融資/i.test(text)) {
+      const product = /Gemini(?: Notebook| Tasks)?|ChatGPT(?: Dots)?|Claude(?: Artifacts)?|AWS Marketplace|AWS(?=.{0,12}開放)|AI Factories|Amazon Bedrock|OpenAI|Anthropic|Copilot|SageMaker|Perplexity/i, action = /開放|开放|上線|上线|首度支援|開始支援|免費提供|免费提供|現在都能|推出.{0,35}預覽版|now available|generally available|rolls? out/i, scope = /歐洲經濟區|歐盟|英國|瑞士|[0-9]+\s*個國家|全球.{0,8}(?:網站|用戶|使用者)|免費用戶|付費用戶|\bPlus\b|\bEnterprise\b|自有資料中心|地端部署|本地部署|API|MCP|桌面 App|AWS Marketplace/i;
+      if (modelRelease && /has released|已發布|已釋出/i.test(summary) && /(?:index|benchmark|評測).{0,90}(?:ties with|ranks|排名|並列)/i.test(summary)) e = 20;
+      if (product.test(title) && [title, ...summary.split(/[。！？\n]|(?<=\.)\s+/)].some(v => product.test(v) && action.test(v) && scope.test(v))) {
+        const extra = summary.split(title).join("");
+        if (/透過.{1,36}(?:執行|使用|存取)|可處理.{2,25}|公開預覽期間免費|帳號尚未支援|從分享選單|Install as app|AI 代理.{0,35}購買|通過.{1,30}部署/i.test(extra) || [...extra.matchAll(/歐洲經濟區|歐盟|英國|瑞士|[0-9]+\s*個國家|全球.{0,8}(?:網站|用戶|使用者)|免費用戶|付費用戶|\bPlus\b|\bEnterprise\b|自有資料中心|地端部署|本地部署|API|MCP|桌面 App|AWS Marketplace/gi)].some(m => !title.toLowerCase().includes(m[0].toLowerCase()))) e = 20;
+        i = Math.max(i, /自有資料中心|地端部署|本地部署|on.premises/i.test(text) ? 15 : 5);
+        p = 20;
+        c = 20;
+      }
+    }
     const total = i + p + e + c;
     return { i, p, e, c, total, passes: total >= 70 && (i >= 30 || p === 20) };
   }
@@ -185,21 +197,41 @@
     return impact?.total >= 65 && impact.e === 20 && impact.p === 20 ? "fallback" : null;
   }
 
-  function selectionPool(decisions) {
+  function selectionPool(decisions, mixed = true) {
     const eligible = decisions.filter(d => d.featured_eligible);
     const primary = eligible.filter(d => selectionTier(d.supplement_impact) === "primary");
-    return primary.length ? primary : eligible.filter(d => selectionTier(d.supplement_impact) === "fallback");
+    const fallback = eligible.filter(d => selectionTier(d.supplement_impact) === "fallback");
+    if (mixed && primary.length < 3) return primary.concat(fallback);
+    return primary.length ? primary : fallback;
   }
 
-  function selectIds(decisions, limit = 20, target = 5) {
+  function selectIds(decisions, limit = 20, target = 5, mixed = true) {
     const selected = [], counts = new Map();
-    const rest = selectionPool(decisions);
+    const rest = selectionPool(decisions, mixed);
+    const primaries = rest.filter(d => d.supplement_impact.passes).length;
+    if (mixed) target = Math.min(target, Math.max(primaries, Math.min(3, primaries + 2)));
+    const newlyAdmitted = d => {
+      if (!mixed || d.supplement_impact.passes || !d.featured_primary_item.source_material || !d.eligibility_basis) return false;
+      const previous = impactScore(d.featured_primary_item.source_material, d.eligibility_basis, null,
+        d.featured_business_events?.includes("model_release"), true, false);
+      return !selectionTier(previous) && !same(previous, d.supplement_impact);
+    };
     if (rest.length && selectionTier(rest[0].supplement_impact) === "fallback") target = Math.min(target, 2);
     const key = d => d.featured_primary_item.corroboration_key || `publisher:${d.featured_primary_item.publisher.publisher_id}`;
+    const seenRollouts = new Set();
     while (rest.length && selected.length < Math.min(limit, target)) {
-      rest.sort((a,b) => (-a.featured_score + .03 * (counts.get(key(a)) || 0))
+      rest.sort((a,b) => Number(b.supplement_impact.passes) - Number(a.supplement_impact.passes)
+        || Number(newlyAdmitted(a)) - Number(newlyAdmitted(b)) || (-a.featured_score + .03 * (counts.get(key(a)) || 0))
         - (-b.featured_score + .03 * (counts.get(key(b)) || 0)) || compareIds(a.brief_event_id,b.brief_event_id));
-      const d=rest.shift(); selected.push(d.brief_event_id); counts.set(key(d),(counts.get(key(d)) || 0)+1);
+      const d=rest.shift();
+      const native = d.featured_primary_item.source_material;
+      const title = native?.title_original || native?.title || "";
+      const product = title.match(/ChatGPT Dots|Gemini Tasks/i)?.[0]?.toLowerCase();
+      if (mixed && product && /歐洲經濟區|歐盟|英國|瑞士/.test(title) && /開放|上線|擴大/.test(title)) {
+        if (seenRollouts.has(product)) continue;
+        seenRollouts.add(product);
+      }
+      selected.push(d.brief_event_id); counts.set(key(d),(counts.get(key(d)) || 0)+1);
     }
     return selected;
   }
@@ -208,7 +240,7 @@
     try {
       const g = parent?.publisher_governance, p = parent?.brief_events;
       if (!g || !p || g.record_type !== "publisher_governance_projection" || g.schema_version !== 2
-        || !["impact-v3-empty-fallback", CURRENT_POLICY].includes(g.selection_policy) || g.default_visible_limit !== 5
+        || !["impact-v3-empty-fallback", V4, CURRENT_POLICY].includes(g.selection_policy) || g.default_visible_limit !== 5
         || g.policy_id !== POLICY || g.status !== "ready" || !/^[0-9a-f]{64}$/.test(g.registry_revision || "")
         || !/^pg2_[0-9a-f]{24}$/.test(g.generation_id || "") || !/^bg1_[0-9a-f]{24}$/.test(p.generation_id || "")
         || !/^[0-9a-f]{64}$/.test(p.state_revision || "") || !["ready", "recovered"].includes(p.status)
@@ -289,15 +321,16 @@
             || articles.get(a).source_policy.source_tier_rank - articles.get(b).source_policy.source_tier_rank || compareIds(a, b));
           const s = articles.get(rid).supplement_evidence;
           const impact = d.supplement_impact;
-          const current = g.selection_policy === CURRENT_POLICY;
+          const access = g.selection_policy === CURRENT_POLICY;
+          const current = access || g.selection_policy === V4;
           if (!same(impact, impactScore(primary.source_material, d.eligibility_basis, s.personnel_impact,
-            core.length > 0 && allowedKinds(event, articles.get(rid)).includes("model_release"), current))
+            core.length > 0 && allowedKinds(event, articles.get(rid)).includes("model_release"), current, access))
             || d.selection_tier !== selectionTier(impact)) return false;
           for (const id of expectedSupport) {
             const evidence = articles.get(id).supplement_evidence;
             const basis = core.length ? "supported_core" : evidence.kind;
             const modelRelease = core.length > 0 && allowedKinds(event, articles.get(id)).includes("model_release");
-            const expectedScore = rank(impactScore(refs.get(id).source_material, basis, evidence.personnel_impact, modelRelease, current), d.selection_class, event.effective_at, Date.parse(g.generated_at));
+            const expectedScore = rank(impactScore(refs.get(id).source_material, basis, evidence.personnel_impact, modelRelease, current, access), d.selection_class, event.effective_at, Date.parse(g.generated_at));
             if (scores.get(id) !== expectedScore) return false;
           }
           if (ranked[0] !== rid || d.featured_score !== scores.get(rid)
@@ -316,7 +349,7 @@
       return setSame([...refIds], [...articles.keys()]) && setSame(eligible, g.featured_event_ids)
         && unique(g.daily_selected_event_ids) && g.daily_selected_event_ids.length <= 20
         && subset(g.daily_selected_event_ids, eligible) && same(g.daily_selected_event_ids, p.selected_event_ids)
-        && same(g.daily_selected_event_ids, selectIds(g.events));
+        && same(g.daily_selected_event_ids, selectIds(g.events, 20, 5, g.selection_policy === CURRENT_POLICY));
     } catch { return false; }
   }
 
@@ -353,7 +386,7 @@
       || daily.selection_diagnostics?.score_gate !== null
       || daily.selection_diagnostics?.selection_policy !== g.selection_policy
       || daily.selection_diagnostics?.default_visible_limit !== 5
-      || daily.selection_diagnostics?.core_count !== selectionPool(g.events).filter((d) => d.selection_class === "core").length
+      || daily.selection_diagnostics?.core_count !== selectionPool(g.events, g.selection_policy === CURRENT_POLICY).filter((d) => d.selection_class === "core").length
       || daily.selection_diagnostics?.supplement_candidate_count !== g.events.filter((d) => d.featured_eligible && d.selection_class === "supplement").length) return false;
     const decisions = new Map(g.events.map((d) => [d.brief_event_id, d]));
     const events = new Map(p.events.map((e) => [e.brief_event_id, e]));
@@ -411,7 +444,10 @@
       && Date.parse(e.effective_at) <= now && now < Date.parse(e.expires_at));
     // Decide globally before reader filters. An unavailable incoming bundle
     // may reuse primary news, but must not activate fallback from cache.
-    const pool = selectionPool(active.map(e => decisions.get(e.brief_event_id)));
+    const eligible = active.map(e => decisions.get(e.brief_event_id));
+    const mixed = g.selection_policy === CURRENT_POLICY;
+    const chosen = new Set(selectIds(eligible, 20, 5, mixed));
+    const pool = selectionPool(eligible, mixed).filter(d => !mixed || d.selection_tier === "primary" || chosen.has(d.brief_event_id));
     const ids = new Set(pool.filter(d => !cached || d.selection_tier === "primary").map(d => d.brief_event_id));
     const events = active.filter(e => ids.has(e.brief_event_id)).map((e) => view(e, decisions.get(e.brief_event_id)));
     return { projection: { ...p, events }, governance: g, cached };

@@ -68,7 +68,33 @@ def _model_ids(text):
     return {re.sub(r"[^a-z0-9.]", "", match[0].lower()) for match in MODEL_ID.finditer(text)}
 
 
-def score(native, basis, personnel_impact=None, *, model_release=False):
+ACCESS_PRODUCT = re.compile(r"Gemini(?: Notebook| Tasks)?|ChatGPT(?: Dots)?|Claude(?: Artifacts)?|AWS Marketplace|AWS(?=.{0,12}開放)|AI Factories|Amazon Bedrock|OpenAI|Anthropic|Copilot|SageMaker|Perplexity", re.I)
+ACCESS_ACTION = re.compile(r"開放|开放|上線|上线|首度支援|開始支援|免費提供|免费提供|現在都能|推出.{0,35}預覽版|now available|generally available|rolls? out", re.I)
+ACCESS_SCOPE = re.compile(r"歐洲經濟區|歐盟|英國|瑞士|[0-9]+\s*個國家|全球.{0,8}(?:網站|用戶|使用者)|免費用戶|付費用戶|\bPlus\b|\bEnterprise\b|自有資料中心|地端部署|本地部署|API|MCP|桌面 App|AWS Marketplace", re.I)
+ACCESS_EXTRA = re.compile(r"透過.{1,36}(?:執行|使用|存取)|可處理.{2,25}|公開預覽期間免費|帳號尚未支援|從分享選單|Install as app|AI 代理.{0,35}購買|通過.{1,30}部署", re.I)
+ACCESS_BLOCKED = re.compile(r"傳聞|據傳|暫不開放|不再支援|否認開放|not yet available|denies launching|預計|將於|即將|計畫|尚未開放|未來.{0,12}(?:開放|預覽)|rumou?r|plans? to|will launch|coming soon|how to|懶人包|總整理|raises? .{0,15}million|募資|融資", re.I)
+ACCESS_DEPLOY = re.compile(r"自有資料中心|地端部署|本地部署|on.premises", re.I)
+ACCESS_MODEL = re.compile(r"has released|已發布|已釋出", re.I)
+ACCESS_BENCHMARK = re.compile(r"(?:index|benchmark|評測).{0,90}(?:ties with|ranks|排名|並列)", re.I)
+
+def access_scores(title, summary, axes, model_release):
+    i, p, e, c = axes
+    if ACCESS_BLOCKED.search(title + " " + summary):
+        return axes
+    if model_release and ACCESS_MODEL.search(summary) and ACCESS_BENCHMARK.search(summary):
+        return i, p, 20, c
+    if not ACCESS_PRODUCT.search(title):
+        return axes
+    clauses = [title, *re.split(r"[。！？\n]|(?<=\.)\s+", summary)]
+    if not any(ACCESS_PRODUCT.search(v) and ACCESS_ACTION.search(v) and ACCESS_SCOPE.search(v) for v in clauses):
+        return axes
+    extra = summary.replace(title, "")
+    detail = ACCESS_EXTRA.search(extra) or any(
+        m.group().lower() not in title.lower() for m in ACCESS_SCOPE.finditer(extra))
+    return max(i, 15 if ACCESS_DEPLOY.search(title + summary) else 5), 20, max(e, 20 if detail else 10), 20
+
+
+def score(native, basis, personnel_impact=None, *, model_release=False, access=True):
     """Return I/P/E/C; conservative when native material lacks commercial scale."""
     _, title, summary = signal_material.native(native)
     text = title + "\n" + summary
@@ -157,6 +183,9 @@ def score(native, basis, personnel_impact=None, *, model_release=False):
         centrality = 0
     if centrality < 20:
         impact = min(15, impact)
+    if access and not funding and not capital and not CONTENT_ONLY.search(title):
+        impact, proximity, evidence, centrality = access_scores(
+            title, summary, (impact, proximity, evidence, centrality), model_release)
     total = impact + proximity + evidence + centrality
     return {"i": impact, "p": proximity, "e": evidence, "c": centrality,
             "total": total, "passes": total >= 70 and (impact >= 30 or proximity == 20)}

@@ -1904,8 +1904,8 @@ function dplusStories(stories, view, limit) {
   // passed the versioned guard and reader filters, including source permissions.
   const counts = new Map(), selected = [];
   const primary = stories.filter(s => s.supplement_impact?.passes);
-  const pool = primary.length ? primary : stories.filter(s => s.selection_tier === "fallback");
-  const maximum = primary.length ? 5 : 2;
+  const pool = primary.concat(stories.filter(s => s.selection_tier === "fallback"));
+  const maximum = Math.min(5, Math.max(primary.length, Math.min(3, primary.length + 2)));
   const remaining = pool.map(s => {
     const score = AiRadarGovernance.rank(s.supplement_impact, s.selection_class, s.effective_at);
     return {...s, score, importance: score, importance_score: score};
@@ -1913,6 +1913,7 @@ function dplusStories(stories, view, limit) {
   const key = s => s.governance_publisher_key || s.brief_event_id;
   while (remaining.length && selected.length < Math.min(limit, maximum)) {
     remaining.sort((a,b) => {
+      if (a.selection_tier !== b.selection_tier) return a.selection_tier === "primary" ? -1 : 1;
       if (view === "timeline") {
         const time = storyTimeMs(b, "latest_at") - storyTimeMs(a, "latest_at");
         if (time) return time;

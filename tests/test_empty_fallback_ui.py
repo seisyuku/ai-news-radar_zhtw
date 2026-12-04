@@ -6,14 +6,14 @@ from tests.test_signal_selection import bundle
 from tests.test_publisher_governance_ui import harness
 
 
-def test_filtered_empty_primary_pool_cannot_reveal_fallback():
+def test_filter_only_reveals_globally_admitted_fallback():
     parent,daily,_=bundle([primary_row(),fallback_row()])
     code=extract_declarations("dplusStories")+harness(parent,daily)+'''
       const AiRadarGovernance=G;
       const resolved=G.resolve(state).projection.events;
       const filtered=resolved.filter(e=>e.primary_item.id.startsWith('fallback-'));
-      console.log(JSON.stringify({global:resolved.map(e=>e.selection_tier),filtered:dplusStories(filtered,'hot',20)}));'''
-    assert run_js(code)=={"global":["primary"],"filtered":[]}
+      console.log(JSON.stringify({global:resolved.map(e=>e.selection_tier),filtered:dplusStories(filtered,'hot',20).map(s=>s.selection_tier)}));'''
+    assert run_js(code)=={"global":["primary","fallback"],"filtered":["fallback"]}
 
 
 def test_actual_reader_selector_caps_fallback_in_both_sort_modes():
