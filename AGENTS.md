@@ -1,5 +1,11 @@
 # AI News Radar Agent Notes
 
+## 專案最高規則：金鑰、帳戶、密碼、信用卡與付款
+
+- 未經專案擁有者本人針對該次操作直接、明確許可，任何人或自動化工具均不得以任何方式交出、揭露或傳送金鑰，也不得代為申請或修改任何帳戶、密碼或信用卡資料。
+- 交付上述資料、送出申請或變更、付款或授權扣款，均須取得本人對該次操作的直接許可。請求許可時說明操作及接收對象，涉及付款時列明金額與幣別，並隱去金鑰、密碼與完整卡號。取得該次直接許可後，即可在許可範圍內執行。
+- 此規則優先於專案內所有自主執行、排程、委派及持續執行指示。尚未取得直接許可時，該操作保持暫停。
+
 ## Scope
 
 This repo powers the public AI News Radar static site and its maintainer Skill
@@ -31,7 +37,7 @@ GitHub Actions refresh jobs, and GitHub Pages publishing.
 
 - At the end of each step in a multi-step task, state the next step, its
   recommended model and reasoning effort, and a brief reason in the
-  user-facing reply and the step handoff. If the current step needs more
+  user-facing reply. If the current step needs more
   work, give the recommendation for resuming it. When all steps are
   complete, state that the task is complete.
 
