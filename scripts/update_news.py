@@ -5610,6 +5610,16 @@ def build_story_record(
     }
 
 
+def deepseek_policy_report(item):
+    """Match reports of the open-weight release restriction, not model evaluations."""
+    title = str(item.get("title_original") or item.get("title") or "")
+    return (re.search(r"DeepSeek|深度求索", title, re.I)
+            and re.search(r"open.source|open.weight|open downloads|weights|開源|開放權重|开源|开放权重", title, re.I)
+            and re.search(r"withhold|sets? (?:first |safety )?(?:limits|conditions|threshold)|"
+                          r"limits? (?:its |on |open)|curbs? open|may (?:halt|limit)|限制|暫緩開源|暂缓开源", title, re.I)
+            and not re.search(r"benchmark|evaluation|評測|评测|funding|募資|raises|\bv[0-9]", title, re.I))
+
+
 def merge_story_items(
     items: list[dict[str, Any]],
     now: datetime,
@@ -5640,7 +5650,9 @@ def merge_story_items(
                     if delta_hours > title_window_hours:
                         continue
                 sim = title_similarity(title, candidate_title)
-                if (sim >= title_threshold and story_titles_can_merge(title, candidate_title) and
+                same_policy = (deepseek_policy_report(item)
+                               and all(deepseek_policy_report(member) for member in groups[candidate_id]))
+                if ((same_policy or sim >= title_threshold and story_titles_can_merge(title, candidate_title)) and
                         (can_merge_items is None or all(can_merge_items(item, member)
                                                         for member in groups[candidate_id]))):
                     story_id = candidate_id
