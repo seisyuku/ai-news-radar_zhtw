@@ -550,8 +550,22 @@ def _score_base_ai_relevance(record: dict[str, Any]) -> dict[str, Any]:
     )
 
 
+def infoq_technical_signal(title):
+    return bool(re.search(r"(?:稀疏|sparse).{0,8}MoE|JiuwenAgentOS|openJiuwen|"
+                          r"(?:谷歌|Google).{0,25}TPU|TPU.{0,15}(?:推理|推論|Sync)|"
+                          r"JetBrains.{0,40}(?:代码|程式|開發|开发).{0,20}Agent|"
+                          r"编[码碼]智能体|代理.{0,16}MCP", title, re.I))
+
+
 def score_ai_relevance(record: dict[str, Any]) -> dict[str, Any]:
     base = _score_base_ai_relevance(record)
+    if (record.get("infoq_technical_feed") is True and record.get("site_id") == "opmlrss"
+            and urlparse(str(record.get("url") or "")).hostname in {"infoq.cn", "www.infoq.cn"}
+            and base["label"] not in {"unsafe_content", "tutorial_excluded"}
+            and infoq_technical_signal(str(record.get("title_original") or record.get("title") or ""))):
+        return _result(is_ai_related=True, score=max(base["score"], AI_RELEVANCE_THRESHOLD),
+                       label="industry_business", reason="infoq_ai_engineering",
+                       signals=base["signals"], noise=base["noise"])
     if not runtimewire_article_allowed(record):
         return _result(is_ai_related=False, score=0, label="source_scope_drop",
                        reason="runtimewire_article_only")

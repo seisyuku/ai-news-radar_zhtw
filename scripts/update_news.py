@@ -624,6 +624,7 @@ class RawItem:
 PUBLIC_RAW_META_FIELDS: tuple[str, ...] = (
     "ingress",
     "publisher",
+    "infoq_technical_feed",
     "provided_title_en",
     "provided_title_zh",
     "summary",
@@ -3307,6 +3308,14 @@ def fetch_opml_rss(
                     title, link, published = feed_entry_title_link_published(entry, now)
                     if not (title and link and published):
                         continue
+                    infoq = feed_url.rstrip("/") == "https://www.infoq.cn/feed"
+                    if infoq:
+                        if host_of_url(link) not in {"infoq.cn", "www.infoq.cn"}:
+                            continue
+                        candidate = {"site_id": "opmlrss", "title": title, "source": source_name,
+                                     "url": link, "infoq_technical_feed": True}
+                        if not is_ai_related_record(candidate) or re.search(r"Snowflake DCP", title, re.I):
+                            continue
                     local_items.append(
                         RawItem(
                             site_id="opmlrss",
@@ -3316,6 +3325,7 @@ def fetch_opml_rss(
                             url=link,
                             published_at=published,
                             meta={
+                                **({"infoq_technical_feed": True} if infoq else {}),
                                 "feed_url": feed_url,
                                 "feed_home": feed.get("html_url") or "",
                                 **feed_entry_evidence(entry),
