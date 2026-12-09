@@ -1,0 +1,58 @@
+{
+  "id": "a2fcceef57cb51f336654493be526f3f4a048f5d",
+  "published_at": "2026-12-09T20:25:55Z",
+  "first_seen_at": "2026-12-09T20:35:36.173102Z",
+  "site_id": "official_ai",
+  "site_name": "Official AI Updates",
+  "source": "Claude Code Releases",
+  "title": "Claude Code v2.1.341",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
+  "last_seen_at": "2026-12-09T20:35:36.173102Z",
+  "summary": "Added customHeadersHelper, a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token. Changed sandboxed commands to no longer read saved SSH, cloud and similar logins by default; allow one with sandbox.filesystem.allowRead, or all with sandbox.credentials.preset set to \"none\". Changed for Claude Desktop admins: hiding saved logins is paused in Desktop, except with telemetry off, or on third-party providers where Claude Code's own settings turn on the sandbox.",
+  "ingress": {
+    "kind": "public_adapter",
+    "site_id": "official_ai",
+    "source_id": "claude_code_releases",
+    "name": "Claude Code Releases",
+    "feed_url": null
+  },
+  "publisher": {
+    "schema_version": 1,
+    "publisher_id": "anthropic",
+    "name": "Anthropic",
+    "domain": "github.com",
+    "status": "identified",
+    "basis": [
+      "article_host"
+    ],
+    "evidence": {
+      "rss_source_name": null,
+      "rss_source_url": null,
+      "article_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
+      "article_host": "github.com",
+      "expected_publisher_id": null,
+      "conflicts": []
+    }
+  },
+  "security_topic": false,
+  "source_policy": {
+    "schema_version": 1,
+    "policy_id": "publisher-governance-v1",
+    "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+    "scope_id": "anthropic_claude_code_releases",
+    "publisher_kind": "official",
+    "admission_status": "limited",
+    "source_tier": "official",
+    "source_tier_label": "官方一手源",
+    "source_tier_rank": 0,
+    "allow_general": true,
+    "allow_featured": false,
+    "allow_radar": false,
+    "reason_codes": [
+      "identified_host",
+      "limited_scope",
+      "not_permitted_for_featured",
+      "not_permitted_for_radar"
+    ]
+  }
+}
