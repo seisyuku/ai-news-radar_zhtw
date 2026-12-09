@@ -1,0 +1,79 @@
+{
+  "id": "554d5848a22534d6428ccd9294eb9bef441fcfe4",
+  "published_at": "2026-12-09T04:01:29Z",
+  "first_seen_at": "2026-12-09T04:05:32.847330Z",
+  "site_id": "opmlrss",
+  "site_name": "OPML RSS",
+  "source": "Simon Willison",
+  "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
+  "url": "https://simonwillison.net/2026/Dec/9/dbshare-town",
+  "last_seen_at": "2026-12-09T04:05:32.847330Z",
+  "summary": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the underlying PDS (Personal Data Server) mechanism can host files of other types as well, and the protocol actively supports experimentation with different formats. dbshare.town uses this to store public SQLite database files directly on your PDS, and also supports private databases thanks to the new Spaces mechanism , which entered public beta on December 1st . Here's what I see when I'm signed in: I've shared a copy of the NYC squirrel census , compiled into a SQLite database. You can see the dbshare.town page for that here , but note that the actual data is stored in my PDS. If you click the \"Open in Datasette Lite\" link you'll get a URL like this one: https://lite.datasette.io/?url=https%3A%2F%2Fshimeji.us-east.host.bsky.network%2Fxrpc%2Fcom.atproto.sync.getBlob%3Fdid%3Ddid%253Aplc%253Akft6lu4trxowqmter2b6vg6z%26cid%3Dbafkreide26nce64d5hprjsb24o24m2ha4hsa6uuo5ejzkfbes2b6hih2py%26name%3D%2F3n46v7zz7ud2d.db Which decodes to: ...?url=https://shimeji.us-east.host.bsky.network/xrpc/com.atproto.sync.getBlob?did=did%3Aplc%3Akft6lu4trxowqmter2b6vg6z&cid=bafkreide26nce64d5hprjsb24o24m2ha4hsa6uuo5ejzkfbes2b6hih2py&name=/3n46v7zz7ud2d.db That URL for retrieving the SQLite database file from my PDS is stable - the ?did= is my identity, the &cid= is a content hash. I'm not sure what &name= is for, it's not listed in the getBlob documentation - maybe it's there just to en",
+  "publisher_links": [
+    "https://dbshare.town/",
+    "https://atproto.com",
+    "https://atproto.com/guides/spaces",
+    "https://atproto.com/blog/the-spaces-public-beta-is-now-live",
+    "https://github.com/mine-cetinkaya-rundel/nycsquirrels18",
+    "https://dbshare.town/@simonwillison.net/3n46v7zz7ud2d",
+    "https://lite.datasette.io/?url=https%3A%2F%2Fshimeji.us-east.host.bsky.network%2Fxrpc%2Fcom.atproto.sync.getBlob%3Fdid%3Ddid%253Aplc%253Akft6lu4trxowqmter2b6vg6z%26cid%3Dbafkreide26nce64d5hprjsb24o24m2ha4hsa6uuo5ejzkfbes2b6hih2py%26name%3D%2F3n46v7zz7ud2d.db",
+    "https://atp.readthedocs.io/en/latest/models/com/atproto/sync/getBlob/",
+    "https://tools.simonwillison.net/cors-fetch#url=https%3A%2F%2Fshimeji.us-east.host.bsky.network%2Fxrpc%2Fcom.atproto.sync.getBlob%3Fdid%3Ddid%253Aplc%253Akft6lu4trxowqmter2b6vg6z%26cid%3Dbafkreide26nce64d5hprjsb24o24m2ha4hsa6uuo5ejzkfbes2b6hih2py%26name%3D%2F3n46v7zz7ud2d.db",
+    "https://simonwillison.net/2026/Nov/17/datasette-lite/",
+    "https://denise.dreamwidth.org/91757.html",
+    "https://dbshare.town/client-metadata.json",
+    "https://atproto.com/specs/repository",
+    "https://github.com/bluesky-social/proposals/tree/main/0016-permissioned-data#oauth-scopes",
+    "https://simonwillison.net/tags/sqlite",
+    "https://simonwillison.net/tags/datasette-lite",
+    "https://simonwillison.net/tags/alex-garcia",
+    "https://simonwillison.net/tags/cors",
+    "https://simonwillison.net/tags/bluesky"
+  ],
+  "source_updated_at": "2026-12-09T04:01:29Z",
+  "ingress": {
+    "kind": "private_opml",
+    "site_id": "opmlrss",
+    "source_id": null,
+    "name": "RSS/OPML",
+    "feed_url": null
+  },
+  "publisher": {
+    "schema_version": 1,
+    "publisher_id": null,
+    "name": null,
+    "domain": "simonwillison.net",
+    "status": "unknown",
+    "basis": [],
+    "evidence": {
+      "rss_source_name": null,
+      "rss_source_url": null,
+      "article_url": null,
+      "article_host": "simonwillison.net",
+      "expected_publisher_id": null,
+      "conflicts": []
+    }
+  },
+  "security_topic": false,
+  "source_policy": {
+    "schema_version": 1,
+    "policy_id": "publisher-governance-v1",
+    "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+    "scope_id": "unreviewed",
+    "publisher_kind": "unknown",
+    "admission_status": "unreviewed",
+    "source_tier": "watchlist",
+    "source_tier_label": "未審來源",
+    "source_tier_rank": 6,
+    "allow_general": true,
+    "allow_featured": false,
+    "allow_radar": false,
+    "reason_codes": [
+      "missing_identity",
+      "scope_mismatch",
+      "unreviewed_publisher",
+      "not_permitted_for_featured",
+      "not_permitted_for_radar"
+    ]
+  }
+}
