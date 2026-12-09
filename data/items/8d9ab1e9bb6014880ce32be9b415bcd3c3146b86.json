@@ -1,0 +1,69 @@
+{
+  "id": "8d9ab1e9bb6014880ce32be9b415bcd3c3146b86",
+  "published_at": "2026-12-07T02:22:36Z",
+  "first_seen_at": "2026-12-09T15:05:39.347251Z",
+  "site_id": "opmlrss",
+  "site_name": "OPML RSS",
+  "source": "Simon Willison",
+  "title": "Datasette release notes to Markdown",
+  "url": "https://simonwillison.net/2026/Dec/7/datasette-release-notes",
+  "last_seen_at": "2026-12-09T15:05:39.347251Z",
+  "summary": "Tool: Datasette release notes to Markdown Another deeply specific tool. Datasette's changelog is maintained as a changelog.rst file , but I like to publish those release notes in parallel as Markdown through GitHub's \"releases\" feature. That means I need to convert reStructuredText to Markdown. I had previously used my Rich text to Markdown tool for this - copying the rendered release notes in to get Markdown back out again - but I still had to do manual cleanup on that every time I used it. I now have a page I can visit which uses Pyodide to run Sphinx against the latest copy of the rST release notes, fetched directly from GitHub. Tags: markdown , pyodide , datasette , sphinx-docs , python , restructuredtext",
+  "publisher_links": [
+    "https://tools.simonwillison.net/datasette-release-notes",
+    "https://github.com/simonw/datasette/blob/main/docs/changelog.rst",
+    "https://tools.simonwillison.net/rich-text-to-markdown",
+    "https://simonwillison.net/tags/markdown",
+    "https://simonwillison.net/tags/pyodide",
+    "https://simonwillison.net/tags/datasette",
+    "https://simonwillison.net/tags/sphinx-docs",
+    "https://simonwillison.net/tags/python",
+    "https://simonwillison.net/tags/restructuredtext"
+  ],
+  "source_updated_at": "2026-12-07T02:22:36Z",
+  "ingress": {
+    "kind": "private_opml",
+    "site_id": "opmlrss",
+    "source_id": null,
+    "name": "RSS/OPML",
+    "feed_url": null
+  },
+  "publisher": {
+    "schema_version": 1,
+    "publisher_id": null,
+    "name": null,
+    "domain": "simonwillison.net",
+    "status": "unknown",
+    "basis": [],
+    "evidence": {
+      "rss_source_name": null,
+      "rss_source_url": null,
+      "article_url": null,
+      "article_host": "simonwillison.net",
+      "expected_publisher_id": null,
+      "conflicts": []
+    }
+  },
+  "security_topic": false,
+  "source_policy": {
+    "schema_version": 1,
+    "policy_id": "publisher-governance-v1",
+    "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+    "scope_id": "unreviewed",
+    "publisher_kind": "unknown",
+    "admission_status": "unreviewed",
+    "source_tier": "watchlist",
+    "source_tier_label": "未審來源",
+    "source_tier_rank": 6,
+    "allow_general": true,
+    "allow_featured": false,
+    "allow_radar": false,
+    "reason_codes": [
+      "missing_identity",
+      "scope_mismatch",
+      "unreviewed_publisher",
+      "not_permitted_for_featured",
+      "not_permitted_for_radar"
+    ]
+  }
+}
