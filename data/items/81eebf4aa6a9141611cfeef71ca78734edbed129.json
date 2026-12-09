@@ -1,0 +1,69 @@
+{
+  "id": "81eebf4aa6a9141611cfeef71ca78734edbed129",
+  "published_at": "2026-12-09T05:52:48Z",
+  "first_seen_at": "2026-12-09T06:35:34.584261Z",
+  "site_id": "opmlrss",
+  "site_name": "OPML RSS",
+  "source": "Simon Willison",
+  "title": "datasette 1.0a48",
+  "url": "https://simonwillison.net/2026/Dec/9/datasette",
+  "last_seen_at": "2026-12-09T06:35:34.584261Z",
+  "summary": "Release: datasette 1.0a48 Another substantial feature release for the Datasette alpha series: A new table filter form, which now includes autocomplete search against foreign keys and common values. There's a video demo in the PR . A much improved UI for creating restricted API tokens. I demonstrated that one in yesterday's advent calendar video. Users with the trust-query permission can now created trusted stored queries through the web UI. Previously these could only be created in a static configuration file. Trusted queries are queries that anyone can execute even if they don't have permission to interact with the underlying tables. Users can now drag and drop one or more CSV/TSV/JSON files directly onto the database page to kick off a data import, or drop a single file onto a table in order to insert more data. Video in PR . You can now configure Datasette to allow CORS requests from a specific list of domains. Tags: cors , datasette , annotated-release-notes",
+  "publisher_links": [
+    "https://github.com/simonw/datasette/releases/tag/1.0a48",
+    "https://github.com/simonw/datasette/pull/3174",
+    "https://www.youtube.com/watch?v=bCYrY5N1Rzo&t=157s",
+    "https://docs.datasette.io/en/latest/sql_queries.html#trusted-stored-queries",
+    "https://github.com/simonw/datasette/pull/3184",
+    "https://docs.datasette.io/en/latest/configuration.html#configuration-reference-cors",
+    "https://simonwillison.net/tags/cors",
+    "https://simonwillison.net/tags/datasette",
+    "https://simonwillison.net/tags/annotated-release-notes"
+  ],
+  "source_updated_at": "2026-12-09T05:52:48Z",
+  "ingress": {
+    "kind": "private_opml",
+    "site_id": "opmlrss",
+    "source_id": null,
+    "name": "RSS/OPML",
+    "feed_url": null
+  },
+  "publisher": {
+    "schema_version": 1,
+    "publisher_id": null,
+    "name": null,
+    "domain": "simonwillison.net",
+    "status": "unknown",
+    "basis": [],
+    "evidence": {
+      "rss_source_name": null,
+      "rss_source_url": null,
+      "article_url": null,
+      "article_host": "simonwillison.net",
+      "expected_publisher_id": null,
+      "conflicts": []
+    }
+  },
+  "security_topic": false,
+  "source_policy": {
+    "schema_version": 1,
+    "policy_id": "publisher-governance-v1",
+    "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+    "scope_id": "unreviewed",
+    "publisher_kind": "unknown",
+    "admission_status": "unreviewed",
+    "source_tier": "watchlist",
+    "source_tier_label": "未審來源",
+    "source_tier_rank": 6,
+    "allow_general": true,
+    "allow_featured": false,
+    "allow_radar": false,
+    "reason_codes": [
+      "missing_identity",
+      "scope_mismatch",
+      "unreviewed_publisher",
+      "not_permitted_for_featured",
+      "not_permitted_for_radar"
+    ]
+  }
+}
