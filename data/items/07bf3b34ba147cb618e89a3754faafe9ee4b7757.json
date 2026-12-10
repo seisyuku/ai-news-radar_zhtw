@@ -1,0 +1,58 @@
+{
+  "id": "07bf3b34ba147cb618e89a3754faafe9ee4b7757",
+  "published_at": "2026-12-10T22:04:55Z",
+  "first_seen_at": "2026-12-10T22:05:59.280294Z",
+  "site_id": "official_ai",
+  "site_name": "Official AI Updates",
+  "source": "Claude Code Releases",
+  "title": "Claude Code v2.1.345",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
+  "last_seen_at": "2026-12-10T22:05:59.280294Z",
+  "summary": "Added a way to resume workflows that failed or that you stopped: press p in /workflows. Agents that had finished don't run again. Added automatic model switching for messages that safeguards flag as cryptanalysis: Fable 5.2 switches to Fable 5.1, and Opus 5.5 to Opus 5. Added Workforce Identity (Vertex AI) and Microsoft Entra ID (Foundry) sign-in to /login, for organizations managed in Anthropic's Enterprise Admin Console; it replaces gcloud or az.",
+  "ingress": {
+    "kind": "public_adapter",
+    "site_id": "official_ai",
+    "source_id": "claude_code_releases",
+    "name": "Claude Code Releases",
+    "feed_url": null
+  },
+  "publisher": {
+    "schema_version": 1,
+    "publisher_id": "anthropic",
+    "name": "Anthropic",
+    "domain": "github.com",
+    "status": "identified",
+    "basis": [
+      "article_host"
+    ],
+    "evidence": {
+      "rss_source_name": null,
+      "rss_source_url": null,
+      "article_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
+      "article_host": "github.com",
+      "expected_publisher_id": null,
+      "conflicts": []
+    }
+  },
+  "security_topic": false,
+  "source_policy": {
+    "schema_version": 1,
+    "policy_id": "publisher-governance-v1",
+    "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+    "scope_id": "anthropic_claude_code_releases",
+    "publisher_kind": "official",
+    "admission_status": "limited",
+    "source_tier": "official",
+    "source_tier_label": "官方一手源",
+    "source_tier_rank": 0,
+    "allow_general": true,
+    "allow_featured": false,
+    "allow_radar": false,
+    "reason_codes": [
+      "identified_host",
+      "limited_scope",
+      "not_permitted_for_featured",
+      "not_permitted_for_radar"
+    ]
+  }
+}
