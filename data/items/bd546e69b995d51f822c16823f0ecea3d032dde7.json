@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "AWS IoT Core 现针对 HTTP 规则操作使用专用 IPv6 地址范围",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/11/aws-iot-core-dedicated-ipv6-ranges",
-  "last_seen_at": "2026-12-11T07:35:36.559819Z",
+  "last_seen_at": "2026-12-11T08:05:40.867960Z",
   "summary": "AWS IoT Core 现已支持将流量发送至位于专用的已发布 IPv6 地址范围内的 HTTPS 端点。此功能发布后，您可以将 HTTPS 端点配置为仅接受来自 AWS IoT Core 的请求并阻止所有其他流量，从而降低端点暴露于公共互联网的风险。 AWS IoT Core 是一项完全托管式服务，可将大规模 IoT 设备安全地连接到 AWS 云，并将 IoT 设备数据路由至 AWS 和第三方服务。AWS IoT Core 的 HTTP 规则操作 可将 IoT 设备数据传输到任何 HTTPS 端点，例如您的应用程序服务器、本地系统或合作伙伴服务。此次发布后，您可以从 AWS IoT Core 发布的 IPv6 地址范围中进行选择，并将该固定的 IPv6 地址范围添加到 Amazon API Gateway 资源策略 、 安全组 或您的 防火墙规则 中。然后，您的 HTTPS 端点将仅接受来自 AWS IoT Core 的流量，使您能够在网络层控制哪些人可以访问您的端点。 要开始使用，请通过发布 AAAA DNS 记录（并删除 A DNS 记录）将您的 HTTPS 端点目标配置为仅可通过 IPv6 访问。这将使 IoT Core 的 HTTP 规则操作在向您的 HTTP 目标发送数据时仅使用 IPv6 地址。然后允许 AWS IoT Core 在您的区域内发布的 IPv6 地址范围，并使用该端点目标创建或更新您的 HTTP 规则操作。专用 IPv6 范围在所有提供 AWS IoT Core 服务的 AWS 全球区域推出，包括 AWS GovCloud（美国）区域，不收取额外费用。要查找您所在区域的地址范围，请参阅《AWS IoT Core 开发人员指南》中的 将 HTTP 操作流量限制在规则引擎的 IPv6 地址范围内 。",
   "publisher_links": [
     "https://aws.amazon.com/iot-core/",
