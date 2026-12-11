@@ -2,13 +2,19 @@
 
 更新：2026-12-11（臺北）。本頁保留目前有效狀態與 2026-12-02 起的交接紀錄。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
 
+## 12/11 評分與併購辨識正式發布
+
+程式提交 `72eea69e2f78` 推送至 master，納入既有自動快照。正式刷新產生 `d418b727728d`，臺北 08:08:21。首頁、六份共用資產及七份生成檔與各自提交逐位元相符，資產版號為 `20261210-transaction-consideration`，評分政策為 `impact-v6.1-transaction-consideration`。Python 與正式讀者 JavaScript 同代驗證通過。[程式提交](https://github.com/seisyuku/ai-news-radar_zhtw/commit/72eea69e2f782c05af54f45cd9ef9c8dd80f5fba) · [程式 Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48678499963) · [正常刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48678806658) · [資料 Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48679085398)
+
+正式快照共 167 則一般 AI 新聞、193 則全量、169 個事件候選。Adobe FY26 財報及 Muse 台灣開放註冊同為 80 分主要重點，候補 0 則。來源成功 13，OpenRouter 型錄維持刷新前已有的計數不符，其他來源未降級。整合版完整測試 2,591 項通過，GitHub 離線測試成功。[離線 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48678502350) · [資產版本檢查](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48678502428)
+
 ## 12/11 交易對價後續驗收
 
 維持單篇原文對價歸屬。在既有材料判定中，把「斥資／斥资＋金額＋併購」視為「以＋金額＋併購」的同義句型。疑問、否認、洽談或計畫仍經原有排除。P／E／C 及門檻沿用既有規則。另做 P 改用已歸屬金額的唯讀試算，在原 146 筆可用快照回放、868 筆支持文章分數中無差異，現有 P 無需為這次修正調整。
 
 把原快照清單統一為完整 SHA 後，有 145 份不同快照。扣除 2 份缺治理資料，回放 143 份共 20,407 筆事件觀測。相對只修對價的版本，兩件已公告交易各在三輪進入主要，沒有擠出或新增重複。Palo Alto Networks 收購 Applied Compute 改由標的完整的 iThome 原文入選，I=40、P=20、總分 90（`49400a766fa3`、`078e4825457e`、`eb9268adc627`）。F5 併購 Zenity 由同篇完整資料入選，I=30、P=20、總分 80（`0ed60e5d2483`、`2f462607d165`、`670e718ef004`）。
 
-全部六個變動窗口的讀者端與 Python 選集一致。完整測試 2,591 項通過，另有既有 feedparser 棄用警告 109 項。發布仍未執行。
+全部六個變動窗口的讀者端與 Python 選集一致。完整測試 2,591 項通過，另有既有 feedparser 棄用警告 109 項。正式發布結果見上方章節。
 
 ## 12/10 交易對價歸屬本機驗收
 
