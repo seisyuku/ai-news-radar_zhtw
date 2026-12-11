@@ -1,0 +1,66 @@
+{
+  "id": "30e30ad46ac7b8774be0bdfa4b10ed02dc8aafae",
+  "published_at": "2026-11-23T20:00:00Z",
+  "first_seen_at": "2026-12-11T05:05:31.820364Z",
+  "site_id": "official_ai",
+  "site_name": "Official AI Updates",
+  "source": "AWS News",
+  "title": "Amazon API Gateway 宣布推出 API Portal",
+  "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/11/amazon-api-gateway-announces-api-portal",
+  "last_seen_at": "2026-12-11T05:05:31.820364Z",
+  "summary": "今天，Amazon API Gateway 宣布推出 API Portal ，这是一项新功能，可发现、治理和记录您的 AWS 组织中 Amazon API Gateway、应用程序负载均衡器和 Amazon CloudFront 背后的 API 和 AI 端点。 许多组织无法了解哪些 API 正在运行、哪些从未注册过、哪些已不再维护，以及哪些缺乏安全保护。API Portal 利用 AWS 端的流量日志和服务配置记录，为单个账户或整个 AWS 组织构建一个持续更新的清单，无需安装任何软件、无需转发日志、也无需重新路由流量。 每个发现的 API 最初都会被归类为影子 API，直到您选择对其进行管理。API Portal 将每个 API 标记为公有或私有，并标识 AI 端点，包括 MCP 服务器、A2A 服务器和 LLM 端点。对于托管 API，该功能会标记那些停止接收流量或失去所有者的 API，并根据身份验证、节流和 AWS WAF 保护等最佳实践评估安全态势。借助 AWS WAF API Security ，它还会显示每个 API 检测到的安全事件。 您可以在内部团队或外部合作伙伴的文档门户中发布任何托管 API，包括您的品牌、Amazon Cognito 访问控制和交互式 Try it（试用）页面。如果您已经在使用 API Gateway 门户，则您的门户将继续运行，现在可通过 API Portal 的 Documentation Portals（文档门户）部分进行管理。 API Portal 已在 32 个 AWS 区域推出；有关详细信息，请参阅 Amazon API Gateway 常见问题 和 定价 页面。 要开始使用，请参阅以下资源： Amazon API Gateway 产品页面 Introducing API and AI security on AWS 博客 API Portal 文档 AWS WAF API Security 文档",
+  "publisher_links": [
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/apiportal.html",
+    "https://aws.amazon.com/waf/features/api-security/",
+    "https://aws.amazon.com/api-gateway/faqs/",
+    "https://aws.amazon.com/api-gateway/pricing/",
+    "https://aws.amazon.com/api-gateway/",
+    "https://aws.amazon.com/blogs/security/introducing-api-and-ai-security-on-aws-from-discovery-to-protection/",
+    "https://docs.aws.amazon.com/waf/latest/developerguide/waf-api-security.html"
+  ],
+  "source_updated_at": "2026-11-23T20:00:00Z",
+  "ingress": {
+    "kind": "public_feed",
+    "site_id": "official_ai",
+    "source_id": "aws_news",
+    "name": "AWS News",
+    "feed_url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+  },
+  "publisher": {
+    "schema_version": 1,
+    "publisher_id": "amazon",
+    "name": "AWS",
+    "domain": "aws.amazon.com",
+    "status": "identified",
+    "basis": [
+      "article_host"
+    ],
+    "evidence": {
+      "rss_source_name": null,
+      "rss_source_url": null,
+      "article_url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/11/amazon-api-gateway-announces-api-portal",
+      "article_host": "aws.amazon.com",
+      "expected_publisher_id": null,
+      "conflicts": []
+    }
+  },
+  "security_topic": false,
+  "source_policy": {
+    "schema_version": 1,
+    "policy_id": "publisher-governance-v1",
+    "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+    "scope_id": "amazon",
+    "publisher_kind": "official",
+    "admission_status": "limited",
+    "source_tier": "official",
+    "source_tier_label": "官方一手源",
+    "source_tier_rank": 0,
+    "allow_general": true,
+    "allow_featured": true,
+    "allow_radar": true,
+    "reason_codes": [
+      "identified_host",
+      "limited_scope"
+    ]
+  }
+}
