@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "Amazon Neptune 推出了 Neptune Graph Sessions，这是专为智能体设计的小型图表，这类图表可缩容至零并自动恢复",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/11/amazon-neptune-graph-sessions-generally-available",
-  "last_seen_at": "2026-12-11T10:05:36.440816Z",
+  "last_seen_at": "2026-12-11T10:35:35.601182Z",
   "summary": "Amazon Neptune 现在支持 Neptune Graph Sessions，这是专为智能体设计的计算模式，可自动扩展内存和 CPU，并在空闲时缩容至零。您可以为每个智能体、用户或任务分配专属图表，而无需支付预置图表 16 m-NCU 的最低费用。创建图表时，您可以选择 4 s-NCU（会话 Neptune 容量单位）或 8 s-NCU 的工作内存作为起始大小。 GraphRAG 助手、智能体和按用户分析等应用程序在使用图表时可以提高准确性。这些使用案例通常需要为每个对话或任务单独准备一个图表，但图表的大小难以预测。每个 Graph Sessions 图表都从您选择的大小起步，并包含高达该大小两倍的内存余量，用于容纳您加载的数据和运行的查询（4 s-NCU 的图表最多拥有 8 s-NCU 内存，8 s-NCU 的图表最多拥有 16 s-NCU），因此起始大小不必覆盖您最大的图表。我们根据您的图表使用的内存对您计费，因此适合较小规格的图表按较小规格计费。 当图表处于空闲状态时，Graph Sessions 会在 15 分钟后自动缩容至零，并在下一个查询到达时于数秒内恢复。您的图表及其数据会保留下来，因此您无需为每个会话重新加载数据，也无需按运行价格付费。 您可以使用 AWS 管理控制台、AWS CLI 或 AWS SDK 创建 Neptune Graph Sessions 图表，并像任何其他 Neptune Analytics 图表一样使用 openCypher 对 Neptune Graph Sessions 图表进行查询。有关更多信息，请参阅 Neptune Analytics User Guide 和 Amazon Neptune 定价页面 。",
   "publisher_links": [
     "https://aws.amazon.com/neptune/",

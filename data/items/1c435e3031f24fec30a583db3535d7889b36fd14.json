@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "Amazon SageMaker HyperPod 深度运行状况检查现已支持验证训练正确性",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/11/amazon-sagemaker-hyperpod-training-validation",
-  "last_seen_at": "2026-12-11T10:05:36.440816Z",
+  "last_seen_at": "2026-12-11T10:35:35.601182Z",
   "summary": "由 Amazon EKS 编排的 Amazon SageMaker HyperPod 集群现已支持 MultiNodeTrainingValidation，这是一项深度运行状况检查，可在作业运行前验证节点的训练是否正确。SageMaker HyperPod 是一款专为 AI/ML 模型开发打造的基础设施，具备内置容错能力和自动集群恢复能力。此前，存在细微故障的 GPU 可能通过了硬件压力测试和连接性测试，却仍会计算出错误结果，而首个迹象往往是在生产训练运行中出现 NaN 或无限大损失。 现在，新的 MultiNodeTrainingValidation 检查会先在每个实例上训练固定的 Megatron-LM 工作负载，然后通过 Elastic Fabric Adapter（EFA）进行跨实例训练，并会将训练损失为 NaN、无限大或发散，或者未能按时完成训练的任何实例判定为失败。例如，您可以在为期数周的预训练运行前运行该检查。借助自动节点恢复功能，HyperPod 会重启或替换任何失败的实例，从而避免有故障的 GPU 在数天后导致训练中出现数值错误。您还可以将 HyperPod 配置为在添加实例时自动运行该检查，确保新实例和替换实例在调度任何作业之前得到验证。 MultiNodeTrainingValidation 深度运行状况检查在所有提供 SageMaker HyperPod 的 AWS 区域中推出，可用于由 Amazon EKS 编排的 HyperPod 集群。要了解有关 MultiNodeTrainingValidation 的更多信息，请参阅用户指南中的 深度运行状况检查 部分以及相关 博客文章 。",
   "publisher_links": [
     "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-eks-resiliency-deep-health-checks.html",
