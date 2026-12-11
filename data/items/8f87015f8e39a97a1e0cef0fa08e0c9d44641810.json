@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "Amazon SageMaker HyperPod 现已支持检测影响训练的 Kubernetes 问题",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/11/amazon-sagemaker-hyperpod-k8s-monitoring-agent",
-  "last_seen_at": "2026-12-11T11:35:35.157011Z",
+  "last_seen_at": "2026-12-11T12:05:33.882739Z",
   "summary": "Amazon SageMaker HyperPod 现已支持检测导致训练中断的 Kubernetes 问题，例如设备插件陷入崩溃循环或 DaemonSets 缺失，这类问题出现在由 Amazon EKS 编排的集群上。SageMaker HyperPod 是一款专为 AI/ML 模型开发打造的基础设施，具备内置容错能力和自动集群恢复能力。此前，当设备插件陷入崩溃循环或污点导致作业的 Pod 被驱逐时，作业错误信息很少会指明涉及的 Pod 或节点，因此工程师只能通过 kubectl 输出和各 rank 的日志来拼凑原因。 现在，新的 HyperPod Kubernetes Resource Monitoring Agent 会监控节点、关键 Pod（如 NVIDIA 设备插件）以及影响 HyperPod 和 Kubeflow 训练作业的必需 DaemonSets。该代理会将 Kubernetes 问题与其所影响的训练作业相关联，并以 Kubernetes 事件和 Amazon CloudWatch Logs 的形式进行报告。例如，如果某个设备插件在训练运行过程中持续在某个节点上崩溃，该代理会在相关节点失去 GPU 时对其进行标记；并在作业失败时记录失败原因以及涉及的 Pod 和节点，以便您更快修复该节点并重启。对于启用该功能的作业，当 NCCL 通信中断但作业仍在运行时，代理还会显示哪个 rank 落后了。 该代理适用于由 Amazon EKS 编排的 HyperPod 集群，可在所有提供 SageMaker HyperPod 服务的 AWS 区域使用，您可通过 Helm 图表进行安装。如需了解更多信息，请参阅用户指南中的 Kubernetes Resource Monitoring Agent 以及相关 博客文章 。",
   "publisher_links": [
     "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-eks-resiliency-kubernetes-resource-monitoring-agent.html",
