@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "AWS Lambda 现已支持通过 Lambda 耐用函数对 MicroVM 进行编排",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/11/lambda-durable-microvm",
-  "last_seen_at": "2026-12-11T08:35:35.661963Z",
+  "last_seen_at": "2026-12-11T09:05:39.356861Z",
   "summary": "今天，AWS 宣布推出一项新扩展程序的开发人员预览版，用于通过 Lambda 耐用函数 对 Lambda MicroVMs 进行编排。该扩展程序增加了用于在 MicroVM 上运行任务以及管理其生命周期的持久化操作。您可以利用这些新操作构建软件工厂、安全扫描器，或编排在隔离的沙盒中运行不可信代码或智能体生成代码的 CI/CD 作业。 借助 Lambda 耐用函数，您可以构建弹性多步骤应用程序和 AI 工作流，这些应用程序和工作流可运行长达一年，并具备内置的检查点功能和自动重试机制。Lambda MicroVMs 是一种无服务器计算原语，提供虚拟机级别的隔离、近乎即时的启动和恢复，以及状态保留功能，可用于执行用户生成的代码或 AI 生成的代码。借助此次发布，您可以在 MicroVM 中运行单个任务，或启动一个 MicroVM 会话，其中任务共享相同的文件和内存。耐用函数负责管理 MicroVM 生命周期，并将每个任务作为持久化操作运行。它会对进度建立检查点、重试失败的任务，并在需要时刷新 MicroVM 令牌。单个耐用函数可以并行编排多个 MicroVM，您可以通过 Amazon SQS 或 Amazon EventBridge 等事件源触发它。可选的工作线程库在您的 MicroVM 映像内部运行，用于接收任务、发送心跳信号并报告结果。 MicroVM 扩展程序现已提供开发人员预览版，适用于 TypeScript 和 Python 版的 AWS Durable Execution SDK。要开始使用，请在函数中添加扩展程序包以及 Durable Execution SDK（ JS/TS 、 Python ），并将 MicroVM 工作线程库（ JS/TS 、 Python ）添加到您的 MicroVM 映像中。开发人员预览版的功能可能会发生变更，因此请勿将其用于生产环境工作负载。该扩展程序在所有支持 Lambda 耐用函数和 Lambda MicroVM 的 AWS 区域推出。 要了解更多信息，请参阅 MicroVM 编排 文档 和 示例应用程序 。要提供反馈，请在 JavaScript 或 Python 版的 Durable Execution SDK GitHub 存储库中提交问题。",
   "publisher_links": [
     "https://aws.amazon.com/lambda/lambda-durable-functions/",
