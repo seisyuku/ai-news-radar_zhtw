@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "Amazon SageMaker HyperPod 现已支持检测并恢复 Slurm 集群上停滞的训练作业",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/11/amazon-sagemaker-hyperpod-slurm-hung-jobs",
-  "last_seen_at": "2026-12-11T07:05:32.210648Z",
+  "last_seen_at": "2026-12-11T07:35:36.559819Z",
   "summary": "Amazon SageMaker HyperPod 现已支持对由 Slurm 编排的集群进行停滞作业检测，该功能可识别不再推进的训练作业，并将其放回作业队列。SageMaker HyperPod 可帮助您为 AI/ML 模型的训练和部署预置弹性集群。此前，因 NCCL 超时、数据管道停滞或死锁而停滞的作业仍在占用其 GPU，而 Slurm 却报告该作业正在运行，直到您发现该作业未取得进展。 现在，如果训练运行挂起，HyperPod 会根据作业的输出和 GPU 活动，或根据您定义的日志模式（例如训练步骤消息或 NCCL 错误），在几分钟内检测到该情况，并向 Amazon CloudWatch 写入事件。您还可以让 HyperPod 取消停滞的作业，并让 Slurm 将其重新排入队列，这样作业就可以从最后一个检查点重新开始，而不是让 GPU 处于闲置状态。您只需通过一个指向规则文件的环境变量，即可为每个作业启用检测。该功能支持任何框架（包括 PyTorch、TensorFlow 和 JAX），且无需修改您的代码或容器。 停滞作业检测功能在所有提供 SageMaker HyperPod 服务的 AWS 区域推出，适用于由 Slurm 编排的 HyperPod 集群。如需了解更多信息，请参阅用户指南中的 停滞作业检测 部分以及相关 博客文章 。",
   "publisher_links": [
     "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-resiliency-slurm-hang-detection.html",
