@@ -5,7 +5,10 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
   const POLICY = "publisher-governance-v1";
-  const CURRENT_POLICY = "impact-v5.1-product-access";
+  const CURRENT_POLICY = "impact-v6.1-transaction-consideration";
+  const V6 = "impact-v6-impact-pathways";
+  const V52 = "impact-v5.2-product-access";
+  const V51 = "impact-v5.1-product-access";
   const V5 = "impact-v5-product-access";
   const V4 = "impact-v4-personnel-capital";
   const kinds = ["earnings", "market", "security", "pricing", "benchmark", "model_release"];
@@ -60,7 +63,7 @@
       || !unique(s.qualifiers) || !subset(s.qualifiers, ["provider_claim", "unreleased"])
       || !validSpans(s, ref) || !Array.isArray(ref.source_links) || ref.source_links.length > 24
       || ref.source_links.some((u) => !safeUrl(u)) || typeof ref.source_site_name !== "string") return false;
-    if (Object.hasOwn(s, "personnel_impact") && (![V4, V5, CURRENT_POLICY].includes(selectionPolicy)
+    if (Object.hasOwn(s, "personnel_impact") && (![V4, V5, V51, V52, V6, CURRENT_POLICY].includes(selectionPolicy)
       || s.kind !== "industry_news" || ![15, 20, 30].includes(s.personnel_impact))) return false;
     if (s.kind === null) return !s.spans.length && !s.urls.length && !s.qualifiers.length;
     if (a.qualification.scope !== "in_scope" || !s.spans.length || a.qualification.core_evidence.some((e) => e.status === "conflict")) return false;
@@ -98,7 +101,173 @@
     return ref.corroboration_key === (["aibase", "kr36", "juya"].includes(pid) ? "cn_aggregator" : `publisher:${pid}`);
   }
 
-  function impactScore(native, basis, personnelImpact, modelRelease = false, current = true, access = true, generalAccess = true) {
+  const ACCESS_ROLE = /(?:AI[ \t-]*(?:assistant|agent|tool|model|service|助理|代理|工具|模型|服務)|人工智慧(?:助理|代理|工具|模型)|LLM[ \t-]*(?:assistant|agent|service))/i.source;
+
+  const ACCESS_BLOCKED = /傳聞|據傳|暫不開放|不再支援|否認開放|not yet available|denies launching|預計|將於|即將|計畫|尚未開放|未來.{0,12}(?:開放|預覽)|rumou?r|plans? to|will launch|coming soon|how to|懶人包|總整理|raises? .{0,15}million|募資|融資/i;
+  function accessBlocked(title, summary) {
+    const text = title + "\n" + summary;
+    return ACCESS_BLOCKED.test(text) || /[?？]|尚未|未開放|未开放|尚不|無法註冊|无法注册|限(?:受邀|邀請)|僅限|候補|候补|邀請碼|邀请码|限量測試|封閉測試|封闭测试|尚待|下(?:月|週|周|季度)|明年|預告|預計|即將|計畫|傳聞|據傳|如果|如何|教學|心得|懶人包|\b(?:if|might|may|could|rumou?rs?|reportedly|plans? to|expected to|will (?:launch|open|roll out|be available)|not|never|denies|waitlist(?:ed)?|waiting list|invite.only|invitation.only|select (?:accounts|users)|next (?:month|week|year)|closed (?:beta|preview)|how to|tutorial)\b/i.test(text);
+  }
+
+  function accessSubject(title, summary) {
+    if (accessBlocked(title, summary)) return null;
+    const boundary = /[。！？!?；;\n]|\.(?=\s|$)/;
+    const headlines = title.split(boundary);
+    const clauses = headlines.concat(summary.split(boundary));
+    const action = /(?<![A-Za-z0-9_-])([A-Z][A-Za-z0-9_-]{1,40}(?:[ \t]+[A-Z][A-Za-z0-9_-]{1,40}){0,2}|「[一-鿿]{2,16}」)(?:[ \t]+(?:comes to|is now available (?:in|on|to)|rolls out (?:in|on|to)|opens? public preview (?:in|on|to))[ \t]+(?:[A-Z][A-Za-z0-9_-]+|(?:all|free|paid|enterprise) (?:users|developers|accounts))|[ \t]*在[ \t]*[一-鿿A-Za-z]{2,12}[ \t]*(?:現已|现已|已能|開放|开放|正式開放|正式开放)(?:註冊|注册|使用|公開預覽|公开预览))/g;
+    const role = ACCESS_ROLE;
+    for (const clause of clauses) {
+      for (const match of clause.matchAll(action)) {
+        const name = match[1];
+        if (["AI", "The", "It", "This", "Service", "Model", "The Model"].includes(name)) continue;
+        // The captured name contains no regex operators.
+        const subject = "(?<![A-Za-z0-9_-])" + name + "(?![A-Za-z0-9_-])";
+        const headlineSignup = new RegExp(subject + "[ \\t]*(?:開放註冊|开放注册|開放公開預覽|开放公开预览)");
+        if (!headlines.includes(clause) && !headlineSignup.test(title)) continue;
+        const typed = new RegExp(role + "[ \\t,:：-]*" + subject + "|" + subject
+          + "[ \\t,：:-]*(?:(?:is |an? |the )+)?" + role, "i");
+        if (clauses.some(line => typed.test(line))) return name;
+        const channel = new RegExp("\\b(?:put|bring|brings) " + subject
+          + "\\b[^A-Z.!?;]{0,235}\\b(?:run|use|access) (?:the |this )" + role);
+        if (clauses.some(line => channel.test(line))) return name;
+      }
+    }
+    return null;
+  }
+
+  function namedProductAccess(title, summary) {
+    return accessSubject(title, summary) !== null;
+  }
+
+  const BUSINESS_DELIVERY = /(?: (?:(?:began|started) delivering|now supplies|has supplied) (?:inference|compute) capacity under (?:a |its |the )?(?:supply )?contract|已依供應合約交付(?:推理|運算)容量)/.source;
+  const TECH_CHANGE = /(?: (?:now supports|now runs|has enabled|enabled|added support for) (?:asynchronous tool (?:calls|execution)|parallel tool calls|offline inference)|(?:現已支援|已啟用)(?:非同步工具(?:呼叫|執行)|平行工具呼叫|離線推理))/.source;
+  const ALL_DEPLOYMENTS = /(?: by default (?:on|in|for) all production deployments|，?並已成為所有生產部署的預設)/.source;
+  const RETIRED_RUNTIME = /(?:[, ]+and (?:has )?permanently retired the (?:old|previous) runtime|，?且已永久停用舊執行環境)/.source;
+  const OUTAGE = /(?:(?:['’]s outage| reported an outage that) (?:blocked|stopped|disrupted) (?:inference|API requests) in |的服務中斷已造成(?:推理|API 請求)停擺[，,]影響)/.source;
+  const LOCAL_REGION = /(?:(?:one|a single|[1-9][0-9]*) regions?\b|一個地區|[1-9][0-9]* 個地區)/.source;
+  const ALL_REGIONS = /(?:all regions\b|所有地區)/.source;
+  const DATA_LOSS = /(?:[, ]+and caused (?:permanent|irrecoverable) data loss|，?並造成不可恢復的資料損失)/.source;
+  const SIGNUP = /(?:[ \t]*在[ \t]*[一-鿿A-Za-z]{2,12}[ \t]*(?:已能|現已|開放|正式開放)註冊(?:使用)?| (?:now accepts registrations|has opened registration) (?:in|for) )/.source;
+  const CHANNEL = /(?: (?:now runs|is now available) (?:in|on) [A-Za-z0-9 -]{2,40} without (?:installing|downloading) a separate app|[^A-Z.!?;。]{0,155}rather than requiring (?:them|users) to download a separate application)/.source;
+  const UNLOCKED = /(?: (?:has )?(?:removed|lifted) (?:the |its )?(?:subscription|invitation|paid.plan) requirement for all accounts|已對所有帳戶解除(?:付費|邀請)限制)/.source;
+  const MIGRATED = /(?: (?:has )?migrated all accounts worldwide(?: to (?:its |the )?new (?:service|platform|channel))?,? and permanently retired the (?:old|previous) access channel|已將全球所有帳戶遷移(?:至新(?:平台|服務|管道))?[，,]?且永久停用舊(?:取得)?管道)/.source;
+  const PRICE_CHANGE = /(?: (?:has )?(?:cut|reduced) (?:its |the )?(?:subscription |API )?price from \$([0-9]{1,9}(?:\.[0-9]{1,6})?) to \$([0-9]{1,9}(?:\.[0-9]{1,6})?) per (?:month|request|million tokens) for (?:students|developers|subscribers)\b|已將(?:學生|開發者|付費用戶)方案月費由([0-9]{1,9})元降至([0-9]{1,9})元)/.source;
+  // All predicates start immediately after the named subject.
+  const atSubject = pattern => new RegExp("^" + pattern, "i");
+  const priceChange = atSubject(PRICE_CHANGE);
+  const PRODUCT_IMPACT = [
+    [40, atSubject(MIGRATED)], [30, atSubject(UNLOCKED)],
+    [20, atSubject(SIGNUP)], [20, new RegExp("^" + CHANNEL)],
+  ];
+  const OPERATIONAL_IMPACT = [
+    [40, atSubject(TECH_CHANGE + ALL_DEPLOYMENTS + RETIRED_RUNTIME)], [40, atSubject(OUTAGE + ALL_REGIONS + DATA_LOSS)],
+    [30, atSubject(TECH_CHANGE + ALL_DEPLOYMENTS)], [30, atSubject(OUTAGE + ALL_REGIONS)],
+    [20, atSubject(TECH_CHANGE)], [20, atSubject(OUTAGE + LOCAL_REGION)], [20, atSubject(BUSINESS_DELIVERY)],
+  ];
+
+  function pathwayImpact(title, summary) {
+    const hedge = /[?？]|\b(?:may|might|could|would|rumou?r|denies|denied|allegedly|hypothetical|simulation|drill|whether|except|unless|previously|if|never|not|plans? to|expected to)\b|傳聞|據傳|模擬演練|計畫|預計|否認|尚未|並未|假如|除了|演練|曾經/i;
+    if (hedge.test(title)) return 0;
+    let product = accessSubject(title, summary);
+    const lead = title.match(/^(?:The )?([A-Z][A-Za-z0-9_-]{1,45}|「[一-鿿]{2,16}」)/)?.[1];
+    const actor = ["AI", "The", "How", "As", "New", "Report"].includes(lead) ? null : lead;
+    if (!product && actor && !accessBlocked(title, summary) && new RegExp(ACCESS_ROLE + "[ \\t]+" + actor + "(?![A-Za-z0-9_-])", "i").test(title + "\n" + summary)) product = actor;
+    let best = 0;
+    for (const name of new Set([product, actor].filter(Boolean))) {
+      const anchor = new RegExp("(?<![A-Za-z0-9_-])" + name + "(?![A-Za-z0-9_-])", "g");
+      const rules = (name === product ? PRODUCT_IMPACT : []).concat(name === actor ? OPERATIONAL_IMPACT : []);
+      for (const line of (title + "\n" + summary).split(/[;；。！？!?\n]|\.(?=\s|$)/)) {
+        if (hedge.test(line)) continue;
+        for (const match of line.matchAll(anchor)) {
+          const tail = line.slice(match.index + name.length);
+          const price = name === product && priceChange.exec(tail);
+          if (price) {
+            const [before, after] = price.slice(1).filter(n => n !== undefined).map(Number);
+            if (before > after) best = Math.max(20, best);
+          }
+          for (const [value, pattern] of rules) {
+            if (value > best && pattern.test(tail)) best = value;
+          }
+        }
+      }
+    }
+    return best;
+  }
+
+  // Keep the same bounded purchase assertions as the backend scorer.
+  const PURCHASE_HEADLINE = /acquir|acquisition|merger|(?<![A-Za-z])(?:merg(?:es?|ed|ing)\s+with|(?:to |will )?(?:buy|buys|bought)\b)|收購|收购|併購|并购|合併|合并/i;
+  const PURCHASE_ENGLISH = /^(.{1,95}?)\s+(?:(?:announced (?:its )?(?:quarterly|annual) earnings(?: today)? and said it\s+)|(?:(?:has )?announced (?:that it |it )?))?(?:(?:has )?((?:completes?|completed|closed) (?:its |the )?(?:(?:acquisition|purchase) of|merger with)|acquired|bought|merged with)|((?:has )?(?:agreed|agrees|will|to) (?:to )?(?:acquire|buy|merge with)|(?:has )?signed (?:a |the )?(?:definitive |binding )?(?:agreement|deal) to (?:acquire|buy|merge with)|is (?:acquiring|buying))|(acquires|buys|merges with))\s+(.+)$/i;
+  const PURCHASE_AMOUNT = /(?:(?:(?:US\s*)?\$|USD\b)\s*(?:[0-9]{1,3}(?:[,，][0-9]{3})+|[0-9]+)(?:\.[0-9]+)?(?:\s*(?:billion|bn|b|million|m)\b)?(?![0-9]|[,，.][0-9]|\s*%)|(?<![0-9,，.])(?:[0-9]{1,3}(?:[,，][0-9]{3})+|[0-9]+)(?:\.[0-9]+)?\s*[億亿萬万]\s*(?:美[元金]|USD)(?![A-Za-z0-9]))/.source;
+  const PURCHASE_CHINESE = new RegExp(String.raw`^(.{1,100}?)(?:\s*(?:於|于)?[0-9]{1,2}\s*(?:月[0-9]{1,2}\s*)?日\s*)?(?:(正式完成|完成|已完成|已經|已经|已)|((?:宣布|宣佈|宣告|同意|簽約|签约)(?:[，,]\s*)?(?:將|将)?|將|将))?\s*(?:砸重金|斥巨資|斥巨资|以(?:全股票|全現金|全现金)交易方式)?\s*(?:(?:斥資|斥资|砸|以)\s*(?:約|约)?\s*(${PURCHASE_AMOUNT})\s*(?:(?:全現金|全现金|現金|现金|全股票|股票)(?:交易方式|交易)?\s*)?)?(收購|收购|併購|并购|合併|合并)\s*(.+)$`, "i");
+  const PURCHASE_PRICE = new RegExp(String.raw`\s+(?:for\s+(?:about\s+|approximately\s+)?(${PURCHASE_AMOUNT})|in\s+(?:(?:a|an|the)\s+(${PURCHASE_AMOUNT})\s+(?:(?:all-stock|all-cash)\s+)?(?:deal|transaction)\b|(?:a|an|the)\s+(?:deal|transaction)\s+(?:valued at|worth)\s+(${PURCHASE_AMOUNT})))`, "i");
+  const PURCHASE_PRICE_ZH = new RegExp(String.raw`(?:[，,]\s*(?:(?:此次|這筆|该|該|這項)\s*)?(?:交易|收購|收购|併購|并购)(?:企業價值|企业价值|總價|总价|金額|金额|對價|对价|價值|价值)(?:為|为|達|达|約|约|共)?\s*(${PURCHASE_AMOUNT})|[，,]\s*(?:買方|买方)將支付\s*(${PURCHASE_AMOUNT}))`, "i");
+  const PURCHASE_SPLIT = /(?:,\s+|，|：|:|！|!|\s+[—–]\s+|\s+-\s+|\s+(?:to bolster|to expand|to strengthen|in bid to|as part of|攻|以強化|以强化)\s+|[…])/i;
+  const PURCHASE_UNASSERTED = /[?？]|\b(?:rumou?rs?|reportedly|allegedly|if|whether|may|might|could|would|not|never|denies|denied|in talks|plans? to|considering|proposed|previously|formerly|walks away|cancelled|canceled)\b|傳聞|传闻|據傳|据传|洽談|洽谈|擬|拟|否認|否认|未完成|尚未|取消|曾經|曾经/i;
+  const UNRELATED_PRICE = /(?:\s*(?:[（(]?\s*(?:market cap|market capitalization|(?:company |equity |pre-money |post-money )?valuation|in (?:funding|revenue)|of (?:funding|revenue)|IPO proceeds|per share|each share|估值|市值|市場規模|市场规模|募資|募资|營收|营收|每股|(?:to|through)\s+[$0-9]|[-–]\s*[$0-9])))/i;
+  const PURCHASE_NAME = /[A-Z][A-Za-z0-9&.'’_-]*(?:[ \t]+(?:[A-Z][A-Za-z0-9&.'’_-]*|&))*$/;
+  const PURCHASE_BUYER = /^((?:[A-Z][A-Za-z0-9&.'’_-]*)(?:[ \t]+(?:[A-Z][A-Za-z0-9&.'’_-]*|&))*)$/;
+  const PURCHASE_NAME_ZH = /[一-鿿]{2,24}$/;
+  const AMBIGUOUS_PARTIES = /\b(?:and|or|by|from|after|before|as|while|at|with|valuation|in|on|two|three|whose|which|who|where|to|including)\b|與|与|以及|跟/i;
+
+  function purchaseParty(phrase, chinese, buyer = false) {
+    const name = phrase.replace(/^[ \t，,「」『』"“”]+|[ \t，,「」『』"“”]+$/g, "");
+    if (AMBIGUOUS_PARTIES.test(name)) return "";
+    const pattern = buyer && !chinese ? PURCHASE_BUYER : PURCHASE_NAME;
+    const match = name.match(pattern) || (chinese && /^[一-鿿]+$/.test(name) && name.match(PURCHASE_NAME_ZH));
+    return match ? match[0].toLowerCase() : "";
+  }
+
+  function purchaseMoney(amount) {
+    const value = amount.match(/[0-9][0-9,，]*(?:\.[0-9]+)?/)[0];
+    const unit = /billion|bn|b\b/i.test(amount) ? 1e9 : /[億亿]/.test(amount) ? 1e8 : /[萬万]/.test(amount) ? 1e4 : /million|m\b/i.test(amount) ? 1e6 : 1;
+    return Number(value.replace(/[,，]/g, "")) * unit;
+  }
+
+  function purchaseAssertion(clause) {
+    if (PURCHASE_UNASSERTED.test(clause)) return null;
+    const english = clause.match(PURCHASE_ENGLISH);
+    const match = english || clause.match(PURCHASE_CHINESE);
+    if (!match) return null;
+    const chinese = !english, [buyerText, closed, announced] = match.slice(1, 4);
+    const prefix = chinese ? match[4] : null;
+    const action = chinese ? match[5] : closed || announced || match[4];
+    const detail = match.at(-1);
+    const price = detail.match(chinese ? PURCHASE_PRICE_ZH : PURCHASE_PRICE);
+    const cut = detail.match(PURCHASE_SPLIT);
+    const targetText = detail.slice(0, Math.min(price?.index ?? detail.length, cut?.index ?? detail.length));
+    const buyer = purchaseParty(buyerText, chinese, true), target = purchaseParty(targetText, chinese);
+    if (!buyer || !target || buyer === target) return null;
+    const amounts = prefix ? [purchaseMoney(prefix)] : [];
+    if (price && (!cut || price.index <= cut.index) && !UNRELATED_PRICE.test(detail.slice(price.index + price[0].length))) {
+      amounts.push(purchaseMoney(price.slice(1).find(value => value !== undefined)));
+    }
+    const kind = /merg|合[併并]/i.test(action) ? "merger" : "acquisition";
+    return { key: JSON.stringify([buyer, target, kind]), stage: closed ? "closed" : announced ? "announced" : "asserted", amounts };
+  }
+
+  function purchaseConsideration(title, summary) {
+    const headline = purchaseAssertion(title);
+    if (!headline) return 0;
+    const byStage = new Map();
+    for (const clause of summary.split(/[。！？!?；;\n]|\.(?=\s|$)/)) {
+      const claim = purchaseAssertion(clause.trim());
+      if (!claim || claim.key !== headline.key) continue;
+      const values = byStage.get(claim.stage) || new Set();
+      claim.amounts.forEach(value => values.add(value));
+      byStage.set(claim.stage, values);
+    }
+    let supporting = byStage.get(headline.stage);
+    if (headline.stage === "asserted") {
+      const priced = [...byStage.values()].filter(values => values.size);
+      if (priced.length > 1) return 0;
+      supporting = priced[0];
+    }
+    const amounts = new Set(headline.amounts.concat([...(supporting || [])]));
+    return amounts.size === 1 ? amounts.values().next().value : 0;
+  }
+
+
+  function impactScore(native, basis, personnelImpact, modelRelease = false, current = true, access = true, generalAccess = true, namedAccess = true, pathways = true, boundPurchase = true) {
     const bounded = (s) => Array.from(String(s || "").split(/延伸閱讀|延伸阅读|相關文章|相关文章|read more|related articles/i)[0]).slice(0, 1600).join("");
     const title = bounded(native?.title_original || native?.title), summary = bounded(native?.summary);
     if (!title) return { i: 0, p: 0, e: 0, c: 0, total: 0, passes: false };
@@ -112,8 +281,13 @@
     };
     const capital = /acquir|acquisition|merger|收購|收购|併購|并购/i.test(title);
     const finance = /\b(?:funding|financing|investment|invests?|offering|stock sale|raises?|raised|secures?|secured)\b|融資|募資|投資|股票發行/i.test(title) || capital;
-    const amount = finance ? dollars(text) : 0;
-    const savings = /\b(?:annual cost savings|realized savings|saved in operating costs)\b|年度節省成本|已節省成本/i.test(text)
+    const legacyAmount = finance ? dollars(text) : 0;
+    const financing = current && title.match(/\b(?:fundrais\w*|funding round|financing round|stock offering|stock sale)\b|\b(?:announc\w*|clos\w*|secur\w*|rais\w*|receiv\w*|obtain\w*)\b.{0,36}\b(?:funding|financing|bank loans?|credit facilit(?:y|ies))\b|\b(?:raises?|raised|secures?|secured)\s+(?:(?:an?|another|additional|fresh)\s+)*(?:US\s*)?\$\s*\d|融資|融资|募資|募资|募得|股票發行|股票发行|銀行授信|银行授信/i);
+    const funding = financing && !/\b(?:IPO|initial public offering)\b|首次公開募股|首次公开募股/i.test(title)
+      && !/\b(?:acquires|acquired|merges|merged)\b|(?:正式|已)?(?:收購|收购|併購|并购)/i.test(title.slice(0, financing.index));
+    const purchase = boundPurchase && !funding && PURCHASE_HEADLINE.test(title);
+    const amount = purchase ? purchaseConsideration(title, summary) : legacyAmount;
+    const savings = !purchase && /\b(?:annual cost savings|realized savings|saved in operating costs)\b|年度節省成本|已節省成本/i.test(text)
       && /\b(?:deploy\w*|contract|refinery|factory|enterprise rollout)\b|部署|合約|煉油廠/i.test(text) ? dollars(text) : 0;
     const supplyHarm = /supply.chain|發布鏈|供應鏈|official release|官方發布/i.test(text)
       && /(?<![A-Za-z0-9])(?:PyPI|container|registry|published package|malicious version)(?![A-Za-z0-9])|惡意版本|發布渠道/i.test(text)
@@ -131,16 +305,13 @@
     const product = /\b(?:launch\w*|releas\w*|introduc\w*|unveil\w*|open.sourc\w*|redesign|update|integration|platform|tool)\b|推出|發布|開源|改版|更新|平台|工具/i.test(title) && !content;
     let i = supplyHarm || amount >= 1e9 ? 40 : amount >= 1e8 || savings >= 1e8 || monitoredGap ? 30
       : deployment || unitCost || (finance && amount > 0) ? 15 : product ? 5 : 0;
-    if (/revenue|earnings|operating costs?|market share|營收|营收|營運成本|市佔|市占/i.test(text) && (/\d+(?:\.\d+)?\s*%/.test(text) || dollars(text) > 0)) i = Math.max(30, i);
+    if (!purchase && /revenue|earnings|operating costs?|market share|營收|营收|營運成本|市佔|市占/i.test(text) && (/\d+(?:\.\d+)?\s*%/.test(text) || dollars(text) > 0)) i = Math.max(30, i);
     if (basis === "supported_core") i = Math.max(15, i);
-    let p = basis === "supported_core" || supplyHarm || (finance && amount > 0) || product || deployment ? 20 : unitCost ? 10 : 0;
+    let p = basis === "supported_core" || supplyHarm || (finance && legacyAmount > 0) || product || deployment ? 20 : unitCost ? 10 : 0;
     const titleWords = new Set((title.toLowerCase().match(/[a-z0-9]+/g) || []));
     const newWords = new Set((summary.toLowerCase().match(/[a-z0-9]+/g) || []).filter((w) => w.length > 3 && !titleWords.has(w)));
     const cjkDetail = /[\u3400-\u9fff]/.test(summary) && Array.from(summary).length >= Array.from(title).length + 20 && !summary.includes(title);
     const detail = /\b(?:because|after|using|uses?|found|affect\w*|caus\w*|result\w*|includ\w*|add\w*|built?|deplo\w*|test\w*|quality|sav\w*|customer\w*|closed|expand\w*|leaked|entered|scor\w*)\b|引入|功能|發現|发现|影響|影响|造成|結果|结果|採用|采用|測試|测试|節省|节省|外洩|外泄|憑證|凭证|渠道/i.test(summary);
-    const financing = current && title.match(/\b(?:fundrais\w*|funding round|financing round|stock offering|stock sale)\b|\b(?:announc\w*|clos\w*|secur\w*|rais\w*|receiv\w*|obtain\w*)\b.{0,36}\b(?:funding|financing|bank loans?|credit facilit(?:y|ies))\b|\b(?:raises?|raised|secures?|secured)\s+(?:(?:an?|another|additional|fresh)\s+)*(?:US\s*)?\$\s*\d|融資|融资|募資|募资|募得|股票發行|股票发行|銀行授信|银行授信/i);
-    const funding = financing && !/\b(?:IPO|initial public offering)\b|首次公開募股|首次公开募股/i.test(title)
-      && !/\b(?:acquires|acquired|merges|merged)\b|(?:正式|已)?(?:收購|收购|併購|并购)/i.test(title.slice(0, financing.index));
     const hedge = /\b(?:plans?|intends?|aims?|hopes?|would|could|might|not|if|expects?|projected|will)\b|計劃|计划|擬|拟|可能|預計|预计|尚未|並未|并未/i;
     const clauses = summary.split(/[。;；\n]|(?<=[a-z])\.\s+/);
     let actualChange = false;
@@ -170,18 +341,25 @@
     let c = content ? 0 : /\b(?:refinery|oil|bank|hospital|factory|manufacturer)\b|煉油廠|銀行|醫院|製造/i.test(industryTitle) && deployment || capital && /(?:AI|OpenAI|Anthropic)[ -]backed|(?:AI|人工智慧).{0,6}(?:支持|支援|投資)/i.test(title) && !/\b(?:model|LLM|inference)\b|模型|推理/i.test(title) ? 10
       : basis === "capability_disclosure" || /(?<![A-Za-z])(?:AI|LLM|GPT|Claude|Copilot|LiteLLM|OpenAI|Anthropic|Nvidia|Meta|Qwen)(?![A-Za-z])|\bmodel\b|人工智慧|模型|機器學習/i.test(text) ? 20 : 0;
     if (c < 20) i = Math.min(15, i);
-    if (access && !content && !funding && !capital && !/傳聞|據傳|暫不開放|不再支援|否認開放|not yet available|denies launching|預計|將於|即將|計畫|尚未開放|未來.{0,12}(?:開放|預覽)|rumou?r|plans? to|will launch|coming soon|how to|懶人包|總整理|raises? .{0,15}million|募資|融資/i.test(text)) {
+    if (access && !content && !funding && !capital && !ACCESS_BLOCKED.test(text)) {
+      const measuredRelease = modelRelease && /has released|已發布|已釋出/i.test(summary)
+        && /(?:index|benchmark|評測).{0,90}(?:ties with|ranks|排名|並列)/i.test(summary);
       const names = title.match(/[A-Z][A-Za-z]{2,}/g) || [];
-      if (generalAccess && c === 20 && names.some(name => summary.includes(name))
+      const documentedRelease = generalAccess && c === 20 && names.some(name => summary.includes(name))
         && /開源.{0,40}(?:框架|工具|套件)|開放(?:權重)?模型|開放.{0,16}(?:預覽|測試)|in public preview|open[- ]source (?:AI |agent )?(?:framework|toolkit|library)|open[- ]weight model/i.test(summary) && /推出|發布|釋出|上線|released?|launched?|can now|now available/i.test(summary)
-        && /供.{1,35}開發者.{0,40}(?:建置|開發|使用)|新增.{1,16}工具呼叫|讓.{0,15}開發人員可|developers can (?:build|run|deploy|install)|can now (?:flag|scan|install|run|deploy)/i.test(summary.split(title).join(""))) {
+        && /供.{1,35}開發者.{0,40}(?:建置|開發|使用)|新增.{1,16}工具呼叫|讓.{0,15}開發人員可|developers can (?:build|run|deploy|install)|can now (?:flag|scan|install|run|deploy)/i.test(summary.split(title).join(""));
+      if (documentedRelease && !(namedAccess && measuredRelease)) {
         i = Math.max(i, 5);
         p = 20;
         e = 20;
       }
       const product = /Gemini(?: Notebook| Tasks)?|ChatGPT(?: Dots)?|Claude(?: Artifacts)?|AWS Marketplace|AWS(?=.{0,12}開放)|AI Factories|Amazon Bedrock|OpenAI|Anthropic|Copilot|SageMaker|Perplexity/i, action = /開放|开放|上線|上线|首度支援|開始支援|免費提供|免费提供|現在都能|推出.{0,35}預覽版|now available|generally available|rolls? out/i, scope = /歐洲經濟區|歐盟|英國|瑞士|[0-9]+\s*個國家|全球.{0,8}(?:網站|用戶|使用者)|免費用戶|付費用戶|\bPlus\b|\bEnterprise\b|自有資料中心|地端部署|本地部署|API|MCP|桌面 App|AWS Marketplace/i;
-      if (modelRelease && /has released|已發布|已釋出/i.test(summary) && /(?:index|benchmark|評測).{0,90}(?:ties with|ranks|排名|並列)/i.test(summary)) e = 20;
-      if (product.test(title) && [title, ...summary.split(/[。！？\n]|(?<=\.)\s+/)].some(v => product.test(v) && action.test(v) && scope.test(v))) {
+      if (measuredRelease) e = 20;
+      const legacyAccess = product.test(title) && [title, ...summary.split(/[。！？\n]|(?<=\.)\s+/)]
+        .some(v => product.test(v) && action.test(v) && scope.test(v));
+      // The producer handles measured and documented releases before ordinary access.
+      const releaseHandled = namedAccess && (measuredRelease || documentedRelease);
+      if (!releaseHandled && (legacyAccess || (namedAccess && namedProductAccess(title, summary)))) {
         const extra = summary.split(title).join("");
         if (/透過.{1,36}(?:執行|使用|存取)|可處理.{2,25}|公開預覽期間免費|帳號尚未支援|從分享選單|Install as app|AI 代理.{0,35}購買|通過.{1,30}部署/i.test(extra) || [...extra.matchAll(/歐洲經濟區|歐盟|英國|瑞士|[0-9]+\s*個國家|全球.{0,8}(?:網站|用戶|使用者)|免費用戶|付費用戶|\bPlus\b|\bEnterprise\b|自有資料中心|地端部署|本地部署|API|MCP|桌面 App|AWS Marketplace/gi)].some(m => !title.toLowerCase().includes(m[0].toLowerCase()))) e = 20;
         i = Math.max(i, /自有資料中心|地端部署|本地部署|on.premises/i.test(text) ? 15 : 5);
@@ -189,6 +367,7 @@
         c = 20;
       }
     }
+    if (pathways && access && c === 20 && !funding) i = Math.max(i, pathwayImpact(title, summary));
     const total = i + p + e + c;
     return { i, p, e, c, total, passes: total >= 70 && (i >= 30 || p === 20) };
   }
@@ -214,7 +393,7 @@
     return primary.length ? primary : fallback;
   }
 
-  function selectIds(decisions, limit = 20, target = 5, mixed = true) {
+  function selectIds(decisions, limit = 20, target = 5, mixed = true, boundPurchase = true) {
     const selected = [], counts = new Map();
     const rest = selectionPool(decisions, mixed);
     const primaries = rest.filter(d => d.supplement_impact.passes).length;
@@ -222,7 +401,7 @@
     const newlyAdmitted = d => {
       if (!mixed || d.supplement_impact.passes || !d.featured_primary_item.source_material || !d.eligibility_basis) return false;
       const previous = impactScore(d.featured_primary_item.source_material, d.eligibility_basis, null,
-        d.featured_business_events?.includes("model_release"), true, false);
+        d.featured_business_events?.includes("model_release"), true, false, true, true, true, boundPurchase);
       return !selectionTier(previous) && !same(previous, d.supplement_impact);
     };
     if (rest.length && selectionTier(rest[0].supplement_impact) === "fallback") target = Math.min(target, 2);
@@ -249,7 +428,7 @@
     try {
       const g = parent?.publisher_governance, p = parent?.brief_events;
       if (!g || !p || g.record_type !== "publisher_governance_projection" || g.schema_version !== 2
-        || !["impact-v3-empty-fallback", V4, V5, CURRENT_POLICY].includes(g.selection_policy) || g.default_visible_limit !== 5
+        || !["impact-v3-empty-fallback", V4, V5, V51, V52, V6, CURRENT_POLICY].includes(g.selection_policy) || g.default_visible_limit !== 5
         || g.policy_id !== POLICY || g.status !== "ready" || !/^[0-9a-f]{64}$/.test(g.registry_revision || "")
         || !/^pg2_[0-9a-f]{24}$/.test(g.generation_id || "") || !/^bg1_[0-9a-f]{24}$/.test(p.generation_id || "")
         || !/^[0-9a-f]{64}$/.test(p.state_revision || "") || !["ready", "recovered"].includes(p.status)
@@ -330,16 +509,16 @@
             || articles.get(a).source_policy.source_tier_rank - articles.get(b).source_policy.source_tier_rank || compareIds(a, b));
           const s = articles.get(rid).supplement_evidence;
           const impact = d.supplement_impact;
-          const access = [V5, CURRENT_POLICY].includes(g.selection_policy);
+          const access = [V5, V51, V52, V6, CURRENT_POLICY].includes(g.selection_policy);
           const current = access || g.selection_policy === V4;
           if (!same(impact, impactScore(primary.source_material, d.eligibility_basis, s.personnel_impact,
-            core.length > 0 && allowedKinds(event, articles.get(rid)).includes("model_release"), current, access, g.selection_policy === CURRENT_POLICY))
+            core.length > 0 && allowedKinds(event, articles.get(rid)).includes("model_release"), current, access, [V51, V52, V6, CURRENT_POLICY].includes(g.selection_policy), [V52, V6, CURRENT_POLICY].includes(g.selection_policy), [V6, CURRENT_POLICY].includes(g.selection_policy), g.selection_policy === CURRENT_POLICY))
             || d.selection_tier !== selectionTier(impact)) return false;
           for (const id of expectedSupport) {
             const evidence = articles.get(id).supplement_evidence;
             const basis = core.length ? "supported_core" : evidence.kind;
             const modelRelease = core.length > 0 && allowedKinds(event, articles.get(id)).includes("model_release");
-            const expectedScore = rank(impactScore(refs.get(id).source_material, basis, evidence.personnel_impact, modelRelease, current, access, g.selection_policy === CURRENT_POLICY), d.selection_class, event.effective_at, Date.parse(g.generated_at));
+            const expectedScore = rank(impactScore(refs.get(id).source_material, basis, evidence.personnel_impact, modelRelease, current, access, [V51, V52, V6, CURRENT_POLICY].includes(g.selection_policy), [V52, V6, CURRENT_POLICY].includes(g.selection_policy), [V6, CURRENT_POLICY].includes(g.selection_policy), g.selection_policy === CURRENT_POLICY), d.selection_class, event.effective_at, Date.parse(g.generated_at));
             if (scores.get(id) !== expectedScore) return false;
           }
           if (ranked[0] !== rid || d.featured_score !== scores.get(rid)
@@ -358,7 +537,7 @@
       return setSame([...refIds], [...articles.keys()]) && setSame(eligible, g.featured_event_ids)
         && unique(g.daily_selected_event_ids) && g.daily_selected_event_ids.length <= 20
         && subset(g.daily_selected_event_ids, eligible) && same(g.daily_selected_event_ids, p.selected_event_ids)
-        && same(g.daily_selected_event_ids, selectIds(g.events, 20, 5, [V5, CURRENT_POLICY].includes(g.selection_policy)));
+        && same(g.daily_selected_event_ids, selectIds(g.events, 20, 5, [V5, V51, V52, V6, CURRENT_POLICY].includes(g.selection_policy), g.selection_policy === CURRENT_POLICY));
     } catch { return false; }
   }
 
@@ -395,7 +574,7 @@
       || daily.selection_diagnostics?.score_gate !== null
       || daily.selection_diagnostics?.selection_policy !== g.selection_policy
       || daily.selection_diagnostics?.default_visible_limit !== 5
-      || daily.selection_diagnostics?.core_count !== selectionPool(g.events, [V5, CURRENT_POLICY].includes(g.selection_policy)).filter((d) => d.selection_class === "core").length
+      || daily.selection_diagnostics?.core_count !== selectionPool(g.events, [V5, V51, V52, V6, CURRENT_POLICY].includes(g.selection_policy)).filter((d) => d.selection_class === "core").length
       || daily.selection_diagnostics?.supplement_candidate_count !== g.events.filter((d) => d.featured_eligible && d.selection_class === "supplement").length) return false;
     const decisions = new Map(g.events.map((d) => [d.brief_event_id, d]));
     const events = new Map(p.events.map((e) => [e.brief_event_id, e]));
@@ -454,8 +633,8 @@
     // Decide globally before reader filters. An unavailable incoming bundle
     // may reuse primary news, but must not activate fallback from cache.
     const eligible = active.map(e => decisions.get(e.brief_event_id));
-    const mixed = [V5, CURRENT_POLICY].includes(g.selection_policy);
-    const chosen = new Set(selectIds(eligible, 20, 5, mixed));
+    const mixed = [V5, V51, V52, V6, CURRENT_POLICY].includes(g.selection_policy);
+    const chosen = new Set(selectIds(eligible, 20, 5, mixed, g.selection_policy === CURRENT_POLICY));
     const pool = selectionPool(eligible, mixed).filter(d => !mixed || d.selection_tier === "primary" || chosen.has(d.brief_event_id));
     const ids = new Set(pool.filter(d => !cached || d.selection_tier === "primary").map(d => d.brief_event_id));
     const events = active.filter(e => ids.has(e.brief_event_id)).map((e) => view(e, decisions.get(e.brief_event_id)));
@@ -521,5 +700,5 @@
     return readRadarEvents(events, meta, state, now);
   }
 
-  return { valid, update, read, readRadarEvents, readOfficialMaterial, resolve, view, metaMatches, radarEvents, rank, impactScore, selectionTier, selectionPool, selectIds };
+  return { valid, update, read, readRadarEvents, readOfficialMaterial, resolve, view, metaMatches, radarEvents, rank, impactScore, purchaseConsideration, selectionTier, selectionPool, selectIds };
 });

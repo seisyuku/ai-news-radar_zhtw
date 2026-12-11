@@ -23,6 +23,44 @@ def test_freshness_and_rank_match_browser(hours):
         assert impact.freshness(hours) == .5
 
 
+
+@pytest.mark.parametrize("title,summary,expected_i", [
+    ("Cedar is now available to all users", "The AI service Cedar has removed the subscription requirement for all accounts.", 30),
+    ("Cedar is now available to all users", "The AI service Cedar has migrated all accounts worldwide to its new platform and permanently retired the previous access channel.", 40),
+    ("Cedar is now available to free users", "The AI service Cedar is on the platform.", 5),
+    ("Cedar changes its AI subscription", "The AI service Cedar has cut the price from $10 to $20 per month for students.", 0),
+    ("Cedar changes its AI subscription", "The AI service Cedar has cut the price from $20 to $10 per month for students.", 20),
+    ("Cedar opens a waitlist", "The AI service Cedar has lifted the invitation requirement for all accounts in the simulation.", 0),
+    ("Cedar changes access", "The AI service Cedar has lifted the invitation requirement for all accounts.", 30),
+    ("Cedar reports AI infrastructure deliveries", "Cedar began delivering compute capacity under a supply contract.", 20),
+    ("Cedar AI acquires Willow for $150 million", "The deal closed.", 30),
+    ("Cedar AI acquires Willow for $2 billion", "The deal closed.", 40),
+    ("Cedar AI publishes runtime release notes", "Cedar now supports asynchronous tool execution.", 20),
+    ("Cedar AI publishes runtime release notes", "Cedar now supports parallel tool calls by default on all production deployments.", 30),
+    ("Cedar AI publishes runtime release notes", "Cedar now supports offline inference by default in all production deployments and permanently retired the previous runtime.", 40),
+    ("Cedar reports an AI service incident", "Cedar’s outage blocked inference in one region.", 20),
+    ("Cedar reports an AI service incident", "Cedar’s outage stopped API requests in all regions.", 30),
+    ("Cedar reports an AI service incident", "Cedar’s outage stopped API requests in all regions and caused permanent data loss.", 40),
+    ("Cedar AI 服務異動", "Cedar已啟用離線推理，並已成為所有生產部署的預設，且已永久停用舊執行環境。", 40),
+    ("Cedar reports an AI service incident", "Cedar’s outage stopped API requests in 0 regions.", 0),
+    ("Cedar reports an AI service incident", "Rival’s outage stopped API requests in all regions and caused permanent data loss.", 0),
+    ("Cedar reports an AI service incident", "A drill assumed Cedar’s outage stopped API requests in all regions.", 0),
+    ("Cedar updates its AI service", "Cedar has enabled offline inference. Rival permanently retired the previous runtime.", 20),
+    ("Cedar AI raises $800 million", "Cedar now supports offline inference by default on all production deployments.", 15),
+])
+def test_pathway_evidence_and_browser_policy_compatibility(title, summary, expected_i):
+    native = {"title": title, "summary": summary}
+    score = impact.score(native, "industry_news")
+    assert score["i"] == expected_i
+    source = "const G=require('./assets/publisher-governance.js'), n=" + json.dumps(native) + ";"
+    current, phase_one = run_js(source + """
+        console.log(JSON.stringify([G.impactScore(n,'industry_news'),
+          G.impactScore(n,'industry_news',null,false,true,true,true,true,false)]));
+    """)
+    assert current == score
+    assert all(current[axis] == phase_one[axis] for axis in ("p", "e", "c"))
+
+
 def test_core_only_gets_three_points_and_old_leader_can_be_overtaken():
     assert impact.rank({'total':80}, 'core', NOW, NOW) == round(83/103,4)
     assert impact.rank({'total':80}, 'supplement', NOW, NOW) == round(80/103,4)

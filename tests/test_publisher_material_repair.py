@@ -86,6 +86,8 @@ def test_new_component_needs_risk_mechanism_and_method_even_when_its_name_is_new
 
 @pytest.mark.parametrize("title,summary", [
     ("ExampleCloud announces acquisition of Cedar Labs", "ExampleCloud signed an acquisition agreement; closing awaits regulatory approval."),
+    ("ExampleCloud斥資45億美元併購Cedar Labs", "雙方已公開宣布交易，預計明年完成交割。"),
+    ("ExampleCloud将斥资7亿美元收购Cedar Labs", "公司宣布该项交易，仍须取得相关主管机关核准。"),
     ("鯨雲科技宣布年底永久停運", "公司已公告將於2026年12月31日停止營運。"),
     ("ExampleCloud announces permanent shutdown", "The service will permanently cease operations next month."),
 ])
@@ -97,6 +99,9 @@ def test_announced_commitments_can_take_effect_in_the_future(title, summary):
     ("ExampleCloud may acquire Cedar Labs", "The transaction is unconfirmed."),
     ("ExampleCloud is in talks to acquire Cedar Labs", "Negotiations are ongoing."),
     ("鯨雲科技擬收購新創公司", "收購仍在談判，尚未敲定。"),
+    ("傳ExampleCloud將斥資45億美元併購Cedar Labs", "據傳雙方仍在洽談。"),
+    ("ExampleCloud擬斥資45億美元併購Cedar Labs", ""),
+    ("ExampleCloud否認斥資45億美元併購Cedar Labs", "公司尚未達成協議。"),
 ])
 def test_planned_or_rumored_transactions_do_not_supply_market_support(title, summary):
     assert status(qualification(title, summary), "market") != "supported"

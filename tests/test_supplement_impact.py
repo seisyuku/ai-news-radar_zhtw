@@ -39,6 +39,67 @@ def test_native_material_scores(title, summary, expected):
         + json.dumps({"title": title, "summary": summary}) + ", 'industry_news')));") == got
 
 
+
+@pytest.mark.parametrize("title,summary,amount", [
+    ("Cedar AI acquires Willow for $625M", "Cedar previously postponed an IPO of up to $2.2 billion.", 625000000),
+    ("Cedar AI acquires Willow for $625M", "Separately, Marvell agreed to buy Lumentum for $115 billion.", 625000000),
+    ("Cedar AI is acquiring AI startup Willow", "Cedar AI agreed to acquire Willow for $625 million.", 625000000),
+    ("Cedar AI acquires Willow", "Cedar AI agreed to acquire Willow for $625 million. Cedar AI acquired Willow for $1.2 billion.", 0),
+    ("Cedar AI completes its acquisition of Willow", "Cedar AI agreed to acquire Willow for $2 billion.", 0),
+    ("Cedar AI completes its acquisition of Willow", "Cedar AI acquired Willow for $625 million. Cedar AI agreed to acquire Willow for $2 billion.", 625000000),
+    ("Cedar AI acquires Willow", "Rival AI acquired Willow for $2 billion.", 0),
+    ("Cedar AI acquires Willow", "Cedar AI acquired Birch for $2 billion.", 0),
+    ("Cedar AI merges with Willow", "Cedar AI acquired Willow for $2 billion.", 0),
+    ("Cedar AI acquires Willow and Birch for $2 billion", "", 0),
+    ("Cedar AI acquires Willow", "Cedar AI acquired Willow, which previously raised $2 billion.", 0),
+    ("Cedar AI acquires Willow", "Willow has a valuation of $2 billion. Cedar posted quarterly revenue.", 0),
+    ("Cedar AI may acquire Willow for $2 billion", "", 0),
+    ("Cedar AI acquired Willow for $1,250,000,000", "", 1250000000),
+    ("Cedar AI acquired Willow for $1.25B", "", 1250000000),
+    ("Cedar AI acquired Willow for $42 per share", "", 0),
+    ("Cedar AI completes its merger with Willow", "Cedar AI merged with Willow for $1.25B.", 1250000000),
+    ("Cedar AI acquired Willow for USD 1,250.5 million", "", 1250500000),
+    ("Cedar AI acquired Willow for $1,25 million", "", 0),
+    ("Marvell砸1,150億美元收購Lumentum，整合AI晶片與光通訊技術", "Marvell預估，合併後可服務的市場規模將達5,500億美元。", 115000000000),
+    ("Marvell以1，150億美元收購Lumentum", "", 115000000000),
+    ("Cedar已收購Willow", "Cedar宣布將以2億美元收購Willow。", 0),
+    ("Cedar收購Willow", "Cedar以1,15億美元收購Willow。", 0),
+    ("Cedar收購Willow", "Cedar收購Willow，交易對價約6.25億美元。", 625000000),
+    ("Cedar收購Willow", "Rival收購Willow，交易對價約16億美元。", 0),
+    ("Oura 砸重金併購 Counsel Health  攻 AI 醫療商機", "芬蘭智慧戒指大廠 Oura 10 日宣布，將以 6.25 億美元現金收購 AI 醫療新創公司 Counsel Health。", 625000000),
+    ("Cedar AI acquires Willow in a $1,150 million all-stock deal", "", 1150000000),
+    ("Cedar AI acquires Willow for $2 billion in funding", "", 0),
+])
+def test_purchase_consideration_matches_reader(title, summary, amount):
+    native = {"title": title, "summary": summary}
+    assert supplement_impact.purchase_consideration(title, summary) == amount
+    axes = supplement_impact.score(native, "supported_core")
+    source = "const G=require('./assets/publisher-governance.js'), n=" + json.dumps(native) + ";"
+    price, current, previous = run_js(source + """
+      console.log(JSON.stringify([G.purchaseConsideration(n.title,n.summary),G.impactScore(n,'supported_core'),
+        G.impactScore(n,'supported_core',null,false,true,true,true,true,true,false)]));
+    """)
+    assert (price, current) == (amount, axes)
+    assert all(current[k] == previous[k] for k in ("p", "e", "c"))
+
+
+
+def test_cross_company_amount_cannot_raise_an_admitted_acquisition():
+    title = "Oura is acquiring medical AI chatbot startup Counsel Health"
+    original = "Oura announced its quarterly earnings today and said it agreed to acquire Counsel Health for $625 million."
+    for extra in ("", " Separately, Oura postponed a $2.2 billion IPO.",
+                  " Separately, Marvell announced a $115 billion deal to acquire Lumentum."):
+        row = article("oura", title=title, summary=original + extra,
+                      url="https://techcrunch.com/synthetic/oura", site_id="curated_media", source="TechCrunch AI")
+        parent, daily, _ = bundle([row])
+        decision = parent["publisher_governance"]["events"][0]
+        assert decision["eligibility_basis"] == "supported_core"
+        assert decision["supplement_impact"]["i"] == 30
+        assert decision["supplement_impact"]["p"] == 20
+        assert decision["selection_tier"] == "primary"
+        assert run_js(harness(parent, daily) + "console.log(JSON.stringify(G.valid(parent)));") is True
+
+
 def test_unit_cost_needs_comparable_quality_and_never_implies_realized_savings():
     title = "Nvidia open-sources Flora AI data tool"
     summary = "The tool labels one hour of robot video for 72 cents instead of $88 with GPT-6 Astra."

@@ -28,6 +28,49 @@ def bundle(rows=None, *, now=NOW, previous=None):
     return parent, daily, result
 
 
+@pytest.mark.parametrize("title,summary,admitted", [
+    ("香港「星圖」開放註冊", "AI 助理「星圖」在香港已能註冊使用。", True),
+    ("Cedar compares itself with Aster", "The AI assistant Aster is now available on Relay.", False),
+    ("日本 Aster 開放註冊", "AI 助理 Aster 在日本已能註冊使用，原文說明功能和每日限制。", True),
+    ("Aster is now available to free users", "Aster is an AI assistant.", True),
+    ("Cedar opens public preview to all developers", "The AI service Cedar accepts registrations.", True),
+    ("As another AI agent arrives, Aster comes to Relay", "The AI assistant Aster runs in the messaging app.", True),
+    ("Aster comes to Relay", "A rival AI assistant Cedar also runs there.", False),
+    ("Aster comes to Relay", "They put Aster next to Cedar to run the AI assistant.", False),
+    ("Is Aster coming to Relay?", "The AI assistant Aster is now available on Relay.", False),
+    ("Aster comes to Relay", "The AI assistant Aster is invite-only.", False),
+    ("日本 Aster 開放候補", "AI 助理 Aster 在日本開放註冊候補。", False),
+    ("日本 Aster 預告註冊", "AI 助理 Aster 在日本下月開放註冊。", False),
+    ("Aster registration tutorial", "The AI assistant Aster is now available in France.", False),
+    ("Cedar changes its terms", "The AI assistant Aster is now available on Relay.", False),
+])
+def test_named_product_access_uses_the_same_subject_in_native_material(title, summary, admitted):
+    from scripts import supplement_impact
+    native = {"title": title, "summary": summary}
+    assert m.named_product_access(title, summary) is admitted
+    expected = supplement_impact.score(native, "industry_news")
+    browser = run_js(
+        "const g=require('./assets/publisher-governance.js');"
+        + "console.log(JSON.stringify(g.impactScore(" + json.dumps(native) + ",'industry_news')));")
+    assert browser == expected
+    if admitted:
+        assert (expected["i"], expected["p"], expected["c"]) == (20 if "開放註冊" in title else 5, 20, 20)
+
+
+@pytest.mark.parametrize("summary,expected_impact", [
+    ("The AI service Cedar runs on-premises.", 15),
+    ("Cedar, an AI service, is now available in public preview. Developers can deploy it on-premises.", 5),
+])
+def test_named_access_uses_existing_release_and_deployment_rules(summary, expected_impact):
+    from scripts import supplement_impact
+    native = {"title": "Cedar is now available to enterprise users",
+              "summary": summary}
+    score = supplement_impact.score(native, "industry_news")
+    assert score["i"] == expected_impact
+    assert run_js("const g=require('./assets/publisher-governance.js');"
+                  + "console.log(JSON.stringify(g.impactScore(" + json.dumps(native) + ",'industry_news')));") == score
+
+
 def schema_validator():
     old = json.loads((ROOT / "docs/contracts/publisher-governance-v1.schema.json").read_text())
     new = json.loads((ROOT / "docs/contracts/publisher-governance-v2.schema.json").read_text())
@@ -51,7 +94,7 @@ def supported(q, kind="model_release"):
 def test_default_backend_uses_v2_and_daily_is_a_bound_adapter():
     parent, daily, result = bundle()
     overlay = parent["publisher_governance"]
-    assert overlay["schema_version"] == 2 and overlay["selection_policy"] == "impact-v5.1-product-access"
+    assert overlay["schema_version"] == 2 and overlay["selection_policy"] == "impact-v6.1-transaction-consideration"
     assert s.validate(overlay, parent["brief_events"])
     schema_validator().validate(overlay)
     assert daily["publisher_governance_meta"] == s.metadata(overlay)

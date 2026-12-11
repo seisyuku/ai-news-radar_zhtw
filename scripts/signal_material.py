@@ -220,6 +220,59 @@ def genre_noise(title, summary):
                                       and not research_report(title, summary)))
 
 
+ACCESS_BLOCKED = re.compile(r"傳聞|據傳|暫不開放|不再支援|否認開放|not yet available|denies launching|預計|將於|即將|計畫|尚未開放|未來.{0,12}(?:開放|預覽)|rumou?r|plans? to|will launch|coming soon|how to|懶人包|總整理|raises? .{0,15}million|募資|融資", re.I)
+
+# Both material admission and the impact scorer use the same native assertion.
+ACCESS_SUBJECT = re.compile(
+    r"(?<![A-Za-z0-9_-])([A-Z][A-Za-z0-9_-]{1,40}(?:[ \t]+[A-Z][A-Za-z0-9_-]{1,40}){0,2}|「[一-鿿]{2,16}」)"
+    r"(?:[ \t]+(?:comes to|is now available (?:in|on|to)|rolls out (?:in|on|to)|opens? public preview (?:in|on|to))"
+    r"[ \t]+(?:[A-Z][A-Za-z0-9_-]+|(?:all|free|paid|enterprise) (?:users|developers|accounts))"
+    r"|[ \t]*在[ \t]*[一-鿿A-Za-z]{2,12}[ \t]*"
+    r"(?:現已|现已|已能|開放|开放|正式開放|正式开放)(?:註冊|注册|使用|公開預覽|公开预览))")
+ACCESS_ROLE = re.compile(r"(?:AI[ \t-]*(?:assistant|agent|tool|model|service|助理|代理|工具|模型|服務)|人工智慧(?:助理|代理|工具|模型)|LLM[ \t-]*(?:assistant|agent|service))", re.I)
+ACCESS_UNASSERTED = re.compile(r"[?？]|尚未|未開放|未开放|尚不|無法註冊|无法注册|限(?:受邀|邀請)|僅限|候補|候补|邀請碼|邀请码|限量測試|封閉測試|封闭测试|尚待|下(?:月|週|周|季度)|明年|預告|預計|即將|計畫|傳聞|據傳|如果|如何|教學|心得|懶人包|\b(?:if|might|may|could|rumou?rs?|reportedly|plans? to|expected to|will (?:launch|open|roll out|be available)|not|never|denies|waitlist(?:ed)?|waiting list|invite.only|invitation.only|select (?:accounts|users)|next (?:month|week|year)|closed (?:beta|preview)|how to|tutorial)\b", re.I)
+
+
+def access_blocked(title, summary):
+    text = title + "\n" + summary
+    return bool(ACCESS_UNASSERTED.search(text) or ACCESS_BLOCKED.search(text))
+
+
+def access_subject(title, summary):
+    """Match a named rollout and bind the AI role to its subject in native text."""
+    if access_blocked(title, summary):
+        return None
+    boundary = r"[。！？!?；;\n]|\.(?=\s|$)"
+    headlines = re.split(boundary, title)
+    clauses = headlines + re.split(boundary, summary)
+    for clause in clauses:
+        for match in ACCESS_SUBJECT.finditer(clause):
+            name = match[1]
+            if name in {"AI", "The", "It", "This", "Service", "Model", "The Model"}:
+                continue
+            subject = r"(?<![A-Za-z0-9_-])" + re.escape(name) + r"(?![A-Za-z0-9_-])"
+            # A summary can supply the market when the headline names the signup.
+            headline_signup = subject + r"[ \t]*(?:開放註冊|开放注册|開放公開預覽|开放公开预览)"
+            if clause not in headlines and not re.search(headline_signup, title):
+                continue
+            role = ACCESS_ROLE.pattern
+            typed = re.compile(r"(?:" + role + r")[ \t,:：-]*" + subject
+                               + r"|" + subject + r"[ \t,：:-]*(?:(?:is |an? |the )+)?(?:" + role + r")", re.I)
+            if any(typed.search(line) for line in clauses):
+                return name
+            # An expansion can restate the same product and its app-based use.
+            channel = re.compile(r"\b(?:put|bring|brings) " + subject
+                                 + r"\b[^A-Z.!?;]{0,235}"
+                                 + r"\b(?:run|use|access) (?:the |this )" + role)
+            if any(channel.search(line) for line in clauses):
+                return name
+    return None
+
+
+def named_product_access(title, summary):
+    return access_subject(title, summary) is not None
+
+
 def supplement(row, material, qualification):
     """Specific news or attributed measured disclosure, not a seventh core kind."""
     result = {"kind": None, "spans": [], "urls": [], "qualifiers": []}
@@ -249,6 +302,7 @@ def supplement(row, material, qualification):
         if UNRELEASED.search(text):
             result["qualifiers"].append("unreleased")
     elif ((relevance["label"] in INDUSTRY_LABELS and NEWS_ACTION.search(title))
+          or named_product_access(title, summary)
           or service_change(material) == "policy" or research_report(title, summary)
           or concrete_funding(title)
           or (relevance["label"] == "research_paper" and concrete_tool_release(title, summary))):

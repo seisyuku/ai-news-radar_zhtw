@@ -432,7 +432,7 @@ def transaction_state(clause, action):
         # Monetary adjuncts and passive/commitment frames remain assertions.
         # The price is a modifier of this action, not a separate business cue.
         price = r"(?:約|约)?\s*(?:US\$|USD|\$)?\s*\d[\d.,]*\s*(?:億|亿|萬|万|兆|million|billion)?\s*(?:美元|元|USD|dollars)"
-        if re.fullmatch(r"(?:\s|宣布|宣佈|已|已經|已经|正式|完成|將|将|決定|决定|同意|簽署|签署|達成|达成|[\"“「『]|反向|獲|获|被|大幅溢價|大幅溢价|全現金|全现金|未獲監管核准便|以\s*" + price + r")*", bridge, re.I):
+        if re.fullmatch(r"(?:\s|宣布|宣佈|已|已經|已经|正式|完成|將|将|決定|决定|同意|簽署|签署|達成|达成|[\"“「『]|反向|獲|获|被|大幅溢價|大幅溢价|全現金|全现金|未獲監管核准便|(?:以|斥資|斥资)\s*" + price + r")*", bridge, re.I):
             return "affirmed"
     return "uncertain"
 
