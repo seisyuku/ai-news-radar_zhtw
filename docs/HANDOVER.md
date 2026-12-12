@@ -2,6 +2,14 @@
 
 更新：2026-12-12（臺北）。本頁保留目前有效狀態與 2026-12-03 起的交接紀錄。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
 
+## 12/12 IPEC R05 正式發布
+
+程式提交 `906862e5414f` 快轉進入 `master`，正式刷新產生 `5433a4f03f0a`，臺北 13:35:33。發布政策為 `impact-v6.5-rollout-plans`，共同資產版號為 `20261212-rollout-plans`。首頁、六份資產與七份公開 JSON 和生成提交逐位元一致。保留事件狀態與公開投影的 revision 一致，Python 與正式讀者端同代驗證通過。桌面與手機 Chrome 皆顯示主要 1 則與候補 0 則，無 JavaScript 例外或頁面橫向溢出。正式快照共 106 則一般 AI 新聞。[程式提交](https://github.com/seisyuku/ai-news-radar_zhtw/commit/906862e5414f67bfc21d1dc10c74e1faaeec1c96) · [正式刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48936986401) · [資料部署](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48937134966)
+
+14 個固定快照共 2,343 筆事件觀測，選集及順序與封存原型一致。Dots 連續三輪各保留一則，到期後退出。跨輪測試驗證原文離開輸入後，補齊付費方案仍保有原 ID 與到期時間。完整 Python 測試 2,641 項通過，並通過 [GitHub 離線 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48936986616) 與本機五項資產版本檢查。辨識及相容回退見[契約與發布](FEATURED_IMPACT_20261031.md#契約與發布)。
+
+本輪 OpenRouter 模型型錄仍有既有的計數不符，來源健康記錄其餘 13 個來源成功。[排隊的手動刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48937002001) 遇到另一輪先提交新快照，依並行保護停止推送。
+
 ## 12/12 IPEC R02、R01 正式發布
 
 R02 先將非併購 I 的資本、財務、監控、實現節省與發布鏈實害連到原文所述事件。接著 R01 移除候補保護，使同階候補依新鮮度、發布者扣分及事件 ID 決定席次。舊政策各按原規則驗證。正式規格、驗收與結果見[契約與發布](FEATURED_IMPACT_20261031.md#契約與發布)。
