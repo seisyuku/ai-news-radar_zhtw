@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "Amazon SageMaker HyperPod 将 AMI 自动补丁更新扩展至 Slurm 及 EKS 上的推理工作负载",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/11/amazon-sagemaker-hyperpod-patching-slurm-eks-inference",
-  "last_seen_at": "2026-12-12T00:05:45.489060Z",
+  "last_seen_at": "2026-12-12T00:35:36.918106Z",
   "summary": "Amazon SageMaker HyperPod 现已支持自动对 Slurm 集群上的 AMI 进行补丁更新，并为部署推理工作负载的 Amazon EKS 集群引入了新的 AMI 补丁更新策略。SageMaker HyperPod 是一款专门构建的基础设施，用于大规模训练和部署基础模型。此前，对 Slurm 集群进行补丁更新意味着要等待训练运行结束、安排停机时间并手动升级节点，这可能需要在基础设施管理员和研究科学家之间花费数天时间进行协调。此外，Amazon EKS 上的自动补丁更新会等待节点进入闲置状态，虽然这适用于训练工作负载，但会导致处理推理工作负载的节点（这些节点很少处于闲置状态）无法获得关键的 AMI 更新。 现在，HyperPod 可在作业和模型持续运行的同时对这两种场景进行补丁更新： 自动补丁更新（Slurm）：HyperPod 仅在节点闲置时对其进行补丁更新，因此不会中断正在运行的作业。团队不再需要在训练与安全之间做出取舍，也无需在基础设施管理员与研究科学家之间进行协调，即可保持集群的安全性。每个 HyperPod AMI 都带有一个 ImageReleaseVersion，该版本号遵循语义版本控制（major.minor.patch），并涵盖 NVIDIA 驱动、CUDA、EFA、NCCL 和操作系统内核。自动补丁更新功能仅对您选择的版本（例如 1.4.x）应用补丁级更新，因此您可以不进行可能中断训练作业的升级，即可直接获得安全修复。 DrainFirst 补丁更新策略（Amazon EKS）：HyperPod 以滚动批次的方式对运行推理工作负载的节点进行补丁更新，在遵守您的 Pod 中断预算的前提下逐步排空 Pod，从而确保模型持续提供服务。如果排空操作超时，您可以选择让 HyperPod 强制驱逐剩余 Pod 以执行紧急补丁更新，或跳过该节点以保护关键的模型部署。 当补丁 AMI 发布时，HyperPod 会将补丁安排在 21 天后执行，并通过 AWS Health 向您发送通知。您可以提前应用补丁，将其推迟至补丁 AMI 发布之日起最多 60 天内，或关闭该功能。 这些功能已在所有提供 SageMaker HyperPod 的 AWS 区域推出。如需了解更多信息，请参阅用户指南中的 Amazon SageMaker HyperPod AMI 自动补丁更新 。",
   "publisher_links": [
     "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-ami-auto-patching.html"
