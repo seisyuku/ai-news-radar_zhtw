@@ -170,6 +170,20 @@ jobs:
 
       - name: Remember generation base
         run: |
+          set -euo pipefail
+          # A queued run checks out its trigger SHA even after another run publishes.
+          # Only advance snapshot and documentation files before reading state.
+          branch=$(git symbolic-ref --short HEAD)
+          git fetch --no-tags origin "refs/heads/$branch"
+          tip=$(git rev-parse --verify FETCH_HEAD)
+          if ! git merge-base --is-ancestor HEAD "$tip" ||
+             ! git diff --quiet --no-ext-diff --ignore-submodules=none HEAD "$tip" -- \
+                 . ':(top,exclude)data/' ':(top,exclude)item/' \
+                 ':(top,exclude)README.md' ':(top,glob,exclude)docs/**/*.md'; then
+            echo "::error::Generation inputs or ancestry changed while queued. Refresh with the new version."
+            exit 1
+          fi
+          git merge --ff-only --quiet "$tip"
           base=$(git rev-parse --verify HEAD)
           echo "GENERATION_BASE=$base" >> "$GITHUB_ENV"
 

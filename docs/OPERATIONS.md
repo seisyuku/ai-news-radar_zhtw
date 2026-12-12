@@ -220,7 +220,11 @@ outside this scheduled-generation protection.
 
 ### Concurrent snapshot pushes
 
-The update job records the checked-out commit before generation. On a rejected
+Before generation the update job fetches the publishing branch again. A queued
+run can fast-forward over changes limited to `data/`, `item/`, root `README.md`
+and Markdown under `docs/`. Changed code, other inputs or divergent history stop
+the run before it calls providers. The resulting commit is the generation base.
+On a rejected
 push it fetches the same branch and compares the fetched tree with that original
 commit on every retry. Only changes confined to the root `README.md` and Markdown
 under `docs/` can be rebased. A changed archive, event history, translation state,

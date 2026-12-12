@@ -178,3 +178,34 @@ def test_push_rejection_is_bounded(clones):
     assert result.returncode != 0
     assert (remote / "attempts").read_text().splitlines() == ["rejected"] * 3
     assert git(remote, "rev-parse", "master") == original
+
+
+def test_queued_update_generates_from_completed_snapshot(clones):
+    runner, peer, remote = clones
+    write(peer, STATE, "new event history")
+    write(peer, "data/archive.json", "new archive")
+    write(peer, "item/newer/index.html", "new resolver")
+    tip = commit(peer, "snapshot completed while queued")
+    git(peer, "push")
+    env = capture(runner)
+    assert env["GENERATION_BASE"] == tip
+    assert (runner / "data/archive.json").read_text() == "new archive"
+    generate(runner)
+    assert publish(runner, env).returncode == 0
+    assert git(remote, "rev-parse", "master^") == tip
+    assert git(remote, "show", f"master:{STATE}") == "new event history"
+    assert git(remote, "show", "master:item/newer/index.html") == "new resolver"
+
+
+@pytest.mark.parametrize("path", ["scripts/update_news.py", ".github/workflows/update-news.yml",
+                                  "config/publisher-policy.json", "feeds/other.xml", "unknown"])
+def test_queued_update_rejects_changed_inputs_before_generation(clones, path):
+    runner, peer, remote = clones
+    old = git(runner, "rev-parse", "HEAD")
+    write(peer, path, "new input")
+    tip = commit(peer, "changed input")
+    git(peer, "push")
+    with pytest.raises(subprocess.CalledProcessError):
+        capture(runner)
+    assert git(runner, "rev-parse", "HEAD") == old
+    assert git(remote, "rev-parse", "master") == tip
