@@ -5,7 +5,10 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
   const POLICY = "publisher-governance-v1";
-  const CURRENT_POLICY = "impact-v6.3-fallback-ranking";
+  const CURRENT_POLICY = "impact-v6.5-rollout-plans";
+  const V64 = "impact-v6.4-rollout-identity";
+  const ROLLOUT_LEGACY_SELECTION = "impact-v6.5-rollout-legacy-selection";
+  const V63 = "impact-v6.3-fallback-ranking";
   const V62 = "impact-v6.2-event-evidence";
   const V61 = "impact-v6.1-transaction-consideration";
   const V6 = "impact-v6-impact-pathways";
@@ -65,7 +68,7 @@
       || !unique(s.qualifiers) || !subset(s.qualifiers, ["provider_claim", "unreleased"])
       || !validSpans(s, ref) || !Array.isArray(ref.source_links) || ref.source_links.length > 24
       || ref.source_links.some((u) => !safeUrl(u)) || typeof ref.source_site_name !== "string") return false;
-    if (Object.hasOwn(s, "personnel_impact") && (![V4, V5, V51, V52, V6, V61, V62, CURRENT_POLICY].includes(selectionPolicy)
+    if (Object.hasOwn(s, "personnel_impact") && (![V4, V5, V51, V52, V6, V61, V62, V63, V64, CURRENT_POLICY, ROLLOUT_LEGACY_SELECTION].includes(selectionPolicy)
       || s.kind !== "industry_news" || ![15, 20, 30].includes(s.personnel_impact))) return false;
     if (s.kind === null) return !s.spans.length && !s.urls.length && !s.qualifiers.length;
     if (a.qualification.scope !== "in_scope" || !s.spans.length || a.qualification.core_evidence.some((e) => e.status === "conflict")) return false;
@@ -526,7 +529,7 @@
     return primary.length ? primary : fallback;
   }
 
-  function selectIds(decisions, limit = 20, target = 5, mixed = true, boundPurchase = true, boundEvidence = true, protectFallback = false) {
+  function selectIds(decisions, limit = 20, target = 5, mixed = true, boundPurchase = true, boundEvidence = true, protectFallback = false, dedupeLegacyRollout = false) {
     const selected = [], counts = new Map();
     const rest = selectionPool(decisions, mixed);
     const primaries = rest.filter(d => d.supplement_impact.passes).length;
@@ -548,7 +551,7 @@
       const native = d.featured_primary_item.source_material;
       const title = native?.title_original || native?.title || "";
       const product = title.match(/ChatGPT Dots|Gemini Tasks/i)?.[0]?.toLowerCase();
-      if (mixed && product && /歐洲經濟區|歐盟|英國|瑞士/.test(title) && /開放|上線|擴大/.test(title)) {
+      if (dedupeLegacyRollout && mixed && product && /歐洲經濟區|歐盟|英國|瑞士/.test(title) && /開放|上線|擴大/.test(title)) {
         if (seenRollouts.has(product)) continue;
         seenRollouts.add(product);
       }
@@ -557,29 +560,29 @@
     return selected;
   }
 
-  const MIXED_POLICIES = [V5, V51, V52, V6, V61, V62, CURRENT_POLICY];
-  const BOUND_PURCHASE_POLICIES = [V61, V62, CURRENT_POLICY];
-  const BOUND_EVIDENCE_POLICIES = [V62, CURRENT_POLICY];
+  const MIXED_POLICIES = [V5, V51, V52, V6, V61, V62, V63, V64, CURRENT_POLICY, ROLLOUT_LEGACY_SELECTION];
+  const BOUND_PURCHASE_POLICIES = [V61, V62, V63, V64, CURRENT_POLICY, ROLLOUT_LEGACY_SELECTION];
+  const BOUND_EVIDENCE_POLICIES = [V62, V63, V64, CURRENT_POLICY, ROLLOUT_LEGACY_SELECTION];
 
   function impactForPolicy(native, basis, personnel, modelRelease, policy) {
     const access = MIXED_POLICIES.includes(policy);
     return impactScore(native, basis, personnel, modelRelease, access || policy === V4, access,
-      [V51, V52, V6, V61, V62, CURRENT_POLICY].includes(policy),
-      [V52, V6, V61, V62, CURRENT_POLICY].includes(policy),
-      [V6, V61, V62, CURRENT_POLICY].includes(policy),
+      [V51, V52, V6, V61, V62, V63, V64, CURRENT_POLICY, ROLLOUT_LEGACY_SELECTION].includes(policy),
+      [V52, V6, V61, V62, V63, V64, CURRENT_POLICY, ROLLOUT_LEGACY_SELECTION].includes(policy),
+      [V6, V61, V62, V63, V64, CURRENT_POLICY, ROLLOUT_LEGACY_SELECTION].includes(policy),
       BOUND_PURCHASE_POLICIES.includes(policy), BOUND_EVIDENCE_POLICIES.includes(policy));
   }
 
   function selectForPolicy(decisions, policy) {
     return selectIds(decisions, 20, 5, MIXED_POLICIES.includes(policy),
-      BOUND_PURCHASE_POLICIES.includes(policy), BOUND_EVIDENCE_POLICIES.includes(policy), policy !== CURRENT_POLICY);
+      BOUND_PURCHASE_POLICIES.includes(policy), BOUND_EVIDENCE_POLICIES.includes(policy), ![V63, V64, CURRENT_POLICY, ROLLOUT_LEGACY_SELECTION].includes(policy), ![V64, CURRENT_POLICY].includes(policy));
   }
 
   function valid(parent, now = Date.now()) {
     try {
       const g = parent?.publisher_governance, p = parent?.brief_events;
       if (!g || !p || g.record_type !== "publisher_governance_projection" || g.schema_version !== 2
-        || !["impact-v3-empty-fallback", V4, V5, V51, V52, V6, V61, V62, CURRENT_POLICY].includes(g.selection_policy) || g.default_visible_limit !== 5
+        || !["impact-v3-empty-fallback", V4, V5, V51, V52, V6, V61, V62, V63, V64, CURRENT_POLICY, ROLLOUT_LEGACY_SELECTION].includes(g.selection_policy) || g.default_visible_limit !== 5
         || g.policy_id !== POLICY || g.status !== "ready" || !/^[0-9a-f]{64}$/.test(g.registry_revision || "")
         || !/^pg2_[0-9a-f]{24}$/.test(g.generation_id || "") || !/^bg1_[0-9a-f]{24}$/.test(p.generation_id || "")
         || !/^[0-9a-f]{64}$/.test(p.state_revision || "") || !["ready", "recovered"].includes(p.status)

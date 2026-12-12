@@ -19,12 +19,13 @@ from typing import Any, Callable
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 try:
-    from scripts import corroboration, publisher_material, article_versions, personnel_changes
+    from scripts import corroboration, publisher_material, article_versions, personnel_changes, product_rollout
 except ModuleNotFoundError:  # direct generator invocation
     import corroboration
     import publisher_material
     import article_versions
     import personnel_changes
+    import product_rollout
 
 UTC = timezone.utc
 VERSION = "brief-event-v1"
@@ -32,6 +33,7 @@ STATE_FILE = "brief-event-state.json"
 MAX_BYTES = 8 * 1024 * 1024
 MAX_EVENTS = 10_000
 MAX_PHASES = 16
+ROLLOUT_RULE = "R7"
 RETENTION_DAYS = 21
 TIME_BASES = {"source_report", "first_observed", "reported_day_upper_bound"}
 PHASE_KINDS = {"baseline", "announced", "available", "expanded_availability", "patched", "observed_exploitation", "value_changed"}
@@ -418,6 +420,85 @@ def extract_claim(row: dict[str, Any], now: datetime) -> Claim:
     return c
 
 
+def _rollout_claim(claim: Claim, allowed: Callable[[dict[str, Any]], bool]) -> None:
+    if claim.effective is None or claim.action != "article" or claim.strength != "unresolved":
+        return
+    row = claim.row
+    title = row.get("title_original") or row.get("title")
+    rollout = product_rollout.identify(title, row.get("summary"), reported=claim.effective, qualified_ai=True)
+    if rollout is None or not allowed(row):
+        return
+    # Each separately evidenced scope or stage has its own 24-hour clock.
+    # Reposts share the baseline phase of the exact key.
+    claim.subject = "rollout:" + rollout.product
+    claim.scope = rollout.scope
+    claim.facts = set(rollout.scope)
+    if rollout.announcement:
+        claim.facts.add("announcement:" + rollout.announcement)
+    claim.key = key_for(claim.subject, claim.action, rollout=sorted(claim.facts))
+    claim.rule, claim.strength = ROLLOUT_RULE, "strong"
+
+
+def _rollout_plan_context(subject, facts):
+    if not subject.startswith("rollout:") or not {"audience:paid", "stage:announced-rollout"} <= facts:
+        return None
+    base = frozenset(value for value in facts if not value.startswith("plan:"))
+    if not any(value.startswith("announcement:") for value in base):
+        return None
+    return (subject, base)
+
+
+def _bind_unnamed_rollout_plans(claims, retained, old_by_hash):
+    """Refine an exact dated cohort while keeping any established history root."""
+    supports = defaultdict(set)
+    for claim in claims:
+        if claim.rule == ROLLOUT_RULE and (context := _rollout_plan_context(claim.subject, claim.facts)):
+            plans = frozenset(claim.facts - context[1])
+            if plans:
+                supports[context].add(plans)
+    for entry in retained.values():
+        ident = entry["identity"]
+        facts = set(ident["facts"])
+        if context := _rollout_plan_context(ident["subject"], facts):
+            plans = frozenset(facts - context[1])
+            if plans:
+                supports[context].add(plans)
+
+    unnamed = {}
+    for (subject, base), plan_sets in supports.items():
+        generic_key = key_for(subject, "article", rollout=sorted(base))
+        prior = old_by_hash.get(hashlib.sha256(generic_key.encode()).hexdigest())
+        if prior:
+            unnamed[generic_key] = prior
+        if prior and len(plan_sets) == 1 and set(prior["identity"]["facts"]) == base:
+            # Match new explicit claims to the old root and keep its phase IDs.
+            # Any independently established exact root still owns its key.
+            named_key = key_for(subject, "article", rollout=sorted(base | next(iter(plan_sets))))
+            old_by_hash.setdefault(hashlib.sha256(named_key.encode()).hexdigest(), prior)
+
+    for claim in claims:
+        if claim.rule != ROLLOUT_RULE:
+            continue
+        context = _rollout_plan_context(claim.subject, claim.facts)
+        if not context or claim.facts - context[1]:
+            continue
+        plan_sets = supports.get(context, ())
+        prior = unnamed.get(claim.key)
+        if len(plan_sets) == 1:
+            plans = next(iter(plan_sets))
+            named_key = key_for(claim.subject, claim.action, rollout=sorted(claim.facts | plans))
+            exact = old_by_hash.get(hashlib.sha256(named_key.encode()).hexdigest())
+            if prior and exact and prior is not exact:
+                continue
+            claim.scope = (*claim.scope, *sorted(plans))
+            claim.facts.update(plans)
+            claim.key = named_key
+        elif prior and len(plan_sets) > 1 and set(prior["identity"]["facts"]) - context[1]:
+            # A broad source already associated with a refined root supplies
+            # context only once more than one explicit cohort is plausible.
+            claim.unknown_update = True
+
+
 @dataclass
 class Group:
     key: str
@@ -537,7 +618,8 @@ def build_brief_events(*, stories: list[dict[str, Any]], archive_records: list[d
                        window_hours: int = 24,
                        record_builder: Callable[..., dict[str, Any]] | None = None,
                        ranker: Callable[[dict[str, Any]], Any] | None = None,
-                       personnel_anchor_allowed: Callable[[dict[str, Any]], bool] | None = None) -> BriefEventResult:
+                       personnel_anchor_allowed: Callable[[dict[str, Any]], bool] | None = None,
+                       rollout_anchor_allowed: Callable[[dict[str, Any]], bool] | None = None) -> BriefEventResult:
     """Project one card per concrete event, preserving bounded previous history.
 
     record_builder/ranker are pure application adapters: existing importance
@@ -567,6 +649,9 @@ def build_brief_events(*, stories: list[dict[str, Any]], archive_records: list[d
                 by_id[rid] = copy.deepcopy(r)
     claims = [extract_claim(by_id[i], now) for i in sorted(by_id)]
     claims = [c for c in claims if c.effective is not None]
+    if rollout_anchor_allowed:
+        for c in claims:
+            _rollout_claim(c, rollout_anchor_allowed)
     original_claims = {str(c.row["id"]): c for c in claims}
     for rid in sorted(by_id):
         target = original_claims.get(str(by_id[rid].get("duplicate_of") or ""))
@@ -585,6 +670,20 @@ def build_brief_events(*, stories: list[dict[str, Any]], archive_records: list[d
         retained[e["brief_event_id"]] = copy.deepcopy(e)
         for h in [hashlib.sha256(e["identity"]["key"].encode()).hexdigest(), *e["match_keys"]]:
             old_by_hash[h] = e
+
+    if rollout_anchor_allowed:
+        _bind_unnamed_rollout_plans(claims, retained, old_by_hash)
+
+    def rollout_migration_conflict(prior, claim):
+        # A legacy ordinary story may already contain two distinct releases.
+        # Its history root cannot be assigned to both new rollout scopes.
+        if claim.rule != ROLLOUT_RULE:
+            return False
+        if prior["identity"]["subject"].startswith("rollout:"):
+            return old_by_hash.get(hashlib.sha256(claim.key.encode()).hexdigest()) is not prior
+        keys = {other.key for phase in prior["phases"] for rid in phase["evidence_ids"]
+                if (other := original_claims.get(rid)) and other.rule == ROLLOUT_RULE}
+        return bool(keys - {claim.key})
 
     security_groups: dict[str, list[Group]] = defaultdict(list)
     for old in retained.values():
@@ -765,6 +864,7 @@ def build_brief_events(*, stories: list[dict[str, Any]], archive_records: list[d
             fallback_hash = hashlib.sha256(key_for(fallback_subject, "article").encode()).hexdigest()
             prior = old_by_hash.get(fallback_hash)
             if (prior and prior["identity"]["action"] == "article"
+                    and not rollout_migration_conflict(prior, c)
                     and prior["last_reported_at"] == c.row.get("published_at")
                     and (prior["identity"]["version"] is None or c.version is None
                          or prior["identity"]["version"] == c.version)):
@@ -772,7 +872,10 @@ def build_brief_events(*, stories: list[dict[str, Any]], archive_records: list[d
         merged_losers = set()
         if len(old_matches) > 1 or old_matches and not g.old:
             ordered_old = sorted(old_matches.values(), key=lambda e: (parse(e["first_observed_at"]), e["brief_event_id"]))
-            survivor = copy.deepcopy(ordered_old[0])
+            # An earlier observation of an unresolved article may add
+            # evidence without displacing a rollout root already in use.
+            established_rollout = g.old and g.old["identity"]["subject"].startswith("rollout:")
+            survivor = copy.deepcopy(g.old if established_rollout else ordered_old[0])
             merged_phases = {}
             for prior in ordered_old:
                 for p in prior["phases"]:
@@ -781,7 +884,10 @@ def build_brief_events(*, stories: list[dict[str, Any]], archive_records: list[d
                         merged_phases[signature] = copy.deepcopy(p)
                 if prior["brief_event_id"] != survivor["brief_event_id"]:
                     merged_losers.add(prior["brief_event_id"])
-            survivor["initial_effective_at"] = min((e["initial_effective_at"] for e in ordered_old), key=parse)
+            earliest = min(ordered_old, key=lambda e: parse(e["initial_effective_at"]))
+            survivor["initial_effective_at"] = earliest["initial_effective_at"]
+            if established_rollout:
+                survivor["initial_basis"] = earliest["initial_basis"]
             survivor["alias_event_ids"] = sorted({a for e in ordered_old for a in e["alias_event_ids"]}
                 | {e["brief_event_id"] for e in ordered_old if e["brief_event_id"] != survivor["brief_event_id"]})
             survivor["match_keys"] = sorted({k for e in ordered_old for k in e["match_keys"]}
@@ -886,8 +992,11 @@ def build_brief_events(*, stories: list[dict[str, Any]], archive_records: list[d
         # archive/story comparison with the generator's --window-hours option.
         expire = effective + timedelta(hours=24)
         effective_basis = active["time_basis"] if material else basis
+        scope = list(primary.scope)
+        if primary.rule == ROLLOUT_RULE and primary.unknown_update:
+            scope.extend(sorted(fact for fact in g.facts - set(scope) if fact.startswith("plan:")))
         identity = {"key": key, "subject": g.subject, "version": primary.version, "action": g.action,
-                    "scope": list(primary.scope), "batch_key": ",".join(sorted(g.cves)) or None, "facts": sorted(g.facts)}
+                    "scope": scope, "batch_key": ",".join(sorted(g.cves)) or None, "facts": sorted(g.facts)}
         mentioned = max([min(parse(c.row.get("last_seen_at")) or c.effective, now) for c in g.claims]
                         + ([parse(old["last_mentioned_at"])] if old else []))
         reported = max([parse(c.row.get("published_at")) or c.effective for c in g.claims]

@@ -22,7 +22,11 @@ b, policy, corroboration = legacy.b, legacy.policy, legacy.corroboration
 SCHEMA_VERSION, DEFAULT_VISIBLE_LIMIT = 2, 5
 TRANSACTION_POLICY = "impact-v6.1-transaction-consideration"
 EVENT_EVIDENCE_POLICY = "impact-v6.2-event-evidence"
-SELECTION_POLICY = "impact-v6.3-fallback-ranking"
+FALLBACK_RANKING_POLICY = "impact-v6.3-fallback-ranking"
+INITIAL_ROLLOUT_POLICY = "impact-v6.4-rollout-identity"
+ROLLOUT_POLICY = "impact-v6.5-rollout-plans"
+ROLLOUT_LEGACY_SELECTION = "impact-v6.5-rollout-legacy-selection"
+SELECTION_POLICY = ROLLOUT_POLICY
 MAX_BYTES, MAX_EVENTS, MAX_ARTICLES = legacy.MAX_BYTES, legacy.MAX_EVENTS, legacy.MAX_ARTICLES
 BASES = {"supported_core", "industry_news", "capability_disclosure"}
 REASONS = legacy.REASONS | BASES
@@ -151,7 +155,8 @@ def select(decisions, *, limit=20, target=DEFAULT_VISIBLE_LIMIT, selection_polic
     remaining = selection_pool(eligible)
     primaries = sum(d["supplement_impact"]["passes"] for d in remaining)
     target = min(target, max(primaries, min(3, primaries + 2)))
-    protect_fallback = (selection_policy or SELECTION_POLICY) in {TRANSACTION_POLICY, EVENT_EVIDENCE_POLICY}
+    active_policy = selection_policy or SELECTION_POLICY
+    protect_fallback = active_policy in {TRANSACTION_POLICY, EVENT_EVIDENCE_POLICY}
     seen_rollouts = set()
     while remaining and len(selected) < min(limit, target):
         def key(d):
@@ -162,7 +167,7 @@ def select(decisions, *, limit=20, target=DEFAULT_VISIBLE_LIMIT, selection_polic
             protect_fallback and newly_admitted(d, selection_policy=selection_policy),
             -d["featured_score"] + .03 * counts[key(d)], d["brief_event_id"]))
         chosen = remaining.pop(0)
-        rollout = access_rollout_key(chosen)
+        rollout = access_rollout_key(chosen) if active_policy not in {INITIAL_ROLLOUT_POLICY, ROLLOUT_POLICY} else None
         if rollout and rollout in seen_rollouts:
             continue
         seen_rollouts.add(rollout)
@@ -278,7 +283,7 @@ def validate(g, projection):
     try:
         if (g["record_type"] != "publisher_governance_projection" or type(g["schema_version"]) is not int
                 or g["schema_version"] != SCHEMA_VERSION or g["policy_id"] != policy.POLICY_ID
-                or g["selection_policy"] not in {TRANSACTION_POLICY, EVENT_EVIDENCE_POLICY, SELECTION_POLICY}
+                or g["selection_policy"] not in {TRANSACTION_POLICY, EVENT_EVIDENCE_POLICY, FALLBACK_RANKING_POLICY, INITIAL_ROLLOUT_POLICY, ROLLOUT_POLICY, ROLLOUT_LEGACY_SELECTION}
                 or type(g["default_visible_limit"]) is not int
                 or g["default_visible_limit"] != DEFAULT_VISIBLE_LIMIT
                 or not re.fullmatch(r"[0-9a-f]{64}", g["registry_revision"])):

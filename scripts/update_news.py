@@ -5862,11 +5862,23 @@ def build_brief_event_payloads(stories, archive_records, previous_state, now, wi
                        if publisher_identity.public_url(record.get("url"))[0]
                        and record.get("source_material_status") != "superseded_unverified"
                        and not evidence_policy.exclusion_reason(record)]
+    rollout_anchor = None
+    if (governance_api is signal_selection and signal_selection.SELECTION_POLICY
+            in {signal_selection.ROLLOUT_POLICY, signal_selection.ROLLOUT_LEGACY_SELECTION}):
+        def rollout_anchor(row):
+            annotated = add_reader_source_policy_fields(row)
+            if not publisher_governance.admitted(annotated, "featured"):
+                return False
+            native = publisher_governance.source_material(row)
+            qualification = signal_selection.material.qualify_core(annotated, native)
+            return signal_selection.material.supplement(annotated, native, qualification)["kind"] == "industry_news"
+
     result = brief_events.build_brief_events(stories=stories, archive_records=archive_records,
         archive_meta=archive_meta, previous_state=previous_state, now=now,
         window_hours=window_hours, record_builder=build, ranker=rank,
         personnel_anchor_allowed=(lambda row: publisher_governance.admitted(
-            add_reader_source_policy_fields(row), "featured")) if governance_version == 2 else None)
+            add_reader_source_policy_fields(row), "featured")) if governance_version == 2 else None,
+        rollout_anchor_allowed=rollout_anchor)
     # Checksums describe the bytes the public reader actually receives, after
     # the existing redaction policy, not private/pre-sanitization source text.
     if result.next_state is not None:
