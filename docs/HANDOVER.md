@@ -2,9 +2,17 @@
 
 更新：2026-12-13（臺北）。本頁保留目前有效狀態與 2026-12-04 起的交接紀錄。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
 
+## 12/13 A04 至 A12 營運複查
+
+- A06 [809a82a7284d](https://github.com/seisyuku/ai-news-radar_zhtw/commit/809a82a7284defb27697702b2e5738999e7b21b2) 在生成前重新取得同分支進度。三筆排隊時已有新快照的案例均符合快轉條件。生成途中發生競爭仍依原保護處理。[CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/49041864423)
+- A11 [abdeae17a112](https://github.com/seisyuku/ai-news-radar_zhtw/commit/abdeae17a112d97e6dd5c86033eb35cdd23e3237) 只讀來源明列的更新時間，XML 備援保留 Atom 更新欄。2,599 項離線測試通過，原 109 則 feedparser 警告消失。Pages 內建 upload-artifact 警告仍屬平台工作。[CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/49042088710)
+- 07:51:45 [正式刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/49042416912) 的 `528293902c83` 已[部署](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/49042558105)，13 個公開檔逐位元相符。12 個主要來源成功，official_ai 因 Claude Code Releases 單次擷取失敗而降級。A05 原窗口 17 次失敗未留 HTTP 碼，此輪亦同。維持每輪一請求。A04 四輪 Google News 群聚失敗中，36Kr 三輪 503、一輪 429。A08 TechNews 七次擷取失敗與一次格式拒絕，MarkTechPost 兩次擷取失敗，現已恢復。
+- 原稽核 339 份快照中，A07 的 104 次摘要失敗含補試，53 筆拒絕快取寫入涉及 20 個鍵。A09 計入來源首段後 9 篇缺原始摘要或首段，另 414 篇依既有前端規則略過文字。A10 未有獨立計票來源的 243 個事件均未入選，出版者辨識和獨立計票分開。保留現有材料、資格與評分規則。
+- A12 [12/06](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/47600484939) 及 [12/10](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48558323918) 建置日誌中 checkout 分別為 `f1370b7faddc`、`57d780c937ab`。兩者與任務標示的舊 SHA 不同，無從僅據該標示判定漏部署。
+
 ## 12/13 A03-B 翻譯診斷
 
-隔離基準 `55071cac07cc`。原稽核 53 輪 HTTP 錯誤未保存狀態碼，無法追溯。本版只在發生 HTTP 錯誤的輪次新增 `source-status.json` 的 `translations.http_errors`。13 組離線情境對照既有版本，請求、等待、快取、譯文及既有統計均一致。已核准隨例行刷新啟用。待自然錯誤出現再依[翻譯管線](OPERATIONS.md#provider-與失效界線)核對當輪資料。
+已發布 `f0c1a54d88f4`，首輪驗收 `93c45ce5bbe3`。原稽核 53 輪 HTTP 錯誤未保存狀態碼，無法追溯。本版只在發生 HTTP 錯誤的輪次新增 `source-status.json` 的 `translations.http_errors`。13 組離線情境對照既有版本，請求、等待、快取、譯文及既有統計均一致。已核准隨例行刷新啟用。待自然錯誤出現再依[翻譯管線](OPERATIONS.md#provider-與失效界線)核對當輪資料。
 
 ## 12/13 A01-C 正式發布
 
