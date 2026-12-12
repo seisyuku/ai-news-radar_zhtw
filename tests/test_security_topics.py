@@ -80,14 +80,14 @@ def test_security_topic_does_not_create_business_event_or_erase_genuine_event():
 
 
 def test_generation_carries_topic_through_public_copies_and_cannot_call_retired_sources(generation, monkeypatch):
-    output, calls, _, _ = generation
+    output, calls = generation
     payload = read(output, "archive.json")
     payload["items"][0].update(title="Codex vulnerability permits remote code execution",
         summary="OpenAI disclosed a use-after-free flaw. Unauthenticated attackers can execute arbitrary code.",
         business_events=["security"])
     (output / "archive.json").write_text(json.dumps(payload))
     # These are inert legacy settings, not real credentials. The real main
-    # flow may call only the existing price sensor in the fixture.
+    # flow must not request any additional source in this fixture.
     for prefix, key in [("X_API", "X_BEARER_TOKEN"), ("SOCIALDATA", "SOCIALDATA_API_KEY"), ("TIKHUB", "TIKHUB_API_KEY")]:
         monkeypatch.setenv(prefix + "_ENABLED", "1")
         monkeypatch.setenv(prefix + "_FORCE_RUN", "1")
@@ -117,7 +117,7 @@ def test_generation_carries_topic_through_public_copies_and_cannot_call_retired_
     assert not {"x_api", "socialdata", "tikhub", "empty_advanced_sources"} & status.keys()
     assert not {"x_api", "socialdata", "tikhub"} & status["metrics"]["phases"].keys()
     assert status["failed_sites"] == []
-    assert len(calls) == 1
+    assert calls == []
 
 
 def test_retired_workflow_and_frontend_entrypoints_are_absent():

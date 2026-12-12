@@ -131,7 +131,7 @@ def offline_generation(tmp_path, monkeypatch):
     # Existing optional caches ensure their writes are exercised without API keys.
     for name in (
         "latest-24h.json", "latest-24h-all.json", "daily-brief.json", "stories-merged.json",
-        "source-status.json", "market-signals.json", "llm-radar.json", "market-sensor-state.json",
+        "source-status.json", "llm-radar.json",
         "paid-source-state.json", "title-zh-cache.json", "reader-excerpt-cache.json", "translation-state.json", "ai-summary-cache.json",
     ):
         (output_dir / name).write_text("{}")
@@ -140,7 +140,6 @@ def offline_generation(tmp_path, monkeypatch):
     monkeypatch.setattr(u, "utc_now", lambda: NOW)
     monkeypatch.setattr(u, "create_session", lambda: object())
     monkeypatch.setattr(u, "collect_all", lambda *_: ([], []))
-    monkeypatch.setattr(u, "run_market_sensors", lambda *_: ({"generated_at": u.iso(NOW), "signals": []}, {}, []))
     for name in ("X_BEARER_TOKEN", "SOCIALDATA_API_KEY", "TIKHUB_API_KEY", "GEMINI_API_KEY", "GROQ_API_KEY", "GOOGLE_TRANSLATE_API_KEY"):
         monkeypatch.delenv(name, raising=False)
 
@@ -293,8 +292,8 @@ def test_main_stops_before_replacing_outputs_when_archive_is_bad(offline_generat
 @pytest.mark.parametrize("relative", [
     "data/latest-24h.json", "data/latest-24h-all.json", "data/daily-brief.json",
     "data/stories-merged.json", "data/archive.json", f"data/items/{ACTIVE_ID}.json",
-    f"item/{ACTIVE_ID}/index.html", "data/source-status.json", "data/market-signals.json",
-    "data/llm-radar.json", "data/market-sensor-state.json",
+    f"item/{ACTIVE_ID}/index.html", "data/source-status.json",
+    "data/llm-radar.json",
     "data/title-zh-cache.json", "data/reader-excerpt-cache.json", "data/translation-state.json", "data/ai-summary-cache.json",
 ])
 def test_main_replace_failure_preserves_failed_target_and_both_expired_links(offline_generation, monkeypatch, relative):
@@ -377,7 +376,6 @@ def test_brief_state_write_failure_defers_cleanup_until_next_success(offline_gen
     check_governance("unavailable")
     assert daily["items"] == []
     assert daily["selection_diagnostics"]["empty_reason"] == "governance_unavailable"
-    assert json.loads((output / "market-signals.json").read_text())["generated_at"] == u.iso(NOW)
     assert status["brief_events"]["errors"] == ["state_write_failed"]
     assert expired_json.read_bytes() == old_json
     assert expired_html.read_bytes() == old_html

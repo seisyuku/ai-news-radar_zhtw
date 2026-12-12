@@ -9,7 +9,7 @@ import pytest
 SCRIPT = Path(__file__).with_name("frontend_loader_scenarios.cjs")
 DATA = [
     "./data/source-status.json", "./data/daily-brief.json",
-    "./data/stories-merged.json", "./data/market-signals.json",
+    "./data/stories-merged.json",
     "./data/llm-radar.json",
 ]
 

@@ -43,9 +43,8 @@ list's Selected threshold. The list uses its standard priority order, with raw
 content and its deduplication option kept in advanced controls. Every item links
 to its original source.
 
-Structured snapshots track model price changes. The automatic free-tier
-dataset monitor is retired; related news can still appear under the usual
-editorial rules. The two usage-policy commit-feed canaries have been retired.
+Model pricing, quota and catalog news follows the usual editorial rules.
+The site does not poll separate price or model catalogs. The two usage-policy commit-feed canaries have been retired.
 Multiple versions from one publisher count once. Multiple-publisher labels
 describe identified publishers or existing aggregator groups, not verified facts.
 

@@ -201,7 +201,7 @@ invocation's temporary file and leaves the previous target intact.
 
 The main generation run prunes expired JSON and HTML resolvers only after all
 snapshot, resolver, state and optional cache writes succeed. A brief-event
-history write failure can still publish general news and prices with the
+history write failure can still publish general news with the
 governed views unavailable. The merged projection, daily brief, latest lists
 and radar all use the governance result after the history write attempt.
 Selection diagnostics distinguish `governance_unavailable` from a ready
@@ -223,7 +223,7 @@ outside this scheduled-generation protection.
 The update job records the checked-out commit before generation. On a rejected
 push it fetches the same branch and compares the fetched tree with that original
 commit on every retry. Only changes confined to the root `README.md` and Markdown
-under `docs/` can be rebased. A changed archive, event history, market state,
+under `docs/` can be rebased. A changed archive, event history, translation state,
 resolver, generator, dependency, feed, workflow, policy or unrecognized path
 ends the run. The next normal refresh regenerates from the newer checkout.
 A retry replays only the generated commit onto the inspected tip and uses a
@@ -774,31 +774,11 @@ CyberQ 與 AlphaLab 自 2026-10-25 起列於 `tw_media` 子來源健康；核對
 兩站只有未審一般池資格，讀者仍限 24 小時。單站誤收或故障時，可撤回該站
 正式 RSS 入口與對應政策 scope；保留既有 archive、state 與其他來源。
 
-## Market Sensor 與速報區
+## LLM 發布雷達
 
-`scripts/update_news.py` 每次既有排程都會呼叫
-`scripts/market_sensors.py`；沒有新增 workflow、服務或 secret。名義更新
-頻率與整站相同為 30 分鐘，實際新鮮度仍受本文件所述 GitHub schedule／
-watchdog／external heartbeat 三層排程影響。
+新聞生成器寫入 `data/llm-radar.json`。模型市場動態退場後，刷新不再抓取價格及 OpenRouter 型錄，也不產生市場訊號或兩份基線。來源健康僅計入當輪啟用的來源。發布時一併更新前端資產版本，核對新快照與來源健康，避免將舊健康檔當成本輪結果。回退須對齊前後端版本及最後有效基線，維持免費額度和 Canary 退役。
 
-產物：
-
-- `data/market-signals.json` 是「模型市場動態」共用資料。`signals` 為價格變更，`model_lifecycle_signals` 為 OpenRouter 目錄異動。兩組採 24 小時窗口。沒有新欄位的舊資料仍可顯示價格。
-- `data/llm-radar.json`：首頁讀者層的 24 小時模型發布雷達；模型僅標示
-  偵測證據層級。價格只保留在 `market-signals.json`，不影響新聞排序。
-- `data/market-sensor-state.json` 是最後一次成功比較或初始化的價格基線。缺檔或舊格式尚無價格資料時，由第一份有效價格目錄建立基線。既有檔讀取失敗、格式無效、抓取失敗或觸發目錄縮水門檻時，原檔保留。退役 Canary seen IDs 隨下一次成功寫入移除。
-  既有免費額度歷史 baseline 仍保留，不含 token、cookies、帳號或個人 quota。
-- `data/source-status.json` 記錄價格感測器的成功、解析筆數和當輪事件數。基線不可讀時記為 `price_baseline_unavailable` 並將價格來源標為降級。一般新聞照常生成，既有價格訊號依原窗口到期。
-
-暫時性讀取失敗排除後，刷新會與原檔比較。檔案內容確實損壞時，從最後一個可驗證的正常生成提交取回同一路徑的基線，先核對版本與價格目錄，再依既有發布流程修復。記下取回的提交及檔案雜湊，並在下一輪核對價差及來源健康。當前價格目錄只有在基線首次有效建立時才作初始化用途。
-
-「模型市場動態」在同一板塊以可捲動清單呈現兩組異動，各組有訊號時才顯示。價格從 `detected_at` 起算，滿 24 小時仍顯示，下一毫秒隱藏。已確認的目錄異動從 `observed_at` 起算，滿 24 小時即隱藏。背景分頁暫停刷新計時，回到分頁或從瀏覽器頁面快取恢復時，用已載入的資料與當下時間重畫。
-
-A04 退役 `market_free_tier` 自動 fetch／diff。舊基準保留於 state，頂層 `updated_at` 記錄最後一次成功寫入價格狀態的時間。
-原payload先封存於Downloads；當期payload及舊JSON前端過濾不呈現free-tier卡片，不生成供應商全部退場通知。
-回復發布者計數批次時保留免費額度與 Canary 的退役；不得因回復而恢復舊來源。價格的失敗隔離與24小時窗口維持。
-
-「LLM 發布雷達」同樣只在過去 24 小時有事件時顯示，以相同約 3–4 列高的
+「LLM 發布雷達」只在過去 24 小時有事件時顯示，以約 3–4 列高的
 可捲動標題框保留完整清單。
 它是提醒層而非排名層：媒體的 `model_release` 一律標成
 「媒體報導」，只有 `official_ai` 可標成「官方公告」。
@@ -808,20 +788,10 @@ cron。現行 30 分鐘輪詢已使抓取成本接近零，品質成本主要是
 網路或運算資源。
 
 
-### OpenRouter 模型生命週期
-
-在隔離的輸出目錄使用 `scripts/update_news.py --output-dir <隔離資料目錄> --openrouter-model-lifecycle` 啟用。本機產物 `openrouter-model-lifecycle.json` 以一次原子寫入保存基線、暫未出現在目錄的模型及近 24 小時訊號。首輪查核型錄和總數後建立基線。一般觀測一次匿名請求，建基線或發現模型缺失時加查官方總數，兩個端點各最多一次。關掉旗標即可停止此感測，現有價格資料維持原有路徑。[OpenRouter 型錄契約](https://openrouter.ai/docs/api/api-reference/models/list-all-models-and-their-properties)
-
-採相隔至少 15 分鐘的兩次完整觀測確認移除，保留首次觀測與確認時間。到期日缺欄位時保留已知值，明示 `null` 才可能形成撤回。到期日是 OpenRouter 預定日期，模型移除是平台目錄觀測。過期快取、不完整型錄、限流及狀態讀寫失敗均保留原檔。啟用時 `source-status.json` 可查 `openrouter_models`，市場資料只沿用仍在窗口內的已確認訊號。正式站沿用既有刷新流程啟用感測。
-
-移除記憶自確認時間起算。恰滿 21 天再現仍視為同一模型恢復在列，超過 21 天才產生一筆 `MODEL_ADDED`。中間刷新次數不影響結果。健康檔的 `signal_count` 是本輪新增量，市場清單則顯示同次觀測中，首次觀測時間未滿 24 小時的已確認訊號。
-
-目錄或寫入失敗時，以本輪已讀取的有效基線產生清單。爭鎖失敗時讀取一次已落盤的 v1 狀態，依本輪時間套用窗口。基線毀損或時間晚於本輪時清單為空。壞檔需從最後可驗證的正常生成版本取回同一路徑，核對雜湊與觀測時間後重跑。
-
 ## Generation duration observations
 
 `source-status.json.metrics.phases` records monotonic wall milliseconds for
-input loading, built-in collection, sensors, each paid gate/fetch path, OPML,
+input loading, built-in collection, each paid gate/fetch path, OPML,
 reader preparation, translations, story aggregation, summaries, payload assembly
 and output. This is observational; retry, timeout, cron, concurrency, provider
 policy and six-success summary limits are unchanged. Phase `state` describes
@@ -846,24 +816,3 @@ cleanup. Its own serialization/replacement and resolver cleanup are explicitly
 excluded from output timing. This does not create a cross-file transaction:
 failed later writes can leave earlier complete files from the new generation.
 Cleanup still begins only after every file, including source status, succeeds.
-
-
-## Free-tier catalog input protection
-
-Free-tier input must be a provider list with unique nonempty string IDs and a
-list of nonempty string model names (missing/null models still mean an empty
-list). Model names are stripped/deduplicated. Known retirement prose such as
-`Retired - the model catalog is gone` is rejected as a catalog format error;
-it is not converted into model-added/model-removed reader messages. Errors use
-fixed validation codes without echoing the upstream payload.
-
-The existing 80% dataset-retention policy now also guards each retained
-provider's model count, using the same floor and minimum-one calculation as
-provider/price counts. When a catalog is malformed or collapses, the source is
-failed for that round, its previous free-tier baseline remains intact, and no
-new free-tier differences are published; existing unexpired signals and other
-sensors remain available. Normal small changes still publish existing event
-shapes. This can suppress a real bulk retirement until maintainer review; it
-cannot prove whether an upstream change is genuine. Large same-size replacement
-and arbitrary prose detection are not claimed to be solved by a count guard.
-No new source, API call, schedule, public schema, UI or scoring policy is added.

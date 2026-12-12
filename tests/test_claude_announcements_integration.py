@@ -185,7 +185,6 @@ def test_full_generator_preserves_precision_resolvers_and_window_without_live_ne
         raws, detail = u.fetch_official_ai_updates_with_status(s, clock)
         return raws, [{"site_id": "official_ai", "site_name": "Official AI Updates", "item_count": len(raws), **detail}]
     monkeypatch.setattr(u, "collect_all", collect)
-    monkeypatch.setattr(u, "run_market_sensors", lambda *_: ({"generated_at": u.iso(now), "signals": []}, {}, []))
     for key in ("GEMINI_API_KEY", "GROQ_API_KEY", "GOOGLE_TRANSLATE_API_KEY"):
         monkeypatch.setenv(key, "")
     monkeypatch.setattr("requests.sessions.Session.request", lambda *_a, **_k: pytest.fail("live network forbidden"))

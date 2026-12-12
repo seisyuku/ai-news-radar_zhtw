@@ -32,7 +32,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 try:
-    from scripts import archive_output, source_health, corroboration, brief_events, publisher_identity, publisher_policy, publisher_governance, signal_selection, reader_excerpts, article_versions, news_quality, evidence_policy, security_topics, blocktempo_source, claude_code_source, openrouter_models, review_official_material, aws_english_trial
+    from scripts import archive_output, source_health, corroboration, brief_events, publisher_identity, publisher_policy, publisher_governance, signal_selection, reader_excerpts, article_versions, news_quality, evidence_policy, security_topics, blocktempo_source, claude_code_source, review_official_material, aws_english_trial
 except ModuleNotFoundError:  # pragma: no cover - direct script invocation
     import archive_output
     import source_health
@@ -49,7 +49,6 @@ except ModuleNotFoundError:  # pragma: no cover - direct script invocation
     import security_topics
     import blocktempo_source
     import claude_code_source
-    import openrouter_models
     import review_official_material
     import aws_english_trial
 
@@ -115,11 +114,6 @@ except ModuleNotFoundError:  # pragma: no cover - direct `python scripts/update_
         load_summary_cache,
         summarize_stories,
     )
-
-try:
-    from scripts.market_sensors import load_market_sensor_state, run_market_sensors
-except ModuleNotFoundError:  # pragma: no cover - direct `python scripts/update_news.py`
-    from market_sensors import load_market_sensor_state, run_market_sensors
 
 try:
     import feedparser
@@ -1725,7 +1719,6 @@ def create_session() -> requests.Session:
     session.mount(GEMINI_API_ORIGIN, HTTPAdapter(max_retries=0))
     # This optional source makes one request per refresh, including on 429.
     session.mount(claude_code_source.API_URL, HTTPAdapter(max_retries=0))
-    session.mount(openrouter_models.MODELS_URL, HTTPAdapter(max_retries=0))
     session.headers.update({"User-Agent": BROWSER_UA, "Accept-Language": "zh-CN,zh;q=0.9"})
     return session
 
@@ -6059,8 +6052,7 @@ def build_llm_radar_payload(
 
     This is deliberately separate from the seven-day Model Release Radar: the
     latter preserves discovery history in the Models tab; this payload alerts
-    readers only about a fresh model event.  Price and free-tier diffs remain
-    exclusively in market-signals.json.  This does not alter global scoring.
+    readers only about a fresh model event.
     """
     cutoff = now - timedelta(hours=LLM_RADAR_WINDOW_HOURS)
     model_candidates: list[dict[str, Any]] = []
@@ -6215,8 +6207,6 @@ def main() -> int:
     parser.add_argument("--output-dir", default="data", help="Directory for output JSON files")
     parser.add_argument("--window-hours", type=int, default=24, help="24h window size")
     parser.add_argument("--archive-days", type=int, default=21, help="Keep archive for N days")
-    parser.add_argument("--openrouter-model-lifecycle", action="store_true",
-                        help="Opt in to a separate OpenRouter model lifecycle snapshot")
     parser.add_argument("--official-material-reports", action="store_true",
                         help="Opt in to bounded official material links in the event snapshot")
     parser.add_argument(
@@ -6250,8 +6240,6 @@ def main() -> int:
     reader_excerpt_cache_path = output_dir / "reader-excerpt-cache.json"
     translation_state_path = output_dir / "translation-state.json"
     ai_summary_cache_path = output_dir / "ai-summary-cache.json"
-    market_signals_path = output_dir / "market-signals.json"
-    market_sensor_state_path = output_dir / "market-sensor-state.json"
     llm_radar_path = output_dir / "llm-radar.json"
 
     phase_metrics: dict[str, Any] = {}
@@ -6262,11 +6250,6 @@ def main() -> int:
         brief_archive_meta = brief_events.ArchiveMeta("valid" if archive_time and archive else "missing", archive_time)
         brief_event_state = brief_events.load_state(brief_event_state_path)
         previous_source_status = load_source_status(status_path)
-        try:
-            previous_market_signals = json.loads(market_signals_path.read_text(encoding="utf-8"))
-        except (OSError, ValueError, TypeError):
-            previous_market_signals = {}
-        previous_market_state = load_market_sensor_state(market_sensor_state_path)
 
         session = create_session()
 
@@ -6274,21 +6257,6 @@ def main() -> int:
         raw_items, statuses = collect_all(session, now)
         if aws_trial_active:
             raw_items.extend(collect_aws_english_trial(now, statuses))
-
-    with phase_timer("sensors") as phase:
-        market_signals_payload, market_sensor_state, market_sensor_statuses = run_market_sensors(
-            session,
-            now,
-            previous_market_state,
-            previous_market_signals,
-        )
-        statuses.extend(market_sensor_statuses)
-        openrouter_status = None
-        if args.openrouter_model_lifecycle:
-            sensor_now = utc_now()
-            openrouter_path = output_dir / openrouter_models.STATE_FILE
-            openrouter_status, lifecycle_signals = openrouter_models.refresh_with_signals(session, sensor_now, openrouter_path)
-            market_signals_payload["model_lifecycle_signals"] = lifecycle_signals
 
     rss_feed_statuses: list[dict[str, Any]] = []
     with phase_timer("opml") as phase:
@@ -6562,8 +6530,6 @@ def main() -> int:
             ),
         }
 
-        if openrouter_status is not None:
-            statuses.append(openrouter_status)
         persistent_failures = apply_source_health_history(statuses, previous_source_status, now)
 
         status_payload = {
@@ -6647,19 +6613,9 @@ def main() -> int:
         resolver_count = write_item_resolvers(output_dir, archive, prune=False)
         html_adapter_count = write_item_html_adapters(output_dir, archive, prune=False)
         atomic_write_text(
-            market_signals_path,
-            json.dumps(sanitize_public_payload(market_signals_payload), ensure_ascii=False, indent=2),
-        )
-        atomic_write_text(
             llm_radar_path,
             json.dumps(sanitize_public_payload(llm_radar_payload), ensure_ascii=False, indent=2),
         )
-        market_state_ready = all(status["ok"] for status in market_sensor_statuses)
-        if market_state_ready:
-            atomic_write_text(
-                market_sensor_state_path,
-                json.dumps(sanitize_public_payload(market_sensor_state), ensure_ascii=False, separators=(",", ":")),
-            )
         report_persistent_source_failures(persistent_failures)
         atomic_write_text(title_cache_path, json.dumps(sanitize_public_payload(title_cache), ensure_ascii=False, indent=2))
         atomic_write_text(reader_excerpt_cache_path, json.dumps(sanitize_public_payload(reader_excerpt_cache), ensure_ascii=False, indent=2))
@@ -6690,10 +6646,7 @@ def main() -> int:
     print(f"Wrote: {output_dir / 'items'} ({resolver_count} resolvers)")
     print(f"Wrote: {output_dir.parent / 'item'} ({html_adapter_count} HTML adapters)")
     print(f"Wrote: {status_path}")
-    print(f"Wrote: {market_signals_path} ({len(market_signals_payload.get('signals', []))} signals)")
     print(f"Wrote: {llm_radar_path} ({llm_radar_payload.get('total_events', 0)} events)")
-    if market_state_ready:
-        print(f"Wrote: {market_sensor_state_path}")
     print(f"Wrote: {title_cache_path} ({len(title_cache)} entries)")
     if translation_state_path.exists():
         print(f"Wrote: {translation_state_path} ({len(translation_state.get('rejections') or {})} recent rejections)")

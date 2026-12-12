@@ -39,7 +39,6 @@ test("each JSON method uses its existing path, cache token and timeout", async (
     ["loadSourceStatusData", "source-status.json", 8000],
     ["loadDailyBriefData", "daily-brief.json", 8000],
     ["loadStoriesData", "stories-merged.json", 8000],
-    ["loadMarketSignalsData", "market-signals.json", 8000],
     ["loadLlmRadarData", "llm-radar.json", 8000],
   ]) {
     await env.api[method]();

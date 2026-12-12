@@ -159,9 +159,6 @@ def test_first_generation_creates_archive_and_item_links(tmp_path, monkeypatch):
     monkeypatch.setattr(update_news, "collect_all", lambda *_: (
         [raw], [{"site_id": "official_ai", "site_name": "Official AI Updates", "ok": True, "item_count": 1}]
     ))
-    monkeypatch.setattr(update_news, "run_market_sensors", lambda *_: (
-        {"generated_at": update_news.iso(NOW), "signals": []}, {}, []
-    ))
     monkeypatch.setattr("requests.sessions.Session.request", no_network)
     for name in ("X_BEARER_TOKEN", "SOCIALDATA_API_KEY", "TIKHUB_API_KEY", "GEMINI_API_KEY", "GROQ_API_KEY"):
         monkeypatch.delenv(name, raising=False)

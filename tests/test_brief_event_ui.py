@@ -8,7 +8,7 @@ def harness():
     return extract_declarations('validBriefProjection', 'resolveBriefProjection',
         'currentStoryPools', 'briefEventMatchesFilters', 'storySourceCount',
         'formatStoryTime', 'storyDurationLabel', 'scheduleReaderRefresh', 'refreshReaderTime',
-        'STALE_DATA_WARN_HOURS', 'STALE_DATA_BAD_HOURS', 'MARKET_SIGNAL_WINDOW_MS',
+        'STALE_DATA_WARN_HOURS', 'STALE_DATA_BAD_HOURS',
         'sourceDisplayName', 'readerSiteName', 'readerSiteId') + r'''
 const epoch=Date.parse('2026-10-22T12:00:00Z'); let now=epoch;
 Date.now=()=>now;
@@ -19,13 +19,12 @@ function generalReaderSource(i){return {level:i.site_id};}
 function isHighPriorityItem(i){return i.score>=.75;}
 function isCuratedItem(i){return i.site_id==='official_ai';}
 function itemMatchesSection(i,s){return i.section===s;}
-let rendered=0, timer=null, statRenders=0, marketRenders=0;
+let rendered=0, timer=null, statRenders=0;
 function setStats(){statRenders+=1;}
 function setTimeout(fn,delay){timer={fn,delay};return 1;}
 function clearTimeout(){timer=null;}
 function renderBriefPicks(){rendered++;}
 function renderGovernedViews(){renderBriefPicks();setStats();}
-function renderMarketSignals(){marketRenders++;}
 function renderStaleBanner(){}
 const id='be1_'+'1'.repeat(24), phase='bp1_'+'2'.repeat(24);
 function event(){return {brief_event_id:id,story_id:id,identity:{key:'model-release'},
@@ -89,16 +88,6 @@ const modelDelay=timer.delay;
 now=modelExpiry;timer.fn();
 console.log(JSON.stringify({delay,modelDelay,rendered,noTimer:timer===null,statRenders}));''')
     assert result == {'delay':23*3600000,'modelDelay':1000,'rendered':2,'noTimer':True,'statRenders':2}
-
-
-def test_openrouter_expiry_participates_in_reader_refresh():
-    result = run_js(harness() + """
-state.openRouterSignals = [{observed_at: new Date(now - 86400000 + 1000).toISOString()}];
-scheduleReaderRefresh();
-const delay = timer.delay;
-now += 1000; timer.fn();
-console.log(JSON.stringify({delay, rendered:marketRenders, noTimer:timer===null}));""")
-    assert result == {'delay':1000, 'rendered':1, 'noTimer':True}
 
 
 @pytest.mark.parametrize(('basis','expected'), [('source_report','首次報導'),('first_observed','本系統初見'),('reported_day_upper_bound','報導日期 2026-10-21（時刻不明）')])

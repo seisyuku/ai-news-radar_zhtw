@@ -21,10 +21,13 @@ def replay(baseline, output, *, evidence_pages=None, evidence_saved_at=None):
     baseline, output = Path(baseline).resolve(), Path(output).resolve()
     if baseline == output or output.exists(): raise ValueError('replay_requires_new_output_directory')
     output.mkdir(parents=True)
-    for p in baseline.glob('*.json'): shutil.copy2(p, output / p.name)
+    for p in baseline.glob('*.json'):
+        if p.name not in {'market-signals.json', 'market-sensor-state.json', 'openrouter-model-lifecycle.json'}:
+            shutil.copy2(p, output / p.name)
     archive = json.loads((baseline / 'archive.json').read_text())
     status = json.loads((baseline / 'source-status.json').read_text())
     now = u.parse_iso(archive['generated_at'])
+    sites = [row for row in status['sites'] if row.get('site_id') not in {'market_price', 'market_free_tier', 'openrouter_models'}]
     raw = []
     if evidence_pages:
         candidates = [r for r in archive['items'] if r.get('site_id') == 'juya_daily' and u.is_within_reader_window(r, now, 24)]
@@ -46,8 +49,7 @@ def replay(baseline, output, *, evidence_pages=None, evidence_saved_at=None):
         random.seed(0)
         stack.enter_context(patch.object(sys, 'argv', argv))
         stack.enter_context(patch.object(u, 'utc_now', lambda: now))
-        stack.enter_context(patch.object(u, 'collect_all', lambda *_: (raw, status['sites'])))
-        stack.enter_context(patch.object(u, 'run_market_sensors', lambda *_: ({'generated_at':u.iso(now),'signals':[]}, {}, [])))
+        stack.enter_context(patch.object(u, 'collect_all', lambda *_: (raw, sites)))
         stack.enter_context(patch.dict(os.environ, {k:'' for k in ('GEMINI_API_KEY','GROQ_API_KEY','GITHUB_STEP_SUMMARY','GOOGLE_TRANSLATE_API_KEY')}))
         stack.enter_context(patch('requests.sessions.Session.request', side_effect=AssertionError('offline_replay_network_forbidden')))
         if u.main() != 0:

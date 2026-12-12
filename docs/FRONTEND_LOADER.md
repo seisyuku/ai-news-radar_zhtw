@@ -2,14 +2,14 @@
 
 `assets/loader.js` exposes `AiRadarLoader` as a classic browser script and the
 same API through CommonJS for direct Node tests. It has no DOM or app imports.
-Load it with `defer` before `assets/app.js`; the loader, app, selection, motion and stylesheet
+Load it with `defer` before `assets/app.js`; the loader, app, selection, publisher governance, motion and stylesheet
 references share one cache tag in `index.html`. No bundler or framework is needed.
 
 ## Interface and ownership
 
 `createLoader({ state })` returns `fetchJson`, `loadNewsData`, `loadAllModeData`,
 `loadSourceStatusData`, `loadDailyBriefData`, `loadStoriesData`,
-`loadMarketSignalsData` and `loadLlmRadarData`. Each loader instance belongs to
+and `loadLlmRadarData`. Each loader instance belongs to
 its caller's state object; there is no shared module-level request cache.
 
 Tests can inject `fetchImpl`, `now`, `setTimeoutFn`, `clearTimeoutFn` and
@@ -26,7 +26,6 @@ It retains the existing error messages and performs no implicit retries.
 | `loadStoriesData` | `./` plus the current `state.storiesDataUrl` | 8 seconds |
 | `loadSourceStatusData` | `./data/source-status.json` | 8 seconds |
 | `loadDailyBriefData` | `./data/daily-brief.json` | 8 seconds |
-| `loadMarketSignalsData` | `./data/market-signals.json` | 8 seconds |
 | `loadLlmRadarData` | `./data/llm-radar.json` | 8 seconds |
 
 Ordinary methods return parsed payloads. All-mode keeps its existing state
@@ -44,7 +43,7 @@ Its returned promise resolves after state updates, rather than returning a
 payload; async callers need not receive the same promise object.
 
 `app.js` still owns initialization, DOM rendering, filters and mode selection.
-It waits for main news, renders once and emits `aiRadar:ready`, then starts five
+It waits for main news, renders once and emits `aiRadar:ready`, then starts four
 independent auxiliary requests. Background responses retain the current query,
 mode and expansion state. Source-status success or failure refreshes header
 statistics. The app's all-mode request ID and current mode checks still prevent
@@ -63,7 +62,7 @@ Real-browser smoke remains necessary for script order, startup and DOM behavior.
 
 The offline workflow covers `assets/**` and runs loader syntax plus these tests.
 The asset-version workflow covers the new loader explicitly. Current HTML must
-reference all five versioned assets once; Git comparison can still read
+reference all six versioned assets once; Git comparison can still read
 historical three- or four-asset baselines. Local runs may exclude the Git-baseline check
 when required by the task, while retaining reference/order checks.
 

@@ -44,10 +44,6 @@
       }
     }
 
-    function loadMarketSignalsData() {
-      return fetchJson("./data/market-signals.json", "價格變更");
-    }
-
     function loadLlmRadarData() {
       return fetchJson("./data/llm-radar.json", "LLM 發布雷達");
     }
@@ -94,7 +90,7 @@
 
     return {
       fetchJson, loadNewsData, loadAllModeData, loadSourceStatusData,
-      loadDailyBriefData, loadStoriesData, loadMarketSignalsData, loadLlmRadarData,
+      loadDailyBriefData, loadStoriesData, loadLlmRadarData,
     };
   }
 

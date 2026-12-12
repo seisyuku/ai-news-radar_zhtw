@@ -40,7 +40,7 @@ def clones(tmp_path, monkeypatch):
     remote, peer, runner = [tmp_path / name for name in ("remote.git", "peer", "runner")]
     git(tmp_path, "init", "--bare", "--initial-branch=master", str(remote))
     git(tmp_path, "clone", remote.as_uri(), str(peer))
-    for path in ("data/archive.json", "data/market-sensor-state.json", STATE, "item/id/index.html"):
+    for path in ("data/archive.json", "data/translation-state.json", STATE, "item/id/index.html"):
         write(peer, path, "original")
     commit(peer, "initial")
     git(peer, "push", "origin", "master")
@@ -68,7 +68,7 @@ def generate(runner):
 
 @pytest.mark.parametrize("path,operation", [
     (STATE, "add"), (STATE, "delete"), (STATE, "change"),
-    ("data/archive.json", "change"), ("data/market-sensor-state.json", "change"),
+    ("data/archive.json", "change"), ("data/translation-state.json", "change"),
     ("item/id/index.html", "change"), ("scripts/update_news.py", "add"),
     ("config/publisher-policy.json", "add"), ("requirements.txt", "add"),
     ("feeds/follow.example.opml", "add"), (".github/workflows/update-news.yml", "add"),

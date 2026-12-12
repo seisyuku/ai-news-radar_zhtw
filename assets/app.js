@@ -37,9 +37,6 @@ const state = {
   sourceTypeFilter: "",
   signalLevelFilter: "",
   businessEventFilter: "",
-  marketSignals: [],
-  openRouterSignals: [],
-  marketSignalsGeneratedAt: null,
   llmRadar: [],
   llmRadarGeneratedAt: null,
   siteGroupsExpanded: false,
@@ -81,13 +78,6 @@ const sectionTabsEl = document.getElementById("sectionTabs");
 const sectionSummaryEl = document.getElementById("sectionSummary");
 const topStoriesTitleEl = document.getElementById("topStoriesTitle");
 const viewAllAiBtnEl = document.getElementById("viewAllAiBtn");
-const marketSignalsWrapEl = document.getElementById("marketSignalsWrap");
-const marketSignalsListEl = document.getElementById("marketSignalsList");
-const marketSignalsMetaEl = document.getElementById("marketSignalsMeta");
-const marketPriceGroupEl = document.getElementById("marketPriceGroup");
-const openRouterMarketGroupEl = document.getElementById("openRouterMarketGroup");
-const openRouterMarketListEl = document.getElementById("openRouterMarketList");
-const openRouterMarketMetaEl = document.getElementById("openRouterMarketMeta");
 const llmRadarWrapEl = document.getElementById("llmRadarWrap");
 const llmRadarListEl = document.getElementById("llmRadarList");
 const llmRadarMetaEl = document.getElementById("llmRadarMeta");
@@ -285,7 +275,6 @@ function fmtDate(iso) {
 // inlined) so a future retune only touches this one spot.
 const STALE_DATA_WARN_HOURS = 2;
 const STALE_DATA_BAD_HOURS = 6;
-const MARKET_SIGNAL_WINDOW_MS = 24 * 60 * 60 * 1000;
 
 // generated_at is an ISO 8601 string with an explicit UTC "Z" suffix (see
 // scripts/update_news.py's payload assembly), and Date.now() is UTC epoch ms
@@ -1800,12 +1789,6 @@ function scheduleReaderRefresh() {
   for (const model of [...state.llmRadar, ...state.modelReleases24h]) {
     deadlines.push(Date.parse(model.effective_at || model.published_at || model.first_seen_at) + 86400000);
   }
-  if (Array.isArray(state.marketSignals)) {
-    for (const signal of state.marketSignals) deadlines.push(priceSignalExpiresAt(signal));
-  }
-  for (const signal of state.openRouterSignals || []) {
-    deadlines.push(Date.parse(signal?.observed_at) + MARKET_SIGNAL_WINDOW_MS);
-  }
   const next = Math.min(...deadlines.filter(time => time > now));
   if (!Number.isFinite(next)) return;
   state.readerRefreshTimer = setTimeout(refreshReaderTime, Math.min(2147483647, next - now));
@@ -1816,7 +1799,6 @@ function refreshReaderTime() {
   if (!document.hidden) {
     renderStaleBanner();
     renderGovernedViews();
-    if (state.marketSignals?.length || state.openRouterSignals?.length) renderMarketSignals();
   }
   scheduleReaderRefresh();
 }
@@ -3072,15 +3054,11 @@ function buildCompactSignalLink(signal) {
   return link;
 }
 
-function renderCompactSignalGroup(wrap, list, meta, signals, emptyMeta, sortMode = "latest") {
+function renderCompactSignalGroup(wrap, list, meta, signals, emptyMeta) {
   if (!wrap || !list || !meta) return;
   list.innerHTML = "";
   list.className = "sensor-grid compact-signal-list";
   const ordered = [...signals].sort((a, b) => {
-    if (sortMode === "importance") {
-      const importance = Number(a.importance_rank || 9) - Number(b.importance_rank || 9);
-      if (importance) return importance;
-    }
     return Date.parse(b.detected_at || b.effective_at || 0) - Date.parse(a.detected_at || a.effective_at || 0);
   });
   wrap.hidden = ordered.length === 0;
@@ -3092,54 +3070,6 @@ function renderCompactSignalGroup(wrap, list, meta, signals, emptyMeta, sortMode
   meta.textContent = `${fmtNumber(ordered.length)} 則`;
 }
 
-function priceSignalExpiresAt(signal) {
-  if (signal?.category !== "price") return NaN;
-  // Prices still display at exactly 24 hours.
-  return Date.parse(signal.detected_at) + MARKET_SIGNAL_WINDOW_MS + 1;
-}
-
-function openRouterMarketItem(signal, now) {
-  const observed = Date.parse(signal?.observed_at);
-  const confirmed = Date.parse(signal?.confirmed_at);
-  const name = typeof signal?.model_name === "string" ? signal.model_name.trim() : "";
-  if (!name || !(observed <= confirmed && confirmed <= now && now < observed + MARKET_SIGNAL_WINDOW_MS)) return null;
-
-  const isoDay = /^\d{4}-\d{2}-\d{2}$/;
-  const oldDate = typeof signal.old_value === "string" && isoDay.test(signal.old_value) ? signal.old_value : null;
-  const newDate = typeof signal.new_value === "string" && isoDay.test(signal.new_value) ? signal.new_value : null;
-  const labels = {
-    MODEL_ADDED: "上架",
-    MODEL_REMOVED: "移出目錄",
-    EXPIRATION_ADDED: newDate && `預定到期 ${newDate}`,
-    EXPIRATION_CHANGED: oldDate && newDate && `預定到期改為 ${newDate}（原 ${oldDate}）`,
-    EXPIRATION_REMOVED: oldDate && `撤回預定到期（原 ${oldDate}）`,
-  };
-  if (!Object.hasOwn(labels, signal.event_type) || !labels[signal.event_type]) return null;
-  return { title: `${name} · ${labels[signal.event_type]}`, detected_at: signal.observed_at,
-    evidence_url: "https://openrouter.ai/api/v1/models" };
-}
-
-function renderMarketSignals() {
-  const now = Date.now();
-  const signals = (Array.isArray(state.marketSignals) ? state.marketSignals : [])
-    .filter((signal) => now < priceSignalExpiresAt(signal));
-  const priceGroup = marketPriceGroupEl || marketSignalsWrapEl;
-  renderCompactSignalGroup(
-    priceGroup,
-    marketSignalsListEl,
-    marketSignalsMetaEl,
-    signals,
-    "目前沒有新的價格變更",
-    "importance",
-  );
-  if (openRouterMarketGroupEl) {
-    const lifecycle = (state.openRouterSignals || []).map(signal => openRouterMarketItem(signal, now)).filter(Boolean);
-    renderCompactSignalGroup(openRouterMarketGroupEl, openRouterMarketListEl, openRouterMarketMetaEl,
-      lifecycle, "目前沒有新的 OpenRouter 目錄異動");
-    marketSignalsWrapEl.hidden = priceGroup.hidden && openRouterMarketGroupEl.hidden;
-  }
-}
-
 function renderLlmRadar() {
   const events = typeof AiRadarGovernance === "undefined" || !AiRadarGovernance.readRadarEvents ? []
     : AiRadarGovernance.readRadarEvents(state.llmRadar, state.llmRadarGovernanceMeta, state);
@@ -3149,7 +3079,6 @@ function renderLlmRadar() {
     llmRadarMetaEl,
     events,
     "過去 24 小時沒有新的 LLM 發布",
-    "latest",
   );
   if (events.length && llmRadarMetaEl) {
     llmRadarMetaEl.textContent = `過去 24 小時 ${fmtNumber(events.length)} 則模型發布`;
@@ -3182,7 +3111,7 @@ function refreshGovernedViews() {
 
 const {
   loadNewsData, loadAllModeData, loadSourceStatusData, loadDailyBriefData,
-  loadStoriesData, loadMarketSignalsData, loadLlmRadarData,
+  loadStoriesData, loadLlmRadarData,
 } = AiRadarLoader.createLoader({ state, onAllDataLoaded: refreshGovernedViews });
 
 async function init() {
@@ -3222,7 +3151,6 @@ async function init() {
   renderBriefPicks();
   renderList();
   renderSourceHealth();
-  renderMarketSignals();
   renderLlmRadar();
   updatedAtEl.textContent = fmtTime(state.generatedAt);
   scheduleReaderRefresh();
@@ -3257,18 +3185,6 @@ async function init() {
   }, () => {
     state.storiesMerged = null;
     refreshGovernedViews();
-  });
-  void loadMarketSignalsData().then((signals) => {
-    state.marketSignals = signals.signals || [];
-    state.openRouterSignals = Array.isArray(signals.model_lifecycle_signals) ? signals.model_lifecycle_signals : [];
-    state.marketSignalsGeneratedAt = signals.generated_at || null;
-    renderMarketSignals();
-    scheduleReaderRefresh();
-  }, () => {
-    state.marketSignals = [];
-    state.openRouterSignals = [];
-    renderMarketSignals();
-    scheduleReaderRefresh();
   });
   void loadLlmRadarData().then((radar) => {
     state.llmRadar = radar.events || [];

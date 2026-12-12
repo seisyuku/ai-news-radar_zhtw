@@ -561,8 +561,7 @@ The reader-facing `llm-radar.json` is a separate 24-hour release-alert lane.
 It may surface any current `model_release` event from the regular curated pool,
 but labels its evidence conservatively: `official_ai` is an official
 announcement, LLM Stats is model tracking, and all other sources remain media
-reports. Price cards remain only in the structured Market Sensor
-view; neither lane changes the global news score.
+reports. The release radar does not change global news scores.
 
 - **LLM Stats model discovery** reads the server-rendered `latestModels` payload
   from `https://llm-stats.com/ai-news`. It emits one atomic item per recent
@@ -815,29 +814,9 @@ fields) found:
 generic URL-host safeguard for future/OPML feeds; the retired sources' tier
 and ecosystem entries were removed with their adapters.
 
-## Market Sensor（現行）；Canary 已退役
+## 模型市場動態退場
 
-價格來源不進入一般新聞 `RawItem`、AI 相關性評分或六類事件排序；
-由 `scripts/market_sensors.py` 產生獨立的 `data/market-signals.json`：
-
-- **價格（長期影響順位 1、時效順位 3）**：讀取 LLM Price Tracker 的
-  公開 `prices.json`，保存核心價格欄位快照，以 deterministic diff 產生
-  old/new 事件。第三方結構化資料屬 `reported`，不是官方 GT。
-
-原 Usage4Claude 與 Claude Usage Monitor commit Atom Canary 依 T05 結案裁決退役；
-不再抓取、產生候選、維護 seen IDs 或顯示舊卡片。14 天品質研究與新增入口取消。
-
-價格初次執行只建立 baseline，不把上游既有內容當成新事件。結構化資料若突然
-縮至前次 80% 以下會 fail closed，保留既有 state；單一 Sensor 失效不拖垮
-新聞更新，錯誤會進入 `source-status.json`。
-
-**免費額度自動分支已退役**：不再請求`xyzs996/free-llm-api`，不列活躍健康狀態，
-不把退役當作成功或新增失敗。`state.free_tier`及其原觀察時間保留作歷史；不清baseline、不產生假大量移除。
-舊free-tier卡片不再流入當期payload，前端亦過濾舊快照的該類卡片；沒有等價替代服務。
-純離線parser／provider身份／模型名稱與80%保留防線仍保留，不能為重啟而放寬。
-
-所有寫入公開 `market-signals.json` 的價格事件，讀者可見窗口一律為 24 小時。供 old/new 比對的 sensor state
-另行保存，並不延長首頁事件的可見期限。
+LLM Price Tracker 和 OpenRouter 模型目錄不再自動擷取或列入當輪健康統計。免費額度及兩個使用政策 Canary 維持退役。一般定價新聞、模型發布追蹤和市佔事件沿用原有資格。發布者政策中的歷史非新聞識別碼保留，以維持政策修訂值，不會啟用來源。
 
 ## Personal Source Workflow
 

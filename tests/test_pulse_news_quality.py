@@ -140,7 +140,6 @@ def test_public_refresh_ranks_original_reporting_without_following_its_citations
     (output / "archive.json").write_text(json.dumps({"generated_at": u.iso(NOW), "items": [bad_link]}))
     monkeypatch.setattr(u, "utc_now", lambda: NOW)
     monkeypatch.setattr(u, "collect_all", lambda *_: ([report, raw_roundup()], []))
-    monkeypatch.setattr(u, "run_market_sensors", lambda *_: ({"signals": []}, {}, []))
     monkeypatch.setattr(p, "recover", lambda *_: pytest.fail("public refresh must not chase roundup links"))
     monkeypatch.setattr("requests.sessions.Session.request", lambda *_a, **_kw: pytest.fail("unexpected HTTP request"))
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)

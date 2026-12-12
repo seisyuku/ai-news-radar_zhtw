@@ -77,7 +77,6 @@ def test_offline_generation_merges_hugging_face_editions_but_keeps_archive_and_r
     monkeypatch.setattr(u, "utc_now", lambda: now)
     monkeypatch.setattr(u, "create_session", lambda: object())
     monkeypatch.setattr(u, "collect_all", lambda *_: ([], []))
-    monkeypatch.setattr(u, "run_market_sensors", lambda *_: ({"generated_at": u.iso(now), "signals": []}, {}, []))
     monkeypatch.setattr(r, "fetch_lead", lambda *_: pytest.fail("unexpected excerpt fetch"))
     for key in ("GEMINI_API_KEY", "GROQ_API_KEY"):
         monkeypatch.delenv(key, raising=False)

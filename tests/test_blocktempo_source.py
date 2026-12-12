@@ -193,7 +193,6 @@ def test_full_generator_keeps_archive_resolver_window_and_general_only(tmp_path,
         rows, health = u.fetch_tw_media_with_status(client, clock)
         return rows, [{"site_id": "tw_media", "site_name": "TW Media", "item_count": len(rows), **health}]
     monkeypatch.setattr(u, "collect_all", collect)
-    monkeypatch.setattr(u, "run_market_sensors", lambda *_: ({"generated_at": u.iso(now), "signals": []}, {}, []))
     for key in ("GEMINI_API_KEY", "GROQ_API_KEY", "GOOGLE_TRANSLATE_API_KEY"):
         monkeypatch.delenv(key, raising=False)
     monkeypatch.setattr("requests.sessions.Session.request", lambda *_a, **_k: pytest.fail("live network forbidden"))

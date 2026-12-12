@@ -135,7 +135,7 @@ def test_trial_enters_only_general_and_references_existing_cards(generation, mon
 
     monkeypatch.setattr(u, "fetch_aws_english_trial", fetch)
     monkeypatch.setattr(u, "collect_all", collect)
-    outputs = ("latest-24h-all.json", "stories-merged.json", "daily-brief.json", "llm-radar.json", "market-signals.json")
+    outputs = ("latest-24h-all.json", "stories-merged.json", "daily-brief.json", "llm-radar.json")
 
     def run(label, seed, *trial_args):
         target = output / label

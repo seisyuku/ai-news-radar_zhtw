@@ -17,7 +17,6 @@ const defaults = {
   "./data/source-status.json": { sites: [] },
   "./data/daily-brief.json": { items: [] },
   "./data/stories-merged.json": { stories: [] },
-  "./data/market-signals.json": { signals: [] },
   "./data/llm-radar.json": { events: [] },
   "./data/latest-24h-all.json": { items_all: [{ id: "all" }], items_all_raw: [{ id: "all" }] },
 };
@@ -81,7 +80,7 @@ function environment({ pending = [], failures = [], sequence = {}, clock } = {})
   context.renderSourceHealth = (error) => { observed.health.push(error || ""); };
   context.renderCoverageStrip = (error) => { observed.coverage.push(error || ""); };
   context.setStats = () => { observed.stats.push({ status: state.sourceStatus, error: state.sourceStatusError }); };
-  for (const name of ["renderMarketSignals", "renderLlmRadar", "renderSectionTabs", "renderModeSwitch", "renderSiteFilters"]) context[name] = () => {};
+  for (const name of ["renderLlmRadar", "renderSectionTabs", "renderModeSwitch", "renderSiteFilters"]) context[name] = () => {};
   return { context, state, observed, events, calls, gates, updatedAtEl, newsListEl, modeAllBtnEl, renderList, renderStaleBanner, listeners, modeAiBtnEl: element("modeAiBtn"),
     release(key, payload = defaults[key]) { gates[key].resolve({ ok: true, json: async () => payload }); },
   };
