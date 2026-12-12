@@ -5,7 +5,8 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
   const POLICY = "publisher-governance-v1";
-  const CURRENT_POLICY = "impact-v6.5-rollout-plans";
+  const CURRENT_POLICY = "impact-v6.6-funding-evidence";
+  const V65 = "impact-v6.5-rollout-plans";
   const V64 = "impact-v6.4-rollout-identity";
   const ROLLOUT_LEGACY_SELECTION = "impact-v6.5-rollout-legacy-selection";
   const V63 = "impact-v6.3-fallback-ranking";
@@ -68,7 +69,7 @@
       || !unique(s.qualifiers) || !subset(s.qualifiers, ["provider_claim", "unreleased"])
       || !validSpans(s, ref) || !Array.isArray(ref.source_links) || ref.source_links.length > 24
       || ref.source_links.some((u) => !safeUrl(u)) || typeof ref.source_site_name !== "string") return false;
-    if (Object.hasOwn(s, "personnel_impact") && (![V4, V5, V51, V52, V6, V61, V62, V63, V64, CURRENT_POLICY, ROLLOUT_LEGACY_SELECTION].includes(selectionPolicy)
+    if (Object.hasOwn(s, "personnel_impact") && (![V4, V5, V51, V52, V6, V61, V62, V63, V64, CURRENT_POLICY, V65, ROLLOUT_LEGACY_SELECTION].includes(selectionPolicy)
       || s.kind !== "industry_news" || ![15, 20, 30].includes(s.personnel_impact))) return false;
     if (s.kind === null) return !s.spans.length && !s.urls.length && !s.qualifiers.length;
     if (a.qualification.scope !== "in_scope" || !s.spans.length || a.qualification.core_evidence.some((e) => e.status === "conflict")) return false;
@@ -392,7 +393,34 @@
     return { capital, savings, business, monitored, harm };
   }
 
-  function impactScore(native, basis, personnelImpact, modelRelease = false, current = true, access = true, generalAccess = true, namedAccess = true, pathways = true, boundPurchase = true, boundEvidence = true) {
+  const OPERATING_CONTRACT = new RegExp("^secure[sd]?\\s+(?:(?:a|an|another|additional|fresh)\\s+)*(?:US\\s*)?\\$\\s*[0-9][0-9,]*(?:\\.[0-9]+)?\\s*(?:bn|billion|million|[mb])?\\s+(?:(?:[a-z-]+ ){0,3}(?:contract|order)|(?:[a-z-]+ ){0,2}(?:purchase|supply|sales|service|licensing|distribution|equipment|power|energy|hardware|software|infrastructure|manufacturing|computing|cloud|chip|gpu|generator|capacity|construction|procurement|customer) (?:deal|agreement))\\b", "i");
+  const FINANCING_TERM = new RegExp("\\b(?:credit|loans?|debts?|equity|bond|financing|finance|investment|funding|fundraising|mortgage|lending|series [a-z]|valuation|seed|banking|venture|convertible|facility|facilities)\\b", "i");
+  const CHANGE_START = new RegExp("^(?:has (?:deployed|opened|shipped)|began serving|started serving|now (?:operates|serves|runs)|(?:is )?now (?:generally )?available|went live|entered general availability)\\b|^已(?:上[線线]|投入運作|投入运作|正式開放|正式开放|部署|開始提供|开始提供)", "i");
+  const PRODUCT_START = new RegExp("^(?:'s |’s )?(?:API|platform|model|cluster|inference service|GPU capacity)\\s+(?:is )?(?:now (?:generally )?available|went live|entered general availability)\\b", "i");
+  const OBJECT_STOP = new RegExp("[,，](?![0-9])|\\b(?:but|while|although|whereas)\\b|(?:但|然而)", "i");
+  const UNCONFIRMED = new RegExp("\\b(?:never|no|none|denies|denied|rumored|rumoured|unconfirmed|allegedly|reportedly|campaign|roadmap|pilot plan|tests? for)\\b|否認|否认|並無|未曾|據稱|传闻|傳聞", "i");
+
+  function operatingContract(title, financing) {
+    const phrase = title.slice(financing.index);
+    return OPERATING_CONTRACT.test(phrase) && !FINANCING_TERM.test(phrase);
+  }
+
+  function boundLiveChange(actor, clause, index, hedge) {
+    const text = clause.trim();
+    const subject = index === 0 && text.match(/^(?:(?:the|its)\s+(?:company|startup|developer|team)|it)\s+/i);
+    let tail;
+    if (actor && text.toLowerCase().startsWith(actor)) {
+      tail = text.slice(actor.length);
+      if (!/^(?:\s|已|['’]s )/i.test(tail)) return false;
+    } else if (subject) tail = text.slice(subject[0].length);
+    else return false;
+    const assertion = tail.trimStart().split(OBJECT_STOP, 1)[0];
+    return (CHANGE_START.test(assertion) || PRODUCT_START.test(assertion))
+      && /\b(?:API|GPUs?|capacity|inference|clusters?|platform|models?|customers?|users?)\b|算力|叢集|集群|推理|使用者|用戶|用户|客戶|客户|模型/i.test(assertion)
+      && !hedge.test(assertion) && !UNCONFIRMED.test(assertion);
+  }
+
+  function impactScore(native, basis, personnelImpact, modelRelease = false, current = true, access = true, generalAccess = true, namedAccess = true, pathways = true, boundPurchase = true, boundEvidence = true, boundFunding = false) {
     const bounded = (s) => Array.from(String(s || "").split(/延伸閱讀|延伸阅读|相關文章|相关文章|read more|related articles/i)[0]).slice(0, 1600).join("");
     const title = bounded(native?.title_original || native?.title), summary = bounded(native?.summary);
     if (!title) return { i: 0, p: 0, e: 0, c: 0, total: 0, passes: false };
@@ -408,7 +436,7 @@
     const finance = /\b(?:funding|financing|investment|invests?|offering|stock sale|raises?|raised|secures?|secured)\b|融資|募資|投資|股票發行/i.test(title) || capital;
     const legacyAmount = finance ? dollars(text) : 0;
     const financing = current && title.match(/\b(?:fundrais\w*|funding round|financing round|stock offering|stock sale)\b|\b(?:announc\w*|clos\w*|secur\w*|rais\w*|receiv\w*|obtain\w*)\b.{0,36}\b(?:funding|financing|bank loans?|credit facilit(?:y|ies))\b|\b(?:raises?|raised|secures?|secured)\s+(?:(?:an?|another|additional|fresh)\s+)*(?:US\s*)?\$\s*\d|融資|融资|募資|募资|募得|股票發行|股票发行|銀行授信|银行授信/i);
-    const funding = financing && !/\b(?:IPO|initial public offering)\b|首次公開募股|首次公开募股/i.test(title)
+    const funding = financing && !(boundFunding && operatingContract(title, financing)) && !/\b(?:IPO|initial public offering)\b|首次公開募股|首次公开募股/i.test(title)
       && !/\b(?:acquires|acquired|merges|merged)\b|(?:正式|已)?(?:收購|收购|併購|并购)/i.test(title.slice(0, financing.index));
     const purchase = boundPurchase && !funding && PURCHASE_HEADLINE.test(title);
     let amount = purchase ? purchaseConsideration(title, summary) : legacyAmount;
@@ -453,7 +481,7 @@
     let actualChange = false;
     if (funding) {
       const actor = title.split(/\b(?:has |just )?(?:raises?|raised|secures?|secured|closes?|closed|launches?)\b|(?:完成|獲得|获得|募資|募资|融資|融资)/i, 1)[0].trim().toLowerCase();
-      actualChange = clauses.some((clause, index) =>
+      actualChange = clauses.some((clause, index) => boundFunding ? boundLiveChange(actor, clause, index, hedge) :
         /\b(?:now generally available|now available|went live|entered general availability|has deployed|has opened|has shipped|began serving|started serving|now operates|now serves|now runs)\b|已(?:上[線线]|投入運作|投入运作|正式開放|正式开放|部署|開始提供|开始提供)/i.test(clause)
         && /\b(?:API|GPUs?|capacity|inference|clusters?|platform|models?|customers?|users?)\b|算力|叢集|集群|推理|使用者|用戶|用户|客戶|客户|模型/i.test(clause)
         && !hedge.test(clause) && ((index === 0 && /^\s*(?:(?:the|its)\s+(?:company|startup|developer|team)|it)\s+/i.test(clause))
@@ -560,29 +588,29 @@
     return selected;
   }
 
-  const MIXED_POLICIES = [V5, V51, V52, V6, V61, V62, V63, V64, CURRENT_POLICY, ROLLOUT_LEGACY_SELECTION];
-  const BOUND_PURCHASE_POLICIES = [V61, V62, V63, V64, CURRENT_POLICY, ROLLOUT_LEGACY_SELECTION];
-  const BOUND_EVIDENCE_POLICIES = [V62, V63, V64, CURRENT_POLICY, ROLLOUT_LEGACY_SELECTION];
+  const MIXED_POLICIES = [V5, V51, V52, V6, V61, V62, V63, V64, CURRENT_POLICY, V65, ROLLOUT_LEGACY_SELECTION];
+  const BOUND_PURCHASE_POLICIES = [V61, V62, V63, V64, CURRENT_POLICY, V65, ROLLOUT_LEGACY_SELECTION];
+  const BOUND_EVIDENCE_POLICIES = [V62, V63, V64, CURRENT_POLICY, V65, ROLLOUT_LEGACY_SELECTION];
 
   function impactForPolicy(native, basis, personnel, modelRelease, policy) {
     const access = MIXED_POLICIES.includes(policy);
     return impactScore(native, basis, personnel, modelRelease, access || policy === V4, access,
-      [V51, V52, V6, V61, V62, V63, V64, CURRENT_POLICY, ROLLOUT_LEGACY_SELECTION].includes(policy),
-      [V52, V6, V61, V62, V63, V64, CURRENT_POLICY, ROLLOUT_LEGACY_SELECTION].includes(policy),
-      [V6, V61, V62, V63, V64, CURRENT_POLICY, ROLLOUT_LEGACY_SELECTION].includes(policy),
-      BOUND_PURCHASE_POLICIES.includes(policy), BOUND_EVIDENCE_POLICIES.includes(policy));
+      [V51, V52, V6, V61, V62, V63, V64, CURRENT_POLICY, V65, ROLLOUT_LEGACY_SELECTION].includes(policy),
+      [V52, V6, V61, V62, V63, V64, CURRENT_POLICY, V65, ROLLOUT_LEGACY_SELECTION].includes(policy),
+      [V6, V61, V62, V63, V64, CURRENT_POLICY, V65, ROLLOUT_LEGACY_SELECTION].includes(policy),
+      BOUND_PURCHASE_POLICIES.includes(policy), BOUND_EVIDENCE_POLICIES.includes(policy), policy === CURRENT_POLICY);
   }
 
   function selectForPolicy(decisions, policy) {
     return selectIds(decisions, 20, 5, MIXED_POLICIES.includes(policy),
-      BOUND_PURCHASE_POLICIES.includes(policy), BOUND_EVIDENCE_POLICIES.includes(policy), ![V63, V64, CURRENT_POLICY, ROLLOUT_LEGACY_SELECTION].includes(policy), ![V64, CURRENT_POLICY].includes(policy));
+      BOUND_PURCHASE_POLICIES.includes(policy), BOUND_EVIDENCE_POLICIES.includes(policy), ![V63, V64, CURRENT_POLICY, V65, ROLLOUT_LEGACY_SELECTION].includes(policy), ![V64, CURRENT_POLICY, V65].includes(policy));
   }
 
   function valid(parent, now = Date.now()) {
     try {
       const g = parent?.publisher_governance, p = parent?.brief_events;
       if (!g || !p || g.record_type !== "publisher_governance_projection" || g.schema_version !== 2
-        || !["impact-v3-empty-fallback", V4, V5, V51, V52, V6, V61, V62, V63, V64, CURRENT_POLICY, ROLLOUT_LEGACY_SELECTION].includes(g.selection_policy) || g.default_visible_limit !== 5
+        || !["impact-v3-empty-fallback", V4, V5, V51, V52, V6, V61, V62, V63, V64, CURRENT_POLICY, V65, ROLLOUT_LEGACY_SELECTION].includes(g.selection_policy) || g.default_visible_limit !== 5
         || g.policy_id !== POLICY || g.status !== "ready" || !/^[0-9a-f]{64}$/.test(g.registry_revision || "")
         || !/^pg2_[0-9a-f]{24}$/.test(g.generation_id || "") || !/^bg1_[0-9a-f]{24}$/.test(p.generation_id || "")
         || !/^[0-9a-f]{64}$/.test(p.state_revision || "") || !["ready", "recovered"].includes(p.status)

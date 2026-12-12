@@ -5864,7 +5864,7 @@ def build_brief_event_payloads(stories, archive_records, previous_state, now, wi
                        and not evidence_policy.exclusion_reason(record)]
     rollout_anchor = None
     if (governance_api is signal_selection and signal_selection.SELECTION_POLICY
-            in {signal_selection.ROLLOUT_POLICY, signal_selection.ROLLOUT_LEGACY_SELECTION}):
+            in {signal_selection.FUNDING_POLICY, signal_selection.ROLLOUT_POLICY, signal_selection.ROLLOUT_LEGACY_SELECTION}):
         def rollout_anchor(row):
             annotated = add_reader_source_policy_fields(row)
             if not publisher_governance.admitted(annotated, "featured"):

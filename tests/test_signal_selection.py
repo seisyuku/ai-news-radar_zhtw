@@ -94,7 +94,7 @@ def supported(q, kind="model_release"):
 def test_default_backend_uses_v2_and_daily_is_a_bound_adapter():
     parent, daily, result = bundle()
     overlay = parent["publisher_governance"]
-    assert overlay["schema_version"] == 2 and overlay["selection_policy"] == "impact-v6.5-rollout-plans"
+    assert overlay["schema_version"] == 2 and overlay["selection_policy"] == "impact-v6.6-funding-evidence"
     assert s.validate(overlay, parent["brief_events"])
     schema_validator().validate(overlay)
     assert daily["publisher_governance_meta"] == s.metadata(overlay)
@@ -452,3 +452,26 @@ def test_backend_qualification_requires_no_network_or_provider_calls(monkeypatch
     rows = [c["record"] for c in USER_CASES["cases"]]
     parent, daily, _ = bundle(rows, now=b.parse(USER_CASES["asof"]))
     assert parent["publisher_governance"]["status"] == "ready" and len(daily["items"]) == 1
+
+
+@pytest.mark.parametrize("title,summary,axes", [
+    ("Cedar AI secures $5 billion supply contract for AI inference", "", (40, 20, 10, 20)),
+    ("Cedar AI secures $5 billion credit agreement for AI inference", "", (15, 10, 10, 20)),
+    ("Cedar AI raises $5 billion for AI inference",
+     "Cedar AI denies it has deployed inference GPUs for enterprise customers.", (15, 10, 20, 20)),
+    ("Cedar AI raises $5 billion for AI inference",
+     "Cedar AI Labs has deployed inference GPUs for enterprise customers.", (15, 10, 20, 20)),
+    ("雲杉科技完成50億美元募資擴充AI算力", "雲杉科技已部署新一代AI推理算力並開始服務企業客戶。", (15, 20, 20, 20)),
+    ("雲杉科技完成50億美元募資擴充AI算力", "雲杉科技 已部署新一代AI推理算力並開始服務企業客戶。", (15, 20, 20, 20)),
+])
+def test_funding_evidence_matches_actor_and_transaction(title, summary, axes):
+    row = article("funded", title=title, summary=summary or title, business_events=[],
+                  url="https://techcrunch.com/fixture", source="TechCrunch AI", site_id="curated_media")
+    parent, daily, _ = bundle([row])
+    overlay = parent["publisher_governance"]
+    decision, = overlay["events"]
+    assert tuple(decision["supplement_impact"][k] for k in "ipec") == axes
+    assert bool(daily["items"]) == (axes[1] == 20)
+    assert s.validate(overlay, parent["brief_events"])
+    assert run_js("const g=require('./assets/publisher-governance.js');const p=" + json.dumps(parent)
+                  + ";console.log(JSON.stringify(g.valid(p,Date.parse(p.generated_at))));")

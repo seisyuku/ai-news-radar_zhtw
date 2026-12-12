@@ -449,7 +449,37 @@ def event_evidence(title, summary, *, finance, purchase):
     return capital, savings, business, monitored, harm
 
 
-def score(native, basis, personnel_impact=None, *, model_release=False, access=True, bound_evidence=True):
+OPERATING_CONTRACT = re.compile('^secure[sd]?\\s+(?:(?:a|an|another|additional|fresh)\\s+)*(?:US\\s*)?\\$\\s*[0-9][0-9,]*(?:\\.[0-9]+)?\\s*(?:bn|billion|million|[mb])?\\s+(?:(?:[a-z-]+ ){0,3}(?:contract|order)|(?:[a-z-]+ ){0,2}(?:purchase|supply|sales|service|licensing|distribution|equipment|power|energy|hardware|software|infrastructure|manufacturing|computing|cloud|chip|gpu|generator|capacity|construction|procurement|customer) (?:deal|agreement))\\b', re.I)
+FINANCING_TERM = re.compile('\\b(?:credit|loans?|debts?|equity|bond|financing|finance|investment|funding|fundraising|mortgage|lending|series [a-z]|valuation|seed|banking|venture|convertible|facility|facilities)\\b', re.I)
+CHANGE_START = re.compile('^(?:has (?:deployed|opened|shipped)|began serving|started serving|now (?:operates|serves|runs)|(?:is )?now (?:generally )?available|went live|entered general availability)\\b|^已(?:上[線线]|投入運作|投入运作|正式開放|正式开放|部署|開始提供|开始提供)', re.I)
+PRODUCT_START = re.compile("^(?:'s |’s )?(?:API|platform|model|cluster|inference service|GPU capacity)\\s+(?:is )?(?:now (?:generally )?available|went live|entered general availability)\\b", re.I)
+OBJECT_STOP = re.compile('[,，](?![0-9])|\\b(?:but|while|although|whereas)\\b|(?:但|然而)', re.I)
+UNCONFIRMED = re.compile('\\b(?:never|no|none|denies|denied|rumored|rumoured|unconfirmed|allegedly|reportedly|campaign|roadmap|pilot plan|tests? for)\\b|否認|否认|並無|未曾|據稱|传闻|傳聞', re.I)
+
+
+def operating_contract(title, financing):
+    phrase = title[financing.start():]
+    return bool(OPERATING_CONTRACT.match(phrase) and not FINANCING_TERM.search(phrase))
+
+
+def bound_live_change(actor, clause, index):
+    text = clause.strip()
+    subject = EXPLICIT_SUBJECT.match(text) if index == 0 else None
+    if actor and text.lower().startswith(actor.lower()):
+        tail = text[len(actor):]
+        if not re.match(r"^(?:\s|已|['’]s )", tail, re.I):
+            return False
+    elif subject:
+        tail = text[subject.end():]
+    else:
+        return False
+    assertion = OBJECT_STOP.split(tail.lstrip(), maxsplit=1)[0]
+    return bool((CHANGE_START.match(assertion) or PRODUCT_START.match(assertion))
+                and LIVE_OBJECT.search(assertion) and not LIVE_HEDGE.search(assertion)
+                and not UNCONFIRMED.search(assertion))
+
+
+def score(native, basis, personnel_impact=None, *, model_release=False, access=True, bound_evidence=True, bound_funding=False):
     """Score a qualified article from its bounded native material."""
     _, title, summary = signal_material.native(native)
     text = title + "\n" + summary
@@ -462,6 +492,8 @@ def score(native, basis, personnel_impact=None, *, model_release=False, access=T
     financing = FUNDRAISE.search(title)
     funding = bool(financing and not ACQUISITION_ACTION.search(title, 0, financing.start())
                    and not re.search(r"\b(?:IPO|initial public offering)\b|首次公開募股|首次公开募股", title, re.I))
+    if funding and bound_funding and operating_contract(title, financing):
+        funding = False
     purchase = bool(PURCHASE_HEADLINE.search(title) and not funding)
     amount = purchase_consideration(title, summary) if purchase else legacy_amount
     realized_savings = _dollars(text) if not purchase and REALIZED_SAVINGS.search(text) and DEPLOYMENT.search(text) else 0
@@ -516,11 +548,15 @@ def score(native, basis, personnel_impact=None, *, model_release=False, access=T
     if funding:
         actor = re.split(r"\b(?:has |just )?(?:raises?|raised|secures?|secured|closes?|closed|launches?)\b|"
                          r"(?:完成|獲得|获得|募資|募资|融資|融资)", title, maxsplit=1, flags=re.I)[0].strip()
-        actual_change = any(LIVE_CHANGE.search(clause) and LIVE_OBJECT.search(clause)
-            and not LIVE_HEDGE.search(clause)
-            and (index == 0 and EXPLICIT_SUBJECT.search(clause)
-                 or actor and clause.lstrip().lower().startswith(actor.lower() + " "))
-            for index, clause in enumerate(signal_material.cues.CLAUSES.split(summary)))
+        clauses = signal_material.cues.CLAUSES.split(summary)
+        if bound_funding:
+            actual_change = any(bound_live_change(actor, clause, index) for index, clause in enumerate(clauses))
+        else:
+            actual_change = any(LIVE_CHANGE.search(clause) and LIVE_OBJECT.search(clause)
+                and not LIVE_HEDGE.search(clause)
+                and (index == 0 and EXPLICIT_SUBJECT.search(clause)
+                     or actor and clause.lstrip().lower().startswith(actor.lower() + " "))
+                for index, clause in enumerate(clauses))
         impact = 15 if actual_change else min(impact, 15)
         proximity = 20 if actual_change else min(proximity, 10)
     model_ids = _model_ids(title) if model_release else set()

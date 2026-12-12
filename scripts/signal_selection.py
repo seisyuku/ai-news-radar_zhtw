@@ -26,7 +26,8 @@ FALLBACK_RANKING_POLICY = "impact-v6.3-fallback-ranking"
 INITIAL_ROLLOUT_POLICY = "impact-v6.4-rollout-identity"
 ROLLOUT_POLICY = "impact-v6.5-rollout-plans"
 ROLLOUT_LEGACY_SELECTION = "impact-v6.5-rollout-legacy-selection"
-SELECTION_POLICY = ROLLOUT_POLICY
+FUNDING_POLICY = "impact-v6.6-funding-evidence"
+SELECTION_POLICY = FUNDING_POLICY
 MAX_BYTES, MAX_EVENTS, MAX_ARTICLES = legacy.MAX_BYTES, legacy.MAX_EVENTS, legacy.MAX_ARTICLES
 BASES = {"supported_core", "industry_news", "capability_disclosure"}
 REASONS = legacy.REASONS | BASES
@@ -77,6 +78,7 @@ def decide(event, annotations, rows, now, scorer, *, selection_policy=None):
         basis = "supported_core" if core else evidence["kind"]
         return supplement_impact.score(ref["source_material"], basis, evidence.get("personnel_impact"),
                                        model_release="model_release" in kinds,
+                                       bound_funding=(selection_policy or SELECTION_POLICY) == FUNDING_POLICY,
                                        bound_evidence=(selection_policy or SELECTION_POLICY) != TRANSACTION_POLICY)
     scored = [(supplement_impact.rank(impact_for(ref, kinds), selection_class, b.parse(event["effective_at"]), now), ref, kinds)
               for ref, kinds in candidates]
@@ -167,7 +169,7 @@ def select(decisions, *, limit=20, target=DEFAULT_VISIBLE_LIMIT, selection_polic
             protect_fallback and newly_admitted(d, selection_policy=selection_policy),
             -d["featured_score"] + .03 * counts[key(d)], d["brief_event_id"]))
         chosen = remaining.pop(0)
-        rollout = access_rollout_key(chosen) if active_policy not in {INITIAL_ROLLOUT_POLICY, ROLLOUT_POLICY} else None
+        rollout = access_rollout_key(chosen) if active_policy not in {INITIAL_ROLLOUT_POLICY, FUNDING_POLICY, ROLLOUT_POLICY} else None
         if rollout and rollout in seen_rollouts:
             continue
         seen_rollouts.add(rollout)
@@ -283,7 +285,7 @@ def validate(g, projection):
     try:
         if (g["record_type"] != "publisher_governance_projection" or type(g["schema_version"]) is not int
                 or g["schema_version"] != SCHEMA_VERSION or g["policy_id"] != policy.POLICY_ID
-                or g["selection_policy"] not in {TRANSACTION_POLICY, EVENT_EVIDENCE_POLICY, FALLBACK_RANKING_POLICY, INITIAL_ROLLOUT_POLICY, ROLLOUT_POLICY, ROLLOUT_LEGACY_SELECTION}
+                or g["selection_policy"] not in {TRANSACTION_POLICY, EVENT_EVIDENCE_POLICY, FALLBACK_RANKING_POLICY, INITIAL_ROLLOUT_POLICY, FUNDING_POLICY, ROLLOUT_POLICY, ROLLOUT_LEGACY_SELECTION}
                 or type(g["default_visible_limit"]) is not int
                 or g["default_visible_limit"] != DEFAULT_VISIBLE_LIMIT
                 or not re.fullmatch(r"[0-9a-f]{64}", g["registry_revision"])):
