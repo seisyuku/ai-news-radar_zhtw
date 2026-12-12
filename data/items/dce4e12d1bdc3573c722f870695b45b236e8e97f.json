@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "适用于 InfluxDB 3 的 Amazon Timestream 现在支持异构集群",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/11/influxdb-heterogeneous-cluster",
-  "last_seen_at": "2026-12-12T09:05:33.167908Z",
+  "last_seen_at": "2026-12-12T09:35:29.946419Z",
   "summary": "适用于 InfluxDB 3 的 Amazon Timestream 现在支持异构集群，让您可以为 InfluxDB 3 Enterprise 集群中的每个节点角色分配不同的实例大小。您可以独立调整写入器、读取器和压缩器角色的规格。在创建集群或向现有集群添加节点时，您可以使用 Amazon Timestream 控制台、AWS 命令行界面（CLI）或 AWS SDK 为每个角色设置规格。 时间序列工作负载很少会对数据库的每个部分产生相同的负载。查询需要用于查询缓存的内存，写入受限于向对象存储的持久刷写，压缩则需要 vCPU 在后台合并文件。以前，由于每个节点都采用同一实例大小，扩展单个角色就意味着要扩展所有角色，并为本已配置合理的节点规格支付余量费用。现在，您可以将读取器节点配置为更大的规格以获得更大的缓存或处理更复杂的查询，同时保持较小的写入器节点规格；也可以为压缩器分配更多 vCPU 而不更改集群的其余部分。 您无需额外付费，只需按所选规格按标准价格为每个节点付费。在提供了适用于 InfluxDB 的 Amazon Timestream 的所有 AWS 区域 中，异构集群均可用于 InfluxDB 3 Enterprise 集群。要开始使用，请打开 Amazon Timestream 控制台。有关更多信息，请参阅 适用于 InfluxDB 的 Amazon Timestream 文档 和 定价页面 。",
   "publisher_links": [
     "https://docs.aws.amazon.com/general/latest/gr/timestream.html",
