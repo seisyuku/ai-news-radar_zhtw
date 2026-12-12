@@ -2,6 +2,14 @@
 
 更新：2026-12-12（臺北）。本頁保留目前有效狀態與 2026-12-03 起的交接紀錄。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
 
+## 12/12 IPEC R08 正式發布
+
+[程式 ad95fa220d56](https://github.com/seisyuku/ai-news-radar_zhtw/commit/ad95fa220d562241aced0402f7f64b2cb26d0583) 採用 `impact-v6.6-funding-evidence`，共同資產 `20261212-funding-evidence`。[正常刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48988081024) 後驗證[快照 76dd8819aabc](https://github.com/seisyuku/ai-news-radar_zhtw/commit/76dd8819aabcc9f2e3e288ae2989770fc877b142) 與 [Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48988228000)。臺北 22:54:08 的一般 AI 新聞 80 則，主要 1 則、候補 0 則。首頁、六份資產與七份 JSON 逐位元一致，治理、狀態版本、桌機與手機同代驗證通過。該輪 13 個來源成功，OpenRouter 模型目錄自 12/08 起持續出現 `catalog_count_mismatch`，本次未變動來源政策或抓取邏輯。
+
+R08 修正營運合約與融資分類、已生效變更歸屬及中文空格辨識。保留純募資上限、人事級距與各項門檻。[正式規格與回退](FEATURED_IMPACT_20261031.md#契約與發布)。218 份歷史快照中，新增一件合約事件共五次，沒有原入選事件退出。否認、跨主體與中文空格差異由控制案例重現。正式版完整回歸 2,647 項通過，另驗證 149 個案例、13 份舊快照與 6 個錯誤版本。[離線 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48988050636) · [資產檢查](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48988050503)
+
+本輪審查結案。R01、R02、R05 已發布。R03、R04 完成 63 份歷史快照比較，維持影響途徑、權重及門檻。R06 依 B1 封存，盲測嚴格子集的實質資訊識別從 19/40 降至 17/40，未採用原型。R07 依 A 維持現行衰減，123 個時點中較緩曲線均未改變首則。未變更其他產品、排程或來源治理。
+
 ## 12/12 IPEC R05 正式發布
 
 程式提交 `906862e5414f` 快轉進入 `master`，正式刷新產生 `5433a4f03f0a`，臺北 13:35:33。發布政策為 `impact-v6.5-rollout-plans`，共同資產版號為 `20261212-rollout-plans`。首頁、六份資產與七份公開 JSON 和生成提交逐位元一致。保留事件狀態與公開投影的 revision 一致，Python 與正式讀者端同代驗證通過。桌面與手機 Chrome 皆顯示主要 1 則與候補 0 則，無 JavaScript 例外或頁面橫向溢出。正式快照共 106 則一般 AI 新聞。[程式提交](https://github.com/seisyuku/ai-news-radar_zhtw/commit/906862e5414f67bfc21d1dc10c74e1faaeec1c96) · [正式刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48936986401) · [資料部署](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48937134966)
