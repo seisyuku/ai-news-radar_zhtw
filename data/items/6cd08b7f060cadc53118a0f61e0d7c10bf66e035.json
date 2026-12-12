@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "Amazon SageMaker HyperPod 现已支持在集群之间迁移节点",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/11/sagemaker-hyperpod-move-nodes",
-  "last_seen_at": "2026-12-12T11:35:31.307757Z",
+  "last_seen_at": "2026-12-12T12:05:34.323263Z",
   "summary": "Amazon SageMaker HyperPod 现已支持您将正在运行的节点从一个实例组迁移到另一个实例组，因此您可以在几分钟内跨工作负载重新分配 GPU 容量。对于共享容量（例如白天运行推理，夜间进行训练）的团队，过去通常需要缩减一个实例组的规模并扩大另一个实例组的规模。这会终止被释放的实例。每个替换实例随后都必须经过预置，而且（如果已启用）必须通过深度运行状况检查后才能运行工作负载，而工作负载需要等待新容量准备就绪。 借助新的 MoveClusterNodes API，您只需一次调用，即可在单个集群内部或同一账户内的多个集群之间迁移节点。HyperPod 不会终止节点，因此该节点将保留其底层实例，并在您的 HyperPod 托管的“按需容量预留”或“灵活训练计划”中保持原有位置。 节点迁移在所有提供 Amazon SageMaker HyperPod 服务的 AWS 区域推出，不额外收费。该功能适用于由 Amazon EKS 编排、并使用持续预置的集群。源实例组和目标实例组必须位于同一 VPC 和子网中。如需开始使用，请查阅 文档 。",
   "publisher_links": [
     "http://docs.aws.amazon.com/sagemaker/latest/dg/smcluster-eks-move-nodes.html"
