@@ -2,13 +2,15 @@
 
 更新：2026-12-12（臺北）。本頁保留目前有效狀態與 2026-12-03 起的交接紀錄。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
 
-## 12/12 IPEC R02、R01 本機候選
+## 12/12 IPEC R02、R01 正式發布
 
 R02 先將非併購 I 的資本、財務、監控、實現節省與發布鏈實害連到原文所述事件。接著 R01 移除候補保護，使同階候補依新鮮度、發布者扣分及事件 ID 決定席次。舊政策各按原規則驗證。正式規格、驗收與結果見[契約與發布](FEATURED_IMPACT_20261031.md#契約與發布)。
 
 97 份固定快照共 15,694 筆事件、592 筆支持文章評分。R02 只調整兩筆文章的 I，P／E／C 逐篇一致。歷史 Amazon 財報預告退出，Microsoft 籌債計畫降低 I 但原本就未入選。R01 在這 97 份未改變選集，三則同分的固定對照確認新舊版選入差異。Python 與讀者端均接受配對資料，讀者拒收跨代資料。
 
-隔離副本以 `95bfacfe2ee83ecdab10abcd63888604075a1c48` 為基準，候選為 `impact-v6.3-fallback-ranking`。完整離線回歸 2,613 項通過，有 109 則既有 feedparser 棄用警告。候補控制組由兩則舊資格報導改為新鮮度較高的取得條件報導與原第一名。本機候選、逐份結果及可套用差異位於 `/Users/lordmi/Downloads/radar-ipec-review.ivCLBT/`。下一步待維護者授權發布，建議 GPT-6.2 Sol／High 整合當時最新 master，重驗成對資料並讀回 Pages。
+程式提交 `332eb37a155b` 由最新 `master` 快轉發布，保留原有自動快照。正常刷新產生 `7626c10e2e28`，臺北 11:18:04。政策為 `impact-v6.3-fallback-ranking`，共同資產版號為 `20261212-fallback-ranking`。首頁、六份資產、七份公開 JSON 均與生成提交逐位元相符，Python 與正式讀者端同代驗證通過。正式站桌面與手機 Chrome 均顯示同一則 GPT‑6.3 Astra 主要重點（75 分），候補 0 則，一般 AI 新聞 118 則。兩種尺寸均無執行錯誤或頁面橫向溢出。[程式提交](https://github.com/seisyuku/ai-news-radar_zhtw/commit/332eb37a155bcdf370dd961780d605844229f0d1) · [正式刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48924238264) · [資料部署](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48924378395)
+
+最新 master 整合版完整離線測試 2,613 項通過，有 109 則既有 feedparser 棄用警告。發布時 OpenRouter 維持原有型錄計數不符，Claude Code Releases 此輪擷取失敗，產品與材料評分使用其餘可用來源。驗收雜湊與 Chrome 結果存於 `/Users/lordmi/Downloads/radar-ipec-review.ivCLBT/release.pULhUi/`。[GitHub 離線 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48924070710) · [資產檢查](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48924070720)
 
 ## 12/11 評分與併購辨識正式發布
 
