@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "Amazon SageMaker HyperPod 现在支持对训练作业进行 NCCL 分析",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/11/amazon-sagemaker-hyperpod-nccl-profiler",
-  "last_seen_at": "2026-12-12T14:35:32.275868Z",
+  "last_seen_at": "2026-12-12T14:54:08.527859Z",
   "summary": "Amazon SageMaker HyperPod 现在支持使用 HyperPod NCCL Profiler 对 NVIDIA Collective Communications Library（NCCL）进行性能分析，让您了解分布式训练作业中各节点和 GPU 的通信性能。SageMaker HyperPod 可帮助您在成百上千个 AI 加速器上扩展生成式人工智能模型开发。以前，只要有一个 GPU 被限流或一条链路性能下降，就可能拖慢整个作业而不报错；要找到问题所在，只能停止作业并运行 NCCL 测试。 现在，HyperPod NCCL Profiler 可作为插件加载到您的训练作业中，将各 rank 的带宽和时序数据发送到 Amazon CloudWatch 或 Amazon Managed Service for Prometheus，而无需更改训练代码。例如，如果训练吞吐量在没有报错的情况下下降，Amazon Managed Grafana 上的 NCCL Profiler 仪表板会标出 GPU 落后于对等 GPU 的节点，并显示这些 GPU 是否受到限流，使您无需停止作业就能找到问题节点。如果所有节点的跨节点带宽同时下降，仪表板同样会显示出来，使您可以区分网络问题与 GPU 故障。 该分析器适用于由 Amazon EKS 或 Slurm 编排的集群，覆盖提供了 SageMaker HyperPod 的所有 AWS 区域。要了解更多信息，请参阅用户指南中的 Observability for clusters orchestrated with Amazon EKS 和 Observability extension configuration for Slurm 。",
   "publisher_links": [
     "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-observability-addon.html",
