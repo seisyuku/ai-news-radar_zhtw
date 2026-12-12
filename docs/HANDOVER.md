@@ -2,11 +2,11 @@
 
 更新：2026-12-13（臺北）。本頁保留目前有效狀態與 2026-12-04 起的交接紀錄。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
 
-## 12/13 A01-C 隔離驗收
+## 12/13 A01-C 正式發布
 
-C1～C4 完成，C5 已核准，待正式站驗收。基準 `dfe9e2ff271f`。移除模型市場動態、價格及 OpenRouter 型錄感測與三份專用資料。保留 LLM 發布雷達及定價新聞。發布者政策保留兩個歷史識別碼，避免改變治理修訂。
+[程式 5b8714e554ff](https://github.com/seisyuku/ai-news-radar_zhtw/commit/5b8714e554ff83523a20156c3ec66232f09bc4ee) 已移除模型市場動態、價格與 OpenRouter 型錄抓取及三份專用資料。保留 LLM 發布雷達、定價新聞及發布者政策歷史識別碼。IPEC 與來源資格不變。離線測試 2,576 項通過。以 `e366b44e0984`、`dfe9e2ff271f` 回放，事件、今日重點、雷達與永久連結均一致。
 
-離線測試 2,576 項通過。以 `e366b44e0984` 和 `dfe9e2ff271f` 分別固定時鐘回放，事件、今日重點、雷達及永久連結內容相同。一般列表只差來源計數和統計。舊程式遇市場檔缺失仍可讀取一般新聞。C5 先對齊最新 master，保留同期新聞更新，確認退場檔案未由舊刷新帶回，再驗正式快照的來源健康和桌面、手機讀取。
+首輪刷新 `efce8548753f` 至臺北 06:35:31 的 `c90ca01d99bf` 共 13 輪，均為 12 個來源成功、零失敗及降級。該輪 13 個公開檔與提交逐位元相符，三份退場檔均回傳 404。Chrome 1440×1000、390×844 驗證今日重點、全量與 AI 列表切換，均未請求市場資料，無橫向溢出或執行例外。資產版本 `20261213-a01c`。[離線 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48998411597) · [資產版本](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48998411632) · [刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48998434274) · [資料 Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/49035296154)
 
 ## 12/12 IPEC R08 正式發布
 
