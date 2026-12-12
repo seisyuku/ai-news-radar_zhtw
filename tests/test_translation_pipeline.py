@@ -165,6 +165,7 @@ def test_gemini_rate_limit_at_budget_boundary(
         gemini_api_key="test-key", state=state, now=now,
     )
 
+    assert status["http_errors"] == {"429": {"category": "too_many_requests", "count": 1}}
     assert timeouts == expected_timeouts and waits == expected_waits
     assert status["request_count"] == len(expected_timeouts)
     assert status.get("rate_limited", False) is (len(expected_timeouts) == 1)
@@ -230,6 +231,7 @@ def test_provider_failure_uses_short_negative_cache_instead_of_retrying_every_ru
     assert second[0]["title_zh"] is None
     assert session.calls == 1
     assert first_status["failed_count"] == 1
+    assert "http_errors" not in first_status and "http_errors" not in second_status
     assert second_status["candidate_count"] == 0
     assert second_status["negative_cache_hits"] == 1
 
@@ -339,3 +341,48 @@ def test_overlong_rss_text_is_not_sent_as_an_oversized_provider_request():
     assert ai_items[0]["title_zh"] is None
     assert status["candidate_count"] == 1
     assert status["request_count"] == 0
+
+
+@pytest.mark.parametrize("code, key, category", [
+    (400, "400", "bad_request"), (401, "401", "unauthorized"),
+    (403, "403", "forbidden"), (404, "404", "not_found"),
+    (500, "500", "internal_server_error"), (502, "502", "bad_gateway"),
+    (503, "503", "service_unavailable"), (504, "504", "gateway_timeout"),
+    (499, "499", "client_error"), (599, "599", "server_error"),
+    (None, "unknown", "unknown"), ("private-value", "unknown", "unknown"),
+    (200, "unknown", "unknown"),
+])
+def test_http_diagnostics_only_accept_error_status_integers(code, key, category):
+    response = requests.Response() if code is not None else None
+    if response is not None:
+        response.status_code = code
+    status = {}
+    u._record_translation_http_error(status, requests.HTTPError("private-value", response=response))
+    assert status == {"http_errors": {key: {"category": category, "count": 1}}}
+
+
+def test_http_attempts_grouped_by_code_independent_of_batch_size(monkeypatch):
+    codes = iter([503, 403, 503])
+
+    def fail(*args, **kwargs):
+        response = requests.Response()
+        response.status_code = next(codes)
+        raise requests.HTTPError(response=response)
+
+    monkeypatch.setattr(u, "_translate_gemini_batch", fail)
+    monkeypatch.setattr(u, "TRANSLATION_BATCH_MAX_ITEMS", 2)
+    candidates = [{"text": "Example", "cache_key": str(i), "kind": "title"} for i in range(5)]
+    state = empty_translation_state()
+    result, status = u.translate_candidate_batches(
+        object(), candidates, gemini_api_key="dummy", state=state,
+        now=datetime(2026, 9, 7, tzinfo=timezone.utc),
+    )
+    assert result == {}
+    assert status["http_errors"] == {
+        "503": {"category": "service_unavailable", "count": 2},
+        "403": {"category": "forbidden", "count": 1},
+    }
+    assert status["request_count"] == 3 and status["failed_count"] == 5
+    assert status["last_error_type"] == "http_error"
+    assert len(state["rejections"]) == 5
+    assert all(v["reason"] == "provider_unavailable" for v in state["rejections"].values())

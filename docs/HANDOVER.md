@@ -2,6 +2,10 @@
 
 更新：2026-12-13（臺北）。本頁保留目前有效狀態與 2026-12-04 起的交接紀錄。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
 
+## 12/13 A03-B 翻譯診斷
+
+隔離基準 `55071cac07cc`。原稽核 53 輪 HTTP 錯誤未保存狀態碼，無法追溯。本版只在發生 HTTP 錯誤的輪次新增 `source-status.json` 的 `translations.http_errors`。13 組離線情境對照既有版本，請求、等待、快取、譯文及既有統計均一致。已核准隨例行刷新啟用。待自然錯誤出現再依[翻譯管線](OPERATIONS.md#provider-與失效界線)核對當輪資料。
+
 ## 12/13 A01-C 正式發布
 
 [程式 5b8714e554ff](https://github.com/seisyuku/ai-news-radar_zhtw/commit/5b8714e554ff83523a20156c3ec66232f09bc4ee) 已移除模型市場動態、價格與 OpenRouter 型錄抓取及三份專用資料。保留 LLM 發布雷達、定價新聞及發布者政策歷史識別碼。IPEC 與來源資格不變。離線測試 2,576 項通過。以 `e366b44e0984`、`dfe9e2ff271f` 回放，事件、今日重點、雷達與永久連結均一致。

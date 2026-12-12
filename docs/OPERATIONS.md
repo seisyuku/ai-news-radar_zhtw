@@ -669,6 +669,14 @@ Hugging Face Blog 若同時收錄同一路徑的英文文章與帶 `-ja` 後綴�
   timeout／retry 邊界時，已提升版本以清除故障期間的拒絕快取。
 - `data/source-status.json` 的 `translations` 欄位記錄候選數、請求數、實際
   provider、模型、略過原因與拒絕快取命中數，不紀錄文章內容或任何 credential。
+- A03-B 的 `translations.http_errors` 只在本輪發生 HTTP 錯誤時出現。
+  例如 `{"503":{"category":"service_unavailable","count":2}}` 表示兩次請求回傳 503。
+  每次失敗請求計一次，包含其後重試成功的 429。若重試成功，原有的
+  `rate_limited` 和 `last_error_type` 可能不會出現。`failed_count` 仍以失敗文字段數計算。
+  類別取自標準 HTTP 名稱。非標準 4xx／5xx 分別歸為 `client_error`／`server_error`，
+  無有效錯誤碼時以 `unknown` 記錄。不保存例外文字、網址、標頭或回應本文。
+  請由快照提交比對同輪狀態，舊版本缺欄無從還原。HTTP 碼只能辨認回應類別，
+  無法單獨證明額度耗盡、權限設定或供應商內部故障。
 - Gemini 只處理公開新聞的讀者顯示翻譯，不改動現有 Groq 新聞摘要 provider、
   私人產稿器或其資料政策。免費層傳送的公開新聞內容可能用於改善 Google 產品；
   不得傳送私密內容、設定或 credential。

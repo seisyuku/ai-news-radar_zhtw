@@ -496,3 +496,29 @@ def test_skipped_child_duration_is_current_zero_without_resetting_failure():
     row = current[0]["subsources"][0]
     assert row["duration_ms"] == 0 and row["attempted"] is False
     assert row["consecutive_failures"] == 2
+
+
+def test_public_translation_status_contains_only_safe_http_counts(offline_generation, monkeypatch, capsys):
+    class OfflineSession:
+        def post(self, *args, **kwargs):
+            response = u.requests.Response()
+            response.status_code = 503
+            response.url = "https://example.invalid/private-url"
+            response.reason = "private-reason"
+            response.headers["X-Detail"] = "private-header"
+            response._content = b"private-body"
+            return response
+
+    monkeypatch.setattr(u, "create_session", OfflineSession)
+    monkeypatch.setenv("GEMINI_API_KEY", "private-placeholder")
+    monkeypatch.setattr(sys, "argv", ["update_news.py", "--output-dir", str(offline_generation)])
+    assert u.main() == 0
+    data = json.loads((offline_generation / "source-status.json").read_text())
+    status = data["translations"]
+    assert status["http_errors"] == {"503": {"category": "service_unavailable", "count": 1}}
+    assert status["request_count"] == status["failed_count"] == 1
+    assert status["last_error_type"] == "http_error"
+    assert data["metrics"]["phases"]["translations"]["provider_request_count"] == 1
+    captured = capsys.readouterr()
+    assert "private-" not in json.dumps(data) + captured.out + captured.err
+    assert record()["title"] not in json.dumps(status)

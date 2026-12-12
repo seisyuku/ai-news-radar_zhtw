@@ -21,6 +21,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from datetime import date, datetime, timedelta, timezone
 from difflib import SequenceMatcher
+from http import HTTPStatus
 from pathlib import Path
 from typing import Any, Callable
 from urllib.parse import parse_qsl, urlencode, urljoin, urlparse, urlunparse
@@ -3974,6 +3975,21 @@ def _translation_title_retry_due(entry: Any, now: datetime) -> bool:
     return bool(created and (now - created).total_seconds() >= TRANSLATION_TITLE_RETRY_DELAY_SECONDS)
 
 
+def _record_translation_http_error(status: dict[str, Any], exc: requests.HTTPError) -> None:
+    """Count HTTP attempts, including recovered retries, without copying provider text."""
+    code = getattr(exc.response, "status_code", None)
+    key, category = "unknown", "unknown"
+    if type(code) is int and 400 <= code <= 599:
+        key = str(code)
+        try:
+            category = HTTPStatus(code).name.lower()
+        except ValueError:
+            category = "client_error" if code < 500 else "server_error"
+    errors = status.setdefault("http_errors", {})
+    entry = errors.setdefault(key, {"category": category, "count": 0})
+    entry["count"] += 1
+
+
 def _translation_provider_failure_type(exc: Exception) -> str:
     if isinstance(exc, requests.Timeout):
         return "timeout"
@@ -4206,6 +4222,8 @@ def translate_candidate_batches(
                     translated_batch = _translate_gemini_batch(session, texts, gemini_api_key, timeout_seconds)
             except Exception as exc:
                 status["request_count"] += 1
+                if isinstance(exc, requests.HTTPError):
+                    _record_translation_http_error(status, exc)
                 rate_limited = _translation_is_rate_limited(exc)
                 if rate_limited:
                     retry_after = _translation_retry_after_seconds(exc)
