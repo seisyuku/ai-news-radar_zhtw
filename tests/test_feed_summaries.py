@@ -84,3 +84,30 @@ def test_feed_links_survive_archive_promotion_and_public_story_projection():
     assert public_source["publisher_links"] == ["https://example.com/original"]
     assert public_source["summary"] == record["summary"]
     assert public_source["url"] == "https://example.com/article"
+
+
+def test_rss_publication_is_not_an_update_time():
+    import feedparser
+    from scripts.update_news import feed_entry_title_link_published
+
+    entry = feedparser.parse(b"""<rss version="2.0"><channel><item>
+        <title>Example</title><link>https://example.com/article</link>
+        <pubDate>Sun, 16 Aug 2026 12:00:00 GMT</pubDate>
+        </item></channel></rss>""").entries[0]
+    now = datetime(2026, 8, 16, 13, tzinfo=UTC)
+    assert feed_entry_title_link_published(entry, now)[2] == now.replace(hour=12)
+    assert "source_updated_at" not in feed_entry_evidence(entry)
+
+
+def test_atom_update_time_survives_both_parsers():
+    import feedparser
+    from scripts.update_news import feed_entry_title_link_published
+
+    content = b"""<feed xmlns="http://www.w3.org/2005/Atom"><entry>
+        <title>Example</title><link href="https://example.com/article"/>
+        <published>2026-08-16T11:00:00Z</published><updated>2026-08-16T12:00:00Z</updated>
+        </entry></feed>"""
+    now = datetime(2026, 8, 16, 13, tzinfo=UTC)
+    for entry in (feedparser.parse(content).entries[0], parse_feed_entries_via_xml(content)[0]):
+        assert feed_entry_title_link_published(entry, now)[2] == now.replace(hour=11)
+        assert feed_entry_evidence(entry)["source_updated_at"] == "2026-08-16T12:00:00Z"

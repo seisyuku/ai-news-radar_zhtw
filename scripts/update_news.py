@@ -1387,13 +1387,13 @@ def parse_feed_entries_via_xml(feed_xml: bytes) -> list[dict[str, Any]]:
                 link = (link_node.get("href") or link_node.text or "").strip()
             if not link:
                 link = (node.findtext("{*}link") or node.findtext("link") or "").strip()
+            updated = node.findtext("updated") or node.findtext("{*}updated")
             published = (
                 node.findtext("pubDate")
                 or node.findtext("{*}pubDate")
                 or node.findtext("published")
                 or node.findtext("{*}published")
-                or node.findtext("updated")
-                or node.findtext("{*}updated")
+                or updated
             )
             summary = (
                 node.findtext("description")
@@ -1411,6 +1411,8 @@ def parse_feed_entries_via_xml(feed_xml: bytes) -> list[dict[str, Any]]:
                     continue
                 seen.add(key)
                 entry = {"title": title, "link": link, "published": published, "summary": summary}
+                if updated:
+                    entry["updated"] = updated
                 entry["tags"] = [
                     {"term": (category.get("term") or category.text or "").strip(),
                      "scheme": category.get("scheme") or category.get("domain") or ""}
@@ -1453,6 +1455,11 @@ def parse_group_feed_entries(feed_content: bytes, now: datetime) -> list[dict[st
     return entries
 
 
+def _feed_updated(entry: dict[str, Any]) -> Any:
+    # FeedParserDict.get aliases missing updated to published, inventing a revision.
+    return entry["updated"] if "updated" in entry else None
+
+
 def feed_entry_evidence(entry: dict[str, Any], max_chars: int = 1600) -> dict[str, Any]:
     """Keep plain publisher text and bounded links from the same RSS parse."""
 
@@ -1464,7 +1471,7 @@ def feed_entry_evidence(entry: dict[str, Any], max_chars: int = 1600) -> dict[st
         candidates.append(content)
 
     raw = next((str(value) for value in candidates if str(value or "").strip()), "")
-    updated = parse_iso(str(entry.get("updated") or ""))
+    updated = parse_iso(str(_feed_updated(entry) or ""))
     update_meta = {"source_updated_at": iso(updated)} if updated else {}
     if not raw:
         return {"summary": "", **update_meta}
@@ -2164,7 +2171,7 @@ def fetch_feed_as_source_items(
             continue
         published = (
             parse_date_any(entry.get("published"), now)
-            or parse_date_any(entry.get("updated"), now)
+            or parse_date_any(_feed_updated(entry), now)
             or parse_date_any(entry.get("pubDate"), now)
         )
         if not published:
@@ -2211,7 +2218,7 @@ def feed_entry_title_link_published(entry: dict[str, Any], now: datetime) -> tup
     link = str(entry.get("link", "")).strip()
     published = (
         parse_date_any(entry.get("published"), now)
-        or parse_date_any(entry.get("updated"), now)
+        or parse_date_any(_feed_updated(entry), now)
         or parse_date_any(entry.get("pubDate"), now)
     )
     return title, link, published
