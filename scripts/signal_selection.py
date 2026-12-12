@@ -19,7 +19,10 @@ except ModuleNotFoundError:
     import supplement_impact
 
 b, policy, corroboration = legacy.b, legacy.policy, legacy.corroboration
-SCHEMA_VERSION, SELECTION_POLICY, DEFAULT_VISIBLE_LIMIT = 2, "impact-v6.1-transaction-consideration", 5
+SCHEMA_VERSION, DEFAULT_VISIBLE_LIMIT = 2, 5
+TRANSACTION_POLICY = "impact-v6.1-transaction-consideration"
+EVENT_EVIDENCE_POLICY = "impact-v6.2-event-evidence"
+SELECTION_POLICY = "impact-v6.3-fallback-ranking"
 MAX_BYTES, MAX_EVENTS, MAX_ARTICLES = legacy.MAX_BYTES, legacy.MAX_EVENTS, legacy.MAX_ARTICLES
 BASES = {"supported_core", "industry_news", "capability_disclosure"}
 REASONS = legacy.REASONS | BASES
@@ -31,7 +34,7 @@ def qualified_kinds(event, annotation, row, now):
     return legacy.qualified_kinds(event, annotation, row, now)
 
 
-def decide(event, annotations, rows, now, scorer):
+def decide(event, annotations, rows, now, scorer, *, selection_policy=None):
     result = {"brief_event_id": event["brief_event_id"], "active_phase_id": event["active_phase_id"],
         "featured_eligible": False, "selection_class": None, "reason_codes": [],
         "qualified_source_count": 0, "qualified_corroboration_keys": [], "support_article_ids": [],
@@ -69,7 +72,8 @@ def decide(event, annotations, rows, now, scorer):
         evidence = annotations[ref["id"]]["supplement_evidence"]
         basis = "supported_core" if core else evidence["kind"]
         return supplement_impact.score(ref["source_material"], basis, evidence.get("personnel_impact"),
-                                       model_release="model_release" in kinds)
+                                       model_release="model_release" in kinds,
+                                       bound_evidence=(selection_policy or SELECTION_POLICY) != TRANSACTION_POLICY)
     scored = [(supplement_impact.rank(impact_for(ref, kinds), selection_class, b.parse(event["effective_at"]), now), ref, kinds)
               for ref, kinds in candidates]
     if any(type(score) not in (int, float) or not math.isfinite(score) or not 0 <= score <= 1
@@ -114,14 +118,15 @@ def selection_pool(decisions):
     return primary + fallback if len(primary) < 3 else primary
 
 
-def newly_admitted(decision):
+def newly_admitted(decision, *, selection_policy=None):
     """Keep existing fallback seats before newly recognized access reports."""
     impact = decision["supplement_impact"]
     native = decision["featured_primary_item"].get("source_material")
     if impact["passes"] or not native or not decision.get("eligibility_basis"):
         return False
     previous = supplement_impact.score(native, decision["eligibility_basis"], access=False,
-        model_release="model_release" in decision.get("featured_business_events", []))
+        model_release="model_release" in decision.get("featured_business_events", []),
+        bound_evidence=(selection_policy or SELECTION_POLICY) != TRANSACTION_POLICY)
     return selection_tier(previous) is None and previous != impact
 
 
@@ -135,7 +140,7 @@ def access_rollout_key(decision):
     return None
 
 
-def select(decisions, *, limit=20, target=DEFAULT_VISIBLE_LIMIT):
+def select(decisions, *, limit=20, target=DEFAULT_VISIBLE_LIMIT, selection_policy=None):
     """Keep primary priority and fill up to three seats with at most two fallbacks."""
     if not 0 <= target <= limit <= 20:
         raise ValueError("invalid_selection_bounds")
@@ -146,13 +151,16 @@ def select(decisions, *, limit=20, target=DEFAULT_VISIBLE_LIMIT):
     remaining = selection_pool(eligible)
     primaries = sum(d["supplement_impact"]["passes"] for d in remaining)
     target = min(target, max(primaries, min(3, primaries + 2)))
+    protect_fallback = (selection_policy or SELECTION_POLICY) in {TRANSACTION_POLICY, EVENT_EVIDENCE_POLICY}
     seen_rollouts = set()
     while remaining and len(selected) < min(limit, target):
         def key(d):
             primary = d["featured_primary_item"]
             return primary.get("corroboration_key") or "publisher:" + primary["publisher"]["publisher_id"]
-        remaining.sort(key=lambda d: (not d["supplement_impact"]["passes"], newly_admitted(d),
-                                      -d["featured_score"] + .03 * counts[key(d)], d["brief_event_id"]))
+        remaining.sort(key=lambda d: (
+            not d["supplement_impact"]["passes"],
+            protect_fallback and newly_admitted(d, selection_policy=selection_policy),
+            -d["featured_score"] + .03 * counts[key(d)], d["brief_event_id"]))
         chosen = remaining.pop(0)
         rollout = access_rollout_key(chosen)
         if rollout and rollout in seen_rollouts:
@@ -270,7 +278,8 @@ def validate(g, projection):
     try:
         if (g["record_type"] != "publisher_governance_projection" or type(g["schema_version"]) is not int
                 or g["schema_version"] != SCHEMA_VERSION or g["policy_id"] != policy.POLICY_ID
-                or g["selection_policy"] != SELECTION_POLICY or type(g["default_visible_limit"]) is not int
+                or g["selection_policy"] not in {TRANSACTION_POLICY, EVENT_EVIDENCE_POLICY, SELECTION_POLICY}
+                or type(g["default_visible_limit"]) is not int
                 or g["default_visible_limit"] != DEFAULT_VISIBLE_LIMIT
                 or not re.fullmatch(r"[0-9a-f]{64}", g["registry_revision"])):
             return False
@@ -342,13 +351,14 @@ def validate(g, projection):
             if (len(score_map) != len(scores) or any(type(v) not in (int, float)
                     or not math.isfinite(v) or not 0 <= v <= 1 for v in score_map.values())):
                 return False
-            expected = decide(event, articles, rows, asof, lambda row, *_: score_map[row["id"]])
+            expected = decide(event, articles, rows, asof, lambda row, *_: score_map[row["id"]],
+                              selection_policy=g["selection_policy"])
             if decision != expected or set(score_map) != set(decision["support_article_ids"]):
                 return False
         if ref_ids != set(articles):
             return False
         featured = sorted(eid for eid, d in decisions.items() if d["featured_eligible"])
-        selected = select(g["events"])
+        selected = select(g["events"], selection_policy=g["selection_policy"])
         return (g["featured_event_ids"] == featured and g["daily_selected_event_ids"] == selected
                 and projection["selected_event_ids"] == selected
                 and g["diagnostics"]["reason_counts"] == dict(Counter(c for d in g["events"] for c in d["reason_codes"])))

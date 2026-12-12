@@ -1,11 +1,12 @@
 """Global empty-only fallback must preserve qualification and primary priority."""
 import json
+from datetime import timedelta
 
 import pytest
 
 from scripts import brief_events, signal_selection as selection, supplement_impact as impact
 from tests.js_bridge import run_js
-from tests.test_publisher_governance import article
+from tests.test_publisher_governance import NOW, article
 from tests.test_publisher_governance_ui import harness
 from tests.test_signal_selection import bundle, schema_validator
 
@@ -97,3 +98,51 @@ def test_factory_brand_fix_preserves_real_industrial_deployments(title,expected)
     score=impact.score(native,"supported_core")
     assert score["c"]==expected
     assert run_js("const G=require('./assets/publisher-governance.js');console.log(JSON.stringify(G.impactScore("+json.dumps(native)+",'supported_core')));")==score
+
+
+def test_candidates_compete_by_rank_instead_of_how_they_qualified(monkeypatch):
+    def at(row, minutes):
+        stamp = brief_events.stamp(NOW - timedelta(minutes=minutes))
+        return {**row, "published_at": stamp, "first_seen_at": stamp}
+
+    access = article("access", title="Aster is now available to free users",
+        summary="The AI assistant Aster runs in the messaging app. The new AI service uses workflow integrations and supports enterprise customers.",
+        business_events=[], url="https://openai.com/news/synthetic-access")
+    rows = [at(fallback_row(0), 600), at(fallback_row(1), 480), at(access, 5)]
+    parent, daily, _ = bundle(rows)
+    with monkeypatch.context() as historical:
+        historical.setattr(selection, "SELECTION_POLICY", selection.EVENT_EVIDENCE_POLICY)
+        old_parent, old_daily, _ = bundle(rows)
+    for payload in (parent, old_parent):
+        overlay = payload["publisher_governance"]
+        schema_validator().validate(overlay)
+        assert selection.validate(overlay, payload["brief_events"])
+        assert all(d["selection_tier"] == "fallback" and d["supplement_impact"]["total"] == 65 for d in overlay["events"])
+    assert [d["primary_item"]["id"] for d in daily["items"]] == ["access", "fallback-1"]
+    assert [d["primary_item"]["id"] for d in old_daily["items"]] == ["fallback-1", "fallback-0"]
+    targets = [("access", "fallback-1"), ("fallback-1", "fallback-0")]
+    for payload, brief, expected in zip((parent, old_parent), (daily, old_daily), targets, strict=True):
+        available = run_js(harness(payload, brief) + """
+          const resolved = G.resolve(state).projection;
+          console.log(JSON.stringify(resolved.events.map(e=>e.primary_item.id)));
+        """)
+        assert sorted(available) == sorted(expected)
+    js = harness(parent, daily) + "const archived = " + json.dumps(old_daily) + ";\n" + """
+      state.dailyBrief = archived;
+      console.log(JSON.stringify(G.resolve(state).projection === null));
+    """
+    assert run_js(js) is True
+
+
+def test_current_fallback_preserves_publisher_penalty_and_stable_ties():
+    fallback = {"i": 5, "p": 20, "e": 20, "c": 20, "total": 65, "passes": False}
+
+    def decision(event, rank, publisher):
+        return {"brief_event_id": event, "featured_eligible": True, "supplement_impact": fallback,
+                "featured_score": rank, "featured_primary_item": {"corroboration_key": publisher}}
+
+    rows = [decision("a", .60, "same"), decision("b", .59, "same"),
+            decision("c", .57, "other"), decision("d", .57, "another")]
+    assert selection.select(rows) == ["a", "c"]
+    js = "const G=require('./assets/publisher-governance.js'); console.log(JSON.stringify(G.selectIds("
+    assert run_js(js + json.dumps(rows) + ")));") == ["a", "c"]

@@ -145,3 +145,95 @@ def test_chinese_supply_chain_release_keeps_pypi_boundary_and_browser_score():
     d = parent["publisher_governance"]["events"][0]
     assert d["selection_class"] == "supplement" and d["supplement_impact"]["total"] == 100
     assert run_js(harness(parent, daily) + "console.log(JSON.stringify({valid:G.valid(parent)}));") == {"valid": True}
+
+
+@pytest.mark.parametrize("title,summary,original_i,bound_i,tier", [
+    ("OpenAI launches a new AI assistant for developers",
+     "The AI assistant uses a dedicated workspace for enterprise customers. A publisher disclosed $500 million in operating costs last year.",
+     30, 5, "fallback"),
+    ("NVIDIA reports Q3 2026 AI revenue",
+     "NVIDIA reported this quarter that AI revenue increased 25% to $500 million, driven by inference services.",
+     30, 30, "primary"),
+    ("Amazon to report Q3 earnings after the bell with AI spend under scrutiny",
+     "Amazon Web Services sales are projected to grow 38%, marking a fifth consecutive quarter of revenue expansion.",
+     30, 15, None),
+    ("OpenAI launches AI monitoring tools for developers",
+     "The AI tool introduces a dashboard that shows a monitoring gap in API requests. Cedar separately improved caching performance by 25%.",
+     30, 5, None),
+    ("OpenAI launches AI monitoring tools for developers",
+     "The AI tool introduces a dashboard that shows a monitoring gap affecting 25% of its API requests.",
+     30, 30, "primary"),
+    ("OpenAI invests $5 million in AI inference capacity",
+     "OpenAI deployed inference capacity for enterprise customers using this investment. OpenAI previously raised $2 billion.",
+     40, 15, "primary"),
+    ("OpenAI invests $5 million in AI inference capacity",
+     "OpenAI invests $2 billion in another company's training infrastructure. This article uses both events as context.",
+     40, 15, "primary"),
+    ("OpenAI invests $2 billion in AI inference capacity",
+     "OpenAI deployed inference capacity for enterprise customers using this investment.",
+     40, 40, "primary"),
+    ("OpenAI launches AI package registry monitoring",
+     "The AI monitoring tool uses a dashboard covering official releases for developers. Last year, a different vendor reported a supply-chain attack involving a malicious package and compromised customers.",
+     40, 5, "fallback"),
+    ("OpenAI launches AI package registry monitoring",
+     "The release responds to a current OpenAI supply-chain attack. Its registry distributed a malicious published package and customers were compromised.",
+     40, 40, "primary"),
+    ("OpenAI deploys an AI assistant for enterprise customers",
+     "OpenAI deployed the assistant using guardrails for customer workflows. OpenAI expects $250 million in annual cost savings next year.",
+     30, 15, "primary"),
+    ("OpenAI deploys an AI assistant for enterprise customers",
+     "OpenAI deployed the assistant using guardrails for customer workflows. Another company reported $250 million in annual cost savings from procurement.",
+     30, 15, "primary"),
+    ("OpenAI deploys an AI assistant for enterprise customers",
+     "OpenAI deployed the assistant using guardrails for customer workflows. The deployment saved $250 million in operating costs for OpenAI.",
+     30, 30, "primary"),
+])
+def test_non_acquisition_impact_uses_attributed_evidence(title, summary, original_i, bound_i, tier):
+    parent, daily, _ = bundle([article(title=title, summary=summary, business_events=[])])
+    overlay = parent["publisher_governance"]
+    decision = overlay["events"][0]
+    basis = decision["eligibility_basis"]
+    assert basis in ("industry_news", "supported_core")
+    native = {"title": title, "summary": summary}
+    prior = supplement_impact.score(native, basis, bound_evidence=False)
+    current = decision["supplement_impact"]
+    assert (prior["i"], current["i"]) == (original_i, bound_i)
+    assert all(prior[k] == current[k] for k in "pec")
+    assert decision["selection_tier"] == tier
+    assert bool(daily["items"]) is (tier is not None)
+    assert signal_selection.validate(overlay, parent["brief_events"])
+    assert run_js(harness(parent, daily) + "console.log(JSON.stringify(G.valid(parent)));") is True
+
+
+@pytest.mark.parametrize("title,summary,expected", [
+    ("OpenAI invests in AI inference capacity", "OpenAI invested $2 billion in AI inference capacity.", 40),
+    ("OpenAI invests in AI inference capacity", "OpenAI invested $2 billion in a chip startup.", 0),
+    ("OpenAI invests in AI inference capacity", "OpenAI expects to invest $2 billion in AI inference capacity.", 0),
+    ("OpenAI invests in AI inference capacity", "Cedar invested $2 billion in AI inference capacity.", 0),
+    ("OpenAI公布AI營運財報", "OpenAI公布AI營收達12億美元。", 30),
+    ("OpenAI公布AI營運財報", "OpenAI預估AI營收將達12億美元。", 0),
+])
+def test_matching_scope_and_stage_controls_i_when_headline_omits_the_number(title, summary, expected):
+    native = {"title": title, "summary": summary}
+    score = supplement_impact.score(native, "industry_news")
+    assert score["i"] == expected
+    js = "const G=require('./assets/publisher-governance.js');console.log(JSON.stringify(G.impactScore(" + json.dumps(native)
+    assert run_js(js + ",'industry_news')));") == score
+
+
+def test_old_non_acquisition_score_still_validates_in_its_own_policy(monkeypatch):
+    title = "OpenAI launches AI monitoring tools for developers"
+    summary = "The AI tool introduces a dashboard that shows a monitoring gap in API requests. Cedar separately improved caching performance by 25%."
+    with monkeypatch.context() as old:
+        old.setattr(signal_selection, "SELECTION_POLICY", signal_selection.TRANSACTION_POLICY)
+        old_parent, old_daily, _ = bundle([article(title=title, summary=summary, business_events=[])])
+    parent, daily, _ = bundle([article(title=title, summary=summary, business_events=[])])
+    assert old_daily["items"] and not daily["items"]
+    assert signal_selection.validate(old_parent["publisher_governance"], old_parent["brief_events"])
+    assert signal_selection.validate(parent["publisher_governance"], parent["brief_events"])
+    js = harness(old_parent, old_daily) + "const latest = " + json.dumps(parent) + ";\n" + """
+now = Date.parse(parent.generated_at);
+console.log(JSON.stringify([G.valid(parent, now), G.valid(latest, now),
+  G.resolve({...state, storiesMerged:latest},now).projection === null]));
+"""
+    assert run_js(js) == [True, True, True]

@@ -5,7 +5,9 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
   const POLICY = "publisher-governance-v1";
-  const CURRENT_POLICY = "impact-v6.1-transaction-consideration";
+  const CURRENT_POLICY = "impact-v6.3-fallback-ranking";
+  const V62 = "impact-v6.2-event-evidence";
+  const V61 = "impact-v6.1-transaction-consideration";
   const V6 = "impact-v6-impact-pathways";
   const V52 = "impact-v5.2-product-access";
   const V51 = "impact-v5.1-product-access";
@@ -63,7 +65,7 @@
       || !unique(s.qualifiers) || !subset(s.qualifiers, ["provider_claim", "unreleased"])
       || !validSpans(s, ref) || !Array.isArray(ref.source_links) || ref.source_links.length > 24
       || ref.source_links.some((u) => !safeUrl(u)) || typeof ref.source_site_name !== "string") return false;
-    if (Object.hasOwn(s, "personnel_impact") && (![V4, V5, V51, V52, V6, CURRENT_POLICY].includes(selectionPolicy)
+    if (Object.hasOwn(s, "personnel_impact") && (![V4, V5, V51, V52, V6, V61, V62, CURRENT_POLICY].includes(selectionPolicy)
       || s.kind !== "industry_news" || ![15, 20, 30].includes(s.personnel_impact))) return false;
     if (s.kind === null) return !s.spans.length && !s.urls.length && !s.qualifiers.length;
     if (a.qualification.scope !== "in_scope" || !s.spans.length || a.qualification.core_evidence.some((e) => e.status === "conflict")) return false;
@@ -267,7 +269,127 @@
   }
 
 
-  function impactScore(native, basis, personnelImpact, modelRelease = false, current = true, access = true, generalAccess = true, namedAccess = true, pathways = true, boundPurchase = true) {
+  // Keep the event-attribution predicates in sync with supplement_impact.py.
+  const I_EVIDENCE_CLAUSE = new RegExp(String.raw`[。！？!?；;\n]|\.(?=\s|$)`, "");
+  const I_EVIDENCE_ASIDE = new RegExp(String.raw`[,，]\s*(?=(?:while|whereas|but|and|separately|meanwhile|according to|after|compared with)\b)|[，,]\s*(?=但|另|而|同時|相比|相較)|\s+(?=(?:while|whereas|but|meanwhile|separately)\b)`, "i");
+  const I_EVIDENCE_UNASSERTED = new RegExp(String.raw`\b(?:may|might|could|would|if|whether|not|never|will|plans?|planning|proposed|proposes?|expects?|expected|project(?:s|ed|ion|ions)|forecast(?:s|ed)?|estimat(?:e|es|ed)|previously|formerly|last year|years? ago|hypothetical|simulations?|drills?|rumou?rs?|aims?|target(?:s|ed)?|potential|up to|prevent(?:s|ed|ing)?|risk of|to report)\b|尚未|並未|并未|不曾|預計|预计|預估|预估|預測|预测|推估|計畫|计划|擬|拟|可能|據傳|据传|演練|演练|為防|為避免|曾經|曾经|去年|往年|最高可|有望`, "i");
+  const I_EVIDENCE_ACTOR = new RegExp(String.raw`^(?:[A-Z][A-Za-z0-9_'-]*)(?:[ \t]+[A-Z][A-Za-z0-9_'-]*)*|^[一-鿿]{2,16}?(?=\s*(?:已|正式|公布|公告|宣布|發布|发布|更新|投資|投资|部署|揭露|報告|營收|营收|財報|财报|監控|监控|供應|供应))`, "");
+  const I_EVIDENCE_ACTION = new RegExp(String.raw`^(?:['’]s\b|(?:has\s+)?(?:report\w*|post(?:s|ed)?|record\w*|announc\w*|publish\w*|invest\w*|raise\w*|secur\w*|complet\w*|clos\w*|deploy\w*|delivered|saved|found|reveal\w*|confirm\w*|disclos\w*|said|saw|distribut\w*|suffer\w*|launch\w*|release\w*|is missing|annualized revenue|operating costs?|revenue|earnings|market share|sales)\b|已|正式|公布|公告|宣布|發布|发布|更新|投資|投资|部署|揭露|報告|報告顯示|營收|营收|財報|财报|監控|监控|供應|供应|截至|上市前補交|最新文件|公開遞交|公开递交|第[一二三四0-9]季)`, "i");
+  const I_FINANCIAL_ASSERTION = new RegExp(String.raw`\b(?:reports?|reported|posts?|posted|releases?|released|publishes?|published|announc\w*|miss(?:es|ed)|falls? short|tops?|beats?|files?|filed|quarterly results?|financial results?)\b|公告|發布|发布|公布|披露|揭露|財報|财报|季報|季报|年報|年报|業績|业绩|啟動|启动|遞交|递交`, "i");
+  const I_FINANCIAL_EVENT = new RegExp(String.raw`(?:\b(?:revenue|earnings|operating costs?|market share|sales)\b|營收|营收|營業收入|营业收入|營運成本|运营成本|市佔(?:率)?|市占(?:率)?)|\b(?:financial results?|quarterly results?|financial report|operating loss|initial public offering)\b|(?<![A-Za-z0-9])(?:IPO|S-1)(?![A-Za-z0-9])|公開遞交申請|公开递交申请|財報|财报|業績|业绩|營業虧損|营业亏损|淨利|净利`, "i");
+  const I_METRIC_VALUE = new RegExp(String.raw`(?:\b(?:revenue|earnings|operating costs?|market share|sales)\b|營收|营收|營業收入|营业收入|營運成本|运营成本|市佔(?:率)?|市占(?:率)?)\s*(?:(?:of|was|were|is|at|by|to|up|down|rose|fell|increased|decreased|grew|climbed|declined|dropped|reached|hit|total(?:ed|led)|stood|stalled|came in at|has|jumped|topped|surpassed|approximately|about|nearly|至|達|达|為|为|約|约|增|減|减|成長|增长|下滑|逾|突破|首度突破|首破|衝上|冲上|升至|降至|[季年]增|[季年]減|[季年]减)\s*){0,6}(?:(?:(?:(?:US\s*)?\$|USD\b)\s*(?:[0-9]{1,3}(?:[,，][0-9]{3})+|[0-9]+)(?:\.[0-9]+)?(?:\s*(?:billion|bn|b|million|m)\b)?(?![0-9]|[,，.][0-9]|\s*%)|(?<![0-9,，.])(?:[0-9]{1,3}(?:[,，][0-9]{3})+|[0-9]+)(?:\.[0-9]+)?\s*[億亿萬万]\s*(?:美[元金]|USD)(?![A-Za-z0-9]))|[0-9]+(?:\.[0-9]+)?\s*(?:%|percent\b|％))|(?:(?:(?:(?:US\s*)?\$|USD\b)\s*(?:[0-9]{1,3}(?:[,，][0-9]{3})+|[0-9]+)(?:\.[0-9]+)?(?:\s*(?:billion|bn|b|million|m)\b)?(?![0-9]|[,，.][0-9]|\s*%)|(?<![0-9,，.])(?:[0-9]{1,3}(?:[,，][0-9]{3})+|[0-9]+)(?:\.[0-9]+)?\s*[億亿萬万]\s*(?:美[元金]|USD)(?![A-Za-z0-9]))|[0-9]+(?:\.[0-9]+)?\s*(?:%|percent\b|％))\s*(?:(?:of|in|的)\s*)?(?:(?:Q[1-4]|FY\s*[0-9]+|quarterly|annual|annualized|AI)\s+){0,3}(?:\b(?:revenue|earnings|operating costs?|market share|sales)\b|營收|营收|營業收入|营业收入|營運成本|运营成本|市佔(?:率)?|市占(?:率)?)|(?:\b(?:revenue|earnings|operating costs?|market share|sales)\b|營收|营收|營業收入|营业收入|營運成本|运营成本|市佔(?:率)?|市占(?:率)?)\s*(?:新台幣|新臺幣|人民幣)(?:（[^）]{1,6}）)?\s*[0-9]+(?:\.[0-9]+)?\s*[億亿萬万]元?\s*[,，]\s*[季年][增減减]\s*[0-9]+(?:\.[0-9]+)?\s*(?:%|percent\b|％)`, "i");
+  const I_CAPITAL_ACTION = new RegExp(String.raw`\b(?:launch(?:es|ed)?(?=\s+(?:a\s+)?\$[^.;]{1,32}\bstock (?:offering|sale)\b)|invests?|invested|committed|commits|allocated|allocates|raises?|raised|secured|secures|closed|closes|completed|completes|priced|prices)\b|(?:已|正式)?(?:投資|投资|投入|斥資|斥资|募集|募得|籌得|筹得|完成|定價|定价)`, "i");
+  const I_CAPITAL_VALUE = new RegExp(String.raw`(?:\b(?:launch(?:es|ed)?(?=\s+(?:a\s+)?\$[^.;]{1,32}\bstock (?:offering|sale)\b)|invests?|invested|committed|commits|allocated|allocates|raises?|raised|secured|secures|closed|closes|completed|completes|priced|prices)\b|(?:已|正式)?(?:投資|投资|投入|斥資|斥资|募集|募得|籌得|筹得|完成|定價|定价))\s*(?:(?:an?|another|additional|fresh|about|roughly|approximately|over|more than|its|the|IPO|investment|funding|financing|round|of|at|約|约|逾|超過|超过|共|近|高達|高达|逾)\s*){0,9}((?:(?:(?:US\s*)?\$|USD\b)\s*(?:[0-9]{1,3}(?:[,，][0-9]{3})+|[0-9]+)(?:\.[0-9]+)?(?:\s*(?:billion|bn|b|million|m)\b)?(?![0-9]|[,，.][0-9]|\s*%)|(?<![0-9,，.])(?:[0-9]{1,3}(?:[,，][0-9]{3})+|[0-9]+)(?:\.[0-9]+)?\s*[億亿萬万]\s*(?:美[元金]|USD)(?![A-Za-z0-9])))`, "i");
+  const I_VALUE_CONTEXT = new RegExp(String.raw`^\s*[\(（]?\s*(?:valuat(?:ion|ed)|market (?:size|cap)|revenue|per (?:share|month|year|customer|token)|each share|of (?:another|historical)|估值|市值|市場規模|市场规模|營收|营收|每股|每月)`, "i");
+  const I_MONITORING_SCOPE = new RegExp(String.raw`[0-9]+(?:\.[0-9]+)?\s*(?:%|percent\b|％)\s*(?:of\s+)?(?:[\w-]+\s+){0,5}(?:traffic|requests?|calls?|interactions?|workloads?|sessions?|messages?|events?|流量|請求|请求|呼叫|工作負載|工作负载|事件)\s*(?:went unmonitored|(?:was|were) unmonitored|remained unmonitored|without monitoring|unobserved|未受監控|未被監控|未受监控|未被监控)|(?:monitoring gap|unmonitored|unobserved traffic|監控缺口|监控缺口|未受監控|未受监控)\s*(?:affect(?:s|ed|ing)?|cover(?:s|ed|ing)?|in|of|for|accounted for|leaving|波及|影響|影响|涵蓋|覆盖|達|达)?\s*[0-9]+(?:\.[0-9]+)?\s*(?:%|percent\b|％)(?:\s*(?:of\s+)?(?:[\w-]+\s+){0,5}(?:traffic|requests?|calls?|interactions?|workloads?|sessions?|messages?|events?|流量|請求|请求|呼叫|工作負載|工作负载|事件)|(?=\s*(?:[,，]|$)))`, "i");
+  const I_MONITORING_REFERENCE = new RegExp(String.raw`^(?:the (?:audit|report|tool|dashboard)|the AI (?:tool|dashboard)|the monitoring gap|該(?:報告|报告|稽核|工具|缺口))\b|^該(?:報告|报告|稽核|工具|缺口)`, "i");
+  const I_SAVINGS_VALUE = new RegExp(String.raw`(?:\b(?:saved|cut|reduced)\s+(?:about\s+)?((?:(?:(?:US\s*)?\$|USD\b)\s*(?:[0-9]{1,3}(?:[,，][0-9]{3})+|[0-9]+)(?:\.[0-9]+)?(?:\s*(?:billion|bn|b|million|m)\b)?(?![0-9]|[,，.][0-9]|\s*%)|(?<![0-9,，.])(?:[0-9]{1,3}(?:[,，][0-9]{3})+|[0-9]+)(?:\.[0-9]+)?\s*[億亿萬万]\s*(?:美[元金]|USD)(?![A-Za-z0-9])))\s+(?:in\s+)?(?:annual\s+)?(?:operating |deployment )?costs?\b|\b(?:realized|delivered|achieved|generated)\s+(?:annual |realized )?(?:cost )?savings of\s+((?:(?:(?:US\s*)?\$|USD\b)\s*(?:[0-9]{1,3}(?:[,，][0-9]{3})+|[0-9]+)(?:\.[0-9]+)?(?:\s*(?:billion|bn|b|million|m)\b)?(?![0-9]|[,，.][0-9]|\s*%)|(?<![0-9,，.])(?:[0-9]{1,3}(?:[,，][0-9]{3})+|[0-9]+)(?:\.[0-9]+)?\s*[億亿萬万]\s*(?:美[元金]|USD)(?![A-Za-z0-9])))|\b(?:realized|delivered|achieved|generated)\s+((?:(?:(?:US\s*)?\$|USD\b)\s*(?:[0-9]{1,3}(?:[,，][0-9]{3})+|[0-9]+)(?:\.[0-9]+)?(?:\s*(?:billion|bn|b|million|m)\b)?(?![0-9]|[,，.][0-9]|\s*%)|(?<![0-9,，.])(?:[0-9]{1,3}(?:[,，][0-9]{3})+|[0-9]+)(?:\.[0-9]+)?\s*[億亿萬万]\s*(?:美[元金]|USD)(?![A-Za-z0-9])))\s+in (?:annual |realized )?(?:cost )?savings|(?:已|實際|实际)(?:節省|节省)(?:年度)?(?:營運|运营)?成本\s*((?:(?:(?:US\s*)?\$|USD\b)\s*(?:[0-9]{1,3}(?:[,，][0-9]{3})+|[0-9]+)(?:\.[0-9]+)?(?:\s*(?:billion|bn|b|million|m)\b)?(?![0-9]|[,，.][0-9]|\s*%)|(?<![0-9,，.])(?:[0-9]{1,3}(?:[,，][0-9]{3})+|[0-9]+)(?:\.[0-9]+)?\s*[億亿萬万]\s*(?:美[元金]|USD)(?![A-Za-z0-9]))))`, "i");
+  const I_DEPLOYMENT_REFERENCE = new RegExp(String.raw`^(?:the|this)\s+(?:deployment|rollout|contract)\b|^(?:該|这|此)(?:部署|合約|合同)`, "i");
+  const I_DEPLOYMENT_CAUSE = new RegExp(String.raw`\b(?:from|because of|through|thanks to) (?:this|the) (?:deployment|rollout|contract)\b|因(?:本|該|该|這次|这次)(?:部署|合約|合同)`, "i");
+  const I_INCIDENT_REFERENCE = new RegExp(String.raw`^(?:the|this)\s+(?:incident|attack|compromise|breach|release)\b|^(?:該|这|此)(?:事件|攻擊|攻击|調查|调查)`, "i");
+  const I_INCIDENT_CONTINUATION = new RegExp(String.raw`^(?:its\s|the (?:attackers?|incident|attack|compromis\w*|package|release|registry)\b|攻擊者|攻击者|駭客|黑客|該(?:事件|攻擊|攻击|套件|版本|調查|调查))`, "i");
+  const I_CHANNEL_HARM = new RegExp(String.raw`\b(?:(?:distributed|published|uploaded|pushed|shipped|served|released)\b.{0,90}\b(?:malicious|compromised|tampered|infected)|(?:malicious|compromised|tampered|infected)\b.{0,90}\b(?:was |were )?(?:distributed|published|uploaded|pushed|shipped|served|released)|(?:compromised|hacked|breached|tampered with|took control of)\b.{0,80}\b(?:registry|release|package|channel)|(?:customers?|users?|credentials?|data|accounts?)\s+(?:were|was)\s+(?:compromised|stolen|exposed))\b|(?:惡意|恶意|竊密|窃密).{0,65}(?:上架|發布|发布|散布|推送)|(?:上架|發布|发布|散布|推送).{0,45}(?:惡意|恶意|竊密|窃密)|(?:入侵|操控|控制).{0,35}(?:官方發布|官方发布|套件庫|套件库)`, "i");
+  const I_SUPPLY_ATTACK = new RegExp(String.raw`supply.chain|發布鏈|供應鏈|official release|官方發布`, "i");
+  const I_RELEASE_CHANNEL = new RegExp(String.raw`(?<![A-Za-z0-9])(?:PyPI|container|registry|published package|malicious version)(?![A-Za-z0-9])|惡意版本|發布渠道`, "i");
+  const I_MONITORING = new RegExp(String.raw`\b(?:unmonitored|monitoring gap|unobserved traffic)\b|監控缺口|未受監控`, "i");
+  const I_DEPLOYMENT = new RegExp(String.raw`\b(?:deploy\w*|contract|refinery|factory|enterprise rollout)\b|部署|合約|煉油廠`, "i");
+  const I_DIRECT_METRIC = new RegExp(String.raw`^(?:(?:its|the company's)\s+(?:annualized |quarterly |annual )?)?(?:\b(?:revenue|earnings|operating costs?|market share|sales)\b|營收|营收|營業收入|营业收入|營運成本|运营成本|市佔(?:率)?|市占(?:率)?)|^(?:the company|the startup|the firm|it|該公司|该公司|該企業|该企业)(?:\b|\s*已)`, "i");
+  const I_CJK_METRIC_OWNER = new RegExp(String.raw`([A-Z][A-Za-z0-9_-]*)\s*(?:的)?(?:超|逾|近)?[一二兩三四五六七八九十]+分之[一二兩三四五六七八九十]+(?:營收|营收)`, "");
+  const I_FISCAL_SUBJECT = new RegExp(String.raw`(?:^|[！!，,]\s*)([一-鿿]{2,12})\s+(?=Q[1-4]\b|FY\s*[0-9])`, "");
+  const I_GENERIC_ACTORS = new Set(["the", "a", "an", "ai", "how", "as", "report", "new", "after", "breaking"]);
+  const I_MONEY = new RegExp(PURCHASE_AMOUNT, "gi");
+
+  function sameEvidenceActor(part, actor) {
+    return actor && part.toLowerCase().startsWith(actor.toLowerCase())
+      && I_EVIDENCE_ACTION.test(part.slice(actor.length).trimStart());
+  }
+
+  function evidenceAmount(pattern, part) {
+    const matches = [...part.matchAll(new RegExp(pattern.source, "gi"))];
+    return Math.max(0, ...matches.filter(match => !I_VALUE_CONTEXT.test(part.slice(match.index + match[0].length)))
+      .map(match => purchaseMoney(match.slice(1).find(value => value !== undefined))));
+  }
+
+  function actionAmount(part) {
+    const action = part.match(I_CAPITAL_ACTION);
+    if (!action) return 0;
+    const tail = part.slice(action.index);
+    const match = tail.match(I_CAPITAL_VALUE);
+    return match?.index === 0 && !I_VALUE_CONTEXT.test(tail.slice(match[0].length)) ? purchaseMoney(match[1]) : 0;
+  }
+
+  function capitalAction(action) {
+    if (/^invest|^commit|^allocat|^投[資资入]|^斥[資资]/i.test(action)) return "investment";
+    if (/^rais|^secur|^募集|^募得|^[籌筹]得/i.test(action)) return "raising";
+    return "closing";
+  }
+
+  function capitalScope(headlineTail, supportTail) {
+    const scope = text => text.replace(I_MONEY, "").replace(/^[ \t,，]+|[ \t,，]+$/g, "").toLowerCase();
+    const wanted = scope(headlineTail), actual = scope(supportTail);
+    return wanted.length >= 8 && /\b(?:in|for|into)\s+\w|[一-鿿]{4}/i.test(wanted)
+      && actual.startsWith(wanted) && !/^[\p{L}\p{N}]/u.test(actual.slice(wanted.length));
+  }
+
+  function eventEvidence(title, summary, finance, purchase) {
+    const lead = title.match(I_EVIDENCE_ACTOR)?.[0];
+    const actor = lead && !I_GENERIC_ACTORS.has(lead.toLowerCase()) ? lead : "";
+    const owner = title.match(I_CJK_METRIC_OWNER) || title.match(I_FISCAL_SUBJECT);
+    const metricActor = owner?.[1] || actor;
+    const parts = text => text.split(I_EVIDENCE_CLAUSE).flatMap(sentence => sentence.split(I_EVIDENCE_ASIDE))
+      .map(part => part.trim()).filter(Boolean);
+    const headlines = parts(title), source = [...headlines, ...parts(summary)];
+    const titleAction = finance && !purchase && title.match(I_CAPITAL_ACTION);
+    const financialEvent = !purchase && (owner || I_FINANCIAL_EVENT.test(title)
+      && (I_FINANCIAL_ASSERTION.test(title) || I_METRIC_VALUE.test(title)));
+    const monitorEvent = I_MONITORING.test(title) || /\b(?:audit|monitoring)\b|稽核|監控|监控/i.test(title);
+    const deploymentEvent = !purchase && I_DEPLOYMENT.test(title);
+    const actorMention = actor && new RegExp("(?<![A-Za-z0-9_-])" + actor + "(?![A-Za-z0-9_-])", "i");
+    let capital = 0, savings = 0, business = false, monitored = false, harm = false;
+    let incident = false, deployed = false, reported = false;
+    for (const [index, part] of source.entries()) {
+      const headline = index < headlines.length, firstSummary = index === headlines.length;
+      const sameActor = sameEvidenceActor(part, actor);
+      const sameReporter = sameEvidenceActor(part, metricActor), followsReporter = reported;
+      reported = sameReporter && !headline;
+      if (I_EVIDENCE_UNASSERTED.test(part)) {
+        incident = deployed = false;
+        continue;
+      }
+      if (titleAction && headline && index === 0) {
+        capital = actionAmount(part);
+      } else if (titleAction && !capital && firstSummary && sameActor) {
+        const actual = part.match(I_CAPITAL_ACTION);
+        if (actual && capitalAction(titleAction[0]) === capitalAction(actual[0])
+          && capitalScope(title.slice(titleAction.index + titleAction[0].length), part.slice(actual.index + actual[0].length))) {
+          capital = actionAmount(part);
+        }
+      }
+      if (financialEvent && (headline || sameReporter || (firstSummary || followsReporter) && I_DIRECT_METRIC.test(part))) {
+        business ||= I_METRIC_VALUE.test(part);
+      }
+      if (monitorEvent && (headline || sameActor || firstSummary && I_MONITORING_REFERENCE.test(part))) {
+        monitored ||= I_MONITORING_SCOPE.test(part);
+      }
+      if (deploymentEvent && (headline || deployed && (
+        I_DEPLOYMENT_REFERENCE.test(part) || sameActor && I_DEPLOYMENT_CAUSE.test(part)))) {
+        savings = Math.max(savings, evidenceAmount(I_SAVINGS_VALUE, part));
+      }
+      deployed = deploymentEvent && I_DEPLOYMENT.test(part) && (headline || sameActor);
+      const relatedIncident = headline || sameActor || incident && I_INCIDENT_REFERENCE.test(part);
+      const introduces = I_SUPPLY_ATTACK.test(part) && /\b(?:attack|compromise|breach|incident)\b|攻擊|攻击|入侵|事件/i.test(part);
+      const continues = incident && I_INCIDENT_CONTINUATION.test(part);
+      if ((relatedIncident || introduces && actorMention?.test(part) || continues) && (introduces || continues)) {
+        harm ||= I_RELEASE_CHANNEL.test(part) && I_CHANNEL_HARM.test(part);
+        incident = true;
+      } else {
+        incident = false;
+      }
+    }
+    return { capital, savings, business, monitored, harm };
+  }
+
+  function impactScore(native, basis, personnelImpact, modelRelease = false, current = true, access = true, generalAccess = true, namedAccess = true, pathways = true, boundPurchase = true, boundEvidence = true) {
     const bounded = (s) => Array.from(String(s || "").split(/延伸閱讀|延伸阅读|相關文章|相关文章|read more|related articles/i)[0]).slice(0, 1600).join("");
     const title = bounded(native?.title_original || native?.title), summary = bounded(native?.summary);
     if (!title) return { i: 0, p: 0, e: 0, c: 0, total: 0, passes: false };
@@ -286,13 +408,13 @@
     const funding = financing && !/\b(?:IPO|initial public offering)\b|首次公開募股|首次公开募股/i.test(title)
       && !/\b(?:acquires|acquired|merges|merged)\b|(?:正式|已)?(?:收購|收购|併購|并购)/i.test(title.slice(0, financing.index));
     const purchase = boundPurchase && !funding && PURCHASE_HEADLINE.test(title);
-    const amount = purchase ? purchaseConsideration(title, summary) : legacyAmount;
-    const savings = !purchase && /\b(?:annual cost savings|realized savings|saved in operating costs)\b|年度節省成本|已節省成本/i.test(text)
+    let amount = purchase ? purchaseConsideration(title, summary) : legacyAmount;
+    let savings = !purchase && /\b(?:annual cost savings|realized savings|saved in operating costs)\b|年度節省成本|已節省成本/i.test(text)
       && /\b(?:deploy\w*|contract|refinery|factory|enterprise rollout)\b|部署|合約|煉油廠/i.test(text) ? dollars(text) : 0;
     const supplyHarm = /supply.chain|發布鏈|供應鏈|official release|官方發布/i.test(text)
       && /(?<![A-Za-z0-9])(?:PyPI|container|registry|published package|malicious version)(?![A-Za-z0-9])|惡意版本|發布渠道/i.test(text)
       && /\b(?:attack|compromis\w*|malicious|stolen|breach|hacked|exfiltrat\w*)\b|入侵|惡意|竊取|外洩/i.test(text);
-    const monitoredGap = /\b(?:unmonitored|monitoring gap|unobserved traffic)\b|監控缺口|未受監控/i.test(text)
+    let monitoredGap = /\b(?:unmonitored|monitoring gap|unobserved traffic)\b|監控缺口|未受監控/i.test(text)
       && /\d+(?:\.\d+)?\s*%/.test(summary);
     const unitCost = ([...summary.matchAll(/\$\s*\d+(?:\.\d+)?/g)].length
       + [...summary.matchAll(/\b\d+(?:\.\d+)?\s+cents?\b/gi)].length >= 2)
@@ -303,9 +425,20 @@
     const deployment = /\b(?:deploy\w*|contract|refinery|factory|enterprise rollout)\b|部署|合約|煉油廠/i.test(industryTitle);
     const content = /\b(?:clip|trailer|video generated|film|Odyssey)\b|影片片段|電影預告/i.test(title);
     const product = /\b(?:launch\w*|releas\w*|introduc\w*|unveil\w*|open.sourc\w*|redesign|update|integration|platform|tool)\b|推出|發布|開源|改版|更新|平台|工具/i.test(title) && !content;
-    let i = supplyHarm || amount >= 1e9 ? 40 : amount >= 1e8 || savings >= 1e8 || monitoredGap ? 30
+    let quantifiedBusiness = !purchase && /revenue|earnings|operating costs?|market share|營收|营收|營運成本|市佔|市占/i.test(text)
+      && (/\d+(?:\.\d+)?\s*%/.test(text) || dollars(text) > 0);
+    let impactSupplyHarm = supplyHarm;
+    if (boundEvidence) {
+      const bound = eventEvidence(title, summary, finance, purchase);
+      if (!purchase) amount = bound.capital;
+      savings = bound.savings;
+      quantifiedBusiness = bound.business;
+      monitoredGap = bound.monitored;
+      impactSupplyHarm = bound.harm;
+    }
+    let i = impactSupplyHarm || amount >= 1e9 ? 40 : amount >= 1e8 || savings >= 1e8 || monitoredGap ? 30
       : deployment || unitCost || (finance && amount > 0) ? 15 : product ? 5 : 0;
-    if (!purchase && /revenue|earnings|operating costs?|market share|營收|营收|營運成本|市佔|市占/i.test(text) && (/\d+(?:\.\d+)?\s*%/.test(text) || dollars(text) > 0)) i = Math.max(30, i);
+    if (quantifiedBusiness) i = Math.max(30, i);
     if (basis === "supported_core") i = Math.max(15, i);
     let p = basis === "supported_core" || supplyHarm || (finance && legacyAmount > 0) || product || deployment ? 20 : unitCost ? 10 : 0;
     const titleWords = new Set((title.toLowerCase().match(/[a-z0-9]+/g) || []));
@@ -393,15 +526,15 @@
     return primary.length ? primary : fallback;
   }
 
-  function selectIds(decisions, limit = 20, target = 5, mixed = true, boundPurchase = true) {
+  function selectIds(decisions, limit = 20, target = 5, mixed = true, boundPurchase = true, boundEvidence = true, protectFallback = false) {
     const selected = [], counts = new Map();
     const rest = selectionPool(decisions, mixed);
     const primaries = rest.filter(d => d.supplement_impact.passes).length;
     if (mixed) target = Math.min(target, Math.max(primaries, Math.min(3, primaries + 2)));
     const newlyAdmitted = d => {
-      if (!mixed || d.supplement_impact.passes || !d.featured_primary_item.source_material || !d.eligibility_basis) return false;
+      if (!protectFallback || !mixed || d.supplement_impact.passes || !d.featured_primary_item.source_material || !d.eligibility_basis) return false;
       const previous = impactScore(d.featured_primary_item.source_material, d.eligibility_basis, null,
-        d.featured_business_events?.includes("model_release"), true, false, true, true, true, boundPurchase);
+        d.featured_business_events?.includes("model_release"), true, false, true, true, true, boundPurchase, boundEvidence);
       return !selectionTier(previous) && !same(previous, d.supplement_impact);
     };
     if (rest.length && selectionTier(rest[0].supplement_impact) === "fallback") target = Math.min(target, 2);
@@ -424,11 +557,29 @@
     return selected;
   }
 
+  const MIXED_POLICIES = [V5, V51, V52, V6, V61, V62, CURRENT_POLICY];
+  const BOUND_PURCHASE_POLICIES = [V61, V62, CURRENT_POLICY];
+  const BOUND_EVIDENCE_POLICIES = [V62, CURRENT_POLICY];
+
+  function impactForPolicy(native, basis, personnel, modelRelease, policy) {
+    const access = MIXED_POLICIES.includes(policy);
+    return impactScore(native, basis, personnel, modelRelease, access || policy === V4, access,
+      [V51, V52, V6, V61, V62, CURRENT_POLICY].includes(policy),
+      [V52, V6, V61, V62, CURRENT_POLICY].includes(policy),
+      [V6, V61, V62, CURRENT_POLICY].includes(policy),
+      BOUND_PURCHASE_POLICIES.includes(policy), BOUND_EVIDENCE_POLICIES.includes(policy));
+  }
+
+  function selectForPolicy(decisions, policy) {
+    return selectIds(decisions, 20, 5, MIXED_POLICIES.includes(policy),
+      BOUND_PURCHASE_POLICIES.includes(policy), BOUND_EVIDENCE_POLICIES.includes(policy), policy !== CURRENT_POLICY);
+  }
+
   function valid(parent, now = Date.now()) {
     try {
       const g = parent?.publisher_governance, p = parent?.brief_events;
       if (!g || !p || g.record_type !== "publisher_governance_projection" || g.schema_version !== 2
-        || !["impact-v3-empty-fallback", V4, V5, V51, V52, V6, CURRENT_POLICY].includes(g.selection_policy) || g.default_visible_limit !== 5
+        || !["impact-v3-empty-fallback", V4, V5, V51, V52, V6, V61, V62, CURRENT_POLICY].includes(g.selection_policy) || g.default_visible_limit !== 5
         || g.policy_id !== POLICY || g.status !== "ready" || !/^[0-9a-f]{64}$/.test(g.registry_revision || "")
         || !/^pg2_[0-9a-f]{24}$/.test(g.generation_id || "") || !/^bg1_[0-9a-f]{24}$/.test(p.generation_id || "")
         || !/^[0-9a-f]{64}$/.test(p.state_revision || "") || !["ready", "recovered"].includes(p.status)
@@ -509,16 +660,16 @@
             || articles.get(a).source_policy.source_tier_rank - articles.get(b).source_policy.source_tier_rank || compareIds(a, b));
           const s = articles.get(rid).supplement_evidence;
           const impact = d.supplement_impact;
-          const access = [V5, V51, V52, V6, CURRENT_POLICY].includes(g.selection_policy);
-          const current = access || g.selection_policy === V4;
-          if (!same(impact, impactScore(primary.source_material, d.eligibility_basis, s.personnel_impact,
-            core.length > 0 && allowedKinds(event, articles.get(rid)).includes("model_release"), current, access, [V51, V52, V6, CURRENT_POLICY].includes(g.selection_policy), [V52, V6, CURRENT_POLICY].includes(g.selection_policy), [V6, CURRENT_POLICY].includes(g.selection_policy), g.selection_policy === CURRENT_POLICY))
+          if (!same(impact, impactForPolicy(primary.source_material, d.eligibility_basis, s.personnel_impact,
+            core.length > 0 && allowedKinds(event, articles.get(rid)).includes("model_release"), g.selection_policy))
             || d.selection_tier !== selectionTier(impact)) return false;
           for (const id of expectedSupport) {
             const evidence = articles.get(id).supplement_evidence;
             const basis = core.length ? "supported_core" : evidence.kind;
             const modelRelease = core.length > 0 && allowedKinds(event, articles.get(id)).includes("model_release");
-            const expectedScore = rank(impactScore(refs.get(id).source_material, basis, evidence.personnel_impact, modelRelease, current, access, [V51, V52, V6, CURRENT_POLICY].includes(g.selection_policy), [V52, V6, CURRENT_POLICY].includes(g.selection_policy), [V6, CURRENT_POLICY].includes(g.selection_policy), g.selection_policy === CURRENT_POLICY), d.selection_class, event.effective_at, Date.parse(g.generated_at));
+            const expectedScore = rank(impactForPolicy(refs.get(id).source_material, basis,
+              evidence.personnel_impact, modelRelease, g.selection_policy), d.selection_class,
+              event.effective_at, Date.parse(g.generated_at));
             if (scores.get(id) !== expectedScore) return false;
           }
           if (ranked[0] !== rid || d.featured_score !== scores.get(rid)
@@ -537,7 +688,7 @@
       return setSame([...refIds], [...articles.keys()]) && setSame(eligible, g.featured_event_ids)
         && unique(g.daily_selected_event_ids) && g.daily_selected_event_ids.length <= 20
         && subset(g.daily_selected_event_ids, eligible) && same(g.daily_selected_event_ids, p.selected_event_ids)
-        && same(g.daily_selected_event_ids, selectIds(g.events, 20, 5, [V5, V51, V52, V6, CURRENT_POLICY].includes(g.selection_policy), g.selection_policy === CURRENT_POLICY));
+        && same(g.daily_selected_event_ids, selectForPolicy(g.events, g.selection_policy));
     } catch { return false; }
   }
 
@@ -574,7 +725,7 @@
       || daily.selection_diagnostics?.score_gate !== null
       || daily.selection_diagnostics?.selection_policy !== g.selection_policy
       || daily.selection_diagnostics?.default_visible_limit !== 5
-      || daily.selection_diagnostics?.core_count !== selectionPool(g.events, [V5, V51, V52, V6, CURRENT_POLICY].includes(g.selection_policy)).filter((d) => d.selection_class === "core").length
+      || daily.selection_diagnostics?.core_count !== selectionPool(g.events, MIXED_POLICIES.includes(g.selection_policy)).filter((d) => d.selection_class === "core").length
       || daily.selection_diagnostics?.supplement_candidate_count !== g.events.filter((d) => d.featured_eligible && d.selection_class === "supplement").length) return false;
     const decisions = new Map(g.events.map((d) => [d.brief_event_id, d]));
     const events = new Map(p.events.map((e) => [e.brief_event_id, e]));
@@ -633,8 +784,8 @@
     // Decide globally before reader filters. An unavailable incoming bundle
     // may reuse primary news, but must not activate fallback from cache.
     const eligible = active.map(e => decisions.get(e.brief_event_id));
-    const mixed = [V5, V51, V52, V6, CURRENT_POLICY].includes(g.selection_policy);
-    const chosen = new Set(selectIds(eligible, 20, 5, mixed, g.selection_policy === CURRENT_POLICY));
+    const mixed = MIXED_POLICIES.includes(g.selection_policy);
+    const chosen = new Set(selectForPolicy(eligible, g.selection_policy));
     const pool = selectionPool(eligible, mixed).filter(d => !mixed || d.selection_tier === "primary" || chosen.has(d.brief_event_id));
     const ids = new Set(pool.filter(d => !cached || d.selection_tier === "primary").map(d => d.brief_event_id));
     const events = active.filter(e => ids.has(e.brief_event_id)).map((e) => view(e, decisions.get(e.brief_event_id)));

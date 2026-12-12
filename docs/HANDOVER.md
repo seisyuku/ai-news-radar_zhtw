@@ -1,6 +1,14 @@
 # AI News Radar 交接摘要
 
-更新：2026-12-11（臺北）。本頁保留目前有效狀態與 2026-12-02 起的交接紀錄。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
+更新：2026-12-12（臺北）。本頁保留目前有效狀態與 2026-12-03 起的交接紀錄。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
+
+## 12/12 IPEC R02、R01 本機候選
+
+R02 先將非併購 I 的資本、財務、監控、實現節省與發布鏈實害連到原文所述事件。接著 R01 移除候補保護，使同階候補依新鮮度、發布者扣分及事件 ID 決定席次。舊政策各按原規則驗證。正式規格、驗收與結果見[契約與發布](FEATURED_IMPACT_20261031.md#契約與發布)。
+
+97 份固定快照共 15,694 筆事件、592 筆支持文章評分。R02 只調整兩筆文章的 I，P／E／C 逐篇一致。歷史 Amazon 財報預告退出，Microsoft 籌債計畫降低 I 但原本就未入選。R01 在這 97 份未改變選集，三則同分的固定對照確認新舊版選入差異。Python 與讀者端均接受配對資料，讀者拒收跨代資料。
+
+隔離副本以 `95bfacfe2ee83ecdab10abcd63888604075a1c48` 為基準，候選為 `impact-v6.3-fallback-ranking`。完整離線回歸 2,613 項通過，有 109 則既有 feedparser 棄用警告。候補控制組由兩則舊資格報導改為新鮮度較高的取得條件報導與原第一名。本機候選、逐份結果及可套用差異位於 `/Users/lordmi/Downloads/radar-ipec-review.ivCLBT/`。下一步待維護者授權發布，建議 GPT-6.2 Sol／High 整合當時最新 master，重驗成對資料並讀回 Pages。
 
 ## 12/11 評分與併購辨識正式發布
 
@@ -123,18 +131,6 @@ S00 本機證據在 `/Users/lordmi/Downloads/ai-news-radar-state-audit-20261203-
 依維護者裁決撤銷臺北 12/11 00:00 的自動停用，正式刷新持續收件，累積足夠資料後再決定是否取消。下一步建議 GPT-6.2 Sol／Medium，以 `source-status.json` 的 `official_ai/aws_news_en` 及 `aws_english_trial` 核對日常刷新，再按公告網址合併跨輪重複計數，評估平日新增事件、補證及收件穩定性。發布前的比較樣本集中於 re:Invent，無法用以估計平日收錄增益。[試行範圍](SOURCE_COVERAGE.md#2026-12-03-aws-英文-rss-定向試行)
 
 臺北 12/03 13:05:35 `c718ef115815` 期中讀回。12:38、13:05 兩輪中英文子來源均成功，英文每輪 1 筆。按官方網址去重後共 0 件新事件、1 件 AI Factories 官方補證，兩輪均連回同一篇 TechCrunch 原卡。正式七份資料同代，事件與發布者治理正常，英文試行文章未進全量、重點、事件或模型雷達。兩輪相隔約 27 分鐘。[13:05 正式刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/47039977739)
-
-## 12/02 P1 與 P2 正式發布
-
-Claude Code Releases `f4e2fde7d1c8` 與 OpenRouter 模型市場動態 `2d194f43c99e` 分別提交並推送 master。整合候選 2,485 項測試通過。臺北 09:49:49 快照 `197f10b65df2` 共 213 篇一般 AI 新聞，15 個來源成功，失敗及降級皆 0。P1 收到 `v2.1.334` 與 `v2.1.333`，其中較新的 `v2.1.334` 進 24 小時一般清單，兩版各自有永久連結。[離線 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46789843505) · [正常刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46790259472) · [資料 Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46790520570)
-
-OpenRouter 初次刷新拒收型錄。重跑確認官方型錄與總數同為 469，建立 439 模型基線，其中 18 個有預定到期日，首輪目錄異動 0。正式站 20 檔與生成提交逐位元一致，Chrome 桌機及手機通過。當期價格與目錄異動均為 0，板塊依設計隱藏。以固定資料驗證兩組異動可同時呈現與鍵盤操作。證據存於 `/Users/lordmi/Downloads/ai-news-radar-p1-p2-release-20261202/`。例行讀回建議 GPT-6.2 Sol／Medium。[首次刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46789867523) · [資產檢查](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46789843445)
-
-## 12/02 官方材料入口正式發布
-
-程式 `e0fba4c9a73b` 整合最新 master，沿用正常刷新啟用三個固定官方入口，每輪最多兩頁。發布候選 2,452 項測試通過，Claude Code Releases 與 OpenRouter 候選另留本機。第一輪正常刷新產生 `4d9088046c6d`，臺北 07:42:38 快照共 202 篇一般 AI 新聞、14 個來源成功、失敗及降級皆 0。正式站 14 檔與生成提交逐位元一致。[離線 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46772249387)、[正常刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46772275048)、[資料 Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46772518616)
-
-Chrome 桌機及手機實際開啟 Amazon Ergo 的「官方材料」，核對 AWS 授權與新聞原文，事件資料各請求一次。讀回雜湊、瀏覽器結果與截圖位於 `/Users/lordmi/Downloads/ai-news-radar-official-reader-20261202/release/`。例行讀回建議 GPT-6.2 Sol／Medium。[正式站](https://seisyuku.github.io/ai-news-radar_zhtw/)
 
 ## 人工查漏參考
 

@@ -258,7 +258,198 @@ def pathway_impact(title, summary):
     return best
 
 
-def score(native, basis, personnel_impact=None, *, model_release=False, access=True):
+# Bind large non-acquisition evidence to an asserted action or metric. Keep
+# the older article-wide cues for P and for historical policy validation.
+EVIDENCE_CLAUSE = re.compile(r"[。！？!?；;\n]|\.(?=\s|$)")
+EVIDENCE_ASIDE = re.compile(r"[,，]\s*(?=(?:while|whereas|but|and|separately|meanwhile|according to|after|compared with)\b)|[，,]\s*(?=但|另|而|同時|相比|相較)|\s+(?=(?:while|whereas|but|meanwhile|separately)\b)", re.I)
+EVIDENCE_UNASSERTED = re.compile(
+    r"\b(?:may|might|could|would|if|whether|not|never|will|plans?|planning|proposed|proposes?|"
+    r"expects?|expected|project(?:s|ed|ion|ions)|forecast(?:s|ed)?|estimat(?:e|es|ed)|"
+    r"previously|formerly|last year|years? ago|hypothetical|simulations?|drills?|rumou?rs?|"
+    r"aims?|target(?:s|ed)?|potential|up to|prevent(?:s|ed|ing)?|risk of|to report)\b"
+    r"|尚未|並未|并未|不曾|預計|预计|預估|预估|預測|预测|推估|計畫|计划|擬|拟|可能|據傳|据传"
+    r"|演練|演练|為防|為避免|曾經|曾经|去年|往年|最高可|有望", re.I)
+EVIDENCE_ACTOR = re.compile(
+    r"^(?:[A-Z][A-Za-z0-9_'-]*)(?:[ \t]+[A-Z][A-Za-z0-9_'-]*)*"
+    r"|^[一-鿿]{2,16}?(?=\s*(?:已|正式|公布|公告|宣布|發布|发布|更新|投資|投资|部署|揭露|報告|營收|营收|財報|财报|監控|监控|供應|供应))")
+EVIDENCE_ACTION = re.compile(
+    r"^(?:['’]s\b|(?:has\s+)?(?:report\w*|post(?:s|ed)?|record\w*|announc\w*|publish\w*|"
+    r"invest\w*|raise\w*|secur\w*|complet\w*|clos\w*|deploy\w*|delivered|saved|found|"
+    r"reveal\w*|confirm\w*|disclos\w*|said|saw|distribut\w*|suffer\w*|launch\w*|release\w*|is missing|annualized revenue|"
+    r"operating costs?|revenue|earnings|market share|sales)\b"
+    r"|已|正式|公布|公告|宣布|發布|发布|更新|投資|投资|部署|揭露|報告|報告顯示|營收|营收|財報|财报|監控|监控|供應|供应|截至|上市前補交|最新文件|公開遞交|公开递交|第[一二三四0-9]季)")
+FINANCIAL_ASSERTION = re.compile(
+    r"\b(?:reports?|reported|posts?|posted|releases?|released|publishes?|published|announc\w*|"
+    r"miss(?:es|ed)|falls? short|tops?|beats?|files?|filed|quarterly results?|financial results?)\b|"
+    r"公告|發布|发布|公布|披露|揭露|財報|财报|季報|季报|年報|年报|業績|业绩|啟動|启动|遞交|递交", re.I)
+EVIDENCE_GENERIC_ACTOR = {"the", "a", "an", "ai", "how", "as", "report", "new", "after", "breaking"}
+EVIDENCE_COMPANY = r"(?:the company|the startup|the firm|it|該公司|该公司|該企業|该企业)"
+BUSINESS_METRIC = r"(?:\b(?:revenue|earnings|operating costs?|market share|sales)\b|營收|营收|營業收入|营业收入|營運成本|运营成本|市佔(?:率)?|市占(?:率)?)"
+FINANCIAL_EVENT = re.compile(BUSINESS_METRIC + r"|\b(?:financial results?|quarterly results?|financial report|operating loss|initial public offering)\b|(?<![A-Za-z0-9])(?:IPO|S-1)(?![A-Za-z0-9])|公開遞交申請|公开递交申请|財報|财报|業績|业绩|營業虧損|营业亏损|淨利|净利", re.I)
+EVIDENCE_PERCENT = r"[0-9]+(?:\.[0-9]+)?\s*(?:%|percent\b|％)"
+EVIDENCE_AMOUNT = PURCHASE_AMOUNT
+EVIDENCE_NUMBER = rf"(?:{EVIDENCE_AMOUNT}|{EVIDENCE_PERCENT})"
+METRIC_VALUE = re.compile(
+    rf"{BUSINESS_METRIC}\s*(?:(?:of|was|were|is|at|by|to|up|down|rose|fell|increased|decreased|grew|"
+    rf"climbed|declined|dropped|reached|hit|total(?:ed|led)|stood|stalled|came in at|has|"
+    rf"jumped|topped|surpassed|approximately|about|nearly|至|達|达|為|为|約|约|增|減|减|成長|增长|下滑|逾|"
+    rf"突破|首度突破|首破|衝上|冲上|升至|降至|[季年]增|[季年]減|[季年]减)\s*){{0,6}}{EVIDENCE_NUMBER}"
+    rf"|{EVIDENCE_NUMBER}\s*(?:(?:of|in|的)\s*)?(?:(?:Q[1-4]|FY\s*[0-9]+|quarterly|annual|annualized|AI)\s+){{0,3}}{BUSINESS_METRIC}"
+    rf"|{BUSINESS_METRIC}\s*(?:新台幣|新臺幣|人民幣)(?:（[^）]{{1,6}}）)?\s*[0-9]+(?:\.[0-9]+)?\s*[億亿萬万]元?\s*[,，]\s*[季年][增減减]\s*{EVIDENCE_PERCENT}", re.I)
+DIRECT_METRIC = re.compile(rf"^(?:(?:its|the company's)\s+(?:annualized |quarterly |annual )?)?{BUSINESS_METRIC}|^{EVIDENCE_COMPANY}(?:\b|\s*已)", re.I)
+FISCAL_SUBJECT = re.compile(r"(?:^|[！!，,]\s*)([一-鿿]{2,12})\s+(?=Q[1-4]\b|FY\s*[0-9])")
+CJK_METRIC_OWNER = re.compile(r"([A-Z][A-Za-z0-9_-]*)\s*(?:的)?(?:超|逾|近)?[一二兩三四五六七八九十]+分之[一二兩三四五六七八九十]+(?:營收|营收)")
+CAPITAL_ACTION = re.compile(
+    r"\b(?:launch(?:es|ed)?(?=\s+(?:a\s+)?\$[^.;]{1,32}\bstock (?:offering|sale)\b)|invests?|invested|committed|commits|allocated|allocates|raises?|raised|"
+    r"secured|secures|closed|closes|completed|completes|priced|prices)\b"
+    r"|(?:已|正式)?(?:投資|投资|投入|斥資|斥资|募集|募得|籌得|筹得|完成|定價|定价)", re.I)
+CAPITAL_VALUE = re.compile(
+    rf"(?:{CAPITAL_ACTION.pattern})\s*(?:(?:an?|another|additional|fresh|about|roughly|approximately|over|"
+    rf"more than|its|the|IPO|investment|funding|financing|round|of|at|約|约|逾|超過|超过|共|近|高達|高达|逾)\s*){{0,9}}"
+    rf"({EVIDENCE_AMOUNT})", re.I)
+VALUE_CONTEXT = re.compile(
+    r"^\s*[\(（]?\s*(?:valuat(?:ion|ed)|market (?:size|cap)|revenue|per (?:share|month|year|customer|token)|"
+    r"each share|of (?:another|historical)|估值|市值|市場規模|市场规模|營收|营收|每股|每月)", re.I)
+MONITORED_OBJECT = r"(?:traffic|requests?|calls?|interactions?|workloads?|sessions?|messages?|events?|流量|請求|请求|呼叫|工作負載|工作负载|事件)"
+MONITORING_SCOPE = re.compile(
+    rf"{EVIDENCE_PERCENT}\s*(?:of\s+)?(?:[\w-]+\s+){{0,5}}{MONITORED_OBJECT}\s*"
+    rf"(?:went unmonitored|(?:was|were) unmonitored|remained unmonitored|without monitoring|unobserved|"
+    rf"未受監控|未被監控|未受监控|未被监控)"
+    rf"|(?:monitoring gap|unmonitored|unobserved traffic|監控缺口|监控缺口|未受監控|未受监控)"
+    rf"\s*(?:affect(?:s|ed|ing)?|cover(?:s|ed|ing)?|in|of|for|accounted for|leaving|波及|影響|影响|涵蓋|覆盖|達|达)?"
+    rf"\s*{EVIDENCE_PERCENT}(?:\s*(?:of\s+)?(?:[\w-]+\s+){{0,5}}{MONITORED_OBJECT}|(?=\s*(?:[,，]|$)))", re.I)
+MONITORING_REFERENCE = re.compile(r"^(?:the (?:audit|report|tool|dashboard)|the AI (?:tool|dashboard)|the monitoring gap|該(?:報告|报告|稽核|工具|缺口))\b|^該(?:報告|报告|稽核|工具|缺口)", re.I)
+SAVINGS_VALUE = re.compile(
+    rf"(?:\b(?:saved|cut|reduced)\s+(?:about\s+)?({EVIDENCE_AMOUNT})\s+"
+    rf"(?:in\s+)?(?:annual\s+)?(?:operating |deployment )?costs?\b"
+    rf"|\b(?:realized|delivered|achieved|generated)\s+(?:annual |realized )?(?:cost )?savings of\s+({EVIDENCE_AMOUNT})"
+    rf"|\b(?:realized|delivered|achieved|generated)\s+({EVIDENCE_AMOUNT})\s+in (?:annual |realized )?(?:cost )?savings"
+    rf"|(?:已|實際|实际)(?:節省|节省)(?:年度)?(?:營運|运营)?成本\s*({EVIDENCE_AMOUNT}))", re.I)
+DEPLOYMENT_REFERENCE = re.compile(r"^(?:the|this)\s+(?:deployment|rollout|contract)\b|^(?:該|这|此)(?:部署|合約|合同)", re.I)
+DEPLOYMENT_CAUSE = re.compile(r"\b(?:from|because of|through|thanks to) (?:this|the) (?:deployment|rollout|contract)\b|因(?:本|該|该|這次|这次)(?:部署|合約|合同)", re.I)
+INCIDENT_REFERENCE = re.compile(r"^(?:the|this)\s+(?:incident|attack|compromise|breach|release)\b|^(?:該|这|此)(?:事件|攻擊|攻击|調查|调查)", re.I)
+INCIDENT_CONTINUATION = re.compile(
+    r"^(?:its\s|the (?:attackers?|incident|attack|compromis\w*|package|release|registry)\b"
+    r"|攻擊者|攻击者|駭客|黑客|該(?:事件|攻擊|攻击|套件|版本|調查|调查))", re.I)
+CHANNEL_HARM = re.compile(
+    r"\b(?:(?:distributed|published|uploaded|pushed|shipped|served|released)\b.{0,90}\b(?:malicious|compromised|tampered|infected)"
+    r"|(?:malicious|compromised|tampered|infected)\b.{0,90}\b(?:was |were )?(?:distributed|published|uploaded|pushed|shipped|served|released)"
+    r"|(?:compromised|hacked|breached|tampered with|took control of)\b.{0,80}\b(?:registry|release|package|channel)"
+    r"|(?:customers?|users?|credentials?|data|accounts?)\s+(?:were|was)\s+(?:compromised|stolen|exposed))\b"
+    r"|(?:惡意|恶意|竊密|窃密).{0,65}(?:上架|發布|发布|散布|推送)|(?:上架|發布|发布|散布|推送).{0,45}(?:惡意|恶意|竊密|窃密)"
+    r"|(?:入侵|操控|控制).{0,35}(?:官方發布|官方发布|套件庫|套件库)", re.I)
+
+
+def _evidence_parts(text):
+    return [part.strip() for sentence in EVIDENCE_CLAUSE.split(text)
+            for part in EVIDENCE_ASIDE.split(sentence) if part.strip()]
+
+
+def _same_evidence_actor(part, actor):
+    if actor and part.lower().startswith(actor.lower()):
+        return bool(EVIDENCE_ACTION.match(part[len(actor):].lstrip()))
+    return False
+
+
+def _amounts(pattern, part):
+    for match in pattern.finditer(part):
+        amount = next((value for value in match.groups() if value is not None), None)
+        if amount and not VALUE_CONTEXT.match(part[match.end():]):
+            yield _purchase_money(amount)
+
+
+def _action_amount(part):
+    action = CAPITAL_ACTION.search(part)
+    if not action:
+        return 0
+    match = CAPITAL_VALUE.match(part, action.start())
+    return _purchase_money(match[1]) if match and not VALUE_CONTEXT.match(part[match.end():]) else 0
+
+
+def _capital_action(action):
+    action = action.lower()
+    if re.match(r"invest|commit|allocat|投[資资入]|斥[資资]", action):
+        return "investment"
+    if re.match(r"rais|secur|募集|募得|[籌筹]得", action):
+        return "raising"
+    return "closing"
+
+
+def _capital_scope(headline_tail, support_tail):
+    terms = re.sub(EVIDENCE_AMOUNT, "", headline_tail, flags=re.I).strip(" \t,，")
+    supported = re.sub(EVIDENCE_AMOUNT, "", support_tail, flags=re.I).strip(" \t,，")
+    # Generic financial nouns do not identify a specific beneficiary or use.
+    return bool(len(terms) >= 8 and re.search(r"\b(?:in|for|into)\s+\w|[一-鿿]{4}", terms, re.I)
+                and supported.lower().startswith(terms.lower())
+                and (len(supported) == len(terms) or not supported[len(terms)].isalnum()))
+
+
+def event_evidence(title, summary, *, finance, purchase):
+    """Find high-impact evidence within the named event's own assertions."""
+    lead = EVIDENCE_ACTOR.match(title)
+    actor = lead[0] if lead and lead[0].lower() not in EVIDENCE_GENERIC_ACTOR else ""
+    owner = CJK_METRIC_OWNER.search(title) or FISCAL_SUBJECT.search(title)
+    metric_actor = owner[1] if owner else actor
+    title_parts = _evidence_parts(title)
+    summary_parts = _evidence_parts(summary)
+    title_action = CAPITAL_ACTION.search(title) if finance and not purchase else None
+    financial_event = not purchase and bool(owner or FINANCIAL_EVENT.search(title)
+                                            and (FINANCIAL_ASSERTION.search(title) or METRIC_VALUE.search(title)))
+    monitor_event = bool(MONITORING.search(title) or re.search(r"\b(?:audit|monitoring)\b|稽核|監控|监控", title, re.I))
+    deployment_event = not purchase and bool(DEPLOYMENT.search(title))
+    capital, savings, business, monitored, harm = 0, 0, False, False, False
+    incident = False
+    deployed = False
+    reported = False
+
+    for index, part in enumerate(title_parts + summary_parts):
+        headline = index < len(title_parts)
+        first_summary = index == len(title_parts)
+        same_actor = _same_evidence_actor(part, actor)
+        same_reporter = _same_evidence_actor(part, metric_actor)
+        follows_reporter = reported
+        reported = same_reporter and not headline
+        if EVIDENCE_UNASSERTED.search(part):
+            incident = deployed = False
+            continue
+        # A named action with an amount in the headline is authoritative.
+        # Without that amount, only a lead summary assertion that explicitly
+        # names the same subject, repeats the action, and identifies its scope
+        # may furnish it. An intervening amount is not a fallback.
+        if title_action and headline and index == 0:
+            capital = _action_amount(part)
+        elif title_action and not capital and first_summary and same_actor:
+            supporting_action = CAPITAL_ACTION.search(part)
+            if (supporting_action
+                    and _capital_action(title_action[0]) == _capital_action(supporting_action[0])
+                    and _capital_scope(title[title_action.end():], part[supporting_action.end():])):
+                capital = _action_amount(part)
+        if financial_event and (headline or same_reporter or (first_summary or follows_reporter) and DIRECT_METRIC.match(part)):
+            business = business or bool(METRIC_VALUE.search(part))
+        if monitor_event and (headline or same_actor or first_summary and MONITORING_REFERENCE.match(part)):
+            monitored = monitored or bool(MONITORING_SCOPE.search(part))
+        if deployment_event and (headline or deployed and (
+                DEPLOYMENT_REFERENCE.match(part) or same_actor and DEPLOYMENT_CAUSE.search(part))):
+            savings = max(savings, max(_amounts(SAVINGS_VALUE, part), default=0))
+        deployed = deployment_event and bool(DEPLOYMENT.search(part)) and (headline or same_actor)
+        related_incident = headline or same_actor or incident and INCIDENT_REFERENCE.match(part)
+        # An explicit name in an incident introduction can be the object of
+        # "responds to". The immediately following channel assertion can use
+        # a pronoun or the attackers as its subject.
+        introduces = SUPPLY_ATTACK.search(part) and re.search(
+            r"\b(?:attack|compromise|breach|incident)\b|攻擊|攻击|入侵|事件", part, re.I)
+        named_incident = bool(actor and re.search(
+            r"(?<![A-Za-z0-9_-])" + re.escape(actor) + r"(?![A-Za-z0-9_-])", part, re.I))
+        continues = incident and bool(INCIDENT_CONTINUATION.match(part))
+        if (related_incident or introduces and named_incident or continues) and (introduces or continues):
+            harm = harm or bool(RELEASE_CHANNEL.search(part) and CHANNEL_HARM.search(part))
+            incident = True
+        else:
+            incident = False
+    return capital, savings, business, monitored, harm
+
+
+def score(native, basis, personnel_impact=None, *, model_release=False, access=True, bound_evidence=True):
     """Score a qualified article from its bounded native material."""
     _, title, summary = signal_material.native(native)
     text = title + "\n" + summary
@@ -283,7 +474,16 @@ def score(native, basis, personnel_impact=None, *, model_release=False, access=T
     deployment = bool(DEPLOYMENT.search(industry_title))
     product = bool(PRODUCT.search(title) and not CONTENT_ONLY.search(title))
 
-    if supply_harm or amount >= 1_000_000_000:
+    quantified_business = bool(not purchase and re.search(r"revenue|earnings|operating costs?|market share|營收|营收|營運成本|市佔|市占", text, re.I)
+                               and (re.search(r"\d+(?:\.\d+)?\s*%", text) or _dollars(text) > 0))
+    impact_supply_harm = supply_harm
+    if bound_evidence:
+        capital_amount, realized_savings, quantified_business, monitored_gap, impact_supply_harm = event_evidence(
+            title, summary, finance=finance, purchase=purchase)
+        if not purchase:
+            amount = capital_amount
+
+    if impact_supply_harm or amount >= 1_000_000_000:
         impact = 40
     elif amount >= 100_000_000 or realized_savings >= 100_000_000 or monitored_gap:
         impact = 30
@@ -294,8 +494,6 @@ def score(native, basis, personnel_impact=None, *, model_release=False, access=T
     else:
         impact = 0
 
-    quantified_business = bool(not purchase and re.search(r"revenue|earnings|operating costs?|market share|營收|营收|營運成本|市佔|市占", text, re.I)
-                               and (re.search(r"\d+(?:\.\d+)?\s*%", text) or _dollars(text) > 0))
     if quantified_business:
         impact = max(30, impact)
     if basis == "supported_core":
