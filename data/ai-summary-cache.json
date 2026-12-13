@@ -2,6 +2,12 @@
   "version": 1,
   "prompt_version": "zh-tw-news-summary-v3",
   "entries": {
+    "eba2a29ecef77e65ece1d75657d44e2c1688a707b39d5cc01cfb857befbe671c": {
+      "summary": "Anthropic 調查 490,074 名 Claude 用戶，最大訴求為 AI 安全。",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "created_at": "2026-12-13T19:35:31.189568Z"
+    },
     "3f1f67f7cc428025e045e6df8bd0951f1aab67658fc79114c0f98cca0a4455e8": {
       "summary": "網路流傳的AI維京風格影片，呼應極右政治運動中殘留的維京意象。",
       "provider": "groq",
@@ -2995,15 +3001,25 @@
       "provider": "groq",
       "model": "qwen/qwen3.8-27b",
       "created_at": "2026-11-27T01:35:30.910042Z"
-    },
-    "9ca2a4f91d9f85195a77f060dd229f0169a2fe32a1e7badc68799f9d933f6cca": {
-      "summary": "瑞士聯邦網絡安全局通報，五起AI智能體攻擊中四起入侵電力、供水及通信系統。",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "created_at": "2026-11-27T01:35:30.910042Z"
     }
   },
   "rejections": {
+    "9c756244587f53aacbbabb9902989e9fd08bc363cc266f14068f5b5a0bfe3940": {
+      "reason": "validation_numeric_grounding",
+      "created_at": "2026-12-13T19:35:31.189568Z"
+    },
+    "e8b87b3800de24874e3f76f4db8bc89d01e0d7e532f8f8718ca9c8cd25d47887": {
+      "reason": "validation_numeric_grounding",
+      "created_at": "2026-12-13T19:05:37.486546Z"
+    },
+    "25f2070f491aaf59511c9f160cad3e240a4368108e754d98494523e3dee4073a": {
+      "reason": "validation_numeric_grounding",
+      "created_at": "2026-12-13T18:05:45.951315Z"
+    },
+    "69390df0b6fdef2b63b753a4eaa96da4a70fe34cf5a5dae4f7d84db9a3b5a27d": {
+      "reason": "insufficient_context",
+      "created_at": "2026-12-13T17:35:36.554765Z"
+    },
     "915172f6710cd7c912304e2b1efbb3427aa7e6cf06b424166f4139033d73b78c": {
       "reason": "validation_length",
       "created_at": "2026-12-13T15:35:43.290972Z"
@@ -4987,22 +5003,6 @@
     "8068fd8fb729f15ab956c3bc966bd6efacfec56fc80579394bbc167e72aa6f04": {
       "reason": "validation_length",
       "created_at": "2026-08-25T17:23:19.361212Z"
-    },
-    "44684fe81e9d4c4beb314a62e7dd6a29ff1e91161b9d36d8dba9ba6826af7af2": {
-      "reason": "insufficient_context",
-      "created_at": "2026-08-25T17:23:19.361212Z"
-    },
-    "69390df0b6fdef2b63b753a4eaa96da4a70fe34cf5a5dae4f7d84db9a3b5a27d": {
-      "reason": "insufficient_context",
-      "created_at": "2026-12-13T17:35:36.554765Z"
-    },
-    "25f2070f491aaf59511c9f160cad3e240a4368108e754d98494523e3dee4073a": {
-      "reason": "validation_numeric_grounding",
-      "created_at": "2026-12-13T18:05:45.951315Z"
-    },
-    "e8b87b3800de24874e3f76f4db8bc89d01e0d7e532f8f8718ca9c8cd25d47887": {
-      "reason": "validation_numeric_grounding",
-      "created_at": "2026-12-13T19:05:37.486546Z"
     }
   }
 }
