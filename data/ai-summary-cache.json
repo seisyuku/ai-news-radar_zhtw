@@ -2,6 +2,12 @@
   "version": 1,
   "prompt_version": "zh-tw-news-summary-v3",
   "entries": {
+    "ed850b6ada935b7b0ad46f123c023dbde8426cb7bfd08c40f3408d546b94bfc7": {
+      "summary": "Google 宣佈新 Gemini agent 開放美國、加拿大、澳洲及韓國用戶使用。",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "created_at": "2026-12-14T17:05:40.822301Z"
+    },
     "585c254b8603065a5b306f8730ff0f46ffccca24ec8531592441f1f379653661": {
       "summary": "DeepSeek更新V4.1-Flash-1214，支援並行工具呼叫以加速代理。",
       "provider": "groq",
@@ -2995,15 +3001,33 @@
       "provider": "groq",
       "model": "qwen/qwen3.8-27b",
       "created_at": "2026-11-28T11:05:33.734478Z"
-    },
-    "1074fc5ad296fd581a9e1f79661a1cb869d3fd10484545c24f004af4bbcce326": {
-      "summary": "螞蟻集團Afu團隊開源LingSante-3.1-flash，為560B參數MoE醫療模型，採用MIT授權。",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "created_at": "2026-11-28T09:59:00.906683Z"
     }
   },
   "rejections": {
+    "0aa9d66de6f6048b8dfd5228e075383424eb1d05a8a2603cab5c5192da81decf": {
+      "reason": "insufficient_context",
+      "created_at": "2026-12-14T17:05:40.822301Z"
+    },
+    "1a67b5beda270cd7263723d609fa7b230d1291a78ea83982719f2aa953bb99fb": {
+      "reason": "insufficient_context",
+      "created_at": "2026-12-14T17:05:40.822301Z"
+    },
+    "9c756244587f53aacbbabb9902989e9fd08bc363cc266f14068f5b5a0bfe3940": {
+      "reason": "validation_numeric_grounding",
+      "created_at": "2026-12-14T14:05:39.333792Z"
+    },
+    "25f2070f491aaf59511c9f160cad3e240a4368108e754d98494523e3dee4073a": {
+      "reason": "validation_numeric_grounding",
+      "created_at": "2026-12-14T06:32:55.352387Z"
+    },
+    "c3307e11ef3f95eb1c0156fa6f06ed48d5f99997700901a27d27da34100a96f8": {
+      "reason": "validation_numeric_grounding",
+      "created_at": "2026-12-14T05:05:36.870319Z"
+    },
+    "915172f6710cd7c912304e2b1efbb3427aa7e6cf06b424166f4139033d73b78c": {
+      "reason": "validation_length",
+      "created_at": "2026-12-14T04:05:37.815600Z"
+    },
     "bde916f2b8cf6da1312ddc32e2dc2d7a1577eddac0f301cd43e619bf2e9d1137": {
       "reason": "validation_length",
       "created_at": "2026-12-14T02:05:37.553275Z"
@@ -4979,30 +5003,6 @@
     "d09eadc7dcce215c9dedfedb044c4e4fcd28fb69dfc9945df321c2522bd1f2bb": {
       "reason": "insufficient_context",
       "created_at": "2026-08-26T08:05:31.454703Z"
-    },
-    "76e342cf40421876abaeb791f0c229341ad6a73f645fc0f2e03f38c639963650": {
-      "reason": "insufficient_context",
-      "created_at": "2026-08-26T07:05:28.803834Z"
-    },
-    "f801baa319c2e80b6cce6dab61d0c42f897565f3dad0c16ea56a9303fc35e485": {
-      "reason": "insufficient_context",
-      "created_at": "2026-08-26T05:35:23.446297Z"
-    },
-    "915172f6710cd7c912304e2b1efbb3427aa7e6cf06b424166f4139033d73b78c": {
-      "reason": "validation_length",
-      "created_at": "2026-12-14T04:05:37.815600Z"
-    },
-    "c3307e11ef3f95eb1c0156fa6f06ed48d5f99997700901a27d27da34100a96f8": {
-      "reason": "validation_numeric_grounding",
-      "created_at": "2026-12-14T05:05:36.870319Z"
-    },
-    "25f2070f491aaf59511c9f160cad3e240a4368108e754d98494523e3dee4073a": {
-      "reason": "validation_numeric_grounding",
-      "created_at": "2026-12-14T06:32:55.352387Z"
-    },
-    "9c756244587f53aacbbabb9902989e9fd08bc363cc266f14068f5b5a0bfe3940": {
-      "reason": "validation_numeric_grounding",
-      "created_at": "2026-12-14T14:05:39.333792Z"
     }
   }
 }
