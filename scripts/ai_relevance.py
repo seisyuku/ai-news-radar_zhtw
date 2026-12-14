@@ -8,10 +8,10 @@ from typing import Any
 from urllib.parse import urlparse
 
 try:
-    from .publisher_material import event_promotion
+    from .publisher_material import event_promotion, football_prediction_comparison
     from .personnel_changes import detect as personnel_change
 except ImportError:
-    from publisher_material import event_promotion
+    from publisher_material import event_promotion, football_prediction_comparison
     from personnel_changes import detect as personnel_change
 
 try:
@@ -422,6 +422,11 @@ def _score_base_ai_relevance(record: dict[str, Any]) -> dict[str, Any]:
             signals=[],
             noise=["unsafe_promotional_content"],
         )
+
+    if football_prediction_comparison(record.get("title_original") or title):
+        return _result(is_ai_related=False, score=0.15, label="source_scope_drop",
+                       reason="football_prediction_comparison", signals=ai_signals + tech_signals,
+                       noise=["football_prediction_comparison"])
 
     if event_promotion(title, str(record.get("summary") or "")):
         return _result(is_ai_related=False, score=0.15, label="source_scope_drop",

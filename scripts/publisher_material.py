@@ -324,7 +324,16 @@ def event_promotion(title, summary):
         and re.search(r"\b(?:register (?:now|before|today)|buy (?:your |a )?(?:ticket|pass)|book your (?:ticket|pass))\b|立即(?:報名|报名|購票|购票)", summary, re.I))
 
 
+def football_prediction_comparison(title):
+    return bool(
+        re.search(r"\b(?:football|soccer) (?:match )?predictions?\b|足球(?:比賽|比赛|賽果|赛果|比分)?[預预][測测]", title, re.I)
+        and re.search(r"\b(?:benchmark|vs|versus)\b|評比|评比|對比|对比|準確率|准确率", title, re.I)
+    )
+
+
 def out_of_scope(title, summary, legacy):
+    if football_prediction_comparison(title):
+        return True
     # Reporting a new teaching product, guide publication, or conference result
     # is distinct from asking the reader to follow instructions or buy tickets.
     reporting = bool(re.search(r"\b(?:announces?|publishes?|releases?|introduces?)\b.{0,55}(?:tutorial|guide|course)|(?:發布|发布|推出|公布).{0,30}(?:教學|教程|課程|课程)", title, re.I))

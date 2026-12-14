@@ -1,9 +1,27 @@
 import unittest
 
+from scripts.publisher_governance import qualify
+
 from scripts.ai_relevance import add_ai_relevance_fields, is_ai_related_record, score_ai_relevance
 
 
 class AiRelevanceScoringTests(unittest.TestCase):
+    def test_football_predictions_excluded_from_ai_and_all_views(self):
+        for title in (
+            "AI Football Prediction Accuracy Benchmark – DeepSeek vs Qwen vs Doubao vs Kimi | All Football - 懂球帝",
+            "DeepSeek 與 Qwen 足球賽果預測準確率評比",
+        ):
+            row = {"site_id": "curated_media", "source": "DeepSeek (Google News)", "title": title}
+            self.assertFalse(is_ai_related_record(row))
+            self.assertEqual(qualify(row, row)["scope"], "out_of_scope")
+
+    def test_other_model_benchmarks_remain_in_scope(self):
+        row = {"site_id": "curated_media", "source": "DeepSeek (Google News)",
+               "source_policy": {"publisher_kind": "unknown"},
+               "title": "DeepSeek vs Qwen on a new code generation benchmark"}
+        self.assertTrue(is_ai_related_record(row))
+        self.assertNotEqual(qualify(row, row)["scope"], "out_of_scope")
+
     def test_scores_strong_ai_signal_with_reason(self):
         rec = {
             "site_id": "test_source",
