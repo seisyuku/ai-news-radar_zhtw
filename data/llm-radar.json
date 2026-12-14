@@ -1,17 +1,105 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T19:35:55.855906Z",
+  "generated_at": "2026-12-14T20:05:33.991742Z",
   "window_hours": 24,
-  "total_events": 0,
-  "events": [],
+  "total_events": 1,
+  "events": [
+    {
+      "id": "model_release::deepseek-v4.1-flash-1214",
+      "kind": "model_release",
+      "category": "model_release",
+      "verification_status": "tracked",
+      "verification_label": "模型追蹤",
+      "title": "DeepSeek 發布 DeepSeek-V4.1-Flash-1214 模型",
+      "summary": "",
+      "provider": "DeepSeek",
+      "product": "DeepSeek-V4.1-Flash-1214",
+      "detected_at": "2026-12-14T20:05:33.991742Z",
+      "effective_at": "2026-12-14T00:00:00Z",
+      "source_name": "LLM Stats Model Releases",
+      "source_url": "https://llm-stats.com/models/deepseek-v4.1-flash-1214",
+      "evidence_url": "https://llm-stats.com/models/deepseek-v4.1-flash-1214",
+      "ingress": {
+        "kind": "public_adapter",
+        "site_id": "llm_stats_models",
+        "source_id": "llm_stats_models",
+        "name": "LLM Stats Model Releases",
+        "feed_url": null
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "llm_stats",
+        "name": "LLM Stats",
+        "domain": "llm-stats.com",
+        "status": "identified",
+        "basis": [
+          "article_host"
+        ],
+        "evidence": {
+          "rss_source_name": null,
+          "rss_source_url": null,
+          "article_url": "https://llm-stats.com/models/deepseek-v4.1-flash-1214",
+          "article_host": "llm-stats.com",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+        "scope_id": "llm_stats",
+        "publisher_kind": "aggregator",
+        "admission_status": "limited",
+        "source_tier": "watchlist",
+        "source_tier_label": "模型查漏源",
+        "source_tier_rank": 6,
+        "allow_general": true,
+        "allow_featured": false,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope",
+          "not_permitted_for_featured"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "DeepSeek 發布 DeepSeek-V4.1-Flash-1214 模型",
+        "summary": ""
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [
+          {
+            "kind": "model_release",
+            "status": "supported",
+            "basis": "editorial_report",
+            "spans": [
+              {
+                "field": "title",
+                "start": 0,
+                "end": 39,
+                "text": "DeepSeek 發布 DeepSeek-V4.1-Flash-1214 模型"
+              }
+            ],
+            "urls": [
+              "https://llm-stats.com/models/deepseek-v4.1-flash-1214"
+            ]
+          }
+        ],
+        "reason_codes": []
+      }
+    }
+  ],
   "publisher_governance_meta": {
     "schema_version": 2,
     "policy_id": "publisher-governance-v1",
     "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
-    "generated_at": "2026-12-14T19:35:55.855906Z",
-    "brief_generation_id": "bg1_5b2a3aa7ce39fe22af9dc486",
-    "brief_state_revision": "2965c5420579a120d75ad3df2a116b4fee9a751202e1a1a9f0788e40231f0715",
-    "generation_id": "pg2_a76ca6f70edcaf4b8eac5702",
+    "generated_at": "2026-12-14T20:05:33.991742Z",
+    "brief_generation_id": "bg1_78dc54e64c2064afe8cc9c4e",
+    "brief_state_revision": "5a6cda12c4f2c1853db3bb756d2e349ec5376d3471fd1da470982982218d31f1",
+    "generation_id": "pg2_9a34ce997fb46e1f6507ceaf",
     "status": "ready",
     "selection_policy": "impact-v6.6-funding-evidence",
     "default_visible_limit": 5
