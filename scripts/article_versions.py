@@ -22,6 +22,18 @@ FINANCE = re.compile(r"earnings|revenue|cash flow|capex|financial results|營收
 ROLLING = {"", "changelog", "news", "blog", "index.html", "default.aspx", "releases", "release-notes"}
 
 
+def codex_changelog(source, url):
+    return (source == "OpenAI Codex Changelog"
+            and str(url).split("#", 1)[0].rstrip("/") == "https://developers.openai.com/codex/changelog")
+
+
+def entry_key(row):
+    """Use the archived entry across reader, story and brief projections."""
+    if codex_changelog(row.get("source"), row.get("url")) and row.get("id"):
+        return "openai_codex_changelog:" + str(row["id"])
+    return ""
+
+
 def article_key(row):
     """Only standalone URLs; landing pages and versioned changelogs abstain."""
     try:

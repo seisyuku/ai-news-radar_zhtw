@@ -87,6 +87,15 @@ def url_key(value: Any) -> str:
         return ""
 
 
+def report_key(row):
+    return article_versions.entry_key(row) or url_key(row.get("url"))
+
+
+def article_subject_for(row):
+    basis = report_key(row) or str(row.get("id"))
+    return "article:" + hashlib.sha256(basis.encode()).hexdigest()
+
+
 def key_for(subject: str, action: str, **parts: Any) -> str:
     return canonical({"v": 1, "subject": subject, "action": action, **parts}).decode()
 
@@ -245,7 +254,7 @@ def _extract_claim(row: dict[str, Any], now: datetime) -> Claim:
     summary = normalized(row.get("summary"))[:8192]
     text = title + " " + summary
     when = parse(row.get("published_at")) or parse(row.get("first_seen_at"))
-    article_subject = "article:" + hashlib.sha256((url_key(row.get("url")) or str(row.get("id"))).encode()).hexdigest()
+    article_subject = article_subject_for(row)
     fallback = key_for(article_subject, "article")
     c = Claim(row, fallback, article_subject, "article",
               effective=min(when, now) if when else None,
@@ -717,16 +726,16 @@ def build_brief_events(*, stories: list[dict[str, Any]], archive_records: list[d
         if c.cves and g not in security_groups[c.subject]:
             security_groups[c.subject].append(g)
         attached.add(str(c.row["id"]))
-    strong_by_url = defaultdict(list)
+    strong_by_report = defaultdict(list)
     for g in by_key.values():
         for c in g.claims:
-            url = url_key(c.row.get("url"))
-            if url and g not in strong_by_url[url]:
-                strong_by_url[url].append(g)
+            url = report_key(c.row)
+            if url and g not in strong_by_report[url]:
+                strong_by_report[url].append(g)
     for c in claims:
         if str(c.row["id"]) in attached:
             continue
-        candidates = [g for g in strong_by_url.get(url_key(c.row.get("url")), [])
+        candidates = [g for g in strong_by_report.get(report_key(c.row), [])
                       if (c.action == "article" or c.action == g.action and c.subject == g.subject)
                       and (c.version is None or all(p.version in {None, c.version} for p in g.claims))
                       and (not c.cves or not g.cves or c.cves <= g.cves)]
@@ -841,7 +850,7 @@ def build_brief_events(*, stories: list[dict[str, Any]], archive_records: list[d
         if str(c.row["id"]) not in attached:
             # A software keyword alone is not a security-event identity.
             if c.strength != "strong":
-                subject = "article:" + hashlib.sha256((url_key(c.row.get("url")) or str(c.row["id"])).encode()).hexdigest()
+                subject = article_subject_for(c.row)
                 c.key = key_for(subject, "article")
                 c.subject, c.action = subject, "article"
             target = str(c.row.get("article_superseded_by") or c.row["id"])
@@ -860,7 +869,7 @@ def build_brief_events(*, stories: list[dict[str, Any]], archive_records: list[d
         # evidence permits this promotion; a repurposed URL is not enough.
         old_matches = {g.old["brief_event_id"]: g.old} if g.old else {}
         for c in g.claims:
-            fallback_subject = "article:" + hashlib.sha256((url_key(c.row.get("url")) or str(c.row["id"])).encode()).hexdigest()
+            fallback_subject = article_subject_for(c.row)
             fallback_hash = hashlib.sha256(key_for(fallback_subject, "article").encode()).hexdigest()
             prior = old_by_hash.get(fallback_hash)
             if (prior and prior["identity"]["action"] == "article"

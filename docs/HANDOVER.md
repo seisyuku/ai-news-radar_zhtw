@@ -1,6 +1,12 @@
 # AI News Radar 交接摘要
 
-更新：2026-12-13（臺北）。本頁保留目前有效狀態與 2026-12-04 起的交接紀錄。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
+更新：2026-12-15（臺北）。本頁保留目前有效狀態與 2026-12-06 起的交接紀錄。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
+
+## 12/15 Codex Changelog 聚合修復
+
+僅 OpenAI Codex Changelog 的共用頁面以條目 ID 做新聞池去重、故事分組和簡報文章匹配。舊的整頁事件隨原有期限汰換，不繼承其過期時間。保留公開網址與既有文章 ID。同標題跨刊時碰撞以刊時區分，同批同刊時碰撞再用來源錨點區分。未儲存原始錨點，無法反推已覆蓋的舊條目或可靠追蹤改標題。
+
+以 `9edab3cafc1c` 的故事成員、封存文章和前輪簡報狀態離線回放。Chat and Work 和 Skydive 分別在窗口內，原 51 筆整頁事件不再連帶排除新公告，其他群組成員及兩則入選結果不變。另驗 `f421a1f1a6b2` 的分組與選稿無變化。回歸案例見 `tests/test_changelog_entries.py`。
 
 ## 12/13 A04 至 A12 營運複查
 
@@ -99,26 +105,6 @@ Oura 6.25 億美元收購報導真實樣本中，附帶 22 億美元舊 IPO 資�
 工作分支 `codex/pulse-product-access`，基線 `79e5bc49f85b`，候選政策 `impact-v5.2-product-access`。具名 AI 產品的原文開放條件已接入材料資格與既有影響評分。臺北 07:05 的 179 個事件中，取得評分由 9 增為 10，選集仍為空。09:35 的 171 個事件中，取得評分由 8 增為 10。Muse 台灣註冊得 65 分，選入一則候補。Messenger 渠道兩輪皆為 55 分。兩份快照的既有事件、階段與時鐘逐筆相符。Python 與讀者端 JavaScript 接受同代資料，混代重點資料遭拒。
 
 固定快照 [07:05](https://github.com/seisyuku/ai-news-radar_zhtw/tree/f663925a49e74d72ef30b75843b1a2b52abc13e8/data) 與 [09:35](https://github.com/seisyuku/ai-news-radar_zhtw/tree/11437c512ffde10e3c5e776b35f505a923ab7383/data)。本階段為本機候選版。完整測試 2,535 項通過。第二階段結果見上方四途徑影響評分驗收。
-
-## 12/04 今日重點與來源治理
-
-今日重點依收件原文辨認已開放的 AI 功能、部署與產品用途；主要不足三席時補至多兩則候補。OpenRouter 清單與計數不一致時保留最後有效基線，原因記於來源健康。AWS 英文 RSS 維持正式收件。
-
-## 12/04 隱式狀態機正式發布
-
-S00–S06 已部署到正式站。保留驗收基準之後的 34 筆自動快照，依序發布後端 `ba9b3a7a96e4`、正常刷新資料 `cdf7419341a5` 與前端 `467bbf315fbb`。六份共同資產版本為 `20261203-reader-retry`。[後端 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/47220464826) · [正常刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/47220503601) · [資料 Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/47220848607) · [前端 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/47221071807) · [資產版本](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/47221071825) · [前端 Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/47221067871)
-
-臺北 12/04 06:44:48 快照有 195 篇一般 AI 新聞、237 篇全量新聞。前端換版前後各從正式站讀回 22 檔，首頁、資產、公開資料與兩篇文章的雙格式永久連結均與各自部署提交逐位元一致。桌面與手機尺寸 Chrome 切換一般及全量新聞均成功，各取全量資料一次，無頁面執行錯誤。本機完整離線測試 2,515 項通過。刷新有 13 個來源成功、2 個失敗、0 個降級；發布前已出現的 AIBase 雙語索引缺清單與 OpenRouter 型錄驗證失敗持續出現。
-
-本次發布完成。重現命令及檔案雜湊保存在 `/Users/lordmi/Downloads/ai-news-radar-refactor-release-20261204/HANDOFF.md`。
-
-## 12/04 S06 整合與回退
-
-S00–S06 本機驗收完成。從 S01 固定種子重生兩輪，16,327 與 16,321 檔分別和 S01、S05 對照，各輪只有來源健康檔的耗時差異。完整離線測試 2,515 項通過。新舊讀者五組驗收中，混代時一般與全量新聞仍可讀，重點與雷達依治理狀態收起。桌面及手機尺寸的 Chrome 共通過 12 案。
-
-雙 clone 執行實際刷新工作流的發布步驟。另一份 clone 單獨推進 OpenRouter 狀態時，舊候選遭拒，新提交保留。另驗 daily 寫入中斷，以及事件狀態失敗時先保留兩種永久連結、成功輪再清理。從最後成功快照先回退前端、再回退生成器後重跑，8,153 篇文章 ID、436 篇的修訂歷史、3,380 個事件及 3,382 個階段的時間均保留，價格基線由 2.50 接到 2.75。
-
-完整交接、候選差異、重現命令及回退證據在 `/Users/lordmi/Downloads/ai-news-radar-refactor-s06-20261204/HANDOFF.md`。正式發布結果見本頁的[發布交接](#1204-隱式狀態機正式發布)。
 
 ## 人工查漏參考
 

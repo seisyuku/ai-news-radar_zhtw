@@ -3427,6 +3427,23 @@ def aibase_field_language(record: dict[str, Any], field: str) -> str:
     return "tw" if urlparse(str(record.get("url") or "")).path.startswith("/tw/") else ""
 
 
+def changelog_item_id(raw: RawItem, item_id: str, archive: Archive,
+                      entry_fragments: dict[str, str]) -> str:
+    # Keep the resolver ID unless a reused title would overwrite a
+    # different publication. A retained sibling may outlive the first item.
+    date = iso(raw.published_at)
+    dated_id = hashlib.sha1(f"{item_id}|{date}".encode()).hexdigest()
+    prior_date = archive.get(item_id, {}).get("published_at")
+    if dated_id in archive or (date and prior_date and prior_date != date):
+        item_id = dated_id
+    fragment = urlparse(raw.url).fragment
+    if fragment:
+        sibling_id = hashlib.sha1(f"{item_id}|{fragment}".encode()).hexdigest()
+        if sibling_id in archive or entry_fragments.setdefault(item_id, fragment) != fragment:
+            item_id = sibling_id
+    return item_id
+
+
 def merge_raw_items_into_archive(
     archive: Archive, raw_items: list[RawItem], now: datetime
 ) -> set[str]:
@@ -3468,6 +3485,7 @@ def merge_raw_items_into_archive(
             row.pop("duplicate_of", None)
 
     seen: set[str] = set()
+    entry_fragments: dict[str, str] = {}
     for raw in raw_items:
         incoming = {**(raw.meta or {}), "url": raw.url, "source": raw.source}
         if evidence_policy.exclusion_reason(incoming):
@@ -3479,6 +3497,8 @@ def merge_raw_items_into_archive(
         article_key = aibase_article_key(url) if aibase else None
         item_id = article_ids.get(article_key) if article_key else None
         item_id = item_id or make_item_id(raw.site_id, raw.source, title, url)
+        if article_versions.codex_changelog(raw.source, url):
+            item_id = changelog_item_id(raw, item_id, archive, entry_fragments)
         if article_key:
             article_ids[article_key] = item_id
         existing = archive.get(item_id)
@@ -5172,7 +5192,7 @@ def dedupe_items_by_title_url(items: list[dict[str, Any]], random_pick: bool = T
     for item in items:
         title = str(item.get("title_original") or item.get("title") or "").strip().lower()
         url = normalize_url(str(item.get("url") or ""))
-        exact.setdefault(f"{title}||{url}", []).append(item)
+        exact.setdefault(article_versions.entry_key(item) or f"{title}||{url}", []).append(item)
     items = [random.choice(values) if random_pick else min(values, key=source_tier_sort_key)
              for values in exact.values()]
     groups: dict[str, list[dict[str, Any]]] = {}
@@ -5187,7 +5207,7 @@ def dedupe_items_by_title_url(items: list[dict[str, Any]], random_pick: bool = T
         when = parse_iso(item.get("published_at"))
         key = (f"article::{brief_events.url_key(url)}::{iso(when)}"
                if url and when and not rolling else f"{title}||{url}")
-        groups.setdefault(key, []).append(item)
+        groups.setdefault(article_versions.entry_key(item) or key, []).append(item)
 
     out: list[dict[str, Any]] = []
     for values in groups.values():
@@ -5315,6 +5335,8 @@ def suppress_near_duplicate_items(
         ordered = sorted(site_items, key=lambda x: event_time(x) or datetime.min.replace(tzinfo=UTC))
         kept: list[tuple[dict[str, Any], str, set[str], datetime | None]] = []
         for item in ordered:
+            if article_versions.entry_key(item):
+                continue
             title = normalized_story_title(item)
             tokens = title_tokens(title)
             ts = event_time(item)
@@ -5452,8 +5474,12 @@ def editorial_score(record: dict[str, Any]) -> float:
     return ai_relevance_score(record) * 0.6
 
 
+def story_key(item: dict[str, Any]) -> str:
+    return article_versions.entry_key(item) or canonical_story_url(str(item.get("url") or ""))
+
+
 def story_id_for_item(item: dict[str, Any]) -> str:
-    url = canonical_story_url(str(item.get("url") or ""))
+    url = story_key(item)
     title = normalized_story_title(item)
     basis = url or title or str(item.get("id") or "")
     return "story_" + hashlib.sha1(basis.encode("utf-8")).hexdigest()[:12]
@@ -5672,7 +5698,7 @@ def merge_story_items(
 
     ordered = sorted(items, key=lambda item: event_time(item) or datetime.min.replace(tzinfo=UTC))
     for item in ordered:
-        canonical_url = canonical_story_url(str(item.get("url") or ""))
+        canonical_url = story_key(item)
         title = normalized_story_title(item)
         item_time = event_time(item)
         story_id: str | None = None
@@ -5683,6 +5709,10 @@ def merge_story_items(
             for candidate_id, candidate_title in group_titles.items():
                 candidate_time = group_times.get(candidate_id)
                 if item_time and candidate_time and abs((item_time - candidate_time).total_seconds()) > max(24, title_window_hours) * 3600:
+                    continue
+                # An external headline must not bridge two distinct entries.
+                if article_versions.entry_key(item) and any(
+                        article_versions.entry_key(m) for m in groups[candidate_id]):
                     continue
                 wire = deepseek_wire_headline(item)
                 same_wire = wire and any(deepseek_wire_headline(member) == wire for member in groups[candidate_id])
