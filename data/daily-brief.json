@@ -1,21 +1,22 @@
 {
-  "generated_at": "2026-12-15T23:05:39.041013Z",
+  "generated_at": "2026-12-15T23:35:32.733612Z",
   "window_hours": 24,
   "total_items": 3,
   "items": [
     {
-      "score": 0.6679,
-      "importance": 0.6679,
-      "importance_score": 0.6679,
+      "score": 0.6557,
+      "importance": 0.6557,
+      "importance_score": 0.6557,
       "importance_breakdown": {
         "impact": 75,
         "core_bonus": 3,
-        "freshness": 0.882
+        "freshness": 0.8659
       },
       "category": "official",
       "importance_label": "官方更新",
       "reasons": [
         "official_source",
+        "multi_source",
         "high_ai_relevance",
         "high_importance"
       ],
@@ -33,10 +34,12 @@
         "facts": []
       },
       "member_story_ids": [
+        "story_4f8d7b155807",
         "story_5f2504c455f0"
       ],
       "member_article_ids": [
-        "8512c4add8ac78c46b5e92de43b1b3225175f4a3"
+        "8512c4add8ac78c46b5e92de43b1b3225175f4a3",
+        "891412e7c34a96d5bc61f01e70b6de1bb3acdefd"
       ],
       "sources": [
         {
@@ -191,9 +194,9 @@
         }
       ],
       "history_article_ids": [],
-      "raw_record_count": 1,
-      "article_count": 1,
-      "independent_publisher_count": 1,
+      "raw_record_count": 2,
+      "article_count": 2,
+      "independent_publisher_count": 2,
       "primary_item": {
         "id": "8512c4add8ac78c46b5e92de43b1b3225175f4a3",
         "title": "Kimi K3.1 Pro 現已在 GitHub Copilot 上架 / Kimi K3.1 Pro is now available in GitHub Copilot",
@@ -277,10 +280,11 @@
       "source": "GitHub Changelog",
       "source_name": "",
       "source_names": [
-        "GitHub Changelog"
+        "GitHub Changelog",
+        "RuntimeWire"
       ],
       "source_count": 1,
-      "item_count": 1,
+      "item_count": 2,
       "corroboration_count": 1,
       "duplicate_count": 1,
       "business_events": [
@@ -290,7 +294,7 @@
       "initial_basis": "source_report",
       "first_observed_at": "2026-12-15T22:05:30.990759Z",
       "last_material_at": null,
-      "last_reported_at": "2026-12-15T21:31:11Z",
+      "last_reported_at": "2026-12-15T23:08:21Z",
       "effective_basis": "source_report",
       "effective_reported_day": null,
       "effective_at": "2026-12-15T21:31:11Z",
@@ -305,6 +309,16 @@
           "rule_id": "R3",
           "strength": "strong",
           "article_id": "8512c4add8ac78c46b5e92de43b1b3225175f4a3",
+          "basis": [
+            "{\"action\":\"platform_availability\",\"platform\":\"github-copilot\",\"subject\":\"model:kimi-k-3.1-pro\",\"v\":1}",
+            "normalized.title:0:13:full_model"
+          ],
+          "conflicts": []
+        },
+        {
+          "rule_id": "R3",
+          "strength": "strong",
+          "article_id": "891412e7c34a96d5bc61f01e70b6de1bb3acdefd",
           "basis": [
             "{\"action\":\"platform_availability\",\"platform\":\"github-copilot\",\"subject\":\"model:kimi-k-3.1-pro\",\"v\":1}",
             "normalized.title:0:13:full_model"
@@ -387,6 +401,77 @@
             "https://blog.github.com"
           ],
           "source_site_name": "Official AI Updates"
+        },
+        {
+          "id": "891412e7c34a96d5bc61f01e70b6de1bb3acdefd",
+          "title": "Kimi K3.1 Pro 登陸 GitHub Copilot，但仍使用付費請求的年度方案則被排除在外 / Kimi K3.1 Pro lands in GitHub Copilot, but annual plans still on premium requests are left out",
+          "title_zh": "Kimi K3.1 Pro 登陸 GitHub Copilot，但仍使用付費請求的年度方案則被排除在外",
+          "title_en": "Kimi K3.1 Pro lands in GitHub Copilot, but annual plans still on premium requests are left out",
+          "title_original": "Kimi K3.1 Pro lands in GitHub Copilot, but annual plans still on premium requests are left out",
+          "summary": "Kimi K3.1 Pro is rolling out across ten Copilot surfaces on eligible usage-based plans. GitHub hosts it on Fireworks AI and bills at Moonshot AI's list rates. Business and Enterprise admins must enable it.",
+          "summary_zh": "Kimi K3.1 Pro 正在符合條件的按使用量付費方案中，逐步推出至十個 Copilot 介面。GitHub 將其託管於 Fireworks AI 並依 月之暗面的 定價計費。企業與大型企業管理員必須啟用它。",
+          "url": "https://runtimewire.com/article/kimi-k3-1-pro-lands-in-github-copilot-but-annual-plans-still-on-premium-requests",
+          "source": "RuntimeWire",
+          "site_id": "runtimewire",
+          "published_at": "2026-12-15T23:08:21Z",
+          "ingress": {
+            "kind": "public_feed",
+            "site_id": "runtimewire",
+            "source_id": "runtimewire",
+            "name": "RuntimeWire",
+            "feed_url": "https://runtimewire.com/rss"
+          },
+          "publisher": {
+            "schema_version": 1,
+            "publisher_id": "runtimewire",
+            "name": "RuntimeWire",
+            "domain": "runtimewire.com",
+            "status": "identified",
+            "basis": [
+              "article_host"
+            ],
+            "evidence": {
+              "rss_source_name": null,
+              "rss_source_url": null,
+              "article_url": "https://runtimewire.com/article/kimi-k3-1-pro-lands-in-github-copilot-but-annual-plans-still-on-premium-requests",
+              "article_host": "runtimewire.com",
+              "expected_publisher_id": null,
+              "conflicts": []
+            }
+          },
+          "corroboration_key": "publisher:runtimewire",
+          "corroboration_status": "identified",
+          "role": "active_phase",
+          "phase_id": "bp1_6301504ce48a3e421ee321d1",
+          "security_topic": false,
+          "source_policy": {
+            "schema_version": 1,
+            "policy_id": "publisher-governance-v1",
+            "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+            "scope_id": "runtimewire",
+            "publisher_kind": "media",
+            "admission_status": "limited",
+            "source_tier": "advanced",
+            "source_tier_label": "次級AI媒體",
+            "source_tier_rank": 4,
+            "allow_general": true,
+            "allow_featured": true,
+            "allow_radar": true,
+            "reason_codes": [
+              "identified_host",
+              "limited_scope"
+            ]
+          },
+          "source_tier": "advanced",
+          "source_tier_label": "次級AI媒體",
+          "source_tier_rank": 4,
+          "source_material": {
+            "title_original": "",
+            "title": "Kimi K3.1 Pro lands in GitHub Copilot, but annual plans still on premium requests are left out",
+            "summary": "Kimi K3.1 Pro is rolling out across ten Copilot surfaces on eligible usage-based plans. GitHub hosts it on Fireworks AI and bills at Moonshot AI's list rates. Business and Enterprise admins must enable it."
+          },
+          "source_links": [],
+          "source_site_name": "RuntimeWire AI媒體"
         }
       ],
       "publisher_qualified": true,
@@ -406,13 +491,13 @@
       }
     },
     {
-      "score": 0.4203,
-      "importance": 0.4203,
-      "importance_score": 0.4203,
+      "score": 0.4178,
+      "importance": 0.4178,
+      "importance_score": 0.4178,
       "importance_breakdown": {
         "impact": 65,
         "core_bonus": 0,
-        "freshness": 0.666
+        "freshness": 0.6621
       },
       "category": "watch",
       "importance_label": "值得關注",
@@ -787,13 +872,13 @@
       }
     },
     {
-      "score": 0.4104,
-      "importance": 0.4104,
-      "importance_score": 0.4104,
+      "score": 0.408,
+      "importance": 0.408,
+      "importance_score": 0.408,
       "importance_breakdown": {
         "impact": 65,
         "core_bonus": 0,
-        "freshness": 0.6503
+        "freshness": 0.6465
       },
       "category": "watch",
       "importance_label": "值得關注",
@@ -1174,20 +1259,20 @@
     "selected_count": 3,
     "below_gate_count": 217,
     "diversity_or_limit_count": 0,
-    "max_score": 0.6679,
+    "max_score": 0.6557,
     "max_source_count": 1,
     "score_gate": null,
     "empty_reason": null,
     "selection_policy": "impact-v6.6-funding-evidence",
     "core_count": 1,
-    "supplement_candidate_count": 9,
+    "supplement_candidate_count": 10,
     "default_visible_limit": 5
   },
   "brief_event_meta": {
     "schema_version": 1,
     "matcher_version": "brief-event-v1",
-    "generation_id": "bg1_40c9448b340b3fc128d3c67d",
-    "generated_at": "2026-12-15T23:05:39.041013Z",
+    "generation_id": "bg1_6f23f3937863fdea58d9530d",
+    "generated_at": "2026-12-15T23:35:32.733612Z",
     "status": "ready",
     "selected_event_ids": [
       "be1_b65fbe2fcd18d41715bfda40",
@@ -1200,10 +1285,10 @@
     "schema_version": 2,
     "policy_id": "publisher-governance-v1",
     "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
-    "generated_at": "2026-12-15T23:05:39.041013Z",
-    "brief_generation_id": "bg1_40c9448b340b3fc128d3c67d",
-    "brief_state_revision": "709eea9eb922394d4cd72e7e549be7cf876934ae9dfb188d557ce24a963ade45",
-    "generation_id": "pg2_fe5b34f3f26645e54404dfb7",
+    "generated_at": "2026-12-15T23:35:32.733612Z",
+    "brief_generation_id": "bg1_6f23f3937863fdea58d9530d",
+    "brief_state_revision": "09ef42cded3296a77c766d3ac88a26c5632035cdcc2a6aa74d22e99e90a63253",
+    "generation_id": "pg2_067d268881a6f425b9821c6a",
     "status": "ready",
     "selection_policy": "impact-v6.6-funding-evidence",
     "default_visible_limit": 5
