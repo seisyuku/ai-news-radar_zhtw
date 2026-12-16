@@ -2,6 +2,12 @@
   "version": 1,
   "prompt_version": "zh-tw-news-summary-v3",
   "entries": {
+    "301ee42047c61f448fb4ff1a5a75e21ea1191c90f7bd26266f048e8305baf13f": {
+      "summary": "瑞士ERP大廠Abacus及州政府IT商Bedag接連遭AI輔助網攻，兩家已緊急暫停部分服務。",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "created_at": "2026-12-16T08:35:30.591161Z"
+    },
     "aec12f6f1c7f3df3c61d6143155940d2de419d18db17ebfdd3e0ec30c33a7184": {
       "summary": "NASA等多個美國政府機關遭駭客利用微軟IIS的NemesIIS漏洞（CVE-2026-142748）入侵。",
       "provider": "groq",
@@ -2995,15 +3001,21 @@
       "provider": "groq",
       "model": "qwen/qwen3.8-27b",
       "created_at": "2026-11-30T03:35:40.663528Z"
-    },
-    "9fc4bf3f5dabc8311c0ecc75d6302b903398167716a578dd429e60c0dd67fbf0": {
-      "summary": "Brava Security發現逾2,300個日誌收集器缺乏身分驗證，攻擊者可偽造日誌誤導AI資安調查。",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "created_at": "2026-11-30T02:35:33.611156Z"
     }
   },
   "rejections": {
+    "78b60967a0b610101798216aa6aeee659976dcd443473f7f89a6f5837c404e26": {
+      "reason": "validation_length",
+      "created_at": "2026-12-16T08:35:30.591161Z"
+    },
+    "8e66b386b009bb6b1b460f0353baecfdd13551097eeb6f883409edc0df1d6f67": {
+      "reason": "validation_numeric_grounding",
+      "created_at": "2026-12-16T08:35:30.591161Z"
+    },
+    "adc7272a3e9e7506a64e462723dd887e4f13c6f22f18890c97c2df44224b6ecd": {
+      "reason": "validation_numeric_grounding",
+      "created_at": "2026-12-15T17:05:47.212830Z"
+    },
     "91036acd22a4164e2df941992ef07624cfd5d0fc41da814f7123cf237f4feca1": {
       "reason": "insufficient_context",
       "created_at": "2026-12-15T15:05:32.642537Z"
@@ -4991,18 +5003,6 @@
     "840dc1782b9b6eac7d56ecec7d3dfde15494db88f05913d736763bb8d7e0b2dc": {
       "reason": "validation_length",
       "created_at": "2026-08-27T04:05:27.311689Z"
-    },
-    "97ecb7cfc6fe8928aa7684cd29aa485741afc66d92fc996f80875f8ea7d8259a": {
-      "reason": "validation_length",
-      "created_at": "2026-08-27T00:05:27.211927Z"
-    },
-    "58e44601dd7a6f26b16b5a73ee4a9d698e3d4d899ff18c7562fbc08a33a65370": {
-      "reason": "insufficient_context",
-      "created_at": "2026-08-27T00:05:27.211927Z"
-    },
-    "adc7272a3e9e7506a64e462723dd887e4f13c6f22f18890c97c2df44224b6ecd": {
-      "reason": "validation_numeric_grounding",
-      "created_at": "2026-12-15T17:05:47.212830Z"
     }
   }
 }
