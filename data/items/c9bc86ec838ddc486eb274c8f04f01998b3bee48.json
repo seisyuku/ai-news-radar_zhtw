@@ -1,0 +1,82 @@
+{
+  "id": "c9bc86ec838ddc486eb274c8f04f01998b3bee48",
+  "published_at": "2026-12-17T09:00:00Z",
+  "first_seen_at": "2026-12-17T21:05:36.141804Z",
+  "site_id": "official_ai",
+  "site_name": "Official AI Updates",
+  "source": "MCP Blog",
+  "title": "The Official Swift SDK for MCP Reaches Tier 1",
+  "url": "https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1",
+  "last_seen_at": "2026-12-17T21:05:36.141804Z",
+  "summary": "The Swift SDK for MCP is now a Tier 1 SDK , as defined in our SDK tiering system. That puts Swift in good company, alongside the TypeScript, Python, C#, Go, Rust, and Ruby SDKs. For anyone building MCP servers or clients in Swift, Tier 1 means full support. The SDK covers every feature of the spec that isn’t experimental and has a 100% pass rate in our conformance tests. This also means that we’ll support each new spec version by the day it’s released. If you report an issue, we’ll look at it within two business days, and the team will fix critical bugs within a week. Reaching Tier 1 coincides with the SDK’s 1.0 release . The SDK is open source, maintained in collaboration with Apple, and runs on Linux and all of Apple’s platforms, including macOS, iOS, iPadOS, tvOS, watchOS, and visionOS. Full support for the 2026-07-28 specification # Version 1.0.0 of the Swift SDK fully supports the 2026-07-28 MCP specification : Stateless lifecycle ( SEP-2575 ). server/discover , per-request _meta for protocol version and capabilities, and subscriptions/listen are supported. StatelessHTTPServerTransport serves sessionless HTTP and plugs into whichever HTTP server framework you already use. Multi round-trip requests ( SEP-2322 ). Servers can return an input_required result, and clients answer it with their sampling, elicitation, and roots handlers. For clients on earlier spec versions, the server sends sampling, elicitation, or roots requests instead, so the same handler works for old and new clients alike. Cache hints ( SEP-2549 ) and standard request headers ( SEP-2243 ). Your server c",
+  "publisher_links": [
+    "https://github.com/modelcontextprotocol/swift-sdk",
+    "https://modelcontextprotocol.io/community/sdk-tiers",
+    "https://www.swift.org/blog/swift-sdk-for-mcp-reaches-1.0/",
+    "https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/#full-support-for-the-2026-07-28-specification",
+    "https://github.com/modelcontextprotocol/swift-sdk/releases/tag/1.0.0",
+    "https://blog.modelcontextprotocol.io/posts/2026-07-28/",
+    "https://modelcontextprotocol.io/seps/2575-stateless-mcp",
+    "https://modelcontextprotocol.io/seps/2322-MRTR",
+    "https://modelcontextprotocol.io/seps/2549-TTL-for-list-results",
+    "https://modelcontextprotocol.io/seps/2243-http-standardization",
+    "https://modelcontextprotocol.io/seps/2663-tasks-extension",
+    "https://modelcontextprotocol.io/seps/2640-skills-extension",
+    "https://modelcontextprotocol.io/seps/2127-mcp-server-cards",
+    "https://modelcontextprotocol.io/seps/1865-mcp-apps-interactive-user-interfaces-for-mcp",
+    "https://modelcontextprotocol.io/extensions/auth/oauth-client-credentials",
+    "https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization",
+    "https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/experimental/workload-identity-federation.mdx",
+    "https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/experimental/dpop.mdx",
+    "https://modelcontextprotocol.io/seps/2577-deprecate-roots-sampling-and-logging",
+    "https://github.com/modelcontextprotocol/swift-sdk/blob/main/Examples/http-server/main.swift",
+    "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http",
+    "https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/#the-journey-to-tier-1",
+    "https://github.com/mattt",
+    "https://github.com/modelcontextprotocol/modelcontextprotocol/issues/3652"
+  ],
+  "ingress": {
+    "kind": "public_feed",
+    "site_id": "official_ai",
+    "source_id": "mcp_blog",
+    "name": "MCP Blog",
+    "feed_url": "https://blog.modelcontextprotocol.io/index.xml"
+  },
+  "publisher": {
+    "schema_version": 1,
+    "publisher_id": "mcp_blog",
+    "name": "MCP Blog",
+    "domain": "blog.modelcontextprotocol.io",
+    "status": "identified",
+    "basis": [
+      "article_host"
+    ],
+    "evidence": {
+      "rss_source_name": null,
+      "rss_source_url": null,
+      "article_url": "https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1",
+      "article_host": "blog.modelcontextprotocol.io",
+      "expected_publisher_id": null,
+      "conflicts": []
+    }
+  },
+  "security_topic": false,
+  "source_policy": {
+    "schema_version": 1,
+    "policy_id": "publisher-governance-v1",
+    "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+    "scope_id": "mcp_blog",
+    "publisher_kind": "official",
+    "admission_status": "limited",
+    "source_tier": "official",
+    "source_tier_label": "官方一手源",
+    "source_tier_rank": 0,
+    "allow_general": true,
+    "allow_featured": true,
+    "allow_radar": true,
+    "reason_codes": [
+      "identified_host",
+      "limited_scope"
+    ]
+  }
+}
