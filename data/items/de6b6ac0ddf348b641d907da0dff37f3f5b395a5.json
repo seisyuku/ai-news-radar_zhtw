@@ -1,0 +1,71 @@
+{
+  "id": "de6b6ac0ddf348b641d907da0dff37f3f5b395a5",
+  "published_at": "2026-12-17T00:42:42Z",
+  "first_seen_at": "2026-12-17T21:36:01.175872Z",
+  "site_id": "opmlrss",
+  "site_name": "OPML RSS",
+  "source": "Simon Willison",
+  "title": "re2-pyodide v1.1.20261208",
+  "url": "https://simonwillison.net/2026/Dec/17/re2-pyodide",
+  "last_seen_at": "2026-12-17T21:36:01.175872Z",
+  "summary": "Release: re2-pyodide v1.1.20261208 Google's re2 library provides a fast and safe regular expression implementation, designed to handle regular expressions from untrusted sources (user-provided expressions, for example) without risk of catastrophic performance edge-cases. It's published as wheels on PyPI for almost every platform, but was missing the Emscripten/Pyodide/WebAssembly build. I shipped my own wheel to PyPI under the name re2-pyodide to close that gap. I'm hoping re2 ships one itself soon, so I can retire this one. For the moment though, you can get a package to install my version for Pyodide by adding this to pyproject.toml : That syntax is Python packaging environment markers . Tags: regular-expressions , open-source , datasette , webassembly , pyodide , python",
+  "publisher_links": [
+    "https://github.com/simonw/re2-pyodide/releases/tag/v1.1.20261208",
+    "https://github.com/google/re2",
+    "https://pypi.org/project/google-re2/#files",
+    "https://github.com/google/re2/issues/726",
+    "https://packaging.python.org/en/latest/specifications/dependency-specifiers/#environment-markers",
+    "https://simonwillison.net/tags/regular-expressions",
+    "https://simonwillison.net/tags/open-source",
+    "https://simonwillison.net/tags/datasette",
+    "https://simonwillison.net/tags/webassembly",
+    "https://simonwillison.net/tags/pyodide",
+    "https://simonwillison.net/tags/python"
+  ],
+  "source_updated_at": "2026-12-17T00:42:42Z",
+  "ingress": {
+    "kind": "private_opml",
+    "site_id": "opmlrss",
+    "source_id": null,
+    "name": "RSS/OPML",
+    "feed_url": null
+  },
+  "publisher": {
+    "schema_version": 1,
+    "publisher_id": null,
+    "name": null,
+    "domain": "simonwillison.net",
+    "status": "unknown",
+    "basis": [],
+    "evidence": {
+      "rss_source_name": null,
+      "rss_source_url": null,
+      "article_url": null,
+      "article_host": "simonwillison.net",
+      "expected_publisher_id": null,
+      "conflicts": []
+    }
+  },
+  "security_topic": false,
+  "source_policy": {
+    "schema_version": 1,
+    "policy_id": "publisher-governance-v1",
+    "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+    "scope_id": "unreviewed",
+    "publisher_kind": "unknown",
+    "admission_status": "unreviewed",
+    "source_tier": "watchlist",
+    "source_tier_label": "未審來源",
+    "source_tier_rank": 6,
+    "allow_general": true,
+    "allow_featured": false,
+    "allow_radar": false,
+    "reason_codes": [
+      "missing_identity",
+      "scope_mismatch",
+      "unreviewed_publisher",
+      "not_permitted_for_featured",
+      "not_permitted_for_radar"
+    ]
+  }
+}
