@@ -2,6 +2,12 @@
   "version": 1,
   "prompt_version": "zh-tw-news-summary-v3",
   "entries": {
+    "0801a69bce36e69064aebc31a6ba99808380726532b57af807453f4e8ed02faf": {
+      "summary": "Google 推出 Gemini Helium 模型，公司稱可將部分編碼任務成本降低最多 30%。",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "created_at": "2026-12-18T16:35:44.272199Z"
+    },
     "aced0c54cd13917f67fe037f2fb00996f6689559d544f8047f3a6b4cd7d26e35": {
       "summary": "GitHub Copilot在GitHub Mobile的企業政策已正式推出，可控制團隊使用權限。",
       "provider": "groq",
@@ -2995,15 +3001,17 @@
       "provider": "groq",
       "model": "qwen/qwen3.8-27b",
       "created_at": "2026-12-01T04:35:32.533051Z"
-    },
-    "14ab6c0d150d41fb4813be4dbbb10dd0e6292eef6b734e32f1eb6081ab48968d": {
-      "summary": "IET-KY 受惠國防軍工與高速光通訊題材，1 日股價走高，盤中直奔 353。",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "created_at": "2026-12-01T04:05:46.585421Z"
     }
   },
   "rejections": {
+    "64227dad9778c549e0493635fdc9fc5873c77f31a3808d60bb41f34fbdd399e4": {
+      "reason": "validation_numeric_grounding",
+      "created_at": "2026-12-18T16:35:44.272199Z"
+    },
+    "9e5eac9557745ef68075ae873f00edec255c31e87485fc5eeefa9ecd4b7aa1c3": {
+      "reason": "insufficient_context",
+      "created_at": "2026-12-18T16:35:44.272199Z"
+    },
     "241ed07706fd66828be9ec20d2224e8cbbc0f298c995bac70fc605150a30b84b": {
       "reason": "validation_numeric_grounding",
       "created_at": "2026-12-18T15:06:05.945641Z"
@@ -3015,10 +3023,6 @@
     "22f3cf28c5d6181255d5d4583a59f870caf831febbcb27055350b80470d2afdb": {
       "reason": "insufficient_context",
       "created_at": "2026-12-18T12:05:37.765003Z"
-    },
-    "64227dad9778c549e0493635fdc9fc5873c77f31a3808d60bb41f34fbdd399e4": {
-      "reason": "validation_numeric_grounding",
-      "created_at": "2026-12-18T10:35:37.740948Z"
     },
     "67b51ee843c61da1ab58d0433c4ab5f1ee2eb91768d7f63bf73f772db569d139": {
       "reason": "validation_numeric_grounding",
@@ -4999,10 +5003,6 @@
     "43a69a99c77a394fce73027772c3713636f3a00fd102785309b2ac45e948a4d7": {
       "reason": "insufficient_context",
       "created_at": "2026-08-27T21:35:25.162239Z"
-    },
-    "a84ea2f583f8456c9ff8c87ba1929085f737c4d72640190d17bab4e9f3e6c7ec": {
-      "reason": "insufficient_context",
-      "created_at": "2026-08-27T21:05:29.366850Z"
     }
   }
 }

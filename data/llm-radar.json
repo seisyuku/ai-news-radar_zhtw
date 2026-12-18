@@ -1,9 +1,101 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T16:05:59.832907Z",
+  "generated_at": "2026-12-18T16:35:44.272199Z",
   "window_hours": 24,
-  "total_events": 1,
+  "total_events": 2,
   "events": [
+    {
+      "id": "model_release::78bca2b6c74a6e260028be8d7f3e69a1a50150f2",
+      "kind": "model_release",
+      "category": "model_release",
+      "verification_status": "reported",
+      "verification_label": "媒體報導",
+      "title": "Google launches Gemini Helium AI model that can cut coding costs",
+      "summary": "Google's Gemini Helium can cut the cost of some coding tasks by up to 30%, the company said.",
+      "provider": "",
+      "product": "",
+      "detected_at": "2026-12-18T16:35:44.272199Z",
+      "effective_at": "2026-12-18T16:02:11Z",
+      "source_name": "CNBC Technology",
+      "source_url": "https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html",
+      "evidence_url": "https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html",
+      "ingress": {
+        "kind": "public_feed",
+        "site_id": "curated_media",
+        "source_id": "cnbc_technology",
+        "name": "CNBC Technology",
+        "feed_url": "https://www.cnbc.com/id/19854910/device/rss/rss.html"
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "cnbc",
+        "name": "CNBC Technology",
+        "domain": "www.cnbc.com",
+        "status": "identified",
+        "basis": [
+          "article_host"
+        ],
+        "evidence": {
+          "rss_source_name": null,
+          "rss_source_url": null,
+          "article_url": "https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html",
+          "article_host": "www.cnbc.com",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+        "scope_id": "cnbc",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "ai_media",
+        "source_tier_label": "精選AI媒體",
+        "source_tier_rank": 2,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "Google launches Gemini Helium AI model that can cut coding costs",
+        "summary": "Google's Gemini Helium can cut the cost of some coding tasks by up to 30%, the company said."
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [
+          {
+            "kind": "model_release",
+            "status": "supported",
+            "basis": "editorial_report",
+            "spans": [
+              {
+                "field": "title",
+                "start": 0,
+                "end": 64,
+                "text": "Google launches Gemini Helium AI model that can cut coding costs"
+              },
+              {
+                "field": "summary",
+                "start": 0,
+                "end": 92,
+                "text": "Google's Gemini Helium can cut the cost of some coding tasks by up to 30%, the company said."
+              }
+            ],
+            "urls": [
+              "https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html"
+            ]
+          }
+        ],
+        "reason_codes": []
+      }
+    },
     {
       "id": "model_release::4dfbf13571a555ecbfcc1f95ae008a85e3769a22",
       "kind": "model_release",
@@ -103,10 +195,10 @@
     "schema_version": 2,
     "policy_id": "publisher-governance-v1",
     "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
-    "generated_at": "2026-12-18T16:05:59.832907Z",
-    "brief_generation_id": "bg1_78ff4689a4272cba2785943a",
-    "brief_state_revision": "42b2b94a7c9c7e43eeceb65389f3337dc9668d67f4f8923eb8d72ff3bc65d186",
-    "generation_id": "pg2_3f57ac8cd053f432dc8e7c1a",
+    "generated_at": "2026-12-18T16:35:44.272199Z",
+    "brief_generation_id": "bg1_e59f5eedb07ccfaa61711f0f",
+    "brief_state_revision": "bd349adca649d908535d78fbfeaa92028162f8b4e2343da5b76c3cf63e39eb06",
+    "generation_id": "pg2_f8b27e3e98ee39b725b58275",
     "status": "ready",
     "selection_policy": "impact-v6.6-funding-evidence",
     "default_visible_limit": 5
