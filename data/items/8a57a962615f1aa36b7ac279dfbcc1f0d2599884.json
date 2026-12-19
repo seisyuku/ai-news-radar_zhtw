@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "宣布推出适用于 Amazon Aurora PostgreSQL 的数据库分支功能（预览版）",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview",
-  "last_seen_at": "2026-12-19T16:35:37.520653Z",
+  "last_seen_at": "2026-12-19T16:46:15.717710Z",
   "summary": "今天，AWS 宣布推出适用于 Amazon Aurora PostgreSQL 的数据库分支功能预览版，使开发人员和 AI 编程智能体能够在发布数据库变更之前，先基于生产数据安全地对该变更进行测试。利用分支功能，每个开发人员、智能体和拉取请求都能实现其生产数据库的独立分支的并行运行和验证迁移，而无需协调对共享暂存环境的访问或相互排队。在智能体加快应用程序和数据库架构变更的节奏时，分支功能有助于使数据库测试与应用程序开发保持同步。 每个分支都基于自己的无服务器计算资源运行，该计算资源支持缩容至零并采用写时复制存储，因此测试期间所做的更改不会影响生产数据。分支功能不额外收费，您只需为分支消耗的无服务器计算资源以及分支内变更的数据付费，按现有 Aurora Serverless 费率计费。Aurora 管理每个分支的基础设施，并在分支的生存时间结束时将其删除；分支会继承父集群的加密配置、IAM 控制、数据库用户和角色以及动态数据掩蔽策略，使敏感数据始终受到保护。 数据库分支功能预览版已面向 Aurora PostgreSQL 版本 17 及更高版本推出，覆盖以下 AWS 区域：美国东部（俄亥俄州）、欧洲地区（法兰克福）和亚太地区（孟买）。开发人员和 AI 编程智能体可以通过 AWS 管理控制台、AWS CLI、SDK 和 AWS MCP 服务器创建和管理分支。要了解更多信息，请参阅 Aurora User Guide 。",
   "publisher_links": [
     "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-branching.html"
