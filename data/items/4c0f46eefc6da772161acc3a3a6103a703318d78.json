@@ -1,25 +1,26 @@
 {
-  "id": "a7f02f029a55523ea270596e9a9356fbfff8492c",
-  "published_at": "2026-10-14T00:00:00Z",
-  "first_seen_at": "2026-10-14T19:35:36.106695Z",
+  "id": "4c0f46eefc6da772161acc3a3a6103a703318d78",
+  "published_at": "2026-12-18T00:00:00Z",
+  "first_seen_at": "2026-12-19T00:05:40.048071Z",
   "site_id": "official_ai",
   "site_name": "Official AI Updates",
-  "source": "OpenAI Codex Changelog",
-  "title": "GPT-5.5 retirement in Codex",
-  "url": "https://developers.openai.com/codex/changelog",
-  "last_seen_at": "2026-11-27T23:35:33.331323Z",
+  "source": "OpenAI News",
+  "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
+  "url": "https://openai.com/business/customer-stories/qodo",
+  "last_seen_at": "2026-12-19T00:05:40.048071Z",
+  "summary": "GPT-5.6 speeds up reviews and cuts token use compared with GPT-5.5, while GPT-6 raises the share of bug findings users act on by 20%.",
   "ingress": {
-    "kind": "public_adapter",
+    "kind": "public_feed",
     "site_id": "official_ai",
-    "source_id": "openai_codex_changelog",
-    "name": "OpenAI Codex Changelog",
-    "feed_url": null
+    "source_id": "openai_news",
+    "name": "OpenAI News",
+    "feed_url": "https://openai.com/news/rss.xml"
   },
   "publisher": {
     "schema_version": 1,
     "publisher_id": "openai",
     "name": "OpenAI",
-    "domain": "developers.openai.com",
+    "domain": "openai.com",
     "status": "identified",
     "basis": [
       "article_host"
@@ -27,12 +28,13 @@
     "evidence": {
       "rss_source_name": null,
       "rss_source_url": null,
-      "article_url": "https://developers.openai.com/codex/changelog",
-      "article_host": "developers.openai.com",
+      "article_url": "https://openai.com/business/customer-stories/qodo",
+      "article_host": "openai.com",
       "expected_publisher_id": null,
       "conflicts": []
     }
   },
+  "security_topic": false,
   "source_policy": {
     "schema_version": 1,
     "policy_id": "publisher-governance-v1",
@@ -50,6 +52,5 @@
       "identified_host",
       "limited_scope"
     ]
-  },
-  "security_topic": false
+  }
 }
