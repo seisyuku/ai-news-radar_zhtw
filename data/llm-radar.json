@@ -1,9 +1,101 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T02:20:51.694302Z",
+  "generated_at": "2026-12-19T03:05:36.816051Z",
   "window_hours": 24,
-  "total_events": 2,
+  "total_events": 3,
   "events": [
+    {
+      "id": "model_release::0eab90d77d2c3de4c473f23a2b4b85c1394db2ab",
+      "kind": "model_release",
+      "category": "model_release",
+      "verification_status": "reported",
+      "verification_label": "媒體報導",
+      "title": "Google 推出 Gemini Helium 模型，稱可將部分程式開發成本降低 20% 至 30%",
+      "summary": "Google 於近日發表 Gemini Helium，鎖定除錯、多步驟辦公任務等大量工作，聲稱程式開發回合速度 […]",
+      "provider": "",
+      "product": "",
+      "detected_at": "2026-12-19T03:05:36.816051Z",
+      "effective_at": "2026-12-19T02:27:24Z",
+      "source_name": "TechNews 科技新報",
+      "source_url": "https://technews.tw/2026/12/19/google-gemini-helium-model-cuts-dev-costs",
+      "evidence_url": "https://technews.tw/2026/12/19/google-gemini-helium-model-cuts-dev-costs",
+      "ingress": {
+        "kind": "public_feed",
+        "site_id": "tw_media",
+        "source_id": "technews_tw",
+        "name": "TechNews 科技新報",
+        "feed_url": "https://technews.tw/feed/"
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "technews",
+        "name": "TechNews 科技新報",
+        "domain": "technews.tw",
+        "status": "identified",
+        "basis": [
+          "article_host"
+        ],
+        "evidence": {
+          "rss_source_name": null,
+          "rss_source_url": null,
+          "article_url": "https://technews.tw/2026/12/19/google-gemini-helium-model-cuts-dev-costs",
+          "article_host": "technews.tw",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+        "scope_id": "technews",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "tw_media",
+        "source_tier_label": "台灣繁中媒體",
+        "source_tier_rank": 2,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "Google 推出 Gemini Helium 模型，稱可將部分程式開發成本降低 20% 至 30%",
+        "summary": "Google 於近日發表 Gemini Helium，鎖定除錯、多步驟辦公任務等大量工作，聲稱程式開發回合速度 […]"
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [
+          {
+            "kind": "model_release",
+            "status": "supported",
+            "basis": "editorial_report",
+            "spans": [
+              {
+                "field": "title",
+                "start": 0,
+                "end": 50,
+                "text": "Google 推出 Gemini Helium 模型，稱可將部分程式開發成本降低 20% 至 30%"
+              },
+              {
+                "field": "summary",
+                "start": 0,
+                "end": 59,
+                "text": "Google 於近日發表 Gemini Helium，鎖定除錯、多步驟辦公任務等大量工作，聲稱程式開發回合速度 […]"
+              }
+            ],
+            "urls": [
+              "https://technews.tw/2026/12/19/google-gemini-helium-model-cuts-dev-costs"
+            ]
+          }
+        ],
+        "reason_codes": []
+      }
+    },
     {
       "id": "model_release::78bca2b6c74a6e260028be8d7f3e69a1a50150f2",
       "kind": "model_release",
@@ -195,10 +287,10 @@
     "schema_version": 2,
     "policy_id": "publisher-governance-v1",
     "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
-    "generated_at": "2026-12-19T02:20:51.694302Z",
-    "brief_generation_id": "bg1_46d85174ade6ab50100b678e",
-    "brief_state_revision": "f31afa1d48d239f1b5a191b4a809d801752b0f177125da1b3a6f6d8021d4b13c",
-    "generation_id": "pg2_9c5a27407f745ba3e032628b",
+    "generated_at": "2026-12-19T03:05:36.816051Z",
+    "brief_generation_id": "bg1_d81cfadcac5c3519297fa00f",
+    "brief_state_revision": "72c0f44ec1ecc24ecead15566c637318002e25c97876c23117343f9cf151f354",
+    "generation_id": "pg2_23bd12a49a93650e969e67dd",
     "status": "ready",
     "selection_policy": "impact-v6.6-funding-evidence",
     "default_visible_limit": 5

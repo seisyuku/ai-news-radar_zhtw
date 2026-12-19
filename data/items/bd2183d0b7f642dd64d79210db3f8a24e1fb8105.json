@@ -1,0 +1,61 @@
+{
+  "id": "bd2183d0b7f642dd64d79210db3f8a24e1fb8105",
+  "published_at": "2026-11-30T16:45:00Z",
+  "first_seen_at": "2026-12-19T03:05:36.816051Z",
+  "site_id": "official_ai",
+  "site_name": "Official AI Updates",
+  "source": "AWS News",
+  "title": "Amazon EBS 现在支持多可用区卷",
+  "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/11/ebs-multi-az-volumes",
+  "last_seen_at": "2026-12-19T03:05:36.816051Z",
+  "summary": "Amazon EBS 现在支持多可用区卷以提升区域内的韧性。EBS 始终在单个可用区（AZ）内复制您的数据；现在有了多可用区卷，您的数据将同步写入两个独立的可用区，从而提高可用性和持久性。对于 gp3 和 io2，您的数据在计划内应用程序停机和意外事件发生期间仍可用，无需您自行构建和管理跨可用区复制。 现在，您可以让业务关键型工作负载的数据在两个可用区中保持同步。使用多可用区卷时，您可以选择一个备用可用区，EBS 会将您的数据同步复制到该可用区。您可以继续使用熟悉的 EBS API，并在准备就绪时通过一次 API 调用启动失效转移。现在，io2 卷的恢复点目标为零，持久性达到 10 个 9（99.99999999%）；gp3 的持久性达到 6 个 9（99.9999%）。 EBS 多可用区卷已在大多数 AWS 区域推出。有关受支持区域的完整列表，请参阅 用户指南 。要了解更多信息，请访问 产品页面 、 定价页面 和 文档 。",
+  "publisher_links": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html",
+    "https://aws.amazon.com/ebs/multi-az",
+    "https://aws.amazon.com/ebs/pricing/"
+  ],
+  "ingress": {
+    "kind": "public_feed",
+    "site_id": "official_ai",
+    "source_id": "aws_news",
+    "name": "AWS News",
+    "feed_url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+  },
+  "publisher": {
+    "schema_version": 1,
+    "publisher_id": "amazon",
+    "name": "AWS",
+    "domain": "aws.amazon.com",
+    "status": "identified",
+    "basis": [
+      "article_host"
+    ],
+    "evidence": {
+      "rss_source_name": null,
+      "rss_source_url": null,
+      "article_url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/11/ebs-multi-az-volumes",
+      "article_host": "aws.amazon.com",
+      "expected_publisher_id": null,
+      "conflicts": []
+    }
+  },
+  "security_topic": false,
+  "source_policy": {
+    "schema_version": 1,
+    "policy_id": "publisher-governance-v1",
+    "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+    "scope_id": "amazon",
+    "publisher_kind": "official",
+    "admission_status": "limited",
+    "source_tier": "official",
+    "source_tier_label": "官方一手源",
+    "source_tier_rank": 0,
+    "allow_general": true,
+    "allow_featured": true,
+    "allow_radar": true,
+    "reason_codes": [
+      "identified_host",
+      "limited_scope"
+    ]
+  }
+}
