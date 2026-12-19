@@ -41,6 +41,9 @@ class SubsourceStatus(HealthHistory, total=False):
     item_count: int
     error: str | None
     duration_ms: int
+    failure_kind: str
+    http_status: int
+    rate_limit_exhausted: bool
 
 
 class SiteStatus(HealthHistory, total=False):
@@ -69,6 +72,7 @@ class PersistentFailure(TypedDict, total=False):
 
 def fetch_subsource_with_status(
     source_id: str, fetch: Callable[[], list[Item]],
+    *, classify: Callable[[Exception], dict[str, Any]] | None = None,
 ) -> tuple[list[Item], SubsourceStatus]:
     """Fetch one child; publish only stable error codes, never exception text."""
     try:
@@ -76,7 +80,18 @@ def fetch_subsource_with_status(
         return items, {"source_id": source_id, "ok": True, "item_count": len(items), "error": None}
     except Exception as exc:
         error = "invalid_source" if isinstance(exc, ValueError) else "fetch_failed"
-        return [], {"source_id": source_id, "ok": False, "item_count": 0, "error": error}
+        status: SubsourceStatus = {"source_id": source_id, "ok": False, "item_count": 0, "error": error}
+        if classify:
+            details = classify(exc)
+            kind = details.get("failure_kind")
+            if kind in ("timeout", "connection", "http", "tls", "invalid_source", "other"):
+                status["failure_kind"] = kind
+            code = details.get("http_status")
+            if type(code) is int and 400 <= code <= 599:
+                status["http_status"] = code
+                if details.get("rate_limit_exhausted") is True:
+                    status["rate_limit_exhausted"] = True
+        return [], status
 
 
 def summarize_subsources(subsources: list[dict[str, Any]]) -> dict[str, Any]:

@@ -78,10 +78,25 @@ def record_generation_phase(metrics: dict[str, Any], name: str, *, clock=None):
         metrics[name] = observation
 
 
+def _subsource_failure(exc: Exception) -> dict[str, Any]:
+    if isinstance(exc, requests.HTTPError):
+        response = exc.response
+        headers = getattr(response, "headers", {}) or {}
+        code = getattr(response, "status_code", None)
+        return {"failure_kind": "http", "http_status": code,
+                "rate_limit_exhausted": code == 429 or headers.get("X-RateLimit-Remaining") == "0"}
+    for error, kind in ((requests.Timeout, "timeout"), (TimeoutError, "timeout"),
+                        (requests.exceptions.SSLError, "tls"), (requests.ConnectionError, "connection"),
+                        (ValueError, "invalid_source")):
+        if isinstance(exc, error):
+            return {"failure_kind": kind}
+    return {"failure_kind": "other"}
+
+
 def _group_subsource_status(source_id: str, fetch: Callable[[], list[Any]]):
     """Keep clocks at the generator boundary; health policy remains clock-free."""
     started = time.perf_counter()
-    items, status = source_health.fetch_subsource_with_status(source_id, fetch)
+    items, status = source_health.fetch_subsource_with_status(source_id, fetch, classify=_subsource_failure)
     status["duration_ms"] = max(0, round((time.perf_counter() - started) * 1000))
     return items, status
 
@@ -139,6 +154,8 @@ TRANSLATION_BATCH_MAX_ITEMS = 30
 TRANSLATION_BATCH_MAX_CHARS = 4_800
 TRANSLATION_REJECTION_TTL_SECONDS = 6 * 60 * 60
 TRANSLATION_PROVIDER_FAILURE_TTL_SECONDS = 30 * 60
+# Half-hour refreshes often arrive a few minutes early.
+TRANSLATION_TITLE_503_TTL_SECONDS = 25 * 60
 TRANSLATION_TITLE_RETRY_DELAY_SECONDS = 30 * 60
 # Bump when provider or validation semantics change so obsolete short-lived
 # rejections cannot suppress the corrected reader translation path.
@@ -3990,6 +4007,8 @@ def _translation_rejection_is_fresh(entry: Any, now: datetime) -> bool:
         if entry.get("reason") == "provider_unavailable"
         else TRANSLATION_REJECTION_TTL_SECONDS
     )
+    if entry.get("reason") == "provider_unavailable" and entry.get("title_503") is True:
+        ttl_seconds = TRANSLATION_TITLE_503_TTL_SECONDS
     age_seconds = (now - created_at).total_seconds()
     return 0 <= age_seconds < ttl_seconds
 
@@ -4125,7 +4144,7 @@ def _translate_gemini_batch(
 
 def _translation_retry_after_seconds(exc: Exception) -> float | None:
     response = getattr(exc, "response", None)
-    if getattr(response, "status_code", None) != 429:
+    if getattr(response, "status_code", None) not in (429, 503):
         return None
     value = str((getattr(response, "headers", {}) or {}).get("Retry-After") or "").strip()
     try:
@@ -4226,6 +4245,7 @@ def translate_candidate_batches(
     translated: dict[str, str] = {}
     rejections = state.setdefault("rejections", {})
     started = time.monotonic()
+    consecutive_503 = 0
     batches = _translation_batches(candidates)
     while batches:
         batch = batches.pop(0)
@@ -4236,6 +4256,7 @@ def translate_candidate_batches(
         texts = [str(candidate["text"]) for candidate in batch]
         translated_batch: list[str] | None = None
         rate_limited = False
+        backoff = None
         while True:
             remaining = TRANSLATION_TOTAL_BUDGET_SECONDS - (time.monotonic() - started)
             if remaining <= 0 or status["request_count"] >= TRANSLATION_MAX_REQUESTS:
@@ -4251,6 +4272,8 @@ def translate_candidate_batches(
                 status["request_count"] += 1
                 if isinstance(exc, requests.HTTPError):
                     _record_translation_http_error(status, exc)
+                if getattr(getattr(exc, "response", None), "status_code", None) == 503:
+                    backoff = max(2, _translation_retry_after_seconds(exc) or 0)
                 rate_limited = _translation_is_rate_limited(exc)
                 if rate_limited:
                     retry_after = _translation_retry_after_seconds(exc)
@@ -4264,6 +4287,7 @@ def translate_candidate_batches(
             status["provider_used"] = "gemini"
             break
 
+        consecutive_503 = consecutive_503 + 1 if backoff is not None else 0
         if translated_batch is None:
             status["failed_count"] += len(batch)
             status.setdefault("last_error_type", "budget_exhausted")
@@ -4273,9 +4297,20 @@ def translate_candidate_batches(
                         "reason": "provider_unavailable",
                         "created_at": iso(now),
                     }
+                    if (backoff is not None and backoff <= TRANSLATION_TITLE_503_TTL_SECONDS
+                            and candidate.get("kind") == "title"):
+                        rejections[candidate["cache_key"]]["title_503"] = True
             else:
                 status["rate_limited"] = True
                 break
+            if backoff is not None and batches and status["request_count"] < TRANSLATION_MAX_REQUESTS:
+                # Pause before the next planned batch. Never replay a failed POST.
+                remaining = TRANSLATION_TOTAL_BUDGET_SECONDS - (time.monotonic() - started)
+                if consecutive_503 >= 2 or backoff > 10 or backoff >= remaining:
+                    status["deferred_503"] = sum(map(len, batches))
+                    break
+                time.sleep(backoff)
+                status["backoff_seconds"] = status.get("backoff_seconds", 0) + backoff
             continue
 
         repairs = []
@@ -4990,6 +5025,8 @@ def add_bilingual_fields(
     if not isinstance(rejections, dict):
         rejections = {}
         state["rejections"] = rejections
+    previous_outages = {k for k, v in rejections.items()
+                        if isinstance(v, dict) and v.get("reason") == "provider_unavailable"}
     fresh_rejections = {
         str(key): value
         for key, value in rejections.items()
@@ -5062,17 +5099,21 @@ def add_bilingual_fields(
         )
         seen_candidate_keys.add(cache_key)
 
-    for item in items_ai:
+    # Prioritize reader titles within the current AI pool. Keep output order intact.
+    title_keys = set()
+    for item in sorted(items_ai, key=lambda row: float(row.get("ai_score") or 0), reverse=True):
         title = str(item.get("title") or "").strip()
+        url = normalize_url(str(item.get("url") or ""))
+        if (is_mostly_english(str(item.get("provided_title_en") or "").strip())
+                or not can_translate_reader_text(title) or zh_by_url.get(url)):
+            continue
+        title_keys.add(title)
+        queue_candidate(title, title, "title")
+    for item in items_ai:
         summary = str(item.get("summary") or item.get("reader_summary") or "").strip()
         url = normalize_url(str(item.get("url") or ""))
-        provided_en_raw = str(item.get("provided_title_en") or "").strip()
-        provided_en = provided_en_raw if is_mostly_english(provided_en_raw) else ""
         if not summary_zh_by_url.get(url) and can_translate_reader_text(summary):
             queue_candidate(f"summary::{summary}", summary, "summary")
-        if provided_en or not can_translate_reader_text(title) or zh_by_url.get(url):
-            continue
-        queue_candidate(title, title, "title")
 
     translated_values, status = translate_candidate_batches(
         session,
@@ -5100,6 +5141,13 @@ def add_bilingual_fields(
         cache[str(candidate["cache_key"])] = normalized
 
     if translation_status is not None:
+        pending = {key for key in title_keys if not cache.get(key)}
+        ages = [(current_now - first).total_seconds() for row in items_ai
+                if str(row.get("title") or "").strip() in pending
+                and (first := parse_iso(row.get("first_seen_at"))) and first <= current_now]
+        previous = previous_outages & title_keys
+        status.update(pending_titles=len(pending), oldest_pending_title_age_seconds=int(max(ages)) if ages else None,
+                      previous_outage_titles=len(previous), recovered_titles=len(previous - pending))
         translation_status.clear()
         translation_status.update(status)
 

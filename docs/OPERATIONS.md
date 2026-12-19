@@ -653,13 +653,19 @@ Hugging Face Blog 若同時收錄同一路徑的英文文章與帶 `-ja` 後綴�
 - 每輪最多處理 `--translate-max-new`（預設 80）個候選。每個請求最多 30
   段、4,800 字元；連線與讀取套用單次逾時設定，上限 45 秒。每輪以 120 秒
   及 6 次請求為送出新請求的預算。
+  AI 池先依既有 AI 分數由高到低排標題，同分沿用輸入順序，再依原順序排摘要。讀者排序不變。
+  503 不在當輪重送同一批。送下一批前至少等待 2 秒，採用較長的數字型 Retry-After。
+  連續兩批 503、等待超過 10 秒或剩餘時間不足時，保留未送出的候選到下輪重新判定，
+  不把它們列為失敗。當輪發生等待或延期時分別記錄 backoff_seconds、deferred_503。
   請求依序執行。429 的 `Retry-After` 必須短於剩餘時間，且尚有請求額度，才會等待重試。
   重試計入六次上限，並以實際剩餘時間限制逾時。停在 429 時保留來源語言。
   Gemini endpoint 使用獨立的
   no-retry adapter，避免共用 feed session 把一次 POST transport timeout 暗中重試三次、
   吃完整輪預算；是否重試只由這裡的明確上限控制。
 - 失敗候選會寫入 `data/translation-state.json` 的短期拒絕快取：暫時性
-  provider 故障保留 30 分鐘，無效譯文保留六小時。冷卻從建立當下開始，到期當下失效。
+  provider 故障保留 30 分鐘。503 的標題記錄帶有 `title_503` 時縮短為 25 分鐘，
+  讓略早到達的半小時刷新能恢復處理。若數字型 Retry-After 超過 25 分鐘，維持原有冷卻。
+  舊紀錄無標記時沿用 30 分鐘。無效譯文保留六小時。冷卻從建立當下開始，到期當下失效。
   晚於本輪時間的紀錄視為無效。10/31標題補修：無效標題
   在既有6次／120秒上限內可補試一次；舊拒絕或預算不足而未送出的補試，
   滿30分鐘可取得一次補救，實際再次失敗後維持六小時冷卻。摘要不新增補試。
@@ -677,6 +683,15 @@ Hugging Face Blog 若同時收錄同一路徑的英文文章與帶 `-ja` 後綴�
   timeout／retry 邊界時，已提升版本以清除故障期間的拒絕快取。
 - `data/source-status.json` 的 `translations` 欄位記錄候選數、請求數、實際
   provider、模型、略過原因與拒絕快取命中數，不紀錄文章內容或任何 credential。
+- `pending_titles` 是本輪 AI 池仍缺翻譯的相異可翻譯標題數。
+  `oldest_pending_title_age_seconds` 從已知首次收錄時間估算，沒有時間證據時為 null。
+  `previous_outage_titles` 是仍有先前供應商失敗紀錄且本輪仍需檢查的標題，
+  `recovered_titles` 是這批標題中已取得快取譯文的數量。兩者衡量跨輪恢復，不追蹤已離開窗口的文章。
+- `ai_summaries.failed` 沿用失敗嘗試次數。首次結果看 `first_pass_success`、`first_pass_failed`，
+  補試看 `repair_attempts`、`repair_success`，最終生成失敗看 `final_failed`。
+  `eligible_without_ai_summary` 計入具生成素材但最後無 AI 摘要的故事，包括快取拒絕、未啟用及預算不足。
+  `news_quality.counts.ai_pool_missing_source_text` 計算公開 AI 池同時缺來源摘要與首段的筆數。
+  前端仍會略過重複標題等無效文字，這兩項都不能直接當作畫面空白數。
 - A03-B 的 `translations.http_errors` 只在本輪發生 HTTP 錯誤時出現。
   例如 `{"503":{"category":"service_unavailable","count":2}}` 表示兩次請求回傳 503。
   每次失敗請求計一次，包含其後重試成功的 429。若重試成功，原有的

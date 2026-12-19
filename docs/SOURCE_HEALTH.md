@@ -72,6 +72,13 @@ unusable source content must raise `ValueError`, yielding `invalid_source`;
 other ordinary fetch errors yield `fetch_failed`. Exception messages, feed URLs
 and private credentials are not placed in these child diagnostics.
 
+The generator adds optional diagnostics for attempted failures. `failure_kind`
+is limited to timeout, connection, tls, http, invalid_source or other. An HTTP
+status is published as `http_status` only for integer codes 400–599.
+`rate_limit_exhausted` appears only for 429 or a zero remaining quota header.
+A 403 alone does not establish throttling. Raw headers and exceptions stay
+private. Old snapshots without these fields cannot establish the cause.
+
 Some children succeeding keeps usable articles and sets
 `degraded_reason: partial_subsource_failure`; all children failing sets group
 `ok: false` and `error: all_subsources_failed`. Warning and summary identities

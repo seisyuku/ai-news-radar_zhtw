@@ -180,6 +180,8 @@ def build(archive, raw_pool, ai_pool, merged, status, *, now, window_hours=24, f
         'same_url_version_groups': sum(v > 1 for v in groups.values()),
         'superseded_records': sum(bool(projected[r['id']].get('duplicate_of')) for r in recent),
         'summary_missing': sum(not r.get('summary') for r in current),
+        'ai_pool_missing_source_text': sum(not (r.get('summary') or r.get('reader_summary'))
+                                           for r in ai_pool),
         'summary_stale_preview': sum(versions.stale_summary(r) for r in recent),
         'summary_stale_preview_visible': sum(versions.stale_summary(r) for r in public_rows.values()),
         'summary_placeholder': sum(bool(re.fullmatch(r'(?:read more|click here|continue reading|閱讀全文|閱讀更多|查看全文)[.。… ]*', str(r.get('summary') or ''), re.I)) for r in current),

@@ -423,6 +423,11 @@ def summarize_stories(
         "cache_hits": 0,
         "generated": 0,
         "failed": 0,
+        "first_pass_success": 0,
+        "first_pass_failed": 0,
+        "repair_attempts": 0,
+        "repair_success": 0,
+        "final_failed": 0,
         "rejection_cache_hits": 0,
         "ineligible": 0,
         "max_new": max(0, int(max_new)),
@@ -456,6 +461,7 @@ def summarize_stories(
                 output[index] = _attach_summary(story, entry)
                 status["cache_hits"] += 1
 
+    status["eligible_without_ai_summary"] = sum(not output[i].get("news_summary") for i in contexts)
     if not status["enabled"]:
         status["skipped"] = True
         status["skip_reason"] = "missing_GROQ_API_KEY"
@@ -487,6 +493,8 @@ def summarize_stories(
         prompt = build_story_summary_prompt(output[index], context)
         summary = None
         for attempt in range(2):
+            if attempt:
+                status["repair_attempts"] += 1
             try:
                 raw = generator(prompt, output[index])
                 summary = validate_generated_summary(
@@ -497,6 +505,8 @@ def summarize_stories(
                 break
             except Exception as exc:
                 status["failed"] += 1
+                if not attempt:
+                    status["first_pass_failed"] += 1
                 status["last_error_type"] = type(exc).__name__
                 detail = public_summary_failure_detail(exc)
                 if detail:
@@ -512,7 +522,10 @@ def summarize_stories(
                     rejections[key] = {"reason": detail, "created_at": created_at}
                 break
         if summary is None:
+            status["final_failed"] += 1
             continue
+        status["repair_success" if attempt else "first_pass_success"] += 1
+        status["eligible_without_ai_summary"] -= 1
         rejections.pop(key, None)
         entry = {
             "summary": summary,

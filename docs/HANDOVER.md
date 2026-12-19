@@ -1,6 +1,12 @@
 # AI News Radar 交接摘要
 
-更新：2026-12-15（臺北）。本頁保留目前有效狀態與 2026-12-06 起的交接紀錄。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
+更新：2026-12-19（臺北）。本頁保留目前有效狀態與 2026-12-10 起的交接紀錄。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
+
+## 12/19 刷新可靠性
+
+基準 `305d15e5bdaf`。12/15 至 12/19 臺北 15:05 的 204 輪資料中，60 輪含翻譯 503，30 輪下一次刷新相隔 25 至 30 分鐘（不含 30）。本機改為標題優先，503 標題冷卻縮為 25 分鐘並限制連續失敗。診斷口徑見 [OPERATIONS](OPERATIONS.md#provider-與失效界線) 與 [SOURCE_HEALTH](SOURCE_HEALTH.md#public-diagnostics-and-extension-requirements)。保留請求預算。Claude Code Releases 的 22 次歷史失敗無法由舊欄位確認原因。75 次摘要失敗含補試，新增最終結果統計。
+
+日期來源僅回放。兩條新 Codex CLI 公告分別出現 3 與 2 輪，六條 Claude 公告各出現 10 至 15 輪。無精確發布證據，維持原刊時與 24 小時窗口。本機 2,627 項通過。發布後以自然樣本檢查待翻標題、恢復數、來源狀態碼與最終摘要缺口。
 
 ## 12/15 Codex Changelog 聚合修復
 
@@ -18,7 +24,7 @@
 
 ## 12/13 A03-B 翻譯診斷
 
-已發布 `f0c1a54d88f4`，首輪驗收 `93c45ce5bbe3`。原稽核 53 輪 HTTP 錯誤未保存狀態碼，無法追溯。本版只在發生 HTTP 錯誤的輪次新增 `source-status.json` 的 `translations.http_errors`。13 組離線情境對照既有版本，請求、等待、快取、譯文及既有統計均一致。已核准隨例行刷新啟用。待自然錯誤出現再依[翻譯管線](OPERATIONS.md#provider-與失效界線)核對當輪資料。
+已發布 `f0c1a54d88f4`，首輪驗收 `93c45ce5bbe3`。原稽核 53 輪 HTTP 錯誤未保存狀態碼，無法追溯。本版只在發生 HTTP 錯誤的輪次新增 `source-status.json` 的 `translations.http_errors`。13 組離線情境對照既有版本，請求、等待、快取、譯文及既有統計均一致。已核准隨例行刷新啟用。12/19 已取得自然錯誤樣本，見本頁刷新可靠性紀錄。
 
 ## 12/13 A01-C 正式發布
 
