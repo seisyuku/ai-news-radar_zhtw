@@ -2,6 +2,12 @@
   "version": 1,
   "prompt_version": "zh-tw-news-summary-v3",
   "entries": {
+    "1aaa9d64eeab14d5717c500fcbefa9e55e7774afe2724652f9588f6017a89364": {
+      "summary": "Amazon Ergo 採用 MoE 架構，每 token 僅啟用 1.1T 參數中的 55B。",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "created_at": "2026-12-19T20:35:43.861875Z"
+    },
     "d29ae7d033dfde971c81079df978d9e9e137e8977fbdb1db9cfbe489644bbeb1": {
       "summary": "OpenAI Codex 十一月研究決策量為四月十六倍，僅揭露近半關鍵決策；94 名研究者測試中，重要決策答對率僅 51%。",
       "provider": "groq",
@@ -2995,12 +3001,6 @@
       "provider": "groq",
       "model": "qwen/qwen3.8-27b",
       "created_at": "2026-12-02T02:35:35.182908Z"
-    },
-    "130c9cd25d1a23d47a6754d1df443d21013bc604b2e7dbe12904bd002067892f": {
-      "summary": "亞馬遜發布開放權重推理模型Ergo，號稱比Kimi K3.1 Pro快50%、便宜10%。",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "created_at": "2026-12-02T02:35:35.182908Z"
     }
   },
   "rejections": {
@@ -4995,6 +4995,10 @@
     "b650bd851fd28916ea7767622563ee2f1db937d79045f41127bf7fd9379031f1": {
       "reason": "validation_numeric_grounding",
       "created_at": "2026-12-19T19:35:55.410521Z"
+    },
+    "7d95dde8b63ecb0ce5cb0b941d379dcf6970b5e6afa7df6b861a9ed0d3b84be4": {
+      "reason": "validation_length",
+      "created_at": "2026-12-19T20:35:43.861875Z"
     }
   }
 }
