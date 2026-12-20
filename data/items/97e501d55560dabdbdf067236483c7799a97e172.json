@@ -1,0 +1,61 @@
+{
+  "id": "97e501d55560dabdbdf067236483c7799a97e172",
+  "published_at": "2026-12-07T22:21:00Z",
+  "first_seen_at": "2026-12-20T03:05:35.663398Z",
+  "site_id": "official_ai",
+  "site_name": "Official AI Updates",
+  "source": "AWS News",
+  "title": "Amazon MSK 快速代理现在支持 Apache Kafka DeleteRecords API",
+  "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/msk-express-deleterecords-api",
+  "last_seen_at": "2026-12-20T03:05:35.663398Z",
+  "summary": "Amazon Managed Streaming for Apache Kafka（ Amazon MSK ）现已支持在快速代理上使用 DeleteRecords API。DeleteRecords API 允许应用程序删除主题分区中指定偏移量之前的记录。这使客户能够删除已由下游应用程序使用的数据，从而降低存储成本。 与运行 Apache Kafka 的标准代理相比，MSK 快速代理旨在为每个代理提供多达 3 倍的吞吐量，纵向扩展速度提高多达 20 倍，恢复时间缩短 90%。通过本次发布，客户现在可以在快速代理上使用 Kafka Streams 应用程序，清除重新分区主题中已处理的数据。这些应用程序可按需清理此类数据，从而避免不必要的数据堆积和存储费用。 DeleteRecords API 支持适用于已提供快速代理的所有 AWS 区域 内的新集群和现有集群，无需额外付费。您可以通过现有的 Kafka 工具（包括 kafka-delete-records.sh）使用该 API。要了解更多信息，请参阅 Amazon MSK 开发人员指南 。",
+  "publisher_links": [
+    "https://aws.amazon.com/msk/features/express-brokers-for-amazon-msk/",
+    "https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/",
+    "https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html"
+  ],
+  "ingress": {
+    "kind": "public_feed",
+    "site_id": "official_ai",
+    "source_id": "aws_news",
+    "name": "AWS News",
+    "feed_url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+  },
+  "publisher": {
+    "schema_version": 1,
+    "publisher_id": "amazon",
+    "name": "AWS",
+    "domain": "aws.amazon.com",
+    "status": "identified",
+    "basis": [
+      "article_host"
+    ],
+    "evidence": {
+      "rss_source_name": null,
+      "rss_source_url": null,
+      "article_url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/msk-express-deleterecords-api",
+      "article_host": "aws.amazon.com",
+      "expected_publisher_id": null,
+      "conflicts": []
+    }
+  },
+  "security_topic": false,
+  "source_policy": {
+    "schema_version": 1,
+    "policy_id": "publisher-governance-v1",
+    "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+    "scope_id": "amazon",
+    "publisher_kind": "official",
+    "admission_status": "limited",
+    "source_tier": "official",
+    "source_tier_label": "官方一手源",
+    "source_tier_rank": 0,
+    "allow_general": true,
+    "allow_featured": true,
+    "allow_radar": true,
+    "reason_codes": [
+      "identified_host",
+      "limited_scope"
+    ]
+  }
+}
