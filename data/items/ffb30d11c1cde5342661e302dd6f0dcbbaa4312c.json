@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "宣布推出数据组以简化 Amazon Aurora 中的多租户管理（预览版）",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/amazon-aurora-data-groups",
-  "last_seen_at": "2026-12-20T10:57:21.570682Z",
+  "last_seen_at": "2026-12-20T11:35:33.975961Z",
   "summary": "今天，AWS 宣布推出适用于 Amazon Aurora PostgreSQL 的数据组预览版，使多租户应用程序开发人员能够控制共享 Aurora 集群中各个租户的数据。数据组使多租户架构更易于管理，在共享集群上运行也更具成本效益。每个租户（以数据组表示）现在可以使用自己的 AWS KMS 密钥进行加密、单独从备份进行还原以及在数秒钟内跨集群移动，而无需更改应用程序。 传统上，构建多租户应用程序的开发人员必须在两种方案之间做出选择：为每个租户配置专用数据库集群以实现单独控制，这会增加成本和运维负担；使用共享集群降低成本，这会牺牲每个租户的灵活性。有了数据组，您无需再预先进行此选择。每个租户都在共享集群中独立管理，因此您可以在共享基础设施的同时保持对每个租户的控制。 随着需求变化，无论数据大小如何，您都可以在数秒钟内将租户迁移到其他集群，从而为快速增长的租户提供专用集群、在工作负载缩减时整合利用率不足的集群，或重新平衡租户以解决邻居噪声争用问题，而无需构建自定义工具。您还可以单独还原某个数据组（例如，用于从人为错误中恢复），而无需还原整个集群。 您可以通过 Amazon RDS 控制台、AWS CLI 和 Amazon RDS API，在美国东部（俄亥俄州）区域的 Amazon RDS 数据库预览环境中使用 Amazon Aurora PostgreSQL 版本 19 测试版 4 的数据组。要了解更多信息，请参阅 用户指南 。",
   "publisher_links": [
     "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-data-groups.html"
