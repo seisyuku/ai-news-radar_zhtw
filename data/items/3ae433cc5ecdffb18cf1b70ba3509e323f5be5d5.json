@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "Amazon Aurora 现已在 Amazon RDS 数据库预览环境中支持 PostgreSQL 19.0",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/amazon-aurora-postgresql-19-rds-database-preview",
-  "last_seen_at": "2026-12-20T19:35:51.675787Z",
+  "last_seen_at": "2026-12-20T19:57:54.412235Z",
   "summary": "即日起， Amazon Aurora PostgreSQL 兼容版 19.0 可在 Amazon RDS 数据库预览环境 中使用，这可让您在 Amazon Aurora PostgreSQL 兼容版上评估 PostgreSQL 19.0。此预览版支持开源 pg_textsearch 扩展和 数据组 。pg_textsearch 扩展为 Aurora PostgreSQL 引入 BM25 全文排序能力，因此您可以在 SQL 中将 BM25 关键字相关性与 pgvector 语义相似度结合使用，构建适用于检索增强生成（RAG）等应用的混合搜索，这类应用中的查询通常会包含产品代码或名称等精确词。数据组可让您使用每个租户自有的 AWS KMS 密钥对该租户的数据进行加密、独立还原数据，并在数秒内将数据迁移到其他集群而无需更改应用，从而简化多租户管理。 PostgreSQL 19.0 引入了 REPACK 命令，该命令统一并取代了 VACUUM FULL 和 CLUSTER，因此您可以使用 REPACK (CONCURRENTLY) 重新构建膨胀的表，而不会阻塞读写操作。Autovacuum 现在可以并行对表索引执行 vacuum 操作，并通过一个评分系统确定表的优先级，评分会在新的 pg_stat_autovacuum_scores 视图中显示，从而使常规维护在大型数据库上更具可扩展性。新的 pg_plan_advice 和 pg_stash_advice 模块可让您引导查询规划器的决策。有关更多详情，请参阅 PostgreSQL 社区公告 。 Amazon RDS 数据库预览环境中的数据库集群最多保留 60 天，保留期结束后将连同其备份和快照一起被自动删除。在预览环境中创建的快照无法复制到生产环境。您可以使用 PostgreSQL 转储和加载功能向预览环境导入或从中导出数据库。Amazon RDS 数据库预览环境中的数据库集群的定价与美国东部（俄亥俄州）区域的 定价 一致。",
   "publisher_links": [
     "https://aws.amazon.com/rds/aurora/",
