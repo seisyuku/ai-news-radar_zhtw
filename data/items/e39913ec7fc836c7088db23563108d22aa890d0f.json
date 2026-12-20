@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "AWS Security Token Service（AWS STS）现在支持通过 AssumeRoleWithWebIdentity API 对 OpenID Connect（OIDC）联合身份验证实施额外控制",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/sts-oidc-federation-controls",
-  "last_seen_at": "2026-12-20T14:05:48.179077Z",
+  "last_seen_at": "2026-12-20T14:35:35.305311Z",
   "summary": "AWS Security Token Service（AWS STS）现在支持通过 AssumeRoleWithWebIdentity API 对 OpenID Connect（OIDC）联合身份验证实施额外控制措施。借助这些控制措施，您的身份提供者（IdP）可以指定联合主体能够代入哪些 IAM 角色，并设置生成的角色会话的名称和最长持续时间。 您的 IdP 通过在其签发的 OIDC 令牌中加入新的 AWS 命名空间声明来实施这些控制措施。AWS STS 会在 AssumeRoleWithWebIdentity API 调用期间评估这些声明，确保所请求的 IAM 角色已获得您的 IdP 授权，并且生成的角色会话将使用您的 IdP 指定的名称和最长持续时间。这些声明是可选的，并且现有集成无需更改即可继续正常运行。 此功能已在所有 AWS 商业区域、AWS GovCloud（美国）区域、中国区域和 AWS European Sovereign Cloud（德国）区域推出。要了解更多信息，请参阅 AssumeRoleWithWebIdentity API Reference 和《IAM 用户指南》中的 AWS STS 的可用键 。",
   "publisher_links": [
     "https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html",
