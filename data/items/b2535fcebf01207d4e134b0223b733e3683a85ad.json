@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "AWS 智能体注册表现在支持技能包、S3 和 GitHub 同步",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/11/aws-agent-registry-s3-github",
-  "last_seen_at": "2026-12-20T23:20:25.937269Z",
+  "last_seen_at": "2026-12-20T23:25:43.278281Z",
   "summary": "AWS 智能体注册表现在支持技能包、来自 Amazon S3 和 GitHub 的按需技能同步，以及通过新的 aws agent-registry install-skill CLI 命令一步安装到本地 AI 编程智能体。团队可以从现有源存储库存储、治理和分发完整的多文件技能，而无需手动复制-粘贴工作流。CLI 会自动验证每个包的 SHA-256 校验和，并将技能安装到每个检测到的受支持智能体中，包括 Claude Code、Cline、Cursor、Kiro 和 Codex。 技能是智能体执行任务时所遵循的一组指令，由 SKILL.md 文件定义，并包含可选的支持性脚本、参考文档和资产。客户可以将技能作为经过验证的 .zip 包上传，或配置注册表以按需从 Amazon S3 对象或 GitHub 存储库文件夹同步技能内容。GitHub 同步通过 AgentCore 身份使用三方 OAuth，因此注册表中不会存储 GitHub 凭证。每个包在存储前都经过结构验证，并使用可选的客户自主管理型密钥（CMK）支持进行静态加密，再通过带 SHA-256 校验和的短期预签名 URL 提供，从而全程保留治理工作流。 技能包和技能同步现已在九个 AWS 区域推出：美国东部（弗吉尼亚州北部）、美国东部（俄亥俄州）、美国西部（俄勒冈州）、加拿大（中部）、欧洲地区（法兰克福）、欧洲地区（爱尔兰）、欧洲地区（伦敦）、亚太地区（悉尼）和亚太地区（东京）。有关配置详细信息和支持的选项，请参阅 AWS 智能体注册表文档 和 技能包功能页面 。",
   "publisher_links": [
     "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry.html",
