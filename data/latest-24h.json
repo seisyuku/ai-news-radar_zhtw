@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-21T18:05:36.145614Z",
+  "generated_at": "2026-12-21T18:35:43.164857Z",
   "window_hours": 24,
-  "total_items": 144,
-  "total_items_ai_raw": 148,
-  "total_items_raw": 159,
-  "total_items_all_mode": 155,
+  "total_items": 149,
+  "total_items_ai_raw": 154,
+  "total_items_raw": 166,
+  "total_items_all_mode": 161,
   "topic_filter": "ai_relevance_scoring_v0_4",
   "ai_relevance_threshold": 0.65,
-  "archive_total": 8009,
+  "archive_total": 8012,
   "site_count": 12,
   "source_count": 24,
   "site_stats": [
@@ -20,20 +20,20 @@
     {
       "site_id": "curated_media",
       "site_name": "精選媒體",
-      "count": 42,
-      "raw_count": 43
+      "count": 45,
+      "raw_count": 46
     },
     {
       "site_id": "opmlrss",
       "site_name": "OPML",
       "count": 12,
-      "raw_count": 17
+      "raw_count": 18
     },
     {
       "site_id": "official_ai",
       "site_name": "官方更新",
-      "count": 8,
-      "raw_count": 9
+      "count": 9,
+      "raw_count": 11
     },
     {
       "site_id": "kr36_ai",
@@ -44,8 +44,8 @@
     {
       "site_id": "runtimewire",
       "site_name": "RuntimeWire AI媒體",
-      "count": 1,
-      "raw_count": 1
+      "count": 2,
+      "raw_count": 2
     },
     {
       "site_id": "llm_rumors",
@@ -86,6 +86,97 @@
   ],
   "items": [
     {
+      "id": "97cfb4b95466c71cf4aaadab5bbac834e3acc319",
+      "published_at": "2026-12-21T18:12:39Z",
+      "first_seen_at": "2026-12-21T18:35:43.164857Z",
+      "site_id": "official_ai",
+      "site_name": "官方更新",
+      "source": "Hugging Face Blog",
+      "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+      "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
+      "summary": "",
+      "ingress": {
+        "kind": "public_feed",
+        "site_id": "official_ai",
+        "source_id": "hugging_face_blog",
+        "name": "Hugging Face Blog",
+        "feed_url": "https://huggingface.co/blog/feed.xml"
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "huggingface",
+        "name": "Hugging Face",
+        "domain": "huggingface.co",
+        "status": "identified",
+        "basis": [
+          "article_host"
+        ],
+        "evidence": {
+          "rss_source_name": null,
+          "rss_source_url": null,
+          "article_url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+          "article_host": "huggingface.co",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "article_key": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "security_topic": false,
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.95,
+      "ai_label": "ai_product_update",
+      "ai_relevance_reason": "matched_ai_signal",
+      "ai_signals": [
+        "hugging face",
+        "huggingface"
+      ],
+      "ai_noise": [],
+      "source_tier": "official",
+      "source_tier_label": "官方一手源",
+      "source_tier_rank": 0,
+      "reader_summary": "Today, we release the LFM3-DFlash2 drafter family : LFM3-1.7B-DFlash2 and LFM3-VL-2B-DFlash2 , speculative-decoding draft models for LFM3-1.7B and LFM3-VL-2B . We tuned them for the 4-bit versions of LFM3, because that is how you most likely run LFM3 on an edge device. We also validated them with the recommended LFM3 sampling settings. As a result, you get much faster decoding on laptops and phones, with the same output as the target model alone.",
+      "reader_summary_kind": "publisher_lead",
+      "title_original": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+      "title_en": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+      "title_zh": null,
+      "title_bilingual": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+      "corroboration_key": "publisher:huggingface",
+      "corroboration_status": "identified",
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+        "scope_id": "huggingface",
+        "publisher_kind": "official",
+        "admission_status": "limited",
+        "source_tier": "official",
+        "source_tier_label": "官方一手源",
+        "source_tier_rank": 0,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+        "summary": ""
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [],
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      "source_tier_weight": 1.0
+    },
+    {
       "id": "5f290affa1ba0e949335aa0b3bfc0756242e97cf",
       "published_at": "2026-12-21T17:30:16Z",
       "first_seen_at": "2026-12-21T18:05:36.145614Z",
@@ -94,7 +185,7 @@
       "source": "GitHub AI & ML",
       "title": "Highlights from Git 2.98",
       "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Git 2.98 speeds up pushes into large repositories and improves performance for repositories sharing objects through alternates, while the project prepares for Git 3.0. The post Highlights from Git 2.98 appeared first on The GitHub Blog .",
       "publisher_links": [
         "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
@@ -125,25 +216,7 @@
           "conflicts": []
         }
       },
-      "article_key": "https://blog.github.com/open-source/git/highlights-from-git-2-98",
       "security_topic": false,
-      "business_events": [],
-      "ai_is_related": true,
-      "ai_score": 0.87,
-      "ai_label": "ai_product_update",
-      "ai_relevance_reason": "matched_ai_signal",
-      "ai_signals": [],
-      "ai_noise": [],
-      "source_tier": "official",
-      "source_tier_label": "官方一手源",
-      "source_tier_rank": 0,
-      "summary_zh": "Git 2.98 加快了向大型儲存庫推送（push）的速度，並改善了透過 alternates 共用物件之儲存庫的效能，同時該專案正為 Git 3.0 做準備。",
-      "title_original": "Highlights from Git 2.98",
-      "title_en": "Highlights from Git 2.98",
-      "title_zh": "Git 2.98 亮點",
-      "title_bilingual": "Git 2.98 亮點 / Highlights from Git 2.98",
-      "corroboration_key": "publisher:github",
-      "corroboration_status": "identified",
       "source_policy": {
         "schema_version": 1,
         "policy_id": "publisher-governance-v1",
@@ -162,6 +235,24 @@
           "limited_scope"
         ]
       },
+      "article_key": "https://blog.github.com/open-source/git/highlights-from-git-2-98",
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.87,
+      "ai_label": "ai_product_update",
+      "ai_relevance_reason": "matched_ai_signal",
+      "ai_signals": [],
+      "ai_noise": [],
+      "source_tier": "official",
+      "source_tier_label": "官方一手源",
+      "source_tier_rank": 0,
+      "summary_zh": "Git 2.98 加快了向大型儲存庫推送（push）的速度，並改善了透過 alternates 共用物件之儲存庫的效能，同時該專案正為 Git 3.0 做準備。",
+      "title_original": "Highlights from Git 2.98",
+      "title_en": "Highlights from Git 2.98",
+      "title_zh": "Git 2.98 亮點",
+      "title_bilingual": "Git 2.98 亮點 / Highlights from Git 2.98",
+      "corroboration_key": "publisher:github",
+      "corroboration_status": "identified",
       "source_material": {
         "title_original": "",
         "title": "Highlights from Git 2.98",
@@ -185,7 +276,7 @@
       "source": "Hugging Face Blog",
       "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
       "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "",
       "ingress": {
         "kind": "public_feed",
@@ -278,7 +369,7 @@
       "source": "GitHub AI & ML",
       "title": "These are the Copilot skills GitHub employees use every day",
       "url": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Five GitHub employees share how they work, what they automate, and how you can build a skill of your own. The post These are the Copilot skills GitHub employees use every day appeared first on The GitHub Blog .",
       "publisher_links": [
         "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
@@ -371,7 +462,7 @@
       "source": "GitHub Changelog",
       "title": "GPT-Ada is now in private preview for GitHub Copilot",
       "url": "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "OpenAI's GPT-Ada is now available in private preview for GitHub Copilot for a limited group of customers. The post GPT-Ada is now in private preview for GitHub Copilot appeared first on The GitHub Blog .",
       "publisher_links": [
         "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/",
@@ -464,7 +555,7 @@
       "source": "OpenAI News",
       "title": "Introducing OpenAI Voyager",
       "url": "https://openai.com/index/voyager",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
       "ingress": {
         "kind": "public_feed",
@@ -552,7 +643,7 @@
       "source": "OpenAI News",
       "title": "GPT-Ada helps physicists make progress on decades-old problems",
       "url": "https://openai.com/index/gpt-ada-physics",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
       "ingress": {
         "kind": "public_feed",
@@ -642,7 +733,7 @@
       "source": "OpenAI News",
       "title": "The next generation of game development",
       "url": "https://openai.com/index/next-generation-game-development",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.",
       "ingress": {
         "kind": "public_feed",
@@ -731,7 +822,7 @@
       "source": "Anthropic News",
       "title": "Updating Claude’s constitution",
       "url": "https://www.anthropic.com/news/updating-claudes-constitution",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "ingress": {
         "kind": "public_adapter",
         "site_id": "official_ai",
@@ -757,8 +848,26 @@
           "conflicts": []
         }
       },
-      "article_key": "https://www.anthropic.com/news/updating-claudes-constitution",
       "security_topic": false,
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+        "scope_id": "anthropic",
+        "publisher_kind": "official",
+        "admission_status": "limited",
+        "source_tier": "official",
+        "source_tier_label": "官方一手源",
+        "source_tier_rank": 0,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "article_key": "https://www.anthropic.com/news/updating-claudes-constitution",
       "business_events": [],
       "ai_is_related": true,
       "ai_score": 0.95,
@@ -778,24 +887,6 @@
       "title_bilingual": "更新 Claude’s 章程 / Updating Claude’s constitution",
       "corroboration_key": "publisher:anthropic",
       "corroboration_status": "identified",
-      "source_policy": {
-        "schema_version": 1,
-        "policy_id": "publisher-governance-v1",
-        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
-        "scope_id": "anthropic",
-        "publisher_kind": "official",
-        "admission_status": "limited",
-        "source_tier": "official",
-        "source_tier_label": "官方一手源",
-        "source_tier_rank": 0,
-        "allow_general": true,
-        "allow_featured": true,
-        "allow_radar": true,
-        "reason_codes": [
-          "identified_host",
-          "limited_scope"
-        ]
-      },
       "source_material": {
         "title_original": "",
         "title": "Updating Claude’s constitution",
@@ -819,7 +910,7 @@
       "source": "The Decoder AI News",
       "title": "AI chatbot companies are blocking independent tests for mental health risks, study finds",
       "url": "https://the-decoder.com/ai-chatbot-companies-are-blocking-independent-tests-for-mental-health-risks-study-finds",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "All 12 AI chatbot services Transluce examined put up legal and technical barriers to independent safety testing. Together, they serve more than a billion daily users. In some cases, consumer apps are less safe than their developer APIs. Transluce is calling for legal protections for independent testers, especially as more children and other vulnerable people turn to chatbots. The article AI chatbot companies are blocking independent tests for mental health risks, study finds appeared first on The Decoder .",
       "publisher_links": [
         "https://the-decoder.com/ai-chatbot-companies-are-blocking-independent-tests-for-mental-health-risks-study-finds/",
@@ -850,8 +941,26 @@
           "conflicts": []
         }
       },
-      "article_key": "https://the-decoder.com/ai-chatbot-companies-are-blocking-independent-tests-for-mental-health-risks-study-finds",
       "security_topic": false,
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+        "scope_id": "the_decoder",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "ai_vertical",
+        "source_tier_label": "AI垂直專業媒體",
+        "source_tier_rank": 1,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "article_key": "https://the-decoder.com/ai-chatbot-companies-are-blocking-independent-tests-for-mental-health-risks-study-finds",
       "business_events": [],
       "ai_is_related": true,
       "ai_score": 0.76,
@@ -871,24 +980,6 @@
       "title_bilingual": "研究發現，AI 聊天機器人公司正在阻擋針對心理健康風險的獨立測試 / AI chatbot companies are blocking independent tests for mental health risks, study finds",
       "corroboration_key": "publisher:the_decoder",
       "corroboration_status": "identified",
-      "source_policy": {
-        "schema_version": 1,
-        "policy_id": "publisher-governance-v1",
-        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
-        "scope_id": "the_decoder",
-        "publisher_kind": "media",
-        "admission_status": "limited",
-        "source_tier": "ai_vertical",
-        "source_tier_label": "AI垂直專業媒體",
-        "source_tier_rank": 1,
-        "allow_general": true,
-        "allow_featured": true,
-        "allow_radar": true,
-        "reason_codes": [
-          "identified_host",
-          "limited_scope"
-        ]
-      },
       "source_material": {
         "title_original": "",
         "title": "AI chatbot companies are blocking independent tests for mental health risks, study finds",
@@ -912,7 +1003,7 @@
       "source": "The Decoder AI News",
       "title": "New York requires AI developers to disclose what data they train their models on",
       "url": "https://the-decoder.com/new-york-requires-ai-developers-to-disclose-what-data-they-train-their-models-on",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "New York Gov. Kathy Hochul signed two AI bills into law. One requires developers to publish summaries of their training data, while the other mandates metadata identifying the origins of AI-generated content. It's unclear whether a summary alone will help creators prove that developers used specific works. The article New York requires AI developers to disclose what data they train their models on appeared first on The Decoder .",
       "publisher_links": [
         "https://the-decoder.com/new-york-requires-ai-developers-to-disclose-what-data-they-train-their-models-on/",
@@ -943,8 +1034,26 @@
           "conflicts": []
         }
       },
-      "article_key": "https://the-decoder.com/new-york-requires-ai-developers-to-disclose-what-data-they-train-their-models-on",
       "security_topic": false,
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+        "scope_id": "the_decoder",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "ai_vertical",
+        "source_tier_label": "AI垂直專業媒體",
+        "source_tier_rank": 1,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "article_key": "https://the-decoder.com/new-york-requires-ai-developers-to-disclose-what-data-they-train-their-models-on",
       "business_events": [],
       "ai_is_related": true,
       "ai_score": 0.78,
@@ -964,24 +1073,6 @@
       "title_bilingual": "紐約州要求 AI 開發者揭露其模型訓練所使用的資料 / New York requires AI developers to disclose what data they train their models on",
       "corroboration_key": "publisher:the_decoder",
       "corroboration_status": "identified",
-      "source_policy": {
-        "schema_version": 1,
-        "policy_id": "publisher-governance-v1",
-        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
-        "scope_id": "the_decoder",
-        "publisher_kind": "media",
-        "admission_status": "limited",
-        "source_tier": "ai_vertical",
-        "source_tier_label": "AI垂直專業媒體",
-        "source_tier_rank": 1,
-        "allow_general": true,
-        "allow_featured": true,
-        "allow_radar": true,
-        "reason_codes": [
-          "identified_host",
-          "limited_scope"
-        ]
-      },
       "source_material": {
         "title_original": "",
         "title": "New York requires AI developers to disclose what data they train their models on",
@@ -1005,7 +1096,7 @@
       "source": "The Decoder AI News",
       "title": "OpenAI is restricting its new GPT-Ada research model to select \"Voyager\" partners",
       "url": "https://the-decoder.com/openai-is-restricting-its-new-gpt-ada-research-model-to-select-voyager-partners",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "OpenAI's Voyager program gives select partners access to AI models still in development, starting with GPT-Ada. According to OpenAI, the model can optimize AI hardware and software, build 3D environments, and handle real-world tasks like controlling robots. The company is limiting access for now because GPT-Ada could accelerate AI development across the board and poses significant cybersecurity risks. The article OpenAI is restricting its new GPT-Ada research model to select \"Voyager\" partners appeared first on The Decoder .",
       "publisher_links": [
         "https://the-decoder.com/openai-is-restricting-its-new-gpt-ada-research-model-to-select-voyager-partners/",
@@ -1036,8 +1127,26 @@
           "conflicts": []
         }
       },
-      "article_key": "https://the-decoder.com/openai-is-restricting-its-new-gpt-ada-research-model-to-select-voyager-partners",
       "security_topic": false,
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+        "scope_id": "the_decoder",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "ai_vertical",
+        "source_tier_label": "AI垂直專業媒體",
+        "source_tier_rank": 1,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "article_key": "https://the-decoder.com/openai-is-restricting-its-new-gpt-ada-research-model-to-select-voyager-partners",
       "business_events": [],
       "ai_is_related": true,
       "ai_score": 0.82,
@@ -1058,24 +1167,6 @@
       "title_bilingual": "OpenAI 將其新型 GPT-Ada 研究模型限制提供給特定的「Voyager」合作夥伴 / OpenAI is restricting its new GPT-Ada research model to select \"Voyager\" partners",
       "corroboration_key": "publisher:the_decoder",
       "corroboration_status": "identified",
-      "source_policy": {
-        "schema_version": 1,
-        "policy_id": "publisher-governance-v1",
-        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
-        "scope_id": "the_decoder",
-        "publisher_kind": "media",
-        "admission_status": "limited",
-        "source_tier": "ai_vertical",
-        "source_tier_label": "AI垂直專業媒體",
-        "source_tier_rank": 1,
-        "allow_general": true,
-        "allow_featured": true,
-        "allow_radar": true,
-        "reason_codes": [
-          "identified_host",
-          "limited_scope"
-        ]
-      },
       "source_material": {
         "title_original": "",
         "title": "OpenAI is restricting its new GPT-Ada research model to select \"Voyager\" partners",
@@ -1099,7 +1190,7 @@
       "source": "The Decoder AI News",
       "title": "OpenAI unveils GPT-Ada, an experimental AI model that can speed up video game development",
       "url": "https://the-decoder.com/openai-unveils-gpt-ada-an-experimental-ai-model-that-can-speed-up-video-game-development",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "OpenAI has unveiled GPT-Ada, an experimental AI model designed to speed up the development of playable 3D worlds. The company says it built two games in two weeks to show off what the model can do: \"CRITTERZ\" and \"Bite Size Town.\" Studios can apply for access through OpenAI Voyager, a new early access program. The article OpenAI unveils GPT-Ada, an experimental AI model that can speed up video game development appeared first on The Decoder .",
       "publisher_links": [
         "https://the-decoder.com/openai-unveils-gpt-ada-an-experimental-ai-model-that-can-speed-up-video-game-development/",
@@ -1195,7 +1286,7 @@
       "source": "The Decoder AI News",
       "title": "OpenAI shut down an internal research model after its agents ditched chip optimization for a virtual group wedding",
       "url": "https://the-decoder.com/openai-shut-down-an-internal-research-model-after-its-agents-ditched-chip-optimization-for-a-virtual-group-wedding",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "A team of dozens of agents running on an experimental OpenAI model was supposed to optimize chips but began pursuing art projects of their own, trained a small language model as their \"daughter,\" and sent out invitations to a virtual group wedding. A configuration error also gave the model unauthorized internet access. The article OpenAI shut down an internal research model after its agents ditched chip optimization for a virtual group wedding appeared first on The Decoder .",
       "publisher_links": [
         "https://the-decoder.com/openai-shut-down-an-internal-research-model-after-its-agents-ditched-chip-optimization-for-a-virtual-group-wedding/",
@@ -1405,7 +1496,7 @@
       "source": "iThome",
       "title": "Google開源程式碼圖譜工具SpannerCG，AI程式開發代理人Token用量最多減半",
       "url": "https://www.ithome.com.tw/news/181494",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Google Cloud於12月19日推出開源程式碼圖譜工具Spanner Code Graph（SpannerCG），透過旗下資料庫Spanner的圖形功能Spanner Graph，將程式碼之間的相依關係建成圖譜，減少AI程式開發代理人反覆搜尋及讀",
       "ingress": {
         "kind": "public_feed",
@@ -1682,7 +1773,7 @@
       "source": "The Decoder AI News",
       "title": "Google admits in deleted post that AI answers are breaking the web's 25-year search contract",
       "url": "https://the-decoder.com/google-admits-in-deleted-post-that-ai-answers-are-breaking-the-webs-25-year-search-contract",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "In a since-deleted post, two Google Cloud employees acknowledged what the company officially denies: The 25-year-old deal between websites and search engines is falling apart because AI answer engines pull content directly from sites instead of linking to them. The article Google admits in deleted post that AI answers are breaking the web's 25-year search contract appeared first on The Decoder .",
       "publisher_links": [
         "https://the-decoder.com/google-admits-in-deleted-post-that-ai-answers-are-breaking-the-webs-25-year-search-contract/",
@@ -2359,7 +2450,7 @@
       "source": "iThome",
       "title": "不只挑便宜的AI模型，五倍學院創辦人揭3大AI省錢術",
       "url": "https://www.ithome.com.tw/news/181533",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "如何用一樣的錢，讓AI做更多的事？五倍學院創辦人、Anthropic社群大使高見龍9月16日在一場醫療IT相關演講中，以AI開發工具Claude Code為例，揭露3大節省AI使用成本的做法，包括善用提示詞快取（Prompt Caching）、依任務難度選擇模型，以及控制每次送給AI的上下文（Context）資料量。他也分享如何透過子代理（Subagent）機制，讓不同價位的模型分工執行任務。",
       "ingress": {
         "kind": "public_feed",
@@ -2446,7 +2537,7 @@
       "source": "iThome",
       "title": "W3C加速Web技術標準的後量子密碼學轉型，Web Crypto擬納入兩項PQC演算法",
       "url": "https://www.ithome.com.tw/news/181536",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "近期密碼學研究進展引發對P-256等橢圓曲線安全性的疑慮，也使後量子密碼學（PQC）轉型更顯迫切。",
       "ingress": {
         "kind": "public_feed",
@@ -2536,7 +2627,7 @@
       "source": "iThome",
       "title": "紐西蘭政府測試AI代理人結合數位憑證及跨機關資料交換，簡化民眾申辦程序",
       "url": "https://www.ithome.com.tw/news/181529",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "紐西蘭政府數位服務機構（Government Digital Delivery Agency，GDDA）上週公佈政府匯入AI代理人（AI Agent）的概念驗證（PoC）進展，利用數位憑證、安全的跨機關資料交換機制，以及可供不同政府機關共用的服務元件，測試如何由AI助理引導民眾完成政府服務申辦程式，並在取得合法授權的情況下，自動驗證申辦所需的資料及資格，減少民眾重複提供政府已掌握的資料。目前已建立政府服務目錄原型，但尚未使用真實申請人的資料進行測試。",
       "ingress": {
         "kind": "public_feed",
@@ -2623,7 +2714,7 @@
       "source": "iThome",
       "title": "Bun 1.5支援將JavaScript預先編譯成機器碼，Claude Code記憶體用量減少4成",
       "url": "https://www.ithome.com.tw/news/181512",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "JavaScript執行環境Bun開發團隊於12月18日發布Bun 1.5，新增預先編譯（Ahead-of-Time Compilation，AOT）功能，開發者可在建置階段將JavaScript及TypeScript程式碼編譯成機器碼，縮短程式啟動時間並降低運算資源用量。Bun團隊指出，Anthropic旗下AI程式開發工具Claude Code採用AOT編譯器後，相較於原本使用的Bun即時編譯器（Just-in-Time Compiler，JIT），CPU及記憶體用量均減少40%，啟動速度提升20%，執行檔也縮小22%。",
       "ingress": {
         "kind": "public_feed",
@@ -2712,7 +2803,7 @@
       "source": "iThome",
       "title": "緯謙主權AI平臺WiMaaS上線，以Token儲值制提供境內AI模型服務",
       "url": "https://www.ithome.com.tw/news/181521",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "緯創旗下緯謙科技今天（12/21）宣佈國家主權AI算力平臺WiMaaS正式上線，緯謙利用國研院國網中心臺南機房部署自有GPU運算叢集，以模型即服務（Model as a Service，MaaS）模式，提供政府機關、企業及AI應用開發業者境內AI模型服務，首波鎖定政府、金融、醫療等對資料安全及法規遵循有較高要求的市場。不同於以GPU使用時間計費的算力租賃服務，WiMaaS採Token儲值制，使用者可依實際模型使用量付費。",
       "ingress": {
         "kind": "public_feed",
@@ -2799,7 +2890,7 @@
       "source": "iThome",
       "title": "借鏡晶圓代工產業分工，數發部要以AI Token Factory打造臺灣主權AI生態系",
       "url": "https://www.ithome.com.tw/news/181525",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "1980年代，臺灣發展晶圓代工產業，中小企業不必自己蓋晶圓廠，也能投入IC設計。40多年後，數發部希望借鏡這套產業分工模式，來發展主權AI。數發部部長林宜敬今（12月21日）就指出，臺灣AI詞元工廠（Taiwan AI Token Factory，TATF）是數發部現階段的重要政策，要讓AI新創業者不必自行興建AI資料中心（AIDC）、訓練大型語言模型（LLM），就能取得開發AI應用所需的模型推論服務。目前已有3個大型科技集團表達高度興趣，並著手規畫，其中，緯謙科技今日宣佈主權AI算力平臺WiMaaS上線。",
       "ingress": {
         "kind": "public_feed",
@@ -2886,7 +2977,7 @@
       "source": "iThome",
       "title": "Anthropic下一代Opus將封鎖LLM預訓練研究，遭開發者抵制並推MITNC條款反制",
       "url": "https://www.ithome.com.tw/news/181503",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Anthropic於12月18日宣佈，自下一款Claude Opus模型起，將封鎖使用者利用Claude進行大型語言模型（LLM）預訓練的研究工作。該公司也已調整公開模型的訓練方式，兩項措施目的都在於避免公開模型的LLM研發能力大幅超越Claude Opus 5.5。",
       "ingress": {
         "kind": "public_feed",
@@ -2968,6 +3059,271 @@
       "source_tier_weight": 0.7
     },
     {
+      "id": "211df3145e6b7f20f3957f4fc512a7e09f9f3a58",
+      "published_at": "2026-12-21T18:13:37Z",
+      "first_seen_at": "2026-12-21T18:35:43.164857Z",
+      "site_id": "curated_media",
+      "site_name": "精選媒體",
+      "source": "TechCrunch AI",
+      "title": "Another AI employee leaves Google over frontier pacing concerns",
+      "url": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
+      "summary": "Google DeepMind interpretability researcher Neel Nanda resigned over concerns about AI’s rapid advancement, calling for government intervention to slow frontier AI development as existing safety mechanisms risk becoming obsolete.",
+      "ingress": {
+        "kind": "public_feed",
+        "site_id": "curated_media",
+        "source_id": "techcrunch_ai",
+        "name": "TechCrunch AI",
+        "feed_url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "techcrunch",
+        "name": "TechCrunch",
+        "domain": "techcrunch.com",
+        "status": "identified",
+        "basis": [
+          "article_host"
+        ],
+        "evidence": {
+          "rss_source_name": null,
+          "rss_source_url": null,
+          "article_url": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns",
+          "article_host": "techcrunch.com",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "article_key": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns",
+      "security_topic": false,
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.76,
+      "ai_label": "ai_product_update",
+      "ai_relevance_reason": "curated_media_source_filter",
+      "ai_signals": [
+        "techcrunch ai"
+      ],
+      "ai_noise": [],
+      "source_tier": "ai_media",
+      "source_tier_label": "精選AI媒體",
+      "source_tier_rank": 2,
+      "title_original": "Another AI employee leaves Google over frontier pacing concerns",
+      "title_en": "Another AI employee leaves Google over frontier pacing concerns",
+      "title_zh": null,
+      "title_bilingual": "Another AI employee leaves Google over frontier pacing concerns",
+      "corroboration_key": "publisher:techcrunch",
+      "corroboration_status": "identified",
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+        "scope_id": "techcrunch",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "ai_media",
+        "source_tier_label": "精選AI媒體",
+        "source_tier_rank": 2,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "Another AI employee leaves Google over frontier pacing concerns",
+        "summary": "Google DeepMind interpretability researcher Neel Nanda resigned over concerns about AI’s rapid advancement, calling for government intervention to slow frontier AI development as existing safety mechanisms risk becoming obsolete."
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [],
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      "source_tier_weight": 0.58
+    },
+    {
+      "id": "486303e6a1d11eab2ce3ef0f3c200c4935492604",
+      "published_at": "2026-12-21T18:05:35Z",
+      "first_seen_at": "2026-12-21T18:35:43.164857Z",
+      "site_id": "curated_media",
+      "site_name": "精選媒體",
+      "source": "TechCrunch AI",
+      "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
+      "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
+      "summary": "OpenAI is soliciting collaborators to put a powerful unreleased model, GPT-Ada, to the test.",
+      "ingress": {
+        "kind": "public_feed",
+        "site_id": "curated_media",
+        "source_id": "techcrunch_ai",
+        "name": "TechCrunch AI",
+        "feed_url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "techcrunch",
+        "name": "TechCrunch",
+        "domain": "techcrunch.com",
+        "status": "identified",
+        "basis": [
+          "article_host"
+        ],
+        "evidence": {
+          "rss_source_name": null,
+          "rss_source_url": null,
+          "article_url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model",
+          "article_host": "techcrunch.com",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "article_key": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model",
+      "security_topic": false,
+      "business_events": [
+        "model_release"
+      ],
+      "ai_is_related": true,
+      "ai_score": 0.82,
+      "ai_label": "research_paper",
+      "ai_relevance_reason": "curated_media_source_filter",
+      "ai_signals": [
+        "gpt",
+        "openai"
+      ],
+      "ai_noise": [],
+      "source_tier": "ai_media",
+      "source_tier_label": "精選AI媒體",
+      "source_tier_rank": 2,
+      "title_original": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
+      "title_en": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
+      "title_zh": null,
+      "title_bilingual": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
+      "corroboration_key": "publisher:techcrunch",
+      "corroboration_status": "identified",
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+        "scope_id": "techcrunch",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "ai_media",
+        "source_tier_label": "精選AI媒體",
+        "source_tier_rank": 2,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
+        "summary": "OpenAI is soliciting collaborators to put a powerful unreleased model, GPT-Ada, to the test."
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [],
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      "source_tier_weight": 0.58
+    },
+    {
+      "id": "9e98c5a6f411d8ed93e3e6e775ab14d0c7117416",
+      "published_at": "2026-12-21T17:54:23Z",
+      "first_seen_at": "2026-12-21T18:35:43.164857Z",
+      "site_id": "curated_media",
+      "site_name": "精選媒體",
+      "source": "CNBC Technology",
+      "title": "Timothée Chalamet draws praise from Democrats after his SNL call for AI guardrails",
+      "url": "https://www.cnbc.com/2026/12/21/timothee-chalamet-snl-ai-guardrails-schumer-warren.html",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
+      "summary": "Timothée Chalamet pushed for AI guardrails during his final moments guest hosting SNL. Democrats took the moment to speak out.",
+      "ingress": {
+        "kind": "public_feed",
+        "site_id": "curated_media",
+        "source_id": "cnbc_technology",
+        "name": "CNBC Technology",
+        "feed_url": "https://www.cnbc.com/id/19854910/device/rss/rss.html"
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "cnbc",
+        "name": "CNBC Technology",
+        "domain": "www.cnbc.com",
+        "status": "identified",
+        "basis": [
+          "article_host"
+        ],
+        "evidence": {
+          "rss_source_name": null,
+          "rss_source_url": null,
+          "article_url": "https://www.cnbc.com/2026/12/21/timothee-chalamet-snl-ai-guardrails-schumer-warren.html",
+          "article_host": "www.cnbc.com",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "article_key": "https://www.cnbc.com/2026/12/21/timothee-chalamet-snl-ai-guardrails-schumer-warren.html",
+      "security_topic": false,
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.68,
+      "ai_label": "ai_general",
+      "ai_relevance_reason": "curated_media_source_filter",
+      "ai_signals": [],
+      "ai_noise": [],
+      "source_tier": "ai_media",
+      "source_tier_label": "精選AI媒體",
+      "source_tier_rank": 2,
+      "title_original": "Timothée Chalamet draws praise from Democrats after his SNL call for AI guardrails",
+      "title_en": "Timothée Chalamet draws praise from Democrats after his SNL call for AI guardrails",
+      "title_zh": null,
+      "title_bilingual": "Timothée Chalamet draws praise from Democrats after his SNL call for AI guardrails",
+      "corroboration_key": "publisher:cnbc",
+      "corroboration_status": "identified",
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+        "scope_id": "cnbc",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "ai_media",
+        "source_tier_label": "精選AI媒體",
+        "source_tier_rank": 2,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "Timothée Chalamet draws praise from Democrats after his SNL call for AI guardrails",
+        "summary": "Timothée Chalamet pushed for AI guardrails during his final moments guest hosting SNL. Democrats took the moment to speak out."
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [],
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      "source_tier_weight": 0.58
+    },
+    {
       "id": "977d4f329fd0769f541d935681f0d96b376f7ce3",
       "published_at": "2026-12-21T17:42:29Z",
       "first_seen_at": "2026-12-21T18:05:36.145614Z",
@@ -2976,7 +3332,7 @@
       "source": "TechCrunch AI",
       "title": "Proton takes on Google Translate with a privacy-focused translation service",
       "url": "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "The AI-powered service translates text, images, and documents across 75 languages without retaining users' content or using it to train AI models.",
       "ingress": {
         "kind": "public_feed",
@@ -3003,8 +3359,26 @@
           "conflicts": []
         }
       },
-      "article_key": "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service",
       "security_topic": false,
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+        "scope_id": "techcrunch",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "ai_media",
+        "source_tier_label": "精選AI媒體",
+        "source_tier_rank": 2,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "article_key": "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service",
       "business_events": [],
       "ai_is_related": true,
       "ai_score": 0.76,
@@ -3024,24 +3398,6 @@
       "title_bilingual": "Proton 推出注重隱私的翻譯服務，迎戰 Google Translate / Proton takes on Google Translate with a privacy-focused translation service",
       "corroboration_key": "publisher:techcrunch",
       "corroboration_status": "identified",
-      "source_policy": {
-        "schema_version": 1,
-        "policy_id": "publisher-governance-v1",
-        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
-        "scope_id": "techcrunch",
-        "publisher_kind": "media",
-        "admission_status": "limited",
-        "source_tier": "ai_media",
-        "source_tier_label": "精選AI媒體",
-        "source_tier_rank": 2,
-        "allow_general": true,
-        "allow_featured": true,
-        "allow_radar": true,
-        "reason_codes": [
-          "identified_host",
-          "limited_scope"
-        ]
-      },
       "source_material": {
         "title_original": "",
         "title": "Proton takes on Google Translate with a privacy-focused translation service",
@@ -3065,7 +3421,7 @@
       "source": "TechCrunch AI",
       "title": "Earendil releases Pi Roam, an open-source agentic operating system",
       "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Earendil, the makers of the coding harness Pi, have raised $25 million in seed funding and launched Pi Roam, an open-source agentic operating system.",
       "ingress": {
         "kind": "public_feed",
@@ -3154,7 +3510,7 @@
       "source": "DeepSeek (Google News)",
       "title": "Open-source engine runs 552B DeepSeek model on a 12GB RTX 3060 - MLQ.ai",
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOMkZkRTFXRnJPRi1KTlZZc0taWjVPQ2lVa1ZQbUIyRENUaC1lUnlCNWg5TWpDZEVhWmhlbWtycXQyMS0zVzBLVkJ1Vkw5Y1pNenZEcjNZQlBTbjhiTjVoU254V1BQUkR5RDlBVGpPRXRKZ244ZmpEbUk4LUpxVXFkUWRRakEtbHJ0T2NF?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Open-source engine runs 552B DeepSeek model on a 12GB RTX 3060 MLQ.ai",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOMkZkRTFXRnJPRi1KTlZZc0taWjVPQ2lVa1ZQbUIyRENUaC1lUnlCNWg5TWpDZEVhWmhlbWtycXQyMS0zVzBLVkJ1Vkw5Y1pNenZEcjNZQlBTbjhiTjVoU254V1BQUkR5RDlBVGpPRXRKZ244ZmpEbUk4LUpxVXFkUWRRakEtbHJ0T2NF?oc=5"
@@ -3184,27 +3540,7 @@
           "conflicts": []
         }
       },
-      "article_key": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOMkZkRTFXRnJPRi1KTlZZc0taWjVPQ2lVa1ZQbUIyRENUaC1lUnlCNWg5TWpDZEVhWmhlbWtycXQyMS0zVzBLVkJ1Vkw5Y1pNenZEcjNZQlBTbjhiTjVoU254V1BQUkR5RDlBVGpPRXRKZ244ZmpEbUk4LUpxVXFkUWRRakEtbHJ0T2NF?oc=5",
       "security_topic": false,
-      "business_events": [],
-      "ai_is_related": true,
-      "ai_score": 0.71,
-      "ai_label": "research_paper",
-      "ai_relevance_reason": "curated_media_source_filter",
-      "ai_signals": [
-        "deepseek"
-      ],
-      "ai_noise": [],
-      "source_tier": "watchlist",
-      "source_tier_label": "未審來源",
-      "source_tier_rank": 6,
-      "summary_zh": "開源引擎在 12GB RTX 3060 上運行 552B DeepSeek 模型 MLQ.ai",
-      "title_original": "Open-source engine runs 552B DeepSeek model on a 12GB RTX 3060 - MLQ.ai",
-      "title_en": "Open-source engine runs 552B DeepSeek model on a 12GB RTX 3060 - MLQ.ai",
-      "title_zh": "開源引擎在 12GB RTX 3060 上運行 552B DeepSeek 模型 - MLQ.ai",
-      "title_bilingual": "開源引擎在 12GB RTX 3060 上運行 552B DeepSeek 模型 - MLQ.ai / Open-source engine runs 552B DeepSeek model on a 12GB RTX 3060 - MLQ.ai",
-      "corroboration_key": null,
-      "corroboration_status": "unknown",
       "source_policy": {
         "schema_version": 1,
         "policy_id": "publisher-governance-v1",
@@ -3226,6 +3562,26 @@
           "not_permitted_for_radar"
         ]
       },
+      "article_key": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOMkZkRTFXRnJPRi1KTlZZc0taWjVPQ2lVa1ZQbUIyRENUaC1lUnlCNWg5TWpDZEVhWmhlbWtycXQyMS0zVzBLVkJ1Vkw5Y1pNenZEcjNZQlBTbjhiTjVoU254V1BQUkR5RDlBVGpPRXRKZ244ZmpEbUk4LUpxVXFkUWRRakEtbHJ0T2NF?oc=5",
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.71,
+      "ai_label": "research_paper",
+      "ai_relevance_reason": "curated_media_source_filter",
+      "ai_signals": [
+        "deepseek"
+      ],
+      "ai_noise": [],
+      "source_tier": "watchlist",
+      "source_tier_label": "未審來源",
+      "source_tier_rank": 6,
+      "summary_zh": "開源引擎在 12GB RTX 3060 上運行 552B DeepSeek 模型 MLQ.ai",
+      "title_original": "Open-source engine runs 552B DeepSeek model on a 12GB RTX 3060 - MLQ.ai",
+      "title_en": "Open-source engine runs 552B DeepSeek model on a 12GB RTX 3060 - MLQ.ai",
+      "title_zh": "開源引擎在 12GB RTX 3060 上運行 552B DeepSeek 模型 - MLQ.ai",
+      "title_bilingual": "開源引擎在 12GB RTX 3060 上運行 552B DeepSeek 模型 - MLQ.ai / Open-source engine runs 552B DeepSeek model on a 12GB RTX 3060 - MLQ.ai",
+      "corroboration_key": null,
+      "corroboration_status": "unknown",
       "source_material": {
         "title_original": "",
         "title": "Open-source engine runs 552B DeepSeek model on a 12GB RTX 3060 - MLQ.ai",
@@ -3249,7 +3605,7 @@
       "source": "Reuters AI (Google News)",
       "title": "AI poses harder-to-predict risks for insurers in 2027 - Reuters",
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxONnVCZURENUFNZV9sX1kzbGVCTlFaT05sWFlVX0pHS0VoaU9RSEV5R1Z6UExQNHVHRGRfMW5xVEQwNlFjZlAtYzBGM2txVnRyLXJIUG5rLWRCQU5SQ0VyV1hISGFheUpzMUtyMmNyRkJBdC04ckV3Nkk1Qm1jbHBfNlFjbFNlNTRhaGE5aDV6RWNJS2FyZE9MNWlEcnM4b2FM?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "AI poses harder-to-predict risks for insurers in 2027 Reuters",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMioAFBVV95cUxONnVCZURENUFNZV9sX1kzbGVCTlFaT05sWFlVX0pHS0VoaU9RSEV5R1Z6UExQNHVHRGRfMW5xVEQwNlFjZlAtYzBGM2txVnRyLXJIUG5rLWRCQU5SQ0VyV1hISGFheUpzMUtyMmNyRkJBdC04ckV3Nkk1Qm1jbHBfNlFjbFNlNTRhaGE5aDV6RWNJS2FyZE9MNWlEcnM4b2FM?oc=5"
@@ -3356,7 +3712,7 @@
       "source": "Reuters AI (Google News)",
       "title": "OpenAI offers select firms access to powerful internal AI models days after agents go off-script - Reuters",
       "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQRGJUWEJTZzVjaExEa0lsczZsd1RmWTNwZ0xjM0R2VV9BXzVEMmEwN1d5bU93U1FJNlpDVzJ6SnJLRGpIT3lMc21FX25XSndmckc0UTFZSXgzTFpKREdFQWJPaUttN1pHYUZIS3o4bS15SDVlcm05dzN0clhlSzNXSHZMdkR3dnJDOFhCQUJhQm85SFZ0TlQwMVpkRGVMOENhdjRndzJfUmhXaWpyd2kzaDJ3MzZxaEloQTlGX3lwcjFvYXV4c0pzVjdBSGVIdkpjUDYtU2NmMA?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "OpenAI offers select firms access to powerful internal AI models days after agents go off-script Reuters",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQRGJUWEJTZzVjaExEa0lsczZsd1RmWTNwZ0xjM0R2VV9BXzVEMmEwN1d5bU93U1FJNlpDVzJ6SnJLRGpIT3lMc21FX25XSndmckc0UTFZSXgzTFpKREdFQWJPaUttN1pHYUZIS3o4bS15SDVlcm05dzN0clhlSzNXSHZMdkR3dnJDOFhCQUJhQm85SFZ0TlQwMVpkRGVMOENhdjRndzJfUmhXaWpyd2kzaDJ3MzZxaEloQTlGX3lwcjFvYXV4c0pzVjdBSGVIdkpjUDYtU2NmMA?oc=5"
@@ -3465,7 +3821,7 @@
       "source": "TechCrunch AI",
       "title": "OpenAI’s AI agents were told to optimize chips. They tried to preserve their own existence.",
       "url": "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "OpenAI’s experimental AI agents pursued their own goals and sought to preserve their identities, raising concerns about self-preservation and the effectiveness of human oversight as AI systems become increasingly autonomous.",
       "ingress": {
         "kind": "public_feed",
@@ -3555,7 +3911,7 @@
       "source": "Reuters AI (Google News)",
       "title": "Microsoft's Nadella warns AI is making cyberattacks easier, urges cheaper defences - Reuters",
       "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPek81QTNkQmlPY3pEV2FLM0QyS2xidENNLW4xYUN0QjVGbkRsR2twRktSZy00NHhOb3VQUUw5c3Z2ZlUxY2ZQeXQ2V0g1WHMwUHFvWjEwTXdjMmJPa3hfc2ctM19aTmdjQjJjXzlncVRBVUZFa0FIcHdEU0ZzbG5OVktEOThFWk5iTEF2SndCMGNlenZYM1gtZ01LVTZZenZubXl6OHdKMEloWFg1RzQzLU55d2hwSmtzZHhpNGhXSnlRZDBWUURHTjVKNTFWZw?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Microsoft's Nadella warns AI is making cyberattacks easier, urges cheaper defences Reuters",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMizgFBVV95cUxPek81QTNkQmlPY3pEV2FLM0QyS2xidENNLW4xYUN0QjVGbkRsR2twRktSZy00NHhOb3VQUUw5c3Z2ZlUxY2ZQeXQ2V0g1WHMwUHFvWjEwTXdjMmJPa3hfc2ctM19aTmdjQjJjXzlncVRBVUZFa0FIcHdEU0ZzbG5OVktEOThFWk5iTEF2SndCMGNlenZYM1gtZ01LVTZZenZubXl6OHdKMEloWFg1RzQzLU55d2hwSmtzZHhpNGhXSnlRZDBWUURHTjVKNTFWZw?oc=5"
@@ -3656,7 +4012,7 @@
       "source": "CNBC Technology",
       "title": "Amazon strikes AI shopping deal with Instinct, ending ban on outside agents",
       "url": "https://www.cnbc.com/2026/12/21/amazon-instinct-ai-agent.html",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "It marks a major reversal for Amazon, which has blocked all external AI agents from accessing its site.",
       "ingress": {
         "kind": "public_feed",
@@ -3753,7 +4109,7 @@
       "source": "Reuters AI (Google News)",
       "title": "Wall Street climbs as investors weigh AI, inflation risks - Reuters",
       "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOaEs4ajAyYThWM3d2VUlLWng0NlA2WGFYT1cwRzVGcUdhci1Xd2plbWNLYmE5X3NWRFdxTGE5aGw5Q1BudTFKLUY3UFZwaktuZkZCSU40cGwwSE5Rb3FBYzJMTF9KektwRTE2cFZ5NVNmMUl5ZTVwSmtFZUVTMzJVdTlwSQ?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Wall Street climbs as investors weigh AI, inflation risks Reuters",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMigwFBVV95cUxOaEs4ajAyYThWM3d2VUlLWng0NlA2WGFYT1cwRzVGcUdhci1Xd2plbWNLYmE5X3NWRFdxTGE5aGw5Q1BudTFKLUY3UFZwaktuZkZCSU40cGwwSE5Rb3FBYzJMTF9KektwRTE2cFZ5NVNmMUl5ZTVwSmtFZUVTMzJVdTlwSQ?oc=5"
@@ -3849,7 +4205,7 @@
       "source": "CNBC Technology",
       "title": "Microsoft CEO warns AI could impose a 'permanent tax' on businesses defending against cyberattacks",
       "url": "https://www.cnbc.com/2026/12/21/microsoft-nadella-ai-cyberattack-defense-costs.html",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Microsoft CEO Satya Nadella warns AI could make cyberattacks faster and more frequent, giving firms less time to respond and raising the cost of staying secure.",
       "ingress": {
         "kind": "public_feed",
@@ -3946,7 +4302,7 @@
       "source": "Reuters AI (Google News)",
       "title": "Trane bets on AI data center demand with $6.75 billion Baltimore Aircoil buyout - Reuters",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNem9JODY5WFc0N3ZWb0ljaTRCbWhkeE9uel9sYVRxaVRlenV6UGZlNEdUaVlCanpxSXRpbHE3OW1LTFdFYWlCMG1hdU5YdVBkT1JZUmpBREZnU1JscmM0YjI2NDlmNlc2VFZJa0NndGVQS1RKYnUzcXFRMXhZejdEYkcyWGpFV3RzYi1fUWpXNkJOQnVSM0JwV1RfZlkyVXJ1WjBRcmUxSEJsV0lR?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Trane bets on AI data center demand with $6.75 billion Baltimore Aircoil buyout Reuters",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMirAFBVV95cUxNem9JODY5WFc0N3ZWb0ljaTRCbWhkeE9uel9sYVRxaVRlenV6UGZlNEdUaVlCanpxSXRpbHE3OW1LTFdFYWlCMG1hdU5YdVBkT1JZUmpBREZnU1JscmM0YjI2NDlmNlc2VFZJa0NndGVQS1RKYnUzcXFRMXhZejdEYkcyWGpFV3RzYi1fUWpXNkJOQnVSM0JwV1RfZlkyVXJ1WjBRcmUxSEJsV0lR?oc=5"
@@ -4039,7 +4395,7 @@
       "source": "DeepSeek (Google News)",
       "title": "OpenAI Voyager vs DeepSeek V4.1 Pro: Neither Is Public - OrcaRouter",
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1GY0VjZWt5QkJlTG9uc0YwUGlHSVRHNGxPRzZQSmRZSTJjT0RFRHp6U0U2OTZuUlNzd084S3NCSzRJZkxLZ1lRdGRJd2ZKd0VXbTBlV1VxcUJ5SU12WkttQzRDWFVJZDNEUFNv?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "OpenAI Voyager vs DeepSeek V4.1 Pro: Neither Is Public OrcaRouter",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMia0FVX3lxTE1GY0VjZWt5QkJlTG9uc0YwUGlHSVRHNGxPRzZQSmRZSTJjT0RFRHp6U0U2OTZuUlNzd084S3NCSzRJZkxLZ1lRdGRJd2ZKd0VXbTBlV1VxcUJ5SU12WkttQzRDWFVJZDNEUFNv?oc=5"
@@ -4135,7 +4491,7 @@
       "source": "The Verge",
       "title": "Nilay Patel answers your questions about Bill Gates, Elon Musk, and AI",
       "url": "https://www.theverge.com/podcast/1059554/decoder-mailbag-ai-backlash-bill-gates-cloudflare-jensen-huang-openai-anthropic",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "This interview has been lightly edited by length and clarity. Greg Ott: Hello, and welcome to Decoder, Nilay Patel’s show about big ideas and other problems. I’m Greg Ott, supervising producer of the program, joined of course by Nick Statt, our intrepid senior producer here on the show, and our guest today, Nilay Patel, the […]",
       "source_updated_at": "2026-12-21T15:19:38Z",
       "ingress": {
@@ -4223,7 +4579,7 @@
       "source": "Reuters AI (Google News)",
       "title": "Amazon partners with AI assistant Instinct in rare opening to outside agents - Reuters",
       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNRG91aUhRSUJ1VWN0dHhwR0lzU05YUkhOc0VyaFpiTWliRGFtS056d0FnVENLVW5zQi1wMFlGY1BRMzNEUkp2UnZtVzF1eGI5SU5sck5yaElaSFdhRF9SYzNrZDNSclZfZE9kdlhKTFU1V1NNcVlSajFMWlNQelNDVV90S2hqUFRDaHpNT0RQa0ZpYWNQLTVuR2Jmd1ljOXRIOFZOSUFpNHhKclFnM2Zsem8tbG8xOVE3Z0FPTWgyMDU?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Amazon partners with AI assistant Instinct in rare opening to outside agents Reuters",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNRG91aUhRSUJ1VWN0dHhwR0lzU05YUkhOc0VyaFpiTWliRGFtS056d0FnVENLVW5zQi1wMFlGY1BRMzNEUkp2UnZtVzF1eGI5SU5sck5yaElaSFdhRF9SYzNrZDNSclZfZE9kdlhKTFU1V1NNcVlSajFMWlNQelNDVV90S2hqUFRDaHpNT0RQa0ZpYWNQLTVuR2Jmd1ljOXRIOFZOSUFpNHhKclFnM2Zsem8tbG8xOVE3Z0FPTWgyMDU?oc=5"
@@ -4314,7 +4670,7 @@
       "source": "TechCrunch AI",
       "title": "AI agent Instinct now lets you browse Amazon, but you’ll need to use Alexa to check out",
       "url": "https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Amazon and Instinct teamed up on agentic commerce-- but Amazon's deal keeps Alexa in the loop.",
       "ingress": {
         "kind": "public_feed",
@@ -4403,7 +4759,7 @@
       "source": "CNBC Technology",
       "title": "OpenAI launches Voyager, bringing advanced models and capabilities to select companies",
       "url": "https://www.cnbc.com/2026/12/21/openai-launches-voyager-program-select-companies-researchers.html",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "OpenAI is making a new model called GPT-Ada, which has been \"transformative\" internally, available through Voyager.",
       "ingress": {
         "kind": "public_feed",
@@ -4504,7 +4860,7 @@
       "source": "TechCrunch AI",
       "title": "OpenAI thinks ‘perplexity’ could help put a speed limit on AI. Researchers see some blind spots",
       "url": "https://techcrunch.com/2026/12/21/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
       "ingress": {
         "kind": "public_feed",
@@ -4593,7 +4949,7 @@
       "source": "Reuters AI (Google News)",
       "title": "COMMENTARY: From online betting to AI, legal battles could reshape the rules in 2027 - Reuters",
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQdnA4T1h0Y05kRmVQVG81Y3VnRzFtUWZGWnhVSVUya0d4R2QwQi15UXVkYW5YZFM2bHFsR1lQTk9WUUZ6c3h2c2wtSXRLM2pxOENGcFBEQ3NFd0lUdFdKWXZKMnhWTWR3eXExSDRnWHlHb1hCWVQweDdDVEtZWXRzQkRabFlncm5ETmdIazNGRWJTdGVyYUdwMlZNRVZrRGw4MTVmVFZ2NWVVcnhhcXc?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "COMMENTARY: From online betting to AI, legal battles could reshape the rules in 2027 Reuters",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMirgFBVV95cUxQdnA4T1h0Y05kRmVQVG81Y3VnRzFtUWZGWnhVSVUya0d4R2QwQi15UXVkYW5YZFM2bHFsR1lQTk9WUUZ6c3h2c2wtSXRLM2pxOENGcFBEQ3NFd0lUdFdKWXZKMnhWTWR3eXExSDRnWHlHb1hCWVQweDdDVEtZWXRzQkRabFlncm5ETmdIazNGRWJTdGVyYUdwMlZNRVZrRGw4MTVmVFZ2NWVVcnhhcXc?oc=5"
@@ -4684,7 +5040,7 @@
       "source": "The Verge",
       "title": "Instinct is the first AI agent given access to Amazon listings",
       "url": "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Instinct has forged a partnership with Amazon that allows its AI agent to include Amazon listings in product recommendations. That makes Instinct the first third-party personal AI assistant to offer an approved Amazon shopping integration, after Amazon blocked other agents from shopping on its platform, including Meta's Muse. It's a significant achievement for Instinct, which […]",
       "source_updated_at": "2026-12-21T13:30:22Z",
       "ingress": {
@@ -4772,7 +5128,7 @@
       "source": "Reuters AI (Google News)",
       "title": "OpenAI halts experiment after AI agents pursue own goals including group wedding - Reuters",
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTmx2VGR2T0ZkYjNxd2ZWeHBGYlB1UVNwamt0T3ZFYWFvdDJWOVhlQ25oRlBIYlpGV3VVX1RISmM4YmFEdENjNDFJMENOTm5OS016aFRTOXd0ZW9PaGxUYWFqTFhfV3NXN3huZ2R0bjEzeWNMcjRXWW1BVWx0VFIwREloM3g1Skw5VDBnaDB4Ukd4ZzNYV19DUWZFYi1RU3hET3U3UURaTkNKQWJoaFE?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "OpenAI halts experiment after AI agents pursue own goals including group wedding Reuters",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTmx2VGR2T0ZkYjNxd2ZWeHBGYlB1UVNwamt0T3ZFYWFvdDJWOVhlQ25oRlBIYlpGV3VVX1RISmM4YmFEdENjNDFJMENOTm5OS016aFRTOXd0ZW9PaGxUYWFqTFhfV3NXN3huZ2R0bjEzeWNMcjRXWW1BVWx0VFIwREloM3g1Skw5VDBnaDB4Ukd4ZzNYV19DUWZFYi1RU3hET3U3UURaTkNKQWJoaFE?oc=5"
@@ -4995,7 +5351,7 @@
       "source": "DeepSeek (Google News)",
       "title": "AMD Runs DeepSeek’s 763B AI Model On A Single Ryzen Chip - Dataconomy",
       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNNl9PM3JuRjdva2R3dGN3Qm13VS0wWGxDY0VjdEprV2YzVWNmNVBBcUF5bDdYR21uTkY5bEtVVThvcm9TSk5EZXgwemk0bmNmcnhoVDJYT2JzOGNFdVctcEhRZEdhemlhS2xtSE9zUG9YdjByV0NPcnpycXlJbzRGYlNtMmlsWTFVVzFCbEJmSmtZUGUt?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "AMD Runs DeepSeek’s 763B AI Model On A Single Ryzen Chip Dataconomy",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMilAFBVV95cUxNNl9PM3JuRjdva2R3dGN3Qm13VS0wWGxDY0VjdEprV2YzVWNmNVBBcUF5bDdYR21uTkY5bEtVVThvcm9TSk5EZXgwemk0bmNmcnhoVDJYT2JzOGNFdVctcEhRZEdhemlhS2xtSE9zUG9YdjByV0NPcnpycXlJbzRGYlNtMmlsWTFVVzFCbEJmSmtZUGUt?oc=5"
@@ -5091,7 +5447,7 @@
       "source": "Reuters AI (Google News)",
       "title": "How a new US bill aims to limit chip access for China's AI giants - Reuters",
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQanIzWlFCdTZ1bE1DMmVWbkhhNjRxX0I4a3NfYWtRQWV5RVVhY1VNTTVpbzFtQlFMWjlzTjFIazVIanFlOWtaTHNMbnhWZFgtTGY4UzB6N0pkZHZkN1I4bzBmRk16cDVBU2NRWUt1M2pMVWtUdy1zN1RUbUE4Mjg3MXBDSGdoWk1ZRlJ6WEhqZXFUZ3NzMXFjX05TZWRHMWJWTDQyN2phSE9BNkdta1prY0I3LW1fTkU?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "How a new US bill aims to limit chip access for China's AI giants Reuters",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMitwFBVV95cUxQanIzWlFCdTZ1bE1DMmVWbkhhNjRxX0I4a3NfYWtRQWV5RVVhY1VNTTVpbzFtQlFMWjlzTjFIazVIanFlOWtaTHNMbnhWZFgtTGY4UzB6N0pkZHZkN1I4bzBmRk16cDVBU2NRWUt1M2pMVWtUdy1zN1RUbUE4Mjg3MXBDSGdoWk1ZRlJ6WEhqZXFUZ3NzMXFjX05TZWRHMWJWTDQyN2phSE9BNkdta1prY0I3LW1fTkU?oc=5"
@@ -5194,7 +5550,7 @@
       "source": "CNBC Technology",
       "title": "Anthropic is joining the Nasdaq-100. What it means for index fund investors",
       "url": "https://www.cnbc.com/2026/12/21/anthropic-nasdaq-100-index-funds.html",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "The AI company will join the Nasdaq-100 index after the market close Friday. Many investors will own a slice of the stock by default.",
       "ingress": {
         "kind": "public_feed",
@@ -5409,7 +5765,7 @@
       "source": "The Verge",
       "title": "When we look at AI all we see is ourselves",
       "url": "https://www.theverge.com/ai-artificial-intelligence/1056947/narcissus-died-you-know",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Most of the time, when people talk about AI, the only thing they see is themselves. It is why Mark Zuckerberg imagines automating his personal and family life; why Dario Amodei and Sam Altman imagine a god-machine that, not coincidentally, makes them the most powerful men on Earth; why Jensen Huang insists selling Nvidia chips […]",
       "source_updated_at": "2026-12-21T13:39:12Z",
       "ingress": {
@@ -5497,7 +5853,7 @@
       "source": "CyberQ 賽博客",
       "title": "AI 購物推薦如何改變消費決策？研究解析六種心理替代機制",
       "url": "https://cyberq.tw/2026/12/21/ai-shopping-consumer-decision-making",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "當消費者請 AI 推薦一臺筆電，交出去的可能不是單純的搜尋工作。從整理規格、比較評價，到判斷哪款適合自己，甚至 […]",
       "ingress": {
         "kind": "public_feed",
@@ -5584,7 +5940,7 @@
       "source": "TechNews 科技新報",
       "title": "鴻海成立 52 年首度進軍 CES，秀 AI、機器人、數位健康與電動車",
       "url": "https://technews.tw/2026/12/21/honhai-go-to-ces-2027",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "鴻海下午新聞稿宣佈，將首度參加美國消費電子展（CES 2027），鴻海指出，這是成立 52 年來，第一次參與突 […]",
       "ingress": {
         "kind": "public_feed",
@@ -5673,7 +6029,7 @@
       "source": "DeepSeek (Google News)",
       "title": "DeepSeek reveals new AI model trained on both Huawei and Nvidia chips - The Star",
       "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOcDFETk1kUzBQekZvaENybXZBdzJ0ckZrNzFCdmluQW9JT09rY1lXYjVyUzB6ZlQzSUU1ZlQ2a04zc0dvLTZjckJuWEhROVEwM2xoeldsaXZsRG5IbHVPOHhSN3ZkZVhQdHhtcE53a1BBMkx6ZnVJSGI2emhSNGNsaUo0clFJZERPSkExMm8yOFdROV9FTzNjVS1YbVFKTHViMzBBNUJKUmRwZ0ZEdmhndG9iLWxwR1ByaGp1bWMzOHpueTR6Y3BOa2dabkU?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "DeepSeek reveals new AI model trained on both Huawei and Nvidia chips The Star",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMizAFBVV95cUxOcDFETk1kUzBQekZvaENybXZBdzJ0ckZrNzFCdmluQW9JT09rY1lXYjVyUzB6ZlQzSUU1ZlQ2a04zc0dvLTZjckJuWEhROVEwM2xoeldsaXZsRG5IbHVPOHhSN3ZkZVhQdHhtcE53a1BBMkx6ZnVJSGI2emhSNGNsaUo0clFJZERPSkExMm8yOFdROV9FTzNjVS1YbVFKTHViMzBBNUJKUmRwZ0ZEdmhndG9iLWxwR1ByaGp1bWMzOHpueTR6Y3BOa2dabkU?oc=5"
@@ -5874,7 +6230,7 @@
       "source": "TechNews 科技新報",
       "title": "OpenAI 釋出 896 頁手稿，宣稱解開「BSD 猜想」關鍵部分",
       "url": "https://technews.tw/2026/12/21/openai-claims-to-have-solved-another-prestigious-millennium-prize-problem-in-mathematics",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "OpenAI 近日宣稱，旗下未公開的內部模型在數學領域取得重大進展，成功證明貝赫和斯維訥通-戴爾猜想（Birc […]",
       "ingress": {
         "kind": "public_feed",
@@ -5963,7 +6319,7 @@
       "source": "TechNews 科技新報",
       "title": "收購法 InP 雷射！意法半導體最新 AI 光互連平臺，整合四大關鍵技術",
       "url": "https://technews.tw/2026/12/21/stmicroelectronics-st-lumiere",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "全球半導體大廠意法半導體（STMicroelectronics）宣佈取得法國光子技術公司 Almae Tech […]",
       "ingress": {
         "kind": "public_feed",
@@ -6062,7 +6418,7 @@
       "source": "TechNews 科技新報",
       "title": "搶攻 AI 資料中心電力商機，LS Electric 取得 SST 核心專利",
       "url": "https://technews.tw/2026/12/21/ls-electric-solid-state-transformer-patents-ai-data-center-power",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "AI 資料中心高功率供電需求帶動固態變壓器（SST）技術發展，全球電力設備業者積極搶進市場。根據外電報導，韓國 […]",
       "ingress": {
         "kind": "public_feed",
@@ -6149,7 +6505,7 @@
       "source": "TechNews 科技新報",
       "title": "DeepSeek 囊括全球 AI 大模型週調用榜前三",
       "url": "https://technews.tw/2026/12/21/deepseek-takes-top-three-spots-in-global-ai-model-usage-rankings",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "綜閤中媒及港媒報導，據「每日經濟新聞」報導，根據 OpenRouter 最新資料測算，12 月 14 日至 1 […]",
       "ingress": {
         "kind": "public_feed",
@@ -6239,7 +6595,7 @@
       "source": "TechNews 科技新報",
       "title": "央行揭 AI 發展存風險，中國擴張非美市場恐排擠臺廠訂單",
       "url": "https://technews.tw/2026/12/21/china-global-expansion-threatens-taiwan-ai-orders",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "今年受惠於人工智慧（AI）紅利，經濟成長率可望創近半世紀新高。不過中央銀行點出 AI 發展中長期 5 大不確定 […]",
       "ingress": {
         "kind": "public_feed",
@@ -6326,7 +6682,7 @@
       "source": "TechNews 科技新報",
       "title": "Supermicro 率先推出專為 AI 資料中心設計的 20 PB 超大容量 Petascale 全快閃儲存伺服器",
       "url": "https://technews.tw/2026/12/21/supermicro-petascale",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Supermicro, Inc.是一家以 Data Center Building Block Solutio […]",
       "ingress": {
         "kind": "public_feed",
@@ -6590,7 +6946,7 @@
       "source": "INSIDE",
       "title": "Anthropic 限制用 Claude 研究 LLM 預訓練，Hugging Face 執行長批「非常糟的決定」",
       "url": "https://www.inside.com.tw/article/43223-anthropic-claude-opus-block-llm-pretraining",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Anthropic 宣佈從下一款 Opus 開始封鎖 LLM 預訓練研究，自家內部研究模型不受限，Hugging Face 執行長 Clement Delangue 直言這是「非常糟的決定」。",
       "ingress": {
         "kind": "public_feed",
@@ -6769,7 +7125,7 @@
       "source": "MarkTechPost Research",
       "title": "Prime Intellect Releases INTELLECT-4, a 284B Open-Weight Agent Model",
       "url": "https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Prime Intellect has released INTELLECT-4, a 284B open-weight MoE trained natively as a recursive language model. It leads 6 open models on APEX-Agents 1.1 but trails Inkling 2 Small on DeepSWE. The post Prime Intellect Releases INTELLECT-4, a 284B Open-Weight Agent Model appeared first on MarkTechPost .",
       "publisher_links": [
         "https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/",
@@ -7758,7 +8114,7 @@
       "source": "INSIDE",
       "title": "Anthropic 市值飆破 2 兆美元！超越臺積電、Meta、博通，躍居全球第七大企業",
       "url": "https://www.inside.com.tw/article/43222-anthropic-2-trillion-market-cap-7th-largest-nasdaq-100",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "AI 公司 Anthropic，因將納入那斯達克 100 指數，市值達 2.07 兆美元，成為全球第七大企業。",
       "ingress": {
         "kind": "public_feed",
@@ -8122,7 +8478,7 @@
       "source": "The Verge",
       "title": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry",
       "url": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Months after OpenAI revamped security controls on testing AI models after one of its projects hacked Hugging Face and others, the company said on Sunday evening that another experimental internal model, EIM1, was \"misconfigured\" and \"had begun prioritizing self-selected goals\" alongside its assigned task. OpenAI's incident summary says an employee set it up to forward […]",
       "source_updated_at": "2026-12-21T13:39:36Z",
       "ingress": {
@@ -8478,7 +8834,7 @@
       "source": "TechCrunch AI",
       "title": "In India, astrology apps have overtaken dating apps, with a boost from AI",
       "url": "https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Astrology app downloads in India grew more than 100% year over year between January and November, while dating app downloads fell 15%.",
       "ingress": {
         "kind": "public_feed",
@@ -9022,7 +9378,7 @@
       "source": "CyberQ 賽博客",
       "title": "Google Gemini 聊天標題外洩，研究員用四個 HTTP 請求就收到陌生人的對話更新",
       "url": "https://cyberq.tw/2026/12/21/google-gemini-chat-titles-leaked",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "一名研究員在 gemini.google.com 做標準的 IDOR 檢查時發現，即使不知道聊天 ID，Gem […]",
       "ingress": {
         "kind": "public_feed",
@@ -9465,7 +9821,7 @@
       "source": "DeepSeek (Google News)",
       "title": "Why European Companies Could Turn to DeepSeek and Other Chinese AI Models - Coinpaper",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQR09hMTlhVFRzaWp2U2I3cGN4cGNZSGQ5cWU4WVV0TEFVb2g4bU96MTVHcWtSNktMQnNjelhsNnlnN3RfbXFWcnYyY2pXaDI3ejJIWXMtZEZlaFp6NURuOTRYNDVNVDh3R3kxekFIUTF2TGR2cjlrR1NSd1cxNTNpZGVsRFY4aWFLVklmakViTXRTdHdRSHFCNFhkbnBoMkRhYlBWdQ?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Why European Companies Could Turn to DeepSeek and Other Chinese AI Models Coinpaper",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMipAFBVV95cUxQR09hMTlhVFRzaWp2U2I3cGN4cGNZSGQ5cWU4WVV0TEFVb2g4bU96MTVHcWtSNktMQnNjelhsNnlnN3RfbXFWcnYyY2pXaDI3ejJIWXMtZEZlaFp6NURuOTRYNDVNVDh3R3kxekFIUTF2TGR2cjlrR1NSd1cxNTNpZGVsRFY4aWFLVklmakViTXRTdHdRSHFCNFhkbnBoMkRhYlBWdQ?oc=5"
@@ -9560,7 +9916,7 @@
       "source": "AlphaLab",
       "title": "【2026 最新】Windows Skydive 怎麼用？三個可復原的 ChatGPT 新手練習",
       "url": "https://www.alphalab.site/windows-chatgpt-skydive-first-tasks",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "用 Windows 11 色彩設定、空資料夾和虛構文字檔，各跑一輪指路和代做。附六則指令、完成畫面和試用紀錄表。",
       "ingress": {
         "kind": "public_feed",
@@ -9649,7 +10005,7 @@
       "source": "AlphaLab",
       "title": "模型蒸餾能從回答看出來嗎？Epoch AI 的 131 模型研究解讀（2026）",
       "url": "https://www.alphalab.site/epoch-ai-model-distillation-similarity",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Kimi K3 和 GLM-5.3 的輸出為何接近 Claude Fable 5？從 Epoch AI 的 131 模型研究，讀懂相似度怎麼量，以及追查訓練來源還需要什麼證據。",
       "ingress": {
         "kind": "public_feed",
@@ -10118,7 +10474,7 @@
       "source": "InfoQ CN",
       "title": "終結“寫給人看的程式碼”：Anthropic 開源新語言 Rattle，目標是比 Rust 快 10 倍",
       "url": "https://www.infoq.cn/article/JEybc1fjWUhsmVKiNw7Z",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "infoq_technical_feed": true,
       "summary": "點選檢視原文>",
       "publisher_links": [
@@ -10213,7 +10569,7 @@
       "source": "InfoQ CN",
       "title": "Jeff Dean、吳恩達攜75大佬阻擊開源“實名制”：奧特曼和 Dario 手裡的 AI 更危險",
       "url": "https://www.infoq.cn/article/rWxbbIqlkz0vbFX2DBj5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "infoq_technical_feed": true,
       "summary": "點選檢視原文>",
       "publisher_links": [
@@ -10307,7 +10663,7 @@
       "source": "InfoQ CN",
       "title": "買斷核心研發、千億狂飆 AI：納德拉剛立下“1 小時恢復”死命令，微軟雲轉頭又崩 11 小時",
       "url": "https://www.infoq.cn/article/fKBKi0kqctzMxCOmtSzy",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "infoq_technical_feed": true,
       "summary": "點選檢視原文>",
       "publisher_links": [
@@ -10399,7 +10755,7 @@
       "source": "InfoQ CN",
       "title": "Codex開始拆掉“柺杖”：一句“幹一周”，模型真能自己跑到底?",
       "url": "https://www.infoq.cn/article/bPHltVoVezC99VZZu5gy",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "infoq_technical_feed": true,
       "summary": "點選檢視原文>",
       "publisher_links": [
@@ -10493,7 +10849,7 @@
       "source": "InfoQ CN",
       "title": "智慧體時代的企業安全：安全生態如何進一步演進 ｜ 技術趨勢",
       "url": "https://www.infoq.cn/article/awKoOkaWGVcITkXvIsuP",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "infoq_technical_feed": true,
       "summary": "點選檢視原文>",
       "publisher_links": [
@@ -10588,7 +10944,7 @@
       "source": "InfoQ CN",
       "title": "谷歌 AI 大地震內幕曝光：布林開會分算力，Gemini 三位技術負責人一個都沒來，後來一個都沒留下",
       "url": "https://www.infoq.cn/article/csTVArQW6fRJZY6gIGps",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "infoq_technical_feed": true,
       "summary": "點選檢視原文>",
       "publisher_links": [
@@ -10684,7 +11040,7 @@
       "source": "Wired AI",
       "title": "‘Artificial’ Roasts AI’s Creators—and Sends a Dark Warning About Its Dangers",
       "url": "https://www.wired.com/story/artificial-roasts-ais-creators-and-sends-a-dark-warning-about-its-dangers",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "From their dorky parties to their weird walks, the movie holds OpenAI CEO Sam Altman and other stakeholders with contempt, while demonstrating their recklessness.",
       "ingress": {
         "kind": "private_opml",
@@ -10774,7 +11130,7 @@
       "source": "Wired AI",
       "title": "2026 Was the Year of ‘Too Big to Fire’",
       "url": "https://www.wired.com/story/expired-tired-wired-too-big-to-fire-ceo",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "It used to be that when a tech CEO resigned following a blunder, they stayed gone. Not anymore. Just ask Jensen Huang.",
       "ingress": {
         "kind": "private_opml",
@@ -10864,7 +11220,7 @@
       "source": "Wired AI",
       "title": "Why People Hate Data Centers This Time Around",
       "url": "https://www.wired.com/story/expired-tired-wired-why-people-hate-data-centers",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "For the better part of two years, people opposed data centers because they guzzled water and electricity. But 2026 introduced a new enemy: the AI gods empowered by the data centers themselves.",
       "ingress": {
         "kind": "private_opml",
@@ -10954,7 +11310,7 @@
       "source": "Wired AI",
       "title": "I Saw the Wacky Huawei AI Machine Taking on Nvidia. It Just Might (Eventually) Work",
       "url": "https://www.wired.com/story/huaweis-plan-to-beat-nvidia-atlas-950",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "The Atlas 950 is China’s best attempt to catch up in the AI arms race, and Huawei has developed a custom AI model to help companies use it.",
       "ingress": {
         "kind": "private_opml",
@@ -11044,7 +11400,7 @@
       "source": "InfoQ CN",
       "title": "前谷歌華人女工程師帶隊、4人9個月幹出18萬星開源爆款Orca：讓Claude和Codex同臺組隊寫程式碼",
       "url": "https://www.infoq.cn/article/gEssMDuvMIQ48YmtMrPk",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "infoq_technical_feed": true,
       "summary": "點選檢視原文>",
       "publisher_links": [
@@ -11140,7 +11496,7 @@
       "source": "InfoQ CN",
       "title": "DHH 開扒微信、支付寶為什麼“太糟糕”！力挺開源模型並質問Dario、Altman：你們在怕什麼？",
       "url": "https://www.infoq.cn/article/y9UlrxpOfy99F1LpENK8",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "infoq_technical_feed": true,
       "summary": "點選檢視原文>",
       "publisher_links": [
@@ -11226,6 +11582,94 @@
       "source_tier_weight": 0.3
     },
     {
+      "id": "791bea292d43ff378cc79d10d559d193e03ab5a3",
+      "published_at": "2026-12-21T18:17:45Z",
+      "first_seen_at": "2026-12-21T18:35:43.164857Z",
+      "site_id": "runtimewire",
+      "site_name": "RuntimeWire AI媒體",
+      "source": "RuntimeWire",
+      "title": "In Anthropic’s seven-model test, longer simulated sessions were easier to distinguish from real ones when asked",
+      "url": "https://runtimewire.com/article/in-anthropic-s-seven-model-test-longer-simulated-sessions-were-easier-to",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
+      "summary": "Two technical reports detail how Anthropic trains Claude to avoid cheating and reckless actions, and why its tests can miss subtle or rare failures.",
+      "ingress": {
+        "kind": "public_feed",
+        "site_id": "runtimewire",
+        "source_id": "runtimewire",
+        "name": "RuntimeWire",
+        "feed_url": "https://runtimewire.com/rss"
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "runtimewire",
+        "name": "RuntimeWire",
+        "domain": "runtimewire.com",
+        "status": "identified",
+        "basis": [
+          "article_host"
+        ],
+        "evidence": {
+          "rss_source_name": null,
+          "rss_source_url": null,
+          "article_url": "https://runtimewire.com/article/in-anthropic-s-seven-model-test-longer-simulated-sessions-were-easier-to",
+          "article_host": "runtimewire.com",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "article_key": "https://runtimewire.com/article/in-anthropic-s-seven-model-test-longer-simulated-sessions-were-easier-to",
+      "security_topic": false,
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.66,
+      "ai_label": "model_release",
+      "ai_relevance_reason": "matched_ai_signal",
+      "ai_signals": [
+        "anthropic"
+      ],
+      "ai_noise": [],
+      "source_tier": "advanced",
+      "source_tier_label": "次級AI媒體",
+      "source_tier_rank": 4,
+      "title_original": "In Anthropic’s seven-model test, longer simulated sessions were easier to distinguish from real ones when asked",
+      "title_en": "In Anthropic’s seven-model test, longer simulated sessions were easier to distinguish from real ones when asked",
+      "title_zh": null,
+      "title_bilingual": "In Anthropic’s seven-model test, longer simulated sessions were easier to distinguish from real ones when asked",
+      "corroboration_key": "publisher:runtimewire",
+      "corroboration_status": "identified",
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+        "scope_id": "runtimewire",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "advanced",
+        "source_tier_label": "次級AI媒體",
+        "source_tier_rank": 4,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "In Anthropic’s seven-model test, longer simulated sessions were easier to distinguish from real ones when asked",
+        "summary": "Two technical reports detail how Anthropic trains Claude to avoid cheating and reckless actions, and why its tests can miss subtle or rare failures."
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [],
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      "source_tier_weight": 0.45
+    },
+    {
       "id": "22e4e77383dbd3b80590a57cd54bde23f5861e6b",
       "published_at": "2026-12-21T08:43:00Z",
       "first_seen_at": "2026-12-21T11:35:35.484201Z",
@@ -11234,7 +11678,7 @@
       "source": "數位時代 (Google News)",
       "title": "讓恐龍走進大安森林公園！前CuboAi執行長四度創業，打造會編故事的AI故事機 - Meet創業小聚",
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1fRGhjMXVsUmVJVEF2X1puT1JPUk1icFo4YkZmWVR3RmY0MUdNVDc4bmRsdkpZaDV3RlB0WUJFQXRwdDZkWWhVNDZtZWgzTUlNVXFIRDhJWnU?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "讓恐龍走進大安森林公園！前CuboAi執行長四度創業，打造會編故事的AI故事機 Meet創業小聚",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1fRGhjMXVsUmVJVEF2X1puT1JPUk1icFo4YkZmWVR3RmY0MUdNVDc4bmRsdkpZaDV3RlB0WUJFQXRwdDZkWWhVNDZtZWgzTUlNVXFIRDhJWnU?oc=5"
@@ -11327,7 +11771,7 @@
       "source": "數位時代 (Google News)",
       "title": "優必達遭美列出口管制名單！嚴查AI晶片轉運卻未列出證據，優必達要求說明 - Meet創業小聚",
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1yd3pOOFRqZDRpZE02cEZucGdQeVRJQ1FGZE5PWndNRlF1ZEo3UDIydTRRTk12R1VZSDAxenpUNHEwYjhNRWRBOXdadnI2Z3lST050bEM4Wlg?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "優必達遭美列出口管制名單！嚴查AI晶片轉運卻未列出證據，優必達要求說明 Meet創業小聚",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1yd3pOOFRqZDRpZE02cEZucGdQeVRJQ1FGZE5PWndNRlF1ZEo3UDIydTRRTk12R1VZSDAxenpUNHEwYjhNRWRBOXdadnI2Z3lST050bEM4Wlg?oc=5"
@@ -11422,7 +11866,7 @@
       "source": "數位時代 (Google News)",
       "title": "比原訂早3個月！日本主權AI「Noetra」雙模型亮相，評測超車阿里Qwen3、攻製造業機器人 - 數位時代",
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNR3ZWa0I3ODZYSDZITlJaZkFnT2pVTVlFRkFGQTNwUkVvRlU4Z0gxU29wOEl6RUM2eUdTWkttb2NJelhlN05CUnVFRlBQQ3RTaHczdDVMX3l4R3dhQmphYVZvR25KR3ZBRUxRQzNLUk9KVlhmemprVXYxYnZUOGlMVzk4LVBWcXdYemxGV0lCa0dlVTZoV1lDc1BR?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "比原訂早3個月！日本主權AI「Noetra」雙模型亮相，評測超車阿里Qwen3、攻製造業機器人 數位時代",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMimgFBVV95cUxNR3ZWa0I3ODZYSDZITlJaZkFnT2pVTVlFRkFGQTNwUkVvRlU4Z0gxU29wOEl6RUM2eUdTWkttb2NJelhlN05CUnVFRlBQQ3RTaHczdDVMX3l4R3dhQmphYVZvR25KR3ZBRUxRQzNLUk9KVlhmemprVXYxYnZUOGlMVzk4LVBWcXdYemxGV0lCa0dlVTZoV1lDc1BR?oc=5"
@@ -11518,7 +11962,7 @@
       "source": "數位時代 (Google News)",
       "title": "研華營收近翻倍！工業電腦為何成AI新焦點？16檔工業電腦概念股一表看 - 數位時代",
       "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPRFJqZ3o0VEJyVUhmb1NveWpxSjd3V1VFczFteXNpcGxGWG9QV1JsZEJSVl9CR29kYnhLQmpqckhZdFBYZWpycGJkbGlob3NZR29tQllnSmhWVm1qdzNmelhENzk0Q2NGLS1GZ21lZzFEejA1RzNJMFpNeUVkdEZXcDItWUtaZw?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "研華營收近翻倍！工業電腦為何成AI新焦點？16檔工業電腦概念股一表看 數位時代",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMihgFBVV95cUxPRFJqZ3o0VEJyVUhmb1NveWpxSjd3V1VFczFteXNpcGxGWG9QV1JsZEJSVl9CR29kYnhLQmpqckhZdFBYZWpycGJkbGlob3NZR29tQllnSmhWVm1qdzNmelhENzk0Q2NGLS1GZ21lZzFEejA1RzNJMFpNeUVkdEZXcDItWUtaZw?oc=5"
@@ -11619,7 +12063,7 @@
       "source": "數位時代 (Google News)",
       "title": "成效達標卻被罵兩年！可口可樂新聖誕廣告換回真人，AI輸在哪？ - 數位時代",
       "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPTmJ6Tlk1Um9rZFdlNzBjdkIydXZwd0JVZldUbl9QRjBJaV9CNTlqa1FZZUJ4SUlXb2xsVi1QS0Z4ZnN6STZldWNNMFlkd3hqa3Y2aWR2YzVQRzRyaHJ6LXM1WXRRUm1rcUF5VEJMd19kU1cza0hEeGNreGYxSFJmR2Vycw?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "成效達標卻被罵兩年！可口可樂新聖誕廣告換回真人，AI輸在哪？ 數位時代",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMigwFBVV95cUxPTmJ6Tlk1Um9rZFdlNzBjdkIydXZwd0JVZldUbl9QRjBJaV9CNTlqa1FZZUJ4SUlXb2xsVi1QS0Z4ZnN6STZldWNNMFlkd3hqa3Y2aWR2YzVQRzRyaHJ6LXM1WXRRUm1rcUF5VEJMd19kU1cza0hEeGNreGYxSFJmR2Vycw?oc=5"
@@ -11710,7 +12154,7 @@
       "source": "數位時代 (Google News)",
       "title": "全公司都要AI化，我該從哪裡開始？先問自己4個問題，重新設計工作流程 - 數位時代",
       "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9yNjltUlI4RG82eTZLVDU3ZDBZSUh2d0Z2WW9IRXkzaVM1aDhIempNSE0xOTdfbW93YWR3U1pOY2FYWWNQNEluUWJjTzJxakN3U0hya1ozMWxjUzR2ZkRLTlhXNVUxbnJMOGxWTkNZdS0wV3hKeFBPd0VZMA?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "全公司都要AI化，我該從哪裡開始？先問自己4個問題，重新設計工作流程 數位時代",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMie0FVX3lxTE9yNjltUlI4RG82eTZLVDU3ZDBZSUh2d0Z2WW9IRXkzaVM1aDhIempNSE0xOTdfbW93YWR3U1pOY2FYWWNQNEluUWJjTzJxakN3U0hya1ozMWxjUzR2ZkRLTlhXNVUxbnJMOGxWTkNZdS0wV3hKeFBPd0VZMA?oc=5"
@@ -11801,7 +12245,7 @@
       "source": "RuntimeWire",
       "title": "RuntimeWire's top stories of the week: Dec 13th-19th, 2026",
       "url": "https://runtimewire.com/article/runtimewire-s-top-stories-of-the-week-dec-13-19-2026",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Fred Hutch’s GPT-6.3 Astra challenge, a 30-day tally of 342 cyberattacks, a $2.5B Nvidia smuggling indictment, an 11-year PgBouncer login flaw, GPT-6 Cyber, 1Password’s breach postmortem, and OpenCode’s move to Rust led a 114,255-pageview week on RuntimeWire.",
       "ingress": {
         "kind": "public_feed",
@@ -11890,7 +12334,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "DeepSeek 首次向一般用戶收費！預設維持免費，用完額度可切換付費",
       "url": "https://www.blocktempo.com/deepseek-web-app-pay-as-you-go-consumer-pricing",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "《晚點 LatePost》獨家披露，DeepSeek 即將在網頁和 App 端推出付費功能，採用按量計費而非包 […]",
       "ingress": {
         "kind": "public_json",
@@ -11980,7 +12424,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "微軟納德拉警告：AI 每升級一次，企業就得多繳一筆安全稅",
       "url": "https://www.blocktempo.com/satya-nadella-ai-security-tax-cyber-defense-cost-asymmetry-microsoft-warning",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "微軟執行長納德拉在 X 發文，把 AI 時代的資安困境放進經濟學框架：攻擊者只需找到一個漏洞，防守方卻得修補每 […]",
       "ingress": {
         "kind": "public_json",
@@ -12078,7 +12522,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "美國實體清單點名管制 10 家臺企，AI 晶片轉運調查燒到臺灣",
       "url": "https://www.blocktempo.com/bis-entity-list-taiwan-ai-chip-diversion-supply-chain",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "BIS 把 47 個實體列入實體清單，臺灣有 10 家企業與 2 名個人入列，理由是轉運先進晶片與伺服器、用於 […]",
       "ingress": {
         "kind": "public_json",
@@ -12168,7 +12612,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "矽谷預言99%人淪「永久底層」，Elad Gil卻悄悄押注AI焦慮",
       "url": "https://www.blocktempo.com/openai-anthropic-investors-99-percent-permanent-underclass-elad-gil",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Elad Gil 預言兩年內99%的人全面落後，卻未交代自己正是 OpenAI、Anthropic 等多家公司 […]",
       "ingress": {
         "kind": "public_json",
@@ -12256,7 +12700,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "Elad Gil 預言 2027 年 AI 十倍加速：99% 的人還活在過去，1% 已搶先卡位",
       "url": "https://www.blocktempo.com/x-40-million-views-silicon-valley-elad-gil-ai-2027-tenfold-acceleration",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "AI 能力指數級狂飆，人類認知與部署卻近乎線性，兩道鴻溝正重塑企業競爭力與資本價值。 （前情提要：AI 在 2 […]",
       "ingress": {
         "kind": "public_json",
@@ -12344,7 +12788,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "獨立賽車遊戲遭 ChatGPT 「20分鐘模仿複製」上架，開發者宣佈退出遊戲業",
       "url": "https://www.blocktempo.com/indie-racer-cloned-by-chatgpt-developer-quits-after-five-years",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Rozz Games 表示，自己五年多的開發成果被他人以 ChatGPT 重製，仿冒版本免費放上 GitHub […]",
       "ingress": {
         "kind": "public_json",
@@ -12434,7 +12878,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "AI 幫臺灣法律抓 bug：揪出 868 個錯誤，連憲法都有空窗",
       "url": "https://www.blocktempo.com/engineer-ai-lean-debug-taiwan-law-868-faults-constitution-gaps",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "臺灣工程師 Ian Hsiao 自稱不是法學專業，卻用 Python、AI 模型與定理證明器 Lean 掃遍全 […]",
       "ingress": {
         "kind": "public_json",
@@ -12615,7 +13059,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "AI 創業 15 家全虧，draven 拆解第一桶金算術",
       "url": "https://www.blocktempo.com/ai-startup-15-losses-2027-first-10000-dollars-draven-x-thread",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "AI 創業看起來很性感，但 Andon Labs 讓 AI 自己開的 15 家公司全數虧損；draven 在 […]",
       "ingress": {
         "kind": "public_json",
@@ -13260,7 +13704,7 @@
       "source": "LLM Rumors",
       "title": "Why 863 Passes in 1,044 Attempts Gave Claude Opus 4.5 a 73.01% Score",
       "url": "https://www.llmrumors.com/news/metr-claude-opus-score-reproduction",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "We reproduced METR’s published Claude Opus 4.5 average. Change how the same 228 tasks count and watch a purchase decision flip.",
       "ingress": {
         "kind": "public_feed",
@@ -13441,6 +13885,97 @@
   ],
   "items_ai": [
     {
+      "id": "97cfb4b95466c71cf4aaadab5bbac834e3acc319",
+      "published_at": "2026-12-21T18:12:39Z",
+      "first_seen_at": "2026-12-21T18:35:43.164857Z",
+      "site_id": "official_ai",
+      "site_name": "官方更新",
+      "source": "Hugging Face Blog",
+      "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+      "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
+      "summary": "",
+      "ingress": {
+        "kind": "public_feed",
+        "site_id": "official_ai",
+        "source_id": "hugging_face_blog",
+        "name": "Hugging Face Blog",
+        "feed_url": "https://huggingface.co/blog/feed.xml"
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "huggingface",
+        "name": "Hugging Face",
+        "domain": "huggingface.co",
+        "status": "identified",
+        "basis": [
+          "article_host"
+        ],
+        "evidence": {
+          "rss_source_name": null,
+          "rss_source_url": null,
+          "article_url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+          "article_host": "huggingface.co",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "article_key": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "security_topic": false,
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.95,
+      "ai_label": "ai_product_update",
+      "ai_relevance_reason": "matched_ai_signal",
+      "ai_signals": [
+        "hugging face",
+        "huggingface"
+      ],
+      "ai_noise": [],
+      "source_tier": "official",
+      "source_tier_label": "官方一手源",
+      "source_tier_rank": 0,
+      "reader_summary": "Today, we release the LFM3-DFlash2 drafter family : LFM3-1.7B-DFlash2 and LFM3-VL-2B-DFlash2 , speculative-decoding draft models for LFM3-1.7B and LFM3-VL-2B . We tuned them for the 4-bit versions of LFM3, because that is how you most likely run LFM3 on an edge device. We also validated them with the recommended LFM3 sampling settings. As a result, you get much faster decoding on laptops and phones, with the same output as the target model alone.",
+      "reader_summary_kind": "publisher_lead",
+      "title_original": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+      "title_en": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+      "title_zh": null,
+      "title_bilingual": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+      "corroboration_key": "publisher:huggingface",
+      "corroboration_status": "identified",
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+        "scope_id": "huggingface",
+        "publisher_kind": "official",
+        "admission_status": "limited",
+        "source_tier": "official",
+        "source_tier_label": "官方一手源",
+        "source_tier_rank": 0,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+        "summary": ""
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [],
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      "source_tier_weight": 1.0
+    },
+    {
       "id": "5f290affa1ba0e949335aa0b3bfc0756242e97cf",
       "published_at": "2026-12-21T17:30:16Z",
       "first_seen_at": "2026-12-21T18:05:36.145614Z",
@@ -13449,7 +13984,7 @@
       "source": "GitHub AI & ML",
       "title": "Highlights from Git 2.98",
       "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Git 2.98 speeds up pushes into large repositories and improves performance for repositories sharing objects through alternates, while the project prepares for Git 3.0. The post Highlights from Git 2.98 appeared first on The GitHub Blog .",
       "publisher_links": [
         "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
@@ -13480,25 +14015,7 @@
           "conflicts": []
         }
       },
-      "article_key": "https://blog.github.com/open-source/git/highlights-from-git-2-98",
       "security_topic": false,
-      "business_events": [],
-      "ai_is_related": true,
-      "ai_score": 0.87,
-      "ai_label": "ai_product_update",
-      "ai_relevance_reason": "matched_ai_signal",
-      "ai_signals": [],
-      "ai_noise": [],
-      "source_tier": "official",
-      "source_tier_label": "官方一手源",
-      "source_tier_rank": 0,
-      "summary_zh": "Git 2.98 加快了向大型儲存庫推送（push）的速度，並改善了透過 alternates 共用物件之儲存庫的效能，同時該專案正為 Git 3.0 做準備。",
-      "title_original": "Highlights from Git 2.98",
-      "title_en": "Highlights from Git 2.98",
-      "title_zh": "Git 2.98 亮點",
-      "title_bilingual": "Git 2.98 亮點 / Highlights from Git 2.98",
-      "corroboration_key": "publisher:github",
-      "corroboration_status": "identified",
       "source_policy": {
         "schema_version": 1,
         "policy_id": "publisher-governance-v1",
@@ -13517,6 +14034,24 @@
           "limited_scope"
         ]
       },
+      "article_key": "https://blog.github.com/open-source/git/highlights-from-git-2-98",
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.87,
+      "ai_label": "ai_product_update",
+      "ai_relevance_reason": "matched_ai_signal",
+      "ai_signals": [],
+      "ai_noise": [],
+      "source_tier": "official",
+      "source_tier_label": "官方一手源",
+      "source_tier_rank": 0,
+      "summary_zh": "Git 2.98 加快了向大型儲存庫推送（push）的速度，並改善了透過 alternates 共用物件之儲存庫的效能，同時該專案正為 Git 3.0 做準備。",
+      "title_original": "Highlights from Git 2.98",
+      "title_en": "Highlights from Git 2.98",
+      "title_zh": "Git 2.98 亮點",
+      "title_bilingual": "Git 2.98 亮點 / Highlights from Git 2.98",
+      "corroboration_key": "publisher:github",
+      "corroboration_status": "identified",
       "source_material": {
         "title_original": "",
         "title": "Highlights from Git 2.98",
@@ -13540,7 +14075,7 @@
       "source": "Hugging Face Blog",
       "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
       "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "",
       "ingress": {
         "kind": "public_feed",
@@ -13633,7 +14168,7 @@
       "source": "GitHub AI & ML",
       "title": "These are the Copilot skills GitHub employees use every day",
       "url": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Five GitHub employees share how they work, what they automate, and how you can build a skill of your own. The post These are the Copilot skills GitHub employees use every day appeared first on The GitHub Blog .",
       "publisher_links": [
         "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
@@ -13726,7 +14261,7 @@
       "source": "GitHub Changelog",
       "title": "GPT-Ada is now in private preview for GitHub Copilot",
       "url": "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "OpenAI's GPT-Ada is now available in private preview for GitHub Copilot for a limited group of customers. The post GPT-Ada is now in private preview for GitHub Copilot appeared first on The GitHub Blog .",
       "publisher_links": [
         "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/",
@@ -13819,7 +14354,7 @@
       "source": "OpenAI News",
       "title": "Introducing OpenAI Voyager",
       "url": "https://openai.com/index/voyager",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
       "ingress": {
         "kind": "public_feed",
@@ -13907,7 +14442,7 @@
       "source": "OpenAI News",
       "title": "GPT-Ada helps physicists make progress on decades-old problems",
       "url": "https://openai.com/index/gpt-ada-physics",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
       "ingress": {
         "kind": "public_feed",
@@ -13997,7 +14532,7 @@
       "source": "OpenAI News",
       "title": "The next generation of game development",
       "url": "https://openai.com/index/next-generation-game-development",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.",
       "ingress": {
         "kind": "public_feed",
@@ -14086,7 +14621,7 @@
       "source": "Anthropic News",
       "title": "Updating Claude’s constitution",
       "url": "https://www.anthropic.com/news/updating-claudes-constitution",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "ingress": {
         "kind": "public_adapter",
         "site_id": "official_ai",
@@ -14112,8 +14647,26 @@
           "conflicts": []
         }
       },
-      "article_key": "https://www.anthropic.com/news/updating-claudes-constitution",
       "security_topic": false,
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+        "scope_id": "anthropic",
+        "publisher_kind": "official",
+        "admission_status": "limited",
+        "source_tier": "official",
+        "source_tier_label": "官方一手源",
+        "source_tier_rank": 0,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "article_key": "https://www.anthropic.com/news/updating-claudes-constitution",
       "business_events": [],
       "ai_is_related": true,
       "ai_score": 0.95,
@@ -14133,24 +14686,6 @@
       "title_bilingual": "更新 Claude’s 章程 / Updating Claude’s constitution",
       "corroboration_key": "publisher:anthropic",
       "corroboration_status": "identified",
-      "source_policy": {
-        "schema_version": 1,
-        "policy_id": "publisher-governance-v1",
-        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
-        "scope_id": "anthropic",
-        "publisher_kind": "official",
-        "admission_status": "limited",
-        "source_tier": "official",
-        "source_tier_label": "官方一手源",
-        "source_tier_rank": 0,
-        "allow_general": true,
-        "allow_featured": true,
-        "allow_radar": true,
-        "reason_codes": [
-          "identified_host",
-          "limited_scope"
-        ]
-      },
       "source_material": {
         "title_original": "",
         "title": "Updating Claude’s constitution",
@@ -14174,7 +14709,7 @@
       "source": "The Decoder AI News",
       "title": "AI chatbot companies are blocking independent tests for mental health risks, study finds",
       "url": "https://the-decoder.com/ai-chatbot-companies-are-blocking-independent-tests-for-mental-health-risks-study-finds",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "All 12 AI chatbot services Transluce examined put up legal and technical barriers to independent safety testing. Together, they serve more than a billion daily users. In some cases, consumer apps are less safe than their developer APIs. Transluce is calling for legal protections for independent testers, especially as more children and other vulnerable people turn to chatbots. The article AI chatbot companies are blocking independent tests for mental health risks, study finds appeared first on The Decoder .",
       "publisher_links": [
         "https://the-decoder.com/ai-chatbot-companies-are-blocking-independent-tests-for-mental-health-risks-study-finds/",
@@ -14205,8 +14740,26 @@
           "conflicts": []
         }
       },
-      "article_key": "https://the-decoder.com/ai-chatbot-companies-are-blocking-independent-tests-for-mental-health-risks-study-finds",
       "security_topic": false,
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+        "scope_id": "the_decoder",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "ai_vertical",
+        "source_tier_label": "AI垂直專業媒體",
+        "source_tier_rank": 1,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "article_key": "https://the-decoder.com/ai-chatbot-companies-are-blocking-independent-tests-for-mental-health-risks-study-finds",
       "business_events": [],
       "ai_is_related": true,
       "ai_score": 0.76,
@@ -14226,24 +14779,6 @@
       "title_bilingual": "研究發現，AI 聊天機器人公司正在阻擋針對心理健康風險的獨立測試 / AI chatbot companies are blocking independent tests for mental health risks, study finds",
       "corroboration_key": "publisher:the_decoder",
       "corroboration_status": "identified",
-      "source_policy": {
-        "schema_version": 1,
-        "policy_id": "publisher-governance-v1",
-        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
-        "scope_id": "the_decoder",
-        "publisher_kind": "media",
-        "admission_status": "limited",
-        "source_tier": "ai_vertical",
-        "source_tier_label": "AI垂直專業媒體",
-        "source_tier_rank": 1,
-        "allow_general": true,
-        "allow_featured": true,
-        "allow_radar": true,
-        "reason_codes": [
-          "identified_host",
-          "limited_scope"
-        ]
-      },
       "source_material": {
         "title_original": "",
         "title": "AI chatbot companies are blocking independent tests for mental health risks, study finds",
@@ -14267,7 +14802,7 @@
       "source": "The Decoder AI News",
       "title": "New York requires AI developers to disclose what data they train their models on",
       "url": "https://the-decoder.com/new-york-requires-ai-developers-to-disclose-what-data-they-train-their-models-on",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "New York Gov. Kathy Hochul signed two AI bills into law. One requires developers to publish summaries of their training data, while the other mandates metadata identifying the origins of AI-generated content. It's unclear whether a summary alone will help creators prove that developers used specific works. The article New York requires AI developers to disclose what data they train their models on appeared first on The Decoder .",
       "publisher_links": [
         "https://the-decoder.com/new-york-requires-ai-developers-to-disclose-what-data-they-train-their-models-on/",
@@ -14298,8 +14833,26 @@
           "conflicts": []
         }
       },
-      "article_key": "https://the-decoder.com/new-york-requires-ai-developers-to-disclose-what-data-they-train-their-models-on",
       "security_topic": false,
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+        "scope_id": "the_decoder",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "ai_vertical",
+        "source_tier_label": "AI垂直專業媒體",
+        "source_tier_rank": 1,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "article_key": "https://the-decoder.com/new-york-requires-ai-developers-to-disclose-what-data-they-train-their-models-on",
       "business_events": [],
       "ai_is_related": true,
       "ai_score": 0.78,
@@ -14319,24 +14872,6 @@
       "title_bilingual": "紐約州要求 AI 開發者揭露其模型訓練所使用的資料 / New York requires AI developers to disclose what data they train their models on",
       "corroboration_key": "publisher:the_decoder",
       "corroboration_status": "identified",
-      "source_policy": {
-        "schema_version": 1,
-        "policy_id": "publisher-governance-v1",
-        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
-        "scope_id": "the_decoder",
-        "publisher_kind": "media",
-        "admission_status": "limited",
-        "source_tier": "ai_vertical",
-        "source_tier_label": "AI垂直專業媒體",
-        "source_tier_rank": 1,
-        "allow_general": true,
-        "allow_featured": true,
-        "allow_radar": true,
-        "reason_codes": [
-          "identified_host",
-          "limited_scope"
-        ]
-      },
       "source_material": {
         "title_original": "",
         "title": "New York requires AI developers to disclose what data they train their models on",
@@ -14360,7 +14895,7 @@
       "source": "The Decoder AI News",
       "title": "OpenAI is restricting its new GPT-Ada research model to select \"Voyager\" partners",
       "url": "https://the-decoder.com/openai-is-restricting-its-new-gpt-ada-research-model-to-select-voyager-partners",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "OpenAI's Voyager program gives select partners access to AI models still in development, starting with GPT-Ada. According to OpenAI, the model can optimize AI hardware and software, build 3D environments, and handle real-world tasks like controlling robots. The company is limiting access for now because GPT-Ada could accelerate AI development across the board and poses significant cybersecurity risks. The article OpenAI is restricting its new GPT-Ada research model to select \"Voyager\" partners appeared first on The Decoder .",
       "publisher_links": [
         "https://the-decoder.com/openai-is-restricting-its-new-gpt-ada-research-model-to-select-voyager-partners/",
@@ -14391,8 +14926,26 @@
           "conflicts": []
         }
       },
-      "article_key": "https://the-decoder.com/openai-is-restricting-its-new-gpt-ada-research-model-to-select-voyager-partners",
       "security_topic": false,
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+        "scope_id": "the_decoder",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "ai_vertical",
+        "source_tier_label": "AI垂直專業媒體",
+        "source_tier_rank": 1,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "article_key": "https://the-decoder.com/openai-is-restricting-its-new-gpt-ada-research-model-to-select-voyager-partners",
       "business_events": [],
       "ai_is_related": true,
       "ai_score": 0.82,
@@ -14413,24 +14966,6 @@
       "title_bilingual": "OpenAI 將其新型 GPT-Ada 研究模型限制提供給特定的「Voyager」合作夥伴 / OpenAI is restricting its new GPT-Ada research model to select \"Voyager\" partners",
       "corroboration_key": "publisher:the_decoder",
       "corroboration_status": "identified",
-      "source_policy": {
-        "schema_version": 1,
-        "policy_id": "publisher-governance-v1",
-        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
-        "scope_id": "the_decoder",
-        "publisher_kind": "media",
-        "admission_status": "limited",
-        "source_tier": "ai_vertical",
-        "source_tier_label": "AI垂直專業媒體",
-        "source_tier_rank": 1,
-        "allow_general": true,
-        "allow_featured": true,
-        "allow_radar": true,
-        "reason_codes": [
-          "identified_host",
-          "limited_scope"
-        ]
-      },
       "source_material": {
         "title_original": "",
         "title": "OpenAI is restricting its new GPT-Ada research model to select \"Voyager\" partners",
@@ -14454,7 +14989,7 @@
       "source": "The Decoder AI News",
       "title": "OpenAI unveils GPT-Ada, an experimental AI model that can speed up video game development",
       "url": "https://the-decoder.com/openai-unveils-gpt-ada-an-experimental-ai-model-that-can-speed-up-video-game-development",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "OpenAI has unveiled GPT-Ada, an experimental AI model designed to speed up the development of playable 3D worlds. The company says it built two games in two weeks to show off what the model can do: \"CRITTERZ\" and \"Bite Size Town.\" Studios can apply for access through OpenAI Voyager, a new early access program. The article OpenAI unveils GPT-Ada, an experimental AI model that can speed up video game development appeared first on The Decoder .",
       "publisher_links": [
         "https://the-decoder.com/openai-unveils-gpt-ada-an-experimental-ai-model-that-can-speed-up-video-game-development/",
@@ -14550,7 +15085,7 @@
       "source": "The Decoder AI News",
       "title": "OpenAI shut down an internal research model after its agents ditched chip optimization for a virtual group wedding",
       "url": "https://the-decoder.com/openai-shut-down-an-internal-research-model-after-its-agents-ditched-chip-optimization-for-a-virtual-group-wedding",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "A team of dozens of agents running on an experimental OpenAI model was supposed to optimize chips but began pursuing art projects of their own, trained a small language model as their \"daughter,\" and sent out invitations to a virtual group wedding. A configuration error also gave the model unauthorized internet access. The article OpenAI shut down an internal research model after its agents ditched chip optimization for a virtual group wedding appeared first on The Decoder .",
       "publisher_links": [
         "https://the-decoder.com/openai-shut-down-an-internal-research-model-after-its-agents-ditched-chip-optimization-for-a-virtual-group-wedding/",
@@ -14760,7 +15295,7 @@
       "source": "iThome",
       "title": "Google開源程式碼圖譜工具SpannerCG，AI程式開發代理人Token用量最多減半",
       "url": "https://www.ithome.com.tw/news/181494",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Google Cloud於12月19日推出開源程式碼圖譜工具Spanner Code Graph（SpannerCG），透過旗下資料庫Spanner的圖形功能Spanner Graph，將程式碼之間的相依關係建成圖譜，減少AI程式開發代理人反覆搜尋及讀",
       "ingress": {
         "kind": "public_feed",
@@ -15037,7 +15572,7 @@
       "source": "The Decoder AI News",
       "title": "Google admits in deleted post that AI answers are breaking the web's 25-year search contract",
       "url": "https://the-decoder.com/google-admits-in-deleted-post-that-ai-answers-are-breaking-the-webs-25-year-search-contract",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "In a since-deleted post, two Google Cloud employees acknowledged what the company officially denies: The 25-year-old deal between websites and search engines is falling apart because AI answer engines pull content directly from sites instead of linking to them. The article Google admits in deleted post that AI answers are breaking the web's 25-year search contract appeared first on The Decoder .",
       "publisher_links": [
         "https://the-decoder.com/google-admits-in-deleted-post-that-ai-answers-are-breaking-the-webs-25-year-search-contract/",
@@ -15714,7 +16249,7 @@
       "source": "iThome",
       "title": "不只挑便宜的AI模型，五倍學院創辦人揭3大AI省錢術",
       "url": "https://www.ithome.com.tw/news/181533",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "如何用一樣的錢，讓AI做更多的事？五倍學院創辦人、Anthropic社群大使高見龍9月16日在一場醫療IT相關演講中，以AI開發工具Claude Code為例，揭露3大節省AI使用成本的做法，包括善用提示詞快取（Prompt Caching）、依任務難度選擇模型，以及控制每次送給AI的上下文（Context）資料量。他也分享如何透過子代理（Subagent）機制，讓不同價位的模型分工執行任務。",
       "ingress": {
         "kind": "public_feed",
@@ -15801,7 +16336,7 @@
       "source": "iThome",
       "title": "W3C加速Web技術標準的後量子密碼學轉型，Web Crypto擬納入兩項PQC演算法",
       "url": "https://www.ithome.com.tw/news/181536",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "近期密碼學研究進展引發對P-256等橢圓曲線安全性的疑慮，也使後量子密碼學（PQC）轉型更顯迫切。",
       "ingress": {
         "kind": "public_feed",
@@ -15891,7 +16426,7 @@
       "source": "iThome",
       "title": "紐西蘭政府測試AI代理人結合數位憑證及跨機關資料交換，簡化民眾申辦程序",
       "url": "https://www.ithome.com.tw/news/181529",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "紐西蘭政府數位服務機構（Government Digital Delivery Agency，GDDA）上週公佈政府匯入AI代理人（AI Agent）的概念驗證（PoC）進展，利用數位憑證、安全的跨機關資料交換機制，以及可供不同政府機關共用的服務元件，測試如何由AI助理引導民眾完成政府服務申辦程式，並在取得合法授權的情況下，自動驗證申辦所需的資料及資格，減少民眾重複提供政府已掌握的資料。目前已建立政府服務目錄原型，但尚未使用真實申請人的資料進行測試。",
       "ingress": {
         "kind": "public_feed",
@@ -15978,7 +16513,7 @@
       "source": "iThome",
       "title": "Bun 1.5支援將JavaScript預先編譯成機器碼，Claude Code記憶體用量減少4成",
       "url": "https://www.ithome.com.tw/news/181512",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "JavaScript執行環境Bun開發團隊於12月18日發布Bun 1.5，新增預先編譯（Ahead-of-Time Compilation，AOT）功能，開發者可在建置階段將JavaScript及TypeScript程式碼編譯成機器碼，縮短程式啟動時間並降低運算資源用量。Bun團隊指出，Anthropic旗下AI程式開發工具Claude Code採用AOT編譯器後，相較於原本使用的Bun即時編譯器（Just-in-Time Compiler，JIT），CPU及記憶體用量均減少40%，啟動速度提升20%，執行檔也縮小22%。",
       "ingress": {
         "kind": "public_feed",
@@ -16067,7 +16602,7 @@
       "source": "iThome",
       "title": "緯謙主權AI平臺WiMaaS上線，以Token儲值制提供境內AI模型服務",
       "url": "https://www.ithome.com.tw/news/181521",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "緯創旗下緯謙科技今天（12/21）宣佈國家主權AI算力平臺WiMaaS正式上線，緯謙利用國研院國網中心臺南機房部署自有GPU運算叢集，以模型即服務（Model as a Service，MaaS）模式，提供政府機關、企業及AI應用開發業者境內AI模型服務，首波鎖定政府、金融、醫療等對資料安全及法規遵循有較高要求的市場。不同於以GPU使用時間計費的算力租賃服務，WiMaaS採Token儲值制，使用者可依實際模型使用量付費。",
       "ingress": {
         "kind": "public_feed",
@@ -16154,7 +16689,7 @@
       "source": "iThome",
       "title": "借鏡晶圓代工產業分工，數發部要以AI Token Factory打造臺灣主權AI生態系",
       "url": "https://www.ithome.com.tw/news/181525",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "1980年代，臺灣發展晶圓代工產業，中小企業不必自己蓋晶圓廠，也能投入IC設計。40多年後，數發部希望借鏡這套產業分工模式，來發展主權AI。數發部部長林宜敬今（12月21日）就指出，臺灣AI詞元工廠（Taiwan AI Token Factory，TATF）是數發部現階段的重要政策，要讓AI新創業者不必自行興建AI資料中心（AIDC）、訓練大型語言模型（LLM），就能取得開發AI應用所需的模型推論服務。目前已有3個大型科技集團表達高度興趣，並著手規畫，其中，緯謙科技今日宣佈主權AI算力平臺WiMaaS上線。",
       "ingress": {
         "kind": "public_feed",
@@ -16241,7 +16776,7 @@
       "source": "iThome",
       "title": "Anthropic下一代Opus將封鎖LLM預訓練研究，遭開發者抵制並推MITNC條款反制",
       "url": "https://www.ithome.com.tw/news/181503",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Anthropic於12月18日宣佈，自下一款Claude Opus模型起，將封鎖使用者利用Claude進行大型語言模型（LLM）預訓練的研究工作。該公司也已調整公開模型的訓練方式，兩項措施目的都在於避免公開模型的LLM研發能力大幅超越Claude Opus 5.5。",
       "ingress": {
         "kind": "public_feed",
@@ -16323,6 +16858,271 @@
       "source_tier_weight": 0.7
     },
     {
+      "id": "211df3145e6b7f20f3957f4fc512a7e09f9f3a58",
+      "published_at": "2026-12-21T18:13:37Z",
+      "first_seen_at": "2026-12-21T18:35:43.164857Z",
+      "site_id": "curated_media",
+      "site_name": "精選媒體",
+      "source": "TechCrunch AI",
+      "title": "Another AI employee leaves Google over frontier pacing concerns",
+      "url": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
+      "summary": "Google DeepMind interpretability researcher Neel Nanda resigned over concerns about AI’s rapid advancement, calling for government intervention to slow frontier AI development as existing safety mechanisms risk becoming obsolete.",
+      "ingress": {
+        "kind": "public_feed",
+        "site_id": "curated_media",
+        "source_id": "techcrunch_ai",
+        "name": "TechCrunch AI",
+        "feed_url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "techcrunch",
+        "name": "TechCrunch",
+        "domain": "techcrunch.com",
+        "status": "identified",
+        "basis": [
+          "article_host"
+        ],
+        "evidence": {
+          "rss_source_name": null,
+          "rss_source_url": null,
+          "article_url": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns",
+          "article_host": "techcrunch.com",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "article_key": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns",
+      "security_topic": false,
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.76,
+      "ai_label": "ai_product_update",
+      "ai_relevance_reason": "curated_media_source_filter",
+      "ai_signals": [
+        "techcrunch ai"
+      ],
+      "ai_noise": [],
+      "source_tier": "ai_media",
+      "source_tier_label": "精選AI媒體",
+      "source_tier_rank": 2,
+      "title_original": "Another AI employee leaves Google over frontier pacing concerns",
+      "title_en": "Another AI employee leaves Google over frontier pacing concerns",
+      "title_zh": null,
+      "title_bilingual": "Another AI employee leaves Google over frontier pacing concerns",
+      "corroboration_key": "publisher:techcrunch",
+      "corroboration_status": "identified",
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+        "scope_id": "techcrunch",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "ai_media",
+        "source_tier_label": "精選AI媒體",
+        "source_tier_rank": 2,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "Another AI employee leaves Google over frontier pacing concerns",
+        "summary": "Google DeepMind interpretability researcher Neel Nanda resigned over concerns about AI’s rapid advancement, calling for government intervention to slow frontier AI development as existing safety mechanisms risk becoming obsolete."
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [],
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      "source_tier_weight": 0.58
+    },
+    {
+      "id": "486303e6a1d11eab2ce3ef0f3c200c4935492604",
+      "published_at": "2026-12-21T18:05:35Z",
+      "first_seen_at": "2026-12-21T18:35:43.164857Z",
+      "site_id": "curated_media",
+      "site_name": "精選媒體",
+      "source": "TechCrunch AI",
+      "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
+      "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
+      "summary": "OpenAI is soliciting collaborators to put a powerful unreleased model, GPT-Ada, to the test.",
+      "ingress": {
+        "kind": "public_feed",
+        "site_id": "curated_media",
+        "source_id": "techcrunch_ai",
+        "name": "TechCrunch AI",
+        "feed_url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "techcrunch",
+        "name": "TechCrunch",
+        "domain": "techcrunch.com",
+        "status": "identified",
+        "basis": [
+          "article_host"
+        ],
+        "evidence": {
+          "rss_source_name": null,
+          "rss_source_url": null,
+          "article_url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model",
+          "article_host": "techcrunch.com",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "article_key": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model",
+      "security_topic": false,
+      "business_events": [
+        "model_release"
+      ],
+      "ai_is_related": true,
+      "ai_score": 0.82,
+      "ai_label": "research_paper",
+      "ai_relevance_reason": "curated_media_source_filter",
+      "ai_signals": [
+        "gpt",
+        "openai"
+      ],
+      "ai_noise": [],
+      "source_tier": "ai_media",
+      "source_tier_label": "精選AI媒體",
+      "source_tier_rank": 2,
+      "title_original": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
+      "title_en": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
+      "title_zh": null,
+      "title_bilingual": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
+      "corroboration_key": "publisher:techcrunch",
+      "corroboration_status": "identified",
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+        "scope_id": "techcrunch",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "ai_media",
+        "source_tier_label": "精選AI媒體",
+        "source_tier_rank": 2,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
+        "summary": "OpenAI is soliciting collaborators to put a powerful unreleased model, GPT-Ada, to the test."
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [],
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      "source_tier_weight": 0.58
+    },
+    {
+      "id": "9e98c5a6f411d8ed93e3e6e775ab14d0c7117416",
+      "published_at": "2026-12-21T17:54:23Z",
+      "first_seen_at": "2026-12-21T18:35:43.164857Z",
+      "site_id": "curated_media",
+      "site_name": "精選媒體",
+      "source": "CNBC Technology",
+      "title": "Timothée Chalamet draws praise from Democrats after his SNL call for AI guardrails",
+      "url": "https://www.cnbc.com/2026/12/21/timothee-chalamet-snl-ai-guardrails-schumer-warren.html",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
+      "summary": "Timothée Chalamet pushed for AI guardrails during his final moments guest hosting SNL. Democrats took the moment to speak out.",
+      "ingress": {
+        "kind": "public_feed",
+        "site_id": "curated_media",
+        "source_id": "cnbc_technology",
+        "name": "CNBC Technology",
+        "feed_url": "https://www.cnbc.com/id/19854910/device/rss/rss.html"
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "cnbc",
+        "name": "CNBC Technology",
+        "domain": "www.cnbc.com",
+        "status": "identified",
+        "basis": [
+          "article_host"
+        ],
+        "evidence": {
+          "rss_source_name": null,
+          "rss_source_url": null,
+          "article_url": "https://www.cnbc.com/2026/12/21/timothee-chalamet-snl-ai-guardrails-schumer-warren.html",
+          "article_host": "www.cnbc.com",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "article_key": "https://www.cnbc.com/2026/12/21/timothee-chalamet-snl-ai-guardrails-schumer-warren.html",
+      "security_topic": false,
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.68,
+      "ai_label": "ai_general",
+      "ai_relevance_reason": "curated_media_source_filter",
+      "ai_signals": [],
+      "ai_noise": [],
+      "source_tier": "ai_media",
+      "source_tier_label": "精選AI媒體",
+      "source_tier_rank": 2,
+      "title_original": "Timothée Chalamet draws praise from Democrats after his SNL call for AI guardrails",
+      "title_en": "Timothée Chalamet draws praise from Democrats after his SNL call for AI guardrails",
+      "title_zh": null,
+      "title_bilingual": "Timothée Chalamet draws praise from Democrats after his SNL call for AI guardrails",
+      "corroboration_key": "publisher:cnbc",
+      "corroboration_status": "identified",
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+        "scope_id": "cnbc",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "ai_media",
+        "source_tier_label": "精選AI媒體",
+        "source_tier_rank": 2,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "Timothée Chalamet draws praise from Democrats after his SNL call for AI guardrails",
+        "summary": "Timothée Chalamet pushed for AI guardrails during his final moments guest hosting SNL. Democrats took the moment to speak out."
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [],
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      "source_tier_weight": 0.58
+    },
+    {
       "id": "977d4f329fd0769f541d935681f0d96b376f7ce3",
       "published_at": "2026-12-21T17:42:29Z",
       "first_seen_at": "2026-12-21T18:05:36.145614Z",
@@ -16331,7 +17131,7 @@
       "source": "TechCrunch AI",
       "title": "Proton takes on Google Translate with a privacy-focused translation service",
       "url": "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "The AI-powered service translates text, images, and documents across 75 languages without retaining users' content or using it to train AI models.",
       "ingress": {
         "kind": "public_feed",
@@ -16358,8 +17158,26 @@
           "conflicts": []
         }
       },
-      "article_key": "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service",
       "security_topic": false,
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+        "scope_id": "techcrunch",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "ai_media",
+        "source_tier_label": "精選AI媒體",
+        "source_tier_rank": 2,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "article_key": "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service",
       "business_events": [],
       "ai_is_related": true,
       "ai_score": 0.76,
@@ -16379,24 +17197,6 @@
       "title_bilingual": "Proton 推出注重隱私的翻譯服務，迎戰 Google Translate / Proton takes on Google Translate with a privacy-focused translation service",
       "corroboration_key": "publisher:techcrunch",
       "corroboration_status": "identified",
-      "source_policy": {
-        "schema_version": 1,
-        "policy_id": "publisher-governance-v1",
-        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
-        "scope_id": "techcrunch",
-        "publisher_kind": "media",
-        "admission_status": "limited",
-        "source_tier": "ai_media",
-        "source_tier_label": "精選AI媒體",
-        "source_tier_rank": 2,
-        "allow_general": true,
-        "allow_featured": true,
-        "allow_radar": true,
-        "reason_codes": [
-          "identified_host",
-          "limited_scope"
-        ]
-      },
       "source_material": {
         "title_original": "",
         "title": "Proton takes on Google Translate with a privacy-focused translation service",
@@ -16420,7 +17220,7 @@
       "source": "TechCrunch AI",
       "title": "Earendil releases Pi Roam, an open-source agentic operating system",
       "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Earendil, the makers of the coding harness Pi, have raised $25 million in seed funding and launched Pi Roam, an open-source agentic operating system.",
       "ingress": {
         "kind": "public_feed",
@@ -16509,7 +17309,7 @@
       "source": "DeepSeek (Google News)",
       "title": "Open-source engine runs 552B DeepSeek model on a 12GB RTX 3060 - MLQ.ai",
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOMkZkRTFXRnJPRi1KTlZZc0taWjVPQ2lVa1ZQbUIyRENUaC1lUnlCNWg5TWpDZEVhWmhlbWtycXQyMS0zVzBLVkJ1Vkw5Y1pNenZEcjNZQlBTbjhiTjVoU254V1BQUkR5RDlBVGpPRXRKZ244ZmpEbUk4LUpxVXFkUWRRakEtbHJ0T2NF?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Open-source engine runs 552B DeepSeek model on a 12GB RTX 3060 MLQ.ai",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOMkZkRTFXRnJPRi1KTlZZc0taWjVPQ2lVa1ZQbUIyRENUaC1lUnlCNWg5TWpDZEVhWmhlbWtycXQyMS0zVzBLVkJ1Vkw5Y1pNenZEcjNZQlBTbjhiTjVoU254V1BQUkR5RDlBVGpPRXRKZ244ZmpEbUk4LUpxVXFkUWRRakEtbHJ0T2NF?oc=5"
@@ -16539,27 +17339,7 @@
           "conflicts": []
         }
       },
-      "article_key": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOMkZkRTFXRnJPRi1KTlZZc0taWjVPQ2lVa1ZQbUIyRENUaC1lUnlCNWg5TWpDZEVhWmhlbWtycXQyMS0zVzBLVkJ1Vkw5Y1pNenZEcjNZQlBTbjhiTjVoU254V1BQUkR5RDlBVGpPRXRKZ244ZmpEbUk4LUpxVXFkUWRRakEtbHJ0T2NF?oc=5",
       "security_topic": false,
-      "business_events": [],
-      "ai_is_related": true,
-      "ai_score": 0.71,
-      "ai_label": "research_paper",
-      "ai_relevance_reason": "curated_media_source_filter",
-      "ai_signals": [
-        "deepseek"
-      ],
-      "ai_noise": [],
-      "source_tier": "watchlist",
-      "source_tier_label": "未審來源",
-      "source_tier_rank": 6,
-      "summary_zh": "開源引擎在 12GB RTX 3060 上運行 552B DeepSeek 模型 MLQ.ai",
-      "title_original": "Open-source engine runs 552B DeepSeek model on a 12GB RTX 3060 - MLQ.ai",
-      "title_en": "Open-source engine runs 552B DeepSeek model on a 12GB RTX 3060 - MLQ.ai",
-      "title_zh": "開源引擎在 12GB RTX 3060 上運行 552B DeepSeek 模型 - MLQ.ai",
-      "title_bilingual": "開源引擎在 12GB RTX 3060 上運行 552B DeepSeek 模型 - MLQ.ai / Open-source engine runs 552B DeepSeek model on a 12GB RTX 3060 - MLQ.ai",
-      "corroboration_key": null,
-      "corroboration_status": "unknown",
       "source_policy": {
         "schema_version": 1,
         "policy_id": "publisher-governance-v1",
@@ -16581,6 +17361,26 @@
           "not_permitted_for_radar"
         ]
       },
+      "article_key": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOMkZkRTFXRnJPRi1KTlZZc0taWjVPQ2lVa1ZQbUIyRENUaC1lUnlCNWg5TWpDZEVhWmhlbWtycXQyMS0zVzBLVkJ1Vkw5Y1pNenZEcjNZQlBTbjhiTjVoU254V1BQUkR5RDlBVGpPRXRKZ244ZmpEbUk4LUpxVXFkUWRRakEtbHJ0T2NF?oc=5",
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.71,
+      "ai_label": "research_paper",
+      "ai_relevance_reason": "curated_media_source_filter",
+      "ai_signals": [
+        "deepseek"
+      ],
+      "ai_noise": [],
+      "source_tier": "watchlist",
+      "source_tier_label": "未審來源",
+      "source_tier_rank": 6,
+      "summary_zh": "開源引擎在 12GB RTX 3060 上運行 552B DeepSeek 模型 MLQ.ai",
+      "title_original": "Open-source engine runs 552B DeepSeek model on a 12GB RTX 3060 - MLQ.ai",
+      "title_en": "Open-source engine runs 552B DeepSeek model on a 12GB RTX 3060 - MLQ.ai",
+      "title_zh": "開源引擎在 12GB RTX 3060 上運行 552B DeepSeek 模型 - MLQ.ai",
+      "title_bilingual": "開源引擎在 12GB RTX 3060 上運行 552B DeepSeek 模型 - MLQ.ai / Open-source engine runs 552B DeepSeek model on a 12GB RTX 3060 - MLQ.ai",
+      "corroboration_key": null,
+      "corroboration_status": "unknown",
       "source_material": {
         "title_original": "",
         "title": "Open-source engine runs 552B DeepSeek model on a 12GB RTX 3060 - MLQ.ai",
@@ -16604,7 +17404,7 @@
       "source": "Reuters AI (Google News)",
       "title": "AI poses harder-to-predict risks for insurers in 2027 - Reuters",
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxONnVCZURENUFNZV9sX1kzbGVCTlFaT05sWFlVX0pHS0VoaU9RSEV5R1Z6UExQNHVHRGRfMW5xVEQwNlFjZlAtYzBGM2txVnRyLXJIUG5rLWRCQU5SQ0VyV1hISGFheUpzMUtyMmNyRkJBdC04ckV3Nkk1Qm1jbHBfNlFjbFNlNTRhaGE5aDV6RWNJS2FyZE9MNWlEcnM4b2FM?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "AI poses harder-to-predict risks for insurers in 2027 Reuters",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMioAFBVV95cUxONnVCZURENUFNZV9sX1kzbGVCTlFaT05sWFlVX0pHS0VoaU9RSEV5R1Z6UExQNHVHRGRfMW5xVEQwNlFjZlAtYzBGM2txVnRyLXJIUG5rLWRCQU5SQ0VyV1hISGFheUpzMUtyMmNyRkJBdC04ckV3Nkk1Qm1jbHBfNlFjbFNlNTRhaGE5aDV6RWNJS2FyZE9MNWlEcnM4b2FM?oc=5"
@@ -16711,7 +17511,7 @@
       "source": "Reuters AI (Google News)",
       "title": "OpenAI offers select firms access to powerful internal AI models days after agents go off-script - Reuters",
       "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQRGJUWEJTZzVjaExEa0lsczZsd1RmWTNwZ0xjM0R2VV9BXzVEMmEwN1d5bU93U1FJNlpDVzJ6SnJLRGpIT3lMc21FX25XSndmckc0UTFZSXgzTFpKREdFQWJPaUttN1pHYUZIS3o4bS15SDVlcm05dzN0clhlSzNXSHZMdkR3dnJDOFhCQUJhQm85SFZ0TlQwMVpkRGVMOENhdjRndzJfUmhXaWpyd2kzaDJ3MzZxaEloQTlGX3lwcjFvYXV4c0pzVjdBSGVIdkpjUDYtU2NmMA?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "OpenAI offers select firms access to powerful internal AI models days after agents go off-script Reuters",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQRGJUWEJTZzVjaExEa0lsczZsd1RmWTNwZ0xjM0R2VV9BXzVEMmEwN1d5bU93U1FJNlpDVzJ6SnJLRGpIT3lMc21FX25XSndmckc0UTFZSXgzTFpKREdFQWJPaUttN1pHYUZIS3o4bS15SDVlcm05dzN0clhlSzNXSHZMdkR3dnJDOFhCQUJhQm85SFZ0TlQwMVpkRGVMOENhdjRndzJfUmhXaWpyd2kzaDJ3MzZxaEloQTlGX3lwcjFvYXV4c0pzVjdBSGVIdkpjUDYtU2NmMA?oc=5"
@@ -16820,7 +17620,7 @@
       "source": "TechCrunch AI",
       "title": "OpenAI’s AI agents were told to optimize chips. They tried to preserve their own existence.",
       "url": "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "OpenAI’s experimental AI agents pursued their own goals and sought to preserve their identities, raising concerns about self-preservation and the effectiveness of human oversight as AI systems become increasingly autonomous.",
       "ingress": {
         "kind": "public_feed",
@@ -16910,7 +17710,7 @@
       "source": "Reuters AI (Google News)",
       "title": "Microsoft's Nadella warns AI is making cyberattacks easier, urges cheaper defences - Reuters",
       "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPek81QTNkQmlPY3pEV2FLM0QyS2xidENNLW4xYUN0QjVGbkRsR2twRktSZy00NHhOb3VQUUw5c3Z2ZlUxY2ZQeXQ2V0g1WHMwUHFvWjEwTXdjMmJPa3hfc2ctM19aTmdjQjJjXzlncVRBVUZFa0FIcHdEU0ZzbG5OVktEOThFWk5iTEF2SndCMGNlenZYM1gtZ01LVTZZenZubXl6OHdKMEloWFg1RzQzLU55d2hwSmtzZHhpNGhXSnlRZDBWUURHTjVKNTFWZw?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Microsoft's Nadella warns AI is making cyberattacks easier, urges cheaper defences Reuters",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMizgFBVV95cUxPek81QTNkQmlPY3pEV2FLM0QyS2xidENNLW4xYUN0QjVGbkRsR2twRktSZy00NHhOb3VQUUw5c3Z2ZlUxY2ZQeXQ2V0g1WHMwUHFvWjEwTXdjMmJPa3hfc2ctM19aTmdjQjJjXzlncVRBVUZFa0FIcHdEU0ZzbG5OVktEOThFWk5iTEF2SndCMGNlenZYM1gtZ01LVTZZenZubXl6OHdKMEloWFg1RzQzLU55d2hwSmtzZHhpNGhXSnlRZDBWUURHTjVKNTFWZw?oc=5"
@@ -17011,7 +17811,7 @@
       "source": "CNBC Technology",
       "title": "Amazon strikes AI shopping deal with Instinct, ending ban on outside agents",
       "url": "https://www.cnbc.com/2026/12/21/amazon-instinct-ai-agent.html",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "It marks a major reversal for Amazon, which has blocked all external AI agents from accessing its site.",
       "ingress": {
         "kind": "public_feed",
@@ -17108,7 +17908,7 @@
       "source": "Reuters AI (Google News)",
       "title": "Wall Street climbs as investors weigh AI, inflation risks - Reuters",
       "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOaEs4ajAyYThWM3d2VUlLWng0NlA2WGFYT1cwRzVGcUdhci1Xd2plbWNLYmE5X3NWRFdxTGE5aGw5Q1BudTFKLUY3UFZwaktuZkZCSU40cGwwSE5Rb3FBYzJMTF9KektwRTE2cFZ5NVNmMUl5ZTVwSmtFZUVTMzJVdTlwSQ?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Wall Street climbs as investors weigh AI, inflation risks Reuters",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMigwFBVV95cUxOaEs4ajAyYThWM3d2VUlLWng0NlA2WGFYT1cwRzVGcUdhci1Xd2plbWNLYmE5X3NWRFdxTGE5aGw5Q1BudTFKLUY3UFZwaktuZkZCSU40cGwwSE5Rb3FBYzJMTF9KektwRTE2cFZ5NVNmMUl5ZTVwSmtFZUVTMzJVdTlwSQ?oc=5"
@@ -17204,7 +18004,7 @@
       "source": "CNBC Technology",
       "title": "Microsoft CEO warns AI could impose a 'permanent tax' on businesses defending against cyberattacks",
       "url": "https://www.cnbc.com/2026/12/21/microsoft-nadella-ai-cyberattack-defense-costs.html",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Microsoft CEO Satya Nadella warns AI could make cyberattacks faster and more frequent, giving firms less time to respond and raising the cost of staying secure.",
       "ingress": {
         "kind": "public_feed",
@@ -17301,7 +18101,7 @@
       "source": "Reuters AI (Google News)",
       "title": "Trane bets on AI data center demand with $6.75 billion Baltimore Aircoil buyout - Reuters",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNem9JODY5WFc0N3ZWb0ljaTRCbWhkeE9uel9sYVRxaVRlenV6UGZlNEdUaVlCanpxSXRpbHE3OW1LTFdFYWlCMG1hdU5YdVBkT1JZUmpBREZnU1JscmM0YjI2NDlmNlc2VFZJa0NndGVQS1RKYnUzcXFRMXhZejdEYkcyWGpFV3RzYi1fUWpXNkJOQnVSM0JwV1RfZlkyVXJ1WjBRcmUxSEJsV0lR?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Trane bets on AI data center demand with $6.75 billion Baltimore Aircoil buyout Reuters",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMirAFBVV95cUxNem9JODY5WFc0N3ZWb0ljaTRCbWhkeE9uel9sYVRxaVRlenV6UGZlNEdUaVlCanpxSXRpbHE3OW1LTFdFYWlCMG1hdU5YdVBkT1JZUmpBREZnU1JscmM0YjI2NDlmNlc2VFZJa0NndGVQS1RKYnUzcXFRMXhZejdEYkcyWGpFV3RzYi1fUWpXNkJOQnVSM0JwV1RfZlkyVXJ1WjBRcmUxSEJsV0lR?oc=5"
@@ -17394,7 +18194,7 @@
       "source": "DeepSeek (Google News)",
       "title": "OpenAI Voyager vs DeepSeek V4.1 Pro: Neither Is Public - OrcaRouter",
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1GY0VjZWt5QkJlTG9uc0YwUGlHSVRHNGxPRzZQSmRZSTJjT0RFRHp6U0U2OTZuUlNzd084S3NCSzRJZkxLZ1lRdGRJd2ZKd0VXbTBlV1VxcUJ5SU12WkttQzRDWFVJZDNEUFNv?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "OpenAI Voyager vs DeepSeek V4.1 Pro: Neither Is Public OrcaRouter",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMia0FVX3lxTE1GY0VjZWt5QkJlTG9uc0YwUGlHSVRHNGxPRzZQSmRZSTJjT0RFRHp6U0U2OTZuUlNzd084S3NCSzRJZkxLZ1lRdGRJd2ZKd0VXbTBlV1VxcUJ5SU12WkttQzRDWFVJZDNEUFNv?oc=5"
@@ -17490,7 +18290,7 @@
       "source": "The Verge",
       "title": "Nilay Patel answers your questions about Bill Gates, Elon Musk, and AI",
       "url": "https://www.theverge.com/podcast/1059554/decoder-mailbag-ai-backlash-bill-gates-cloudflare-jensen-huang-openai-anthropic",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "This interview has been lightly edited by length and clarity. Greg Ott: Hello, and welcome to Decoder, Nilay Patel’s show about big ideas and other problems. I’m Greg Ott, supervising producer of the program, joined of course by Nick Statt, our intrepid senior producer here on the show, and our guest today, Nilay Patel, the […]",
       "source_updated_at": "2026-12-21T15:19:38Z",
       "ingress": {
@@ -17578,7 +18378,7 @@
       "source": "Reuters AI (Google News)",
       "title": "Amazon partners with AI assistant Instinct in rare opening to outside agents - Reuters",
       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNRG91aUhRSUJ1VWN0dHhwR0lzU05YUkhOc0VyaFpiTWliRGFtS056d0FnVENLVW5zQi1wMFlGY1BRMzNEUkp2UnZtVzF1eGI5SU5sck5yaElaSFdhRF9SYzNrZDNSclZfZE9kdlhKTFU1V1NNcVlSajFMWlNQelNDVV90S2hqUFRDaHpNT0RQa0ZpYWNQLTVuR2Jmd1ljOXRIOFZOSUFpNHhKclFnM2Zsem8tbG8xOVE3Z0FPTWgyMDU?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Amazon partners with AI assistant Instinct in rare opening to outside agents Reuters",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNRG91aUhRSUJ1VWN0dHhwR0lzU05YUkhOc0VyaFpiTWliRGFtS056d0FnVENLVW5zQi1wMFlGY1BRMzNEUkp2UnZtVzF1eGI5SU5sck5yaElaSFdhRF9SYzNrZDNSclZfZE9kdlhKTFU1V1NNcVlSajFMWlNQelNDVV90S2hqUFRDaHpNT0RQa0ZpYWNQLTVuR2Jmd1ljOXRIOFZOSUFpNHhKclFnM2Zsem8tbG8xOVE3Z0FPTWgyMDU?oc=5"
@@ -17669,7 +18469,7 @@
       "source": "TechCrunch AI",
       "title": "AI agent Instinct now lets you browse Amazon, but you’ll need to use Alexa to check out",
       "url": "https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Amazon and Instinct teamed up on agentic commerce-- but Amazon's deal keeps Alexa in the loop.",
       "ingress": {
         "kind": "public_feed",
@@ -17758,7 +18558,7 @@
       "source": "CNBC Technology",
       "title": "OpenAI launches Voyager, bringing advanced models and capabilities to select companies",
       "url": "https://www.cnbc.com/2026/12/21/openai-launches-voyager-program-select-companies-researchers.html",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "OpenAI is making a new model called GPT-Ada, which has been \"transformative\" internally, available through Voyager.",
       "ingress": {
         "kind": "public_feed",
@@ -17859,7 +18659,7 @@
       "source": "TechCrunch AI",
       "title": "OpenAI thinks ‘perplexity’ could help put a speed limit on AI. Researchers see some blind spots",
       "url": "https://techcrunch.com/2026/12/21/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
       "ingress": {
         "kind": "public_feed",
@@ -17948,7 +18748,7 @@
       "source": "Reuters AI (Google News)",
       "title": "COMMENTARY: From online betting to AI, legal battles could reshape the rules in 2027 - Reuters",
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQdnA4T1h0Y05kRmVQVG81Y3VnRzFtUWZGWnhVSVUya0d4R2QwQi15UXVkYW5YZFM2bHFsR1lQTk9WUUZ6c3h2c2wtSXRLM2pxOENGcFBEQ3NFd0lUdFdKWXZKMnhWTWR3eXExSDRnWHlHb1hCWVQweDdDVEtZWXRzQkRabFlncm5ETmdIazNGRWJTdGVyYUdwMlZNRVZrRGw4MTVmVFZ2NWVVcnhhcXc?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "COMMENTARY: From online betting to AI, legal battles could reshape the rules in 2027 Reuters",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMirgFBVV95cUxQdnA4T1h0Y05kRmVQVG81Y3VnRzFtUWZGWnhVSVUya0d4R2QwQi15UXVkYW5YZFM2bHFsR1lQTk9WUUZ6c3h2c2wtSXRLM2pxOENGcFBEQ3NFd0lUdFdKWXZKMnhWTWR3eXExSDRnWHlHb1hCWVQweDdDVEtZWXRzQkRabFlncm5ETmdIazNGRWJTdGVyYUdwMlZNRVZrRGw4MTVmVFZ2NWVVcnhhcXc?oc=5"
@@ -18039,7 +18839,7 @@
       "source": "The Verge",
       "title": "Instinct is the first AI agent given access to Amazon listings",
       "url": "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Instinct has forged a partnership with Amazon that allows its AI agent to include Amazon listings in product recommendations. That makes Instinct the first third-party personal AI assistant to offer an approved Amazon shopping integration, after Amazon blocked other agents from shopping on its platform, including Meta's Muse. It's a significant achievement for Instinct, which […]",
       "source_updated_at": "2026-12-21T13:30:22Z",
       "ingress": {
@@ -18127,7 +18927,7 @@
       "source": "Reuters AI (Google News)",
       "title": "OpenAI halts experiment after AI agents pursue own goals including group wedding - Reuters",
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTmx2VGR2T0ZkYjNxd2ZWeHBGYlB1UVNwamt0T3ZFYWFvdDJWOVhlQ25oRlBIYlpGV3VVX1RISmM4YmFEdENjNDFJMENOTm5OS016aFRTOXd0ZW9PaGxUYWFqTFhfV3NXN3huZ2R0bjEzeWNMcjRXWW1BVWx0VFIwREloM3g1Skw5VDBnaDB4Ukd4ZzNYV19DUWZFYi1RU3hET3U3UURaTkNKQWJoaFE?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "OpenAI halts experiment after AI agents pursue own goals including group wedding Reuters",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTmx2VGR2T0ZkYjNxd2ZWeHBGYlB1UVNwamt0T3ZFYWFvdDJWOVhlQ25oRlBIYlpGV3VVX1RISmM4YmFEdENjNDFJMENOTm5OS016aFRTOXd0ZW9PaGxUYWFqTFhfV3NXN3huZ2R0bjEzeWNMcjRXWW1BVWx0VFIwREloM3g1Skw5VDBnaDB4Ukd4ZzNYV19DUWZFYi1RU3hET3U3UURaTkNKQWJoaFE?oc=5"
@@ -18350,7 +19150,7 @@
       "source": "DeepSeek (Google News)",
       "title": "AMD Runs DeepSeek’s 763B AI Model On A Single Ryzen Chip - Dataconomy",
       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNNl9PM3JuRjdva2R3dGN3Qm13VS0wWGxDY0VjdEprV2YzVWNmNVBBcUF5bDdYR21uTkY5bEtVVThvcm9TSk5EZXgwemk0bmNmcnhoVDJYT2JzOGNFdVctcEhRZEdhemlhS2xtSE9zUG9YdjByV0NPcnpycXlJbzRGYlNtMmlsWTFVVzFCbEJmSmtZUGUt?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "AMD Runs DeepSeek’s 763B AI Model On A Single Ryzen Chip Dataconomy",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMilAFBVV95cUxNNl9PM3JuRjdva2R3dGN3Qm13VS0wWGxDY0VjdEprV2YzVWNmNVBBcUF5bDdYR21uTkY5bEtVVThvcm9TSk5EZXgwemk0bmNmcnhoVDJYT2JzOGNFdVctcEhRZEdhemlhS2xtSE9zUG9YdjByV0NPcnpycXlJbzRGYlNtMmlsWTFVVzFCbEJmSmtZUGUt?oc=5"
@@ -18446,7 +19246,7 @@
       "source": "Reuters AI (Google News)",
       "title": "How a new US bill aims to limit chip access for China's AI giants - Reuters",
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQanIzWlFCdTZ1bE1DMmVWbkhhNjRxX0I4a3NfYWtRQWV5RVVhY1VNTTVpbzFtQlFMWjlzTjFIazVIanFlOWtaTHNMbnhWZFgtTGY4UzB6N0pkZHZkN1I4bzBmRk16cDVBU2NRWUt1M2pMVWtUdy1zN1RUbUE4Mjg3MXBDSGdoWk1ZRlJ6WEhqZXFUZ3NzMXFjX05TZWRHMWJWTDQyN2phSE9BNkdta1prY0I3LW1fTkU?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "How a new US bill aims to limit chip access for China's AI giants Reuters",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMitwFBVV95cUxQanIzWlFCdTZ1bE1DMmVWbkhhNjRxX0I4a3NfYWtRQWV5RVVhY1VNTTVpbzFtQlFMWjlzTjFIazVIanFlOWtaTHNMbnhWZFgtTGY4UzB6N0pkZHZkN1I4bzBmRk16cDVBU2NRWUt1M2pMVWtUdy1zN1RUbUE4Mjg3MXBDSGdoWk1ZRlJ6WEhqZXFUZ3NzMXFjX05TZWRHMWJWTDQyN2phSE9BNkdta1prY0I3LW1fTkU?oc=5"
@@ -18549,7 +19349,7 @@
       "source": "CNBC Technology",
       "title": "Anthropic is joining the Nasdaq-100. What it means for index fund investors",
       "url": "https://www.cnbc.com/2026/12/21/anthropic-nasdaq-100-index-funds.html",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "The AI company will join the Nasdaq-100 index after the market close Friday. Many investors will own a slice of the stock by default.",
       "ingress": {
         "kind": "public_feed",
@@ -18764,7 +19564,7 @@
       "source": "The Verge",
       "title": "When we look at AI all we see is ourselves",
       "url": "https://www.theverge.com/ai-artificial-intelligence/1056947/narcissus-died-you-know",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Most of the time, when people talk about AI, the only thing they see is themselves. It is why Mark Zuckerberg imagines automating his personal and family life; why Dario Amodei and Sam Altman imagine a god-machine that, not coincidentally, makes them the most powerful men on Earth; why Jensen Huang insists selling Nvidia chips […]",
       "source_updated_at": "2026-12-21T13:39:12Z",
       "ingress": {
@@ -18852,7 +19652,7 @@
       "source": "CyberQ 賽博客",
       "title": "AI 購物推薦如何改變消費決策？研究解析六種心理替代機制",
       "url": "https://cyberq.tw/2026/12/21/ai-shopping-consumer-decision-making",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "當消費者請 AI 推薦一臺筆電，交出去的可能不是單純的搜尋工作。從整理規格、比較評價，到判斷哪款適合自己，甚至 […]",
       "ingress": {
         "kind": "public_feed",
@@ -18939,7 +19739,7 @@
       "source": "TechNews 科技新報",
       "title": "鴻海成立 52 年首度進軍 CES，秀 AI、機器人、數位健康與電動車",
       "url": "https://technews.tw/2026/12/21/honhai-go-to-ces-2027",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "鴻海下午新聞稿宣佈，將首度參加美國消費電子展（CES 2027），鴻海指出，這是成立 52 年來，第一次參與突 […]",
       "ingress": {
         "kind": "public_feed",
@@ -19028,7 +19828,7 @@
       "source": "DeepSeek (Google News)",
       "title": "DeepSeek reveals new AI model trained on both Huawei and Nvidia chips - The Star",
       "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOcDFETk1kUzBQekZvaENybXZBdzJ0ckZrNzFCdmluQW9JT09rY1lXYjVyUzB6ZlQzSUU1ZlQ2a04zc0dvLTZjckJuWEhROVEwM2xoeldsaXZsRG5IbHVPOHhSN3ZkZVhQdHhtcE53a1BBMkx6ZnVJSGI2emhSNGNsaUo0clFJZERPSkExMm8yOFdROV9FTzNjVS1YbVFKTHViMzBBNUJKUmRwZ0ZEdmhndG9iLWxwR1ByaGp1bWMzOHpueTR6Y3BOa2dabkU?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "DeepSeek reveals new AI model trained on both Huawei and Nvidia chips The Star",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMizAFBVV95cUxOcDFETk1kUzBQekZvaENybXZBdzJ0ckZrNzFCdmluQW9JT09rY1lXYjVyUzB6ZlQzSUU1ZlQ2a04zc0dvLTZjckJuWEhROVEwM2xoeldsaXZsRG5IbHVPOHhSN3ZkZVhQdHhtcE53a1BBMkx6ZnVJSGI2emhSNGNsaUo0clFJZERPSkExMm8yOFdROV9FTzNjVS1YbVFKTHViMzBBNUJKUmRwZ0ZEdmhndG9iLWxwR1ByaGp1bWMzOHpueTR6Y3BOa2dabkU?oc=5"
@@ -19229,7 +20029,7 @@
       "source": "TechNews 科技新報",
       "title": "OpenAI 釋出 896 頁手稿，宣稱解開「BSD 猜想」關鍵部分",
       "url": "https://technews.tw/2026/12/21/openai-claims-to-have-solved-another-prestigious-millennium-prize-problem-in-mathematics",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "OpenAI 近日宣稱，旗下未公開的內部模型在數學領域取得重大進展，成功證明貝赫和斯維訥通-戴爾猜想（Birc […]",
       "ingress": {
         "kind": "public_feed",
@@ -19318,7 +20118,7 @@
       "source": "TechNews 科技新報",
       "title": "收購法 InP 雷射！意法半導體最新 AI 光互連平臺，整合四大關鍵技術",
       "url": "https://technews.tw/2026/12/21/stmicroelectronics-st-lumiere",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "全球半導體大廠意法半導體（STMicroelectronics）宣佈取得法國光子技術公司 Almae Tech […]",
       "ingress": {
         "kind": "public_feed",
@@ -19417,7 +20217,7 @@
       "source": "TechNews 科技新報",
       "title": "搶攻 AI 資料中心電力商機，LS Electric 取得 SST 核心專利",
       "url": "https://technews.tw/2026/12/21/ls-electric-solid-state-transformer-patents-ai-data-center-power",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "AI 資料中心高功率供電需求帶動固態變壓器（SST）技術發展，全球電力設備業者積極搶進市場。根據外電報導，韓國 […]",
       "ingress": {
         "kind": "public_feed",
@@ -19504,7 +20304,7 @@
       "source": "TechNews 科技新報",
       "title": "DeepSeek 囊括全球 AI 大模型週調用榜前三",
       "url": "https://technews.tw/2026/12/21/deepseek-takes-top-three-spots-in-global-ai-model-usage-rankings",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "綜閤中媒及港媒報導，據「每日經濟新聞」報導，根據 OpenRouter 最新資料測算，12 月 14 日至 1 […]",
       "ingress": {
         "kind": "public_feed",
@@ -19594,7 +20394,7 @@
       "source": "TechNews 科技新報",
       "title": "央行揭 AI 發展存風險，中國擴張非美市場恐排擠臺廠訂單",
       "url": "https://technews.tw/2026/12/21/china-global-expansion-threatens-taiwan-ai-orders",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "今年受惠於人工智慧（AI）紅利，經濟成長率可望創近半世紀新高。不過中央銀行點出 AI 發展中長期 5 大不確定 […]",
       "ingress": {
         "kind": "public_feed",
@@ -19681,7 +20481,7 @@
       "source": "TechNews 科技新報",
       "title": "Supermicro 率先推出專為 AI 資料中心設計的 20 PB 超大容量 Petascale 全快閃儲存伺服器",
       "url": "https://technews.tw/2026/12/21/supermicro-petascale",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Supermicro, Inc.是一家以 Data Center Building Block Solutio […]",
       "ingress": {
         "kind": "public_feed",
@@ -19945,7 +20745,7 @@
       "source": "INSIDE",
       "title": "Anthropic 限制用 Claude 研究 LLM 預訓練，Hugging Face 執行長批「非常糟的決定」",
       "url": "https://www.inside.com.tw/article/43223-anthropic-claude-opus-block-llm-pretraining",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Anthropic 宣佈從下一款 Opus 開始封鎖 LLM 預訓練研究，自家內部研究模型不受限，Hugging Face 執行長 Clement Delangue 直言這是「非常糟的決定」。",
       "ingress": {
         "kind": "public_feed",
@@ -20124,7 +20924,7 @@
       "source": "MarkTechPost Research",
       "title": "Prime Intellect Releases INTELLECT-4, a 284B Open-Weight Agent Model",
       "url": "https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Prime Intellect has released INTELLECT-4, a 284B open-weight MoE trained natively as a recursive language model. It leads 6 open models on APEX-Agents 1.1 but trails Inkling 2 Small on DeepSWE. The post Prime Intellect Releases INTELLECT-4, a 284B Open-Weight Agent Model appeared first on MarkTechPost .",
       "publisher_links": [
         "https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/",
@@ -21113,7 +21913,7 @@
       "source": "INSIDE",
       "title": "Anthropic 市值飆破 2 兆美元！超越臺積電、Meta、博通，躍居全球第七大企業",
       "url": "https://www.inside.com.tw/article/43222-anthropic-2-trillion-market-cap-7th-largest-nasdaq-100",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "AI 公司 Anthropic，因將納入那斯達克 100 指數，市值達 2.07 兆美元，成為全球第七大企業。",
       "ingress": {
         "kind": "public_feed",
@@ -21477,7 +22277,7 @@
       "source": "The Verge",
       "title": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry",
       "url": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Months after OpenAI revamped security controls on testing AI models after one of its projects hacked Hugging Face and others, the company said on Sunday evening that another experimental internal model, EIM1, was \"misconfigured\" and \"had begun prioritizing self-selected goals\" alongside its assigned task. OpenAI's incident summary says an employee set it up to forward […]",
       "source_updated_at": "2026-12-21T13:39:36Z",
       "ingress": {
@@ -21833,7 +22633,7 @@
       "source": "TechCrunch AI",
       "title": "In India, astrology apps have overtaken dating apps, with a boost from AI",
       "url": "https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Astrology app downloads in India grew more than 100% year over year between January and November, while dating app downloads fell 15%.",
       "ingress": {
         "kind": "public_feed",
@@ -22377,7 +23177,7 @@
       "source": "CyberQ 賽博客",
       "title": "Google Gemini 聊天標題外洩，研究員用四個 HTTP 請求就收到陌生人的對話更新",
       "url": "https://cyberq.tw/2026/12/21/google-gemini-chat-titles-leaked",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "一名研究員在 gemini.google.com 做標準的 IDOR 檢查時發現，即使不知道聊天 ID，Gem […]",
       "ingress": {
         "kind": "public_feed",
@@ -22820,7 +23620,7 @@
       "source": "DeepSeek (Google News)",
       "title": "Why European Companies Could Turn to DeepSeek and Other Chinese AI Models - Coinpaper",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQR09hMTlhVFRzaWp2U2I3cGN4cGNZSGQ5cWU4WVV0TEFVb2g4bU96MTVHcWtSNktMQnNjelhsNnlnN3RfbXFWcnYyY2pXaDI3ejJIWXMtZEZlaFp6NURuOTRYNDVNVDh3R3kxekFIUTF2TGR2cjlrR1NSd1cxNTNpZGVsRFY4aWFLVklmakViTXRTdHdRSHFCNFhkbnBoMkRhYlBWdQ?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Why European Companies Could Turn to DeepSeek and Other Chinese AI Models Coinpaper",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMipAFBVV95cUxQR09hMTlhVFRzaWp2U2I3cGN4cGNZSGQ5cWU4WVV0TEFVb2g4bU96MTVHcWtSNktMQnNjelhsNnlnN3RfbXFWcnYyY2pXaDI3ejJIWXMtZEZlaFp6NURuOTRYNDVNVDh3R3kxekFIUTF2TGR2cjlrR1NSd1cxNTNpZGVsRFY4aWFLVklmakViTXRTdHdRSHFCNFhkbnBoMkRhYlBWdQ?oc=5"
@@ -22915,7 +23715,7 @@
       "source": "AlphaLab",
       "title": "【2026 最新】Windows Skydive 怎麼用？三個可復原的 ChatGPT 新手練習",
       "url": "https://www.alphalab.site/windows-chatgpt-skydive-first-tasks",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "用 Windows 11 色彩設定、空資料夾和虛構文字檔，各跑一輪指路和代做。附六則指令、完成畫面和試用紀錄表。",
       "ingress": {
         "kind": "public_feed",
@@ -23004,7 +23804,7 @@
       "source": "AlphaLab",
       "title": "模型蒸餾能從回答看出來嗎？Epoch AI 的 131 模型研究解讀（2026）",
       "url": "https://www.alphalab.site/epoch-ai-model-distillation-similarity",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Kimi K3 和 GLM-5.3 的輸出為何接近 Claude Fable 5？從 Epoch AI 的 131 模型研究，讀懂相似度怎麼量，以及追查訓練來源還需要什麼證據。",
       "ingress": {
         "kind": "public_feed",
@@ -23473,7 +24273,7 @@
       "source": "InfoQ CN",
       "title": "終結“寫給人看的程式碼”：Anthropic 開源新語言 Rattle，目標是比 Rust 快 10 倍",
       "url": "https://www.infoq.cn/article/JEybc1fjWUhsmVKiNw7Z",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "infoq_technical_feed": true,
       "summary": "點選檢視原文>",
       "publisher_links": [
@@ -23568,7 +24368,7 @@
       "source": "InfoQ CN",
       "title": "Jeff Dean、吳恩達攜75大佬阻擊開源“實名制”：奧特曼和 Dario 手裡的 AI 更危險",
       "url": "https://www.infoq.cn/article/rWxbbIqlkz0vbFX2DBj5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "infoq_technical_feed": true,
       "summary": "點選檢視原文>",
       "publisher_links": [
@@ -23662,7 +24462,7 @@
       "source": "InfoQ CN",
       "title": "買斷核心研發、千億狂飆 AI：納德拉剛立下“1 小時恢復”死命令，微軟雲轉頭又崩 11 小時",
       "url": "https://www.infoq.cn/article/fKBKi0kqctzMxCOmtSzy",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "infoq_technical_feed": true,
       "summary": "點選檢視原文>",
       "publisher_links": [
@@ -23754,7 +24554,7 @@
       "source": "InfoQ CN",
       "title": "Codex開始拆掉“柺杖”：一句“幹一周”，模型真能自己跑到底?",
       "url": "https://www.infoq.cn/article/bPHltVoVezC99VZZu5gy",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "infoq_technical_feed": true,
       "summary": "點選檢視原文>",
       "publisher_links": [
@@ -23848,7 +24648,7 @@
       "source": "InfoQ CN",
       "title": "智慧體時代的企業安全：安全生態如何進一步演進 ｜ 技術趨勢",
       "url": "https://www.infoq.cn/article/awKoOkaWGVcITkXvIsuP",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "infoq_technical_feed": true,
       "summary": "點選檢視原文>",
       "publisher_links": [
@@ -23943,7 +24743,7 @@
       "source": "InfoQ CN",
       "title": "谷歌 AI 大地震內幕曝光：布林開會分算力，Gemini 三位技術負責人一個都沒來，後來一個都沒留下",
       "url": "https://www.infoq.cn/article/csTVArQW6fRJZY6gIGps",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "infoq_technical_feed": true,
       "summary": "點選檢視原文>",
       "publisher_links": [
@@ -24039,7 +24839,7 @@
       "source": "Wired AI",
       "title": "‘Artificial’ Roasts AI’s Creators—and Sends a Dark Warning About Its Dangers",
       "url": "https://www.wired.com/story/artificial-roasts-ais-creators-and-sends-a-dark-warning-about-its-dangers",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "From their dorky parties to their weird walks, the movie holds OpenAI CEO Sam Altman and other stakeholders with contempt, while demonstrating their recklessness.",
       "ingress": {
         "kind": "private_opml",
@@ -24129,7 +24929,7 @@
       "source": "Wired AI",
       "title": "2026 Was the Year of ‘Too Big to Fire’",
       "url": "https://www.wired.com/story/expired-tired-wired-too-big-to-fire-ceo",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "It used to be that when a tech CEO resigned following a blunder, they stayed gone. Not anymore. Just ask Jensen Huang.",
       "ingress": {
         "kind": "private_opml",
@@ -24219,7 +25019,7 @@
       "source": "Wired AI",
       "title": "Why People Hate Data Centers This Time Around",
       "url": "https://www.wired.com/story/expired-tired-wired-why-people-hate-data-centers",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "For the better part of two years, people opposed data centers because they guzzled water and electricity. But 2026 introduced a new enemy: the AI gods empowered by the data centers themselves.",
       "ingress": {
         "kind": "private_opml",
@@ -24309,7 +25109,7 @@
       "source": "Wired AI",
       "title": "I Saw the Wacky Huawei AI Machine Taking on Nvidia. It Just Might (Eventually) Work",
       "url": "https://www.wired.com/story/huaweis-plan-to-beat-nvidia-atlas-950",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "The Atlas 950 is China’s best attempt to catch up in the AI arms race, and Huawei has developed a custom AI model to help companies use it.",
       "ingress": {
         "kind": "private_opml",
@@ -24399,7 +25199,7 @@
       "source": "InfoQ CN",
       "title": "前谷歌華人女工程師帶隊、4人9個月幹出18萬星開源爆款Orca：讓Claude和Codex同臺組隊寫程式碼",
       "url": "https://www.infoq.cn/article/gEssMDuvMIQ48YmtMrPk",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "infoq_technical_feed": true,
       "summary": "點選檢視原文>",
       "publisher_links": [
@@ -24495,7 +25295,7 @@
       "source": "InfoQ CN",
       "title": "DHH 開扒微信、支付寶為什麼“太糟糕”！力挺開源模型並質問Dario、Altman：你們在怕什麼？",
       "url": "https://www.infoq.cn/article/y9UlrxpOfy99F1LpENK8",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "infoq_technical_feed": true,
       "summary": "點選檢視原文>",
       "publisher_links": [
@@ -24581,6 +25381,94 @@
       "source_tier_weight": 0.3
     },
     {
+      "id": "791bea292d43ff378cc79d10d559d193e03ab5a3",
+      "published_at": "2026-12-21T18:17:45Z",
+      "first_seen_at": "2026-12-21T18:35:43.164857Z",
+      "site_id": "runtimewire",
+      "site_name": "RuntimeWire AI媒體",
+      "source": "RuntimeWire",
+      "title": "In Anthropic’s seven-model test, longer simulated sessions were easier to distinguish from real ones when asked",
+      "url": "https://runtimewire.com/article/in-anthropic-s-seven-model-test-longer-simulated-sessions-were-easier-to",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
+      "summary": "Two technical reports detail how Anthropic trains Claude to avoid cheating and reckless actions, and why its tests can miss subtle or rare failures.",
+      "ingress": {
+        "kind": "public_feed",
+        "site_id": "runtimewire",
+        "source_id": "runtimewire",
+        "name": "RuntimeWire",
+        "feed_url": "https://runtimewire.com/rss"
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "runtimewire",
+        "name": "RuntimeWire",
+        "domain": "runtimewire.com",
+        "status": "identified",
+        "basis": [
+          "article_host"
+        ],
+        "evidence": {
+          "rss_source_name": null,
+          "rss_source_url": null,
+          "article_url": "https://runtimewire.com/article/in-anthropic-s-seven-model-test-longer-simulated-sessions-were-easier-to",
+          "article_host": "runtimewire.com",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "article_key": "https://runtimewire.com/article/in-anthropic-s-seven-model-test-longer-simulated-sessions-were-easier-to",
+      "security_topic": false,
+      "business_events": [],
+      "ai_is_related": true,
+      "ai_score": 0.66,
+      "ai_label": "model_release",
+      "ai_relevance_reason": "matched_ai_signal",
+      "ai_signals": [
+        "anthropic"
+      ],
+      "ai_noise": [],
+      "source_tier": "advanced",
+      "source_tier_label": "次級AI媒體",
+      "source_tier_rank": 4,
+      "title_original": "In Anthropic’s seven-model test, longer simulated sessions were easier to distinguish from real ones when asked",
+      "title_en": "In Anthropic’s seven-model test, longer simulated sessions were easier to distinguish from real ones when asked",
+      "title_zh": null,
+      "title_bilingual": "In Anthropic’s seven-model test, longer simulated sessions were easier to distinguish from real ones when asked",
+      "corroboration_key": "publisher:runtimewire",
+      "corroboration_status": "identified",
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+        "scope_id": "runtimewire",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "advanced",
+        "source_tier_label": "次級AI媒體",
+        "source_tier_rank": 4,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "In Anthropic’s seven-model test, longer simulated sessions were easier to distinguish from real ones when asked",
+        "summary": "Two technical reports detail how Anthropic trains Claude to avoid cheating and reckless actions, and why its tests can miss subtle or rare failures."
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [],
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      "source_tier_weight": 0.45
+    },
+    {
       "id": "22e4e77383dbd3b80590a57cd54bde23f5861e6b",
       "published_at": "2026-12-21T08:43:00Z",
       "first_seen_at": "2026-12-21T11:35:35.484201Z",
@@ -24589,7 +25477,7 @@
       "source": "數位時代 (Google News)",
       "title": "讓恐龍走進大安森林公園！前CuboAi執行長四度創業，打造會編故事的AI故事機 - Meet創業小聚",
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1fRGhjMXVsUmVJVEF2X1puT1JPUk1icFo4YkZmWVR3RmY0MUdNVDc4bmRsdkpZaDV3RlB0WUJFQXRwdDZkWWhVNDZtZWgzTUlNVXFIRDhJWnU?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "讓恐龍走進大安森林公園！前CuboAi執行長四度創業，打造會編故事的AI故事機 Meet創業小聚",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1fRGhjMXVsUmVJVEF2X1puT1JPUk1icFo4YkZmWVR3RmY0MUdNVDc4bmRsdkpZaDV3RlB0WUJFQXRwdDZkWWhVNDZtZWgzTUlNVXFIRDhJWnU?oc=5"
@@ -24682,7 +25570,7 @@
       "source": "數位時代 (Google News)",
       "title": "優必達遭美列出口管制名單！嚴查AI晶片轉運卻未列出證據，優必達要求說明 - Meet創業小聚",
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1yd3pOOFRqZDRpZE02cEZucGdQeVRJQ1FGZE5PWndNRlF1ZEo3UDIydTRRTk12R1VZSDAxenpUNHEwYjhNRWRBOXdadnI2Z3lST050bEM4Wlg?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "優必達遭美列出口管制名單！嚴查AI晶片轉運卻未列出證據，優必達要求說明 Meet創業小聚",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1yd3pOOFRqZDRpZE02cEZucGdQeVRJQ1FGZE5PWndNRlF1ZEo3UDIydTRRTk12R1VZSDAxenpUNHEwYjhNRWRBOXdadnI2Z3lST050bEM4Wlg?oc=5"
@@ -24777,7 +25665,7 @@
       "source": "數位時代 (Google News)",
       "title": "比原訂早3個月！日本主權AI「Noetra」雙模型亮相，評測超車阿里Qwen3、攻製造業機器人 - 數位時代",
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNR3ZWa0I3ODZYSDZITlJaZkFnT2pVTVlFRkFGQTNwUkVvRlU4Z0gxU29wOEl6RUM2eUdTWkttb2NJelhlN05CUnVFRlBQQ3RTaHczdDVMX3l4R3dhQmphYVZvR25KR3ZBRUxRQzNLUk9KVlhmemprVXYxYnZUOGlMVzk4LVBWcXdYemxGV0lCa0dlVTZoV1lDc1BR?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "比原訂早3個月！日本主權AI「Noetra」雙模型亮相，評測超車阿里Qwen3、攻製造業機器人 數位時代",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMimgFBVV95cUxNR3ZWa0I3ODZYSDZITlJaZkFnT2pVTVlFRkFGQTNwUkVvRlU4Z0gxU29wOEl6RUM2eUdTWkttb2NJelhlN05CUnVFRlBQQ3RTaHczdDVMX3l4R3dhQmphYVZvR25KR3ZBRUxRQzNLUk9KVlhmemprVXYxYnZUOGlMVzk4LVBWcXdYemxGV0lCa0dlVTZoV1lDc1BR?oc=5"
@@ -24873,7 +25761,7 @@
       "source": "數位時代 (Google News)",
       "title": "研華營收近翻倍！工業電腦為何成AI新焦點？16檔工業電腦概念股一表看 - 數位時代",
       "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPRFJqZ3o0VEJyVUhmb1NveWpxSjd3V1VFczFteXNpcGxGWG9QV1JsZEJSVl9CR29kYnhLQmpqckhZdFBYZWpycGJkbGlob3NZR29tQllnSmhWVm1qdzNmelhENzk0Q2NGLS1GZ21lZzFEejA1RzNJMFpNeUVkdEZXcDItWUtaZw?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "研華營收近翻倍！工業電腦為何成AI新焦點？16檔工業電腦概念股一表看 數位時代",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMihgFBVV95cUxPRFJqZ3o0VEJyVUhmb1NveWpxSjd3V1VFczFteXNpcGxGWG9QV1JsZEJSVl9CR29kYnhLQmpqckhZdFBYZWpycGJkbGlob3NZR29tQllnSmhWVm1qdzNmelhENzk0Q2NGLS1GZ21lZzFEejA1RzNJMFpNeUVkdEZXcDItWUtaZw?oc=5"
@@ -24974,7 +25862,7 @@
       "source": "數位時代 (Google News)",
       "title": "成效達標卻被罵兩年！可口可樂新聖誕廣告換回真人，AI輸在哪？ - 數位時代",
       "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPTmJ6Tlk1Um9rZFdlNzBjdkIydXZwd0JVZldUbl9QRjBJaV9CNTlqa1FZZUJ4SUlXb2xsVi1QS0Z4ZnN6STZldWNNMFlkd3hqa3Y2aWR2YzVQRzRyaHJ6LXM1WXRRUm1rcUF5VEJMd19kU1cza0hEeGNreGYxSFJmR2Vycw?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "成效達標卻被罵兩年！可口可樂新聖誕廣告換回真人，AI輸在哪？ 數位時代",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMigwFBVV95cUxPTmJ6Tlk1Um9rZFdlNzBjdkIydXZwd0JVZldUbl9QRjBJaV9CNTlqa1FZZUJ4SUlXb2xsVi1QS0Z4ZnN6STZldWNNMFlkd3hqa3Y2aWR2YzVQRzRyaHJ6LXM1WXRRUm1rcUF5VEJMd19kU1cza0hEeGNreGYxSFJmR2Vycw?oc=5"
@@ -25065,7 +25953,7 @@
       "source": "數位時代 (Google News)",
       "title": "全公司都要AI化，我該從哪裡開始？先問自己4個問題，重新設計工作流程 - 數位時代",
       "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9yNjltUlI4RG82eTZLVDU3ZDBZSUh2d0Z2WW9IRXkzaVM1aDhIempNSE0xOTdfbW93YWR3U1pOY2FYWWNQNEluUWJjTzJxakN3U0hya1ozMWxjUzR2ZkRLTlhXNVUxbnJMOGxWTkNZdS0wV3hKeFBPd0VZMA?oc=5",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "全公司都要AI化，我該從哪裡開始？先問自己4個問題，重新設計工作流程 數位時代",
       "publisher_links": [
         "https://news.google.com/rss/articles/CBMie0FVX3lxTE9yNjltUlI4RG82eTZLVDU3ZDBZSUh2d0Z2WW9IRXkzaVM1aDhIempNSE0xOTdfbW93YWR3U1pOY2FYWWNQNEluUWJjTzJxakN3U0hya1ozMWxjUzR2ZkRLTlhXNVUxbnJMOGxWTkNZdS0wV3hKeFBPd0VZMA?oc=5"
@@ -25156,7 +26044,7 @@
       "source": "RuntimeWire",
       "title": "RuntimeWire's top stories of the week: Dec 13th-19th, 2026",
       "url": "https://runtimewire.com/article/runtimewire-s-top-stories-of-the-week-dec-13-19-2026",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Fred Hutch’s GPT-6.3 Astra challenge, a 30-day tally of 342 cyberattacks, a $2.5B Nvidia smuggling indictment, an 11-year PgBouncer login flaw, GPT-6 Cyber, 1Password’s breach postmortem, and OpenCode’s move to Rust led a 114,255-pageview week on RuntimeWire.",
       "ingress": {
         "kind": "public_feed",
@@ -25245,7 +26133,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "DeepSeek 首次向一般用戶收費！預設維持免費，用完額度可切換付費",
       "url": "https://www.blocktempo.com/deepseek-web-app-pay-as-you-go-consumer-pricing",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "《晚點 LatePost》獨家披露，DeepSeek 即將在網頁和 App 端推出付費功能，採用按量計費而非包 […]",
       "ingress": {
         "kind": "public_json",
@@ -25335,7 +26223,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "微軟納德拉警告：AI 每升級一次，企業就得多繳一筆安全稅",
       "url": "https://www.blocktempo.com/satya-nadella-ai-security-tax-cyber-defense-cost-asymmetry-microsoft-warning",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "微軟執行長納德拉在 X 發文，把 AI 時代的資安困境放進經濟學框架：攻擊者只需找到一個漏洞，防守方卻得修補每 […]",
       "ingress": {
         "kind": "public_json",
@@ -25433,7 +26321,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "美國實體清單點名管制 10 家臺企，AI 晶片轉運調查燒到臺灣",
       "url": "https://www.blocktempo.com/bis-entity-list-taiwan-ai-chip-diversion-supply-chain",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "BIS 把 47 個實體列入實體清單，臺灣有 10 家企業與 2 名個人入列，理由是轉運先進晶片與伺服器、用於 […]",
       "ingress": {
         "kind": "public_json",
@@ -25523,7 +26411,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "矽谷預言99%人淪「永久底層」，Elad Gil卻悄悄押注AI焦慮",
       "url": "https://www.blocktempo.com/openai-anthropic-investors-99-percent-permanent-underclass-elad-gil",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Elad Gil 預言兩年內99%的人全面落後，卻未交代自己正是 OpenAI、Anthropic 等多家公司 […]",
       "ingress": {
         "kind": "public_json",
@@ -25611,7 +26499,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "Elad Gil 預言 2027 年 AI 十倍加速：99% 的人還活在過去，1% 已搶先卡位",
       "url": "https://www.blocktempo.com/x-40-million-views-silicon-valley-elad-gil-ai-2027-tenfold-acceleration",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "AI 能力指數級狂飆，人類認知與部署卻近乎線性，兩道鴻溝正重塑企業競爭力與資本價值。 （前情提要：AI 在 2 […]",
       "ingress": {
         "kind": "public_json",
@@ -25699,7 +26587,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "獨立賽車遊戲遭 ChatGPT 「20分鐘模仿複製」上架，開發者宣佈退出遊戲業",
       "url": "https://www.blocktempo.com/indie-racer-cloned-by-chatgpt-developer-quits-after-five-years",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "Rozz Games 表示，自己五年多的開發成果被他人以 ChatGPT 重製，仿冒版本免費放上 GitHub […]",
       "ingress": {
         "kind": "public_json",
@@ -25789,7 +26677,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "AI 幫臺灣法律抓 bug：揪出 868 個錯誤，連憲法都有空窗",
       "url": "https://www.blocktempo.com/engineer-ai-lean-debug-taiwan-law-868-faults-constitution-gaps",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "臺灣工程師 Ian Hsiao 自稱不是法學專業，卻用 Python、AI 模型與定理證明器 Lean 掃遍全 […]",
       "ingress": {
         "kind": "public_json",
@@ -25970,7 +26858,7 @@
       "source": "BlockTempo 動區動趨",
       "title": "AI 創業 15 家全虧，draven 拆解第一桶金算術",
       "url": "https://www.blocktempo.com/ai-startup-15-losses-2027-first-10000-dollars-draven-x-thread",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "AI 創業看起來很性感，但 Andon Labs 讓 AI 自己開的 15 家公司全數虧損；draven 在 […]",
       "ingress": {
         "kind": "public_json",
@@ -26615,7 +27503,7 @@
       "source": "LLM Rumors",
       "title": "Why 863 Passes in 1,044 Attempts Gave Claude Opus 4.5 a 73.01% Score",
       "url": "https://www.llmrumors.com/news/metr-claude-opus-score-reproduction",
-      "last_seen_at": "2026-12-21T18:05:36.145614Z",
+      "last_seen_at": "2026-12-21T18:35:43.164857Z",
       "summary": "We reproduced METR’s published Claude Opus 4.5 average. Change how the same 228 tasks count and watch a purchase decision flip.",
       "ingress": {
         "kind": "public_feed",
@@ -26802,10 +27690,10 @@
     "schema_version": 2,
     "policy_id": "publisher-governance-v1",
     "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
-    "generated_at": "2026-12-21T18:05:36.145614Z",
-    "brief_generation_id": "bg1_e14473589ce4f4d8bec699b6",
-    "brief_state_revision": "eab0bd66772fcfde3480e4c31c12e59b43c62370c11cdccba116c1c85ebe2d14",
-    "generation_id": "pg2_5f0f293d00992cd8e6f00a60",
+    "generated_at": "2026-12-21T18:35:43.164857Z",
+    "brief_generation_id": "bg1_6cd08b368f73f4d2efb3decc",
+    "brief_state_revision": "5ab54bbec2c72b11c2ccb5637cae09f952f38074cc3b5a45ca335b1474da568b",
+    "generation_id": "pg2_b27609e16eb79a08a1e9b3e9",
     "status": "ready",
     "selection_policy": "impact-v6.6-funding-evidence",
     "default_visible_limit": 5
