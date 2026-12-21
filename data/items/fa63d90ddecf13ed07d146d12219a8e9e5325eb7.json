@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "AWS 工作负载凭证提供程序现在对 AWS Secrets Manager 支持区域失效转移",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/aws-workload-credentials-provider-failover",
-  "last_seen_at": "2026-12-21T07:35:42.509493Z",
+  "last_seen_at": "2026-12-21T08:05:52.223766Z",
   "summary": "AWS 工作负载凭证提供程序现在支持区域失效转移，从而提高在区域发生中断或节流期间使用 AWS Secrets Manager 的应用程序的可用性。 如果您的主区域不可用，该提供程序会自动从您配置的失效转移区域检索密钥，使您的应用程序能够在区域发生中断期间继续检索密钥。 该提供程序始终首先尝试您的主区域，仅在遇到可能在其他区域成功的错误（例如服务错误、超时或节流）时才会进行失效转移。对于基于角色的访问，该提供程序还会对 AWS STS 凭证请求进行失效转移。 要使用此功能，请配置默认的失效转移区域，或为各个密钥指定不同的失效转移区域。您的密钥需要在两个区域中都存在，且名称和值相同。Secrets Manager 多区域密钥 会自动处理此问题。 区域失效转移已在提供 AWS Secrets Manager 的所有 AWS 区域推出。要开始使用，请参阅 文档 和 GitHub 存储库 。",
   "publisher_links": [
     "https://docs.aws.amazon.com/secretsmanager/latest/userguide/replicate-secrets.html",
