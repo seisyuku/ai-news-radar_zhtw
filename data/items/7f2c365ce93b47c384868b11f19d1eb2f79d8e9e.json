@@ -1,0 +1,59 @@
+{
+  "id": "7f2c365ce93b47c384868b11f19d1eb2f79d8e9e",
+  "published_at": "2026-12-10T05:30:00Z",
+  "first_seen_at": "2026-12-21T04:05:38.944635Z",
+  "site_id": "official_ai",
+  "site_name": "Official AI Updates",
+  "source": "AWS News",
+  "title": "Amazon CloudFront VPC 源现在支持带有 TLS 侦听器的 NLB",
+  "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/amazon-cloudfront-vpc-origins-nlb-tls",
+  "last_seen_at": "2026-12-21T04:05:38.944635Z",
+  "summary": "Amazon CloudFront 现在支持将带有 TLS 侦听器的网络负载均衡器（NLB）作为 Amazon Virtual Private Cloud（Amazon VPC）源。您可以将终止 TLS 的 NLB 保留在私有子网中，并将它们连接到 CloudFront，而无需将其暴露在互联网上。这会将 VPC 源扩展到在第 4 层终止 TLS 的应用程序，因此您的 NLB 负责证书管理和解密，而不是您的后端目标。 以前，VPC 源仅支持带有 TCP 侦听器的 NLB。要在 NLB 上终止 TLS，您必须将其置于公有子网中，并使用安全组、访问控制列表和其他必须长期维护的控制措施来限制访问。现在，您可以将带有 TLS 侦听器的 NLB 置于私有子网中，并使 CloudFront 成为您应用程序的唯一入口点。这可以缩小攻击面并简化安全管理。 要开始使用，请将带有 TLS 侦听器的 NLB 添加为 VPC 源，方式与将任何 NLB 添加为 VPC 源相同。在支持 VPC 源的所有 AWS 商业区域，带有 TLS 侦听器的 NLB 均可作为 VPC 源。使用带有 TLS 侦听器的 NLB 作为 VPC 源不会产生额外费用。要了解更多信息，请参阅 CloudFront VPC 源 。",
+  "publisher_links": [
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-vpc-origins.html"
+  ],
+  "ingress": {
+    "kind": "public_feed",
+    "site_id": "official_ai",
+    "source_id": "aws_news",
+    "name": "AWS News",
+    "feed_url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+  },
+  "publisher": {
+    "schema_version": 1,
+    "publisher_id": "amazon",
+    "name": "AWS",
+    "domain": "aws.amazon.com",
+    "status": "identified",
+    "basis": [
+      "article_host"
+    ],
+    "evidence": {
+      "rss_source_name": null,
+      "rss_source_url": null,
+      "article_url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/amazon-cloudfront-vpc-origins-nlb-tls",
+      "article_host": "aws.amazon.com",
+      "expected_publisher_id": null,
+      "conflicts": []
+    }
+  },
+  "security_topic": false,
+  "source_policy": {
+    "schema_version": 1,
+    "policy_id": "publisher-governance-v1",
+    "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+    "scope_id": "amazon",
+    "publisher_kind": "official",
+    "admission_status": "limited",
+    "source_tier": "official",
+    "source_tier_label": "官方一手源",
+    "source_tier_rank": 0,
+    "allow_general": true,
+    "allow_featured": true,
+    "allow_radar": true,
+    "reason_codes": [
+      "identified_host",
+      "limited_scope"
+    ]
+  }
+}
