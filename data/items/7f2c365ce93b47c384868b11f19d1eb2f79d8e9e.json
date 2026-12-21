@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "Amazon CloudFront VPC 源现在支持带有 TLS 侦听器的 NLB",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/amazon-cloudfront-vpc-origins-nlb-tls",
-  "last_seen_at": "2026-12-21T19:05:39.934077Z",
+  "last_seen_at": "2026-12-21T19:32:22.794521Z",
   "summary": "Amazon CloudFront 现在支持将带有 TLS 侦听器的网络负载均衡器（NLB）作为 Amazon Virtual Private Cloud（Amazon VPC）源。您可以将终止 TLS 的 NLB 保留在私有子网中，并将它们连接到 CloudFront，而无需将其暴露在互联网上。这会将 VPC 源扩展到在第 4 层终止 TLS 的应用程序，因此您的 NLB 负责证书管理和解密，而不是您的后端目标。 以前，VPC 源仅支持带有 TCP 侦听器的 NLB。要在 NLB 上终止 TLS，您必须将其置于公有子网中，并使用安全组、访问控制列表和其他必须长期维护的控制措施来限制访问。现在，您可以将带有 TLS 侦听器的 NLB 置于私有子网中，并使 CloudFront 成为您应用程序的唯一入口点。这可以缩小攻击面并简化安全管理。 要开始使用，请将带有 TLS 侦听器的 NLB 添加为 VPC 源，方式与将任何 NLB 添加为 VPC 源相同。在支持 VPC 源的所有 AWS 商业区域，带有 TLS 侦听器的 NLB 均可作为 VPC 源。使用带有 TLS 侦听器的 NLB 作为 VPC 源不会产生额外费用。要了解更多信息，请参阅 CloudFront VPC 源 。",
   "publisher_links": [
     "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-vpc-origins.html"
