@@ -1,0 +1,61 @@
+{
+  "id": "fa63d90ddecf13ed07d146d12219a8e9e5325eb7",
+  "published_at": "2026-12-09T08:00:00Z",
+  "first_seen_at": "2026-12-21T00:06:04.542830Z",
+  "site_id": "official_ai",
+  "site_name": "Official AI Updates",
+  "source": "AWS News",
+  "title": "AWS 工作负载凭证提供程序现在对 AWS Secrets Manager 支持区域失效转移",
+  "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/aws-workload-credentials-provider-failover",
+  "last_seen_at": "2026-12-21T00:06:04.542830Z",
+  "summary": "AWS 工作负载凭证提供程序现在支持区域失效转移，从而提高在区域发生中断或节流期间使用 AWS Secrets Manager 的应用程序的可用性。 如果您的主区域不可用，该提供程序会自动从您配置的失效转移区域检索密钥，使您的应用程序能够在区域发生中断期间继续检索密钥。 该提供程序始终首先尝试您的主区域，仅在遇到可能在其他区域成功的错误（例如服务错误、超时或节流）时才会进行失效转移。对于基于角色的访问，该提供程序还会对 AWS STS 凭证请求进行失效转移。 要使用此功能，请配置默认的失效转移区域，或为各个密钥指定不同的失效转移区域。您的密钥需要在两个区域中都存在，且名称和值相同。Secrets Manager 多区域密钥 会自动处理此问题。 区域失效转移已在提供 AWS Secrets Manager 的所有 AWS 区域推出。要开始使用，请参阅 文档 和 GitHub 存储库 。",
+  "publisher_links": [
+    "https://docs.aws.amazon.com/secretsmanager/latest/userguide/replicate-secrets.html",
+    "https://docs.aws.amazon.com/secretsmanager/latest/userguide/workload-credentials-provider.html#workload-credentials-provider-failover",
+    "https://github.com/aws/aws-workload-credentials-provider/tree/main#region-failover"
+  ],
+  "ingress": {
+    "kind": "public_feed",
+    "site_id": "official_ai",
+    "source_id": "aws_news",
+    "name": "AWS News",
+    "feed_url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+  },
+  "publisher": {
+    "schema_version": 1,
+    "publisher_id": "amazon",
+    "name": "AWS",
+    "domain": "aws.amazon.com",
+    "status": "identified",
+    "basis": [
+      "article_host"
+    ],
+    "evidence": {
+      "rss_source_name": null,
+      "rss_source_url": null,
+      "article_url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/aws-workload-credentials-provider-failover",
+      "article_host": "aws.amazon.com",
+      "expected_publisher_id": null,
+      "conflicts": []
+    }
+  },
+  "security_topic": false,
+  "source_policy": {
+    "schema_version": 1,
+    "policy_id": "publisher-governance-v1",
+    "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+    "scope_id": "amazon",
+    "publisher_kind": "official",
+    "admission_status": "limited",
+    "source_tier": "official",
+    "source_tier_label": "官方一手源",
+    "source_tier_rank": 0,
+    "allow_general": true,
+    "allow_featured": true,
+    "allow_radar": true,
+    "reason_codes": [
+      "identified_host",
+      "limited_scope"
+    ]
+  }
+}
