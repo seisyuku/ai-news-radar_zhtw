@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "Amazon EBS 宣布推出 Adaptive Volumes，按实际使用的存储空间而非按预置的卷大小收费",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/11/ebs-adaptive-volumes",
-  "last_seen_at": "2026-12-21T14:35:52.386208Z",
+  "last_seen_at": "2026-12-21T15:05:48.200237Z",
   "summary": "Amazon EBS 宣布推出 Adaptive Volumes，这是唯一一种按每个卷上存储的数据量而非预置的大小收费的云块存储。现在，您可以按未来的增长需求调整 Adaptive Volume 的大小，而无需为未使用的存储空间付费，并缩短调整卷大小并将数据迁移到成本更低的存储所花费的时间。从本地迁移时，您可以保留现有的卷大小，而无需为未使用的存储空间付费。Adaptive Volumes 同时适用于通用型卷类型和预调配 IOPS 卷类型。EBS 通用型 Adaptive Volumes（gp3a）适合长时间运行的大型工作负载（例如单实例数据库）；对于超过 250 GB 的卷，与 gp3 相比，可将存储成本降低最多 50%。EBS 预调配 IOPS Adaptive Volumes（io2a）专为 I/O 密集的任务关键型应用程序打造，与 io2 相比，可将成本降低最多 25%。两者都能提供与 gp3 和 io2 相同的性能和持久性。 Adaptive Volumes 将存储与性能分离开来，因此您只需为存储的数据和应用程序所需的性能付费。您可以预置性能并单独付费；与 gp3 不同，gp3a 不包含基准 IOPS 和吞吐量。存储的每 GB 费率与 gp3 和 io2 相同，当卷上存储的数据超过 500 GB 后，存储价格将自动下降最多 28%。Adaptive Volumes 默认启用 TRIM，因此当应用程序删除数据时，存储成本将下降。您可以使用 VolumeConsumedBytes Amazon CloudWatch 指标跟踪已用存储空间。 在选择适合工作负载的卷时，请参考以下指南。对于预调配 IOPS 工作负载，请用 io2a 代替 io2，因为 io2a 可在降低存储成本的同时提供相同的持久性和性能。对于卷中的未使用空间超过 250 GB 的通用型工作负载，请使用 gp3a 来降低成本。对于小于 250 GB 的卷（例如启动卷），应使用 gp3。AWS Compute Optimizer 会分析您的工作负载，并识别哪些工作负载在 gp3a 上的成本更低。您可以使用 Elastic Volumes 将现有 gp3 卷更改为 gp3a 卷，并将 io2 卷更改为 io2a 卷，而不会产生停机时间。 EBS Adaptive Volumes 已在大多数 AWS 区域推出。有关受支持区域的完整列表，请参阅 用户指南 。要了解更多信息，请参阅 EBS Adaptive Volumes 产品页面 、 文档 和 Amazon EBS 定价页面 。",
   "publisher_links": [
     "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
