@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "Amazon ECS 托管实例现支持配置 Amazon EBS 卷类型、IOPS 和吞吐量",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/ecs-managed-instance-ebs-configuration",
-  "last_seen_at": "2026-12-22T21:35:46.002522Z",
+  "last_seen_at": "2026-12-22T22:05:46.546152Z",
   "summary": "Amazon Elastic Container Service （Amazon ECS）托管实例现在允许您为每个实例挂载的 Amazon Elastic Block Store（Amazon EBS）数据卷配置卷类型、IOPS 和吞吐量。您可以为 I/O 密集型工作负载（例如拉取大型容器镜像或大量写入绑定挂载的工作负载）提供所需的存储性能，并避免为工作负载未使用的性能付费。 通过可配置数据卷，您可以为每个容量提供程序调整存储，而无需更改所运行的实例类型。您可以选择 SSD 卷类型 gp2、gp3、io1 或 io2。对于 gp3、io1 和 io2，您可以设置预调配 IOPS；对于 gp3，还可以设置吞吐量。随后，Amazon ECS 会使用您定义的数据卷预置该容量提供程序启动的每个托管实例。该数据卷存储您的容器镜像、容器可写层和绑定挂载，并与 Amazon ECS 为平台组件管理的根卷分开。Amazon ECS 会在任何实例启动之前，在创建或更新容量提供程序时验证您的配置。未指定这些配置的容量提供程序将继续使用 gp3 卷作为默认值。 要开始使用，请使用 AWS 管理控制台、AWS CLI、AWS SDK、AWS CloudFormation 或 AWS CDK 创建或更新 Amazon ECS 托管实例容量提供程序，并在其存储配置中设置卷类型、IOPS 和吞吐量。标准 Amazon EBS 定价适用于您配置的卷。这一功能已在所有 AWS 商业区域和 AWS GovCloud（美国） 区域 推出。要了解更多信息，请访问 Amazon ECS 托管实例 文档 。",
   "publisher_links": [
     "https://aws.amazon.com/ecs/",
