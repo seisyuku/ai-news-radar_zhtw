@@ -1,0 +1,61 @@
+{
+  "id": "4104825ad2903d46f2ceb1a77b8caf0ca4222c36",
+  "published_at": "2026-12-11T08:00:00Z",
+  "first_seen_at": "2026-12-22T04:05:39.462396Z",
+  "site_id": "official_ai",
+  "site_name": "Official AI Updates",
+  "source": "AWS News",
+  "title": "AWS IAM 已将免费未使用的访问分析器扩展到所有禁用角色管理器的账户",
+  "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/iam-extends-no-cost-analyzer",
+  "last_seen_at": "2026-12-22T04:05:39.462396Z",
+  "summary": "即日起，AWS Identity and Access Management（IAM）为每个禁用角色管理器的账户提供 IAM Access Analyzer 中 免费未使用的访问分析器 ，为期 120 天，每个账户仅限一次。以前，免费期为 90 天，并且只有使用新 AWS 体验创建的账户（默认启用角色管理器）才能获得免费分析器。该分析器会报告未使用的权限，而不会更改任何角色或权限，因此您可以将角色范围缩小到最低权限。 如果您的账户已有免费分析器，其免费期将从 90 天延长至 120 天，从 AWS 创建该分析器之日算起。如果您的账户在此次发布之前禁用了角色管理器，且尚未获得免费分析器，那么在您下次禁用角色管理器时，AWS 会提供一个。 免费期结束后，AWS 会移除该免费分析器及其调查发现。移除不会改变您的角色、权限或费用。如果您的账户没有其他未使用的访问分析器，而您想继续获得调查发现，则可以按标准的 IAM Access Analyzer 定价 创建一个。 此功能已在所有 AWS 商业区域推出。要了解更多信息，请参阅 IAM 用户指南 。",
+  "publisher_links": [
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_role-manager_least-privilege.html#id_roles_create_role-manager_least-privilege_no-cost",
+    "https://aws.amazon.com/iam/access-analyzer/pricing/",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_role-manager.html"
+  ],
+  "ingress": {
+    "kind": "public_feed",
+    "site_id": "official_ai",
+    "source_id": "aws_news",
+    "name": "AWS News",
+    "feed_url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+  },
+  "publisher": {
+    "schema_version": 1,
+    "publisher_id": "amazon",
+    "name": "AWS",
+    "domain": "aws.amazon.com",
+    "status": "identified",
+    "basis": [
+      "article_host"
+    ],
+    "evidence": {
+      "rss_source_name": null,
+      "rss_source_url": null,
+      "article_url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/iam-extends-no-cost-analyzer",
+      "article_host": "aws.amazon.com",
+      "expected_publisher_id": null,
+      "conflicts": []
+    }
+  },
+  "security_topic": false,
+  "source_policy": {
+    "schema_version": 1,
+    "policy_id": "publisher-governance-v1",
+    "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+    "scope_id": "amazon",
+    "publisher_kind": "official",
+    "admission_status": "limited",
+    "source_tier": "official",
+    "source_tier_label": "官方一手源",
+    "source_tier_rank": 0,
+    "allow_general": true,
+    "allow_featured": true,
+    "allow_radar": true,
+    "reason_codes": [
+      "identified_host",
+      "limited_scope"
+    ]
+  }
+}

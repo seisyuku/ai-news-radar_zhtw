@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <title>AI News Radar Pulse｜新聞資訊</title>
+</head>
+<body>
+  <main>
+    <h1>AI News Radar Pulse｜新聞資訊</h1>
+    <dl>
+    <dt>新聞編號</dt>
+    <dd>de191676d6f7f7a8606351c126b94183f0136619</dd>
+    <dt>發布者</dt>
+    <dd>AWS</dd>
+    <dt>發布者辨識狀態</dt>
+    <dd>已辨識</dd>
+    <dt>來源收錄狀態</dt>
+    <dd>限制收錄</dd>
+    <dt>新聞標題（原文）</dt>
+    <dd>AWS 网络负载均衡器现在支持 QUIC 连接 ID 加密</dd>
+    <dt>收錄來源</dt>
+    <dd>AWS News</dd>
+    <dt>發布時間（來源提供）</dt>
+    <dd>2026-12-11T08:00:00Z</dd>
+    <dt>來源摘要（原文）</dt>
+    <dd>AWS 网络负载均衡器（NLB）现在支持 QUIC 连接 ID（CID）加密，通过加密 QUIC 连接 ID 中携带的路由信息来保护会话隐私。此功能建立在 NLB 的 QUIC 直通支持之上，可防止外部观察者跟踪连接或映射您的后端基础设施。 当您启用 CID 加密时，NLB 会生成加密密钥，并将其存储在 AWS Secrets Manager 中由 ELB 管理的密钥中。您的目标会遵循 IETF QUIC-LB 规范使用这些密钥来加密连接 ID，因此只有 NLB 才能解码保持会话粘性所需的路由信息。网络上的观察者只能看到不透明的 CID 值。 默认情况下，密钥每 7 天自动轮换一次，但您可以在 Secrets Manager 中调整轮换计划，或按需轮换。一次最多可以激活六个密钥，并且每次轮换时最旧的密钥会自动停用。目标可以通过 Secrets Manager API、Secrets Manager 智能体、Amazon EKS Secrets Store CSI Driver 或 Secrets Manager 缓存库来检索密钥。您需要在创建目标组时启用 CID 加密。 QUIC CID 加密已在所有 AWS 商业区域、AWS GovCloud（美国）和 NLB 支持 QUIC 的中国区域提供，不收取任何额外费用。 标准 Secrets Manager 定价 适用。要了解更多信息，请参阅 NLB 用户指南 。</dd>
+    <dt>原文連結</dt>
+    <dd><a href="https://aws.amazon.com/cn/about-aws/whats-new/2026/12/nlb-supports-quic-cid-encryption">https://aws.amazon.com/cn/about-aws/whats-new/2026/12/nlb-supports-quic-cid-encryption</a></dd>
+    </dl>
+  </main>
+</body>
+</html>
