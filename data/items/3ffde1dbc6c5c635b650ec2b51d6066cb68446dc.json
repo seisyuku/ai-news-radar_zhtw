@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "Amazon EKS 自动模式现在支持自定义 CoreDNS 配置",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/eks-auto-mode-custom-coredns",
-  "last_seen_at": "2026-12-22T14:35:39.033381Z",
+  "last_seen_at": "2026-12-22T15:05:37.199930Z",
   "summary": "Amazon EKS 自动模式现在支持自定义 CoreDNS 配置，让客户可以控制集群 DNS 如何为其应用程序解析名称。客户可以在 ConfigMap 中提供自己的 Corefile，并从 NodeClass 中引用它，EKS 自动模式会在每个使用该 NodeClass 的节点上将其应用到 CoreDNS。通过此次发布，需要超出默认 DNS 设置（例如将域名转发到本地 DNS 服务器）的客户可以在 EKS 自动模式下运行这些工作负载。 功能包括条件转发、自定义响应缓存生存时间（TTL）、内联主机条目，以及 EKS 自动模式支持的其他 CoreDNS 插件。每个节点会在应用 Corefile 之前对其进行验证，后续更改无需替换即可到达正在运行的节点。如果 Corefile 被拒绝，该节点会继续提供其当前配置，因此 DNS 解析不会中断。 没有引用自定义 Corefile 的节点将继续使用默认配置。自定义 CoreDNS 配置作为 EKS 自动模式 的一部分提供，已在支持 EKS 自动模式的所有 AWS 区域推出。要了解更多信息，请参阅 Customize the CoreDNS Corefile on EKS Auto Mode nodes 。",
   "publisher_links": [
     "https://aws.amazon.com/eks/auto-mode/",
