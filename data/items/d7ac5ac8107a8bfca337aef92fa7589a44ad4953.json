@@ -1,0 +1,66 @@
+{
+  "id": "d7ac5ac8107a8bfca337aef92fa7589a44ad4953",
+  "published_at": "2026-12-16T17:00:00Z",
+  "first_seen_at": "2026-12-22T18:05:50.628564Z",
+  "site_id": "official_ai",
+  "site_name": "Official AI Updates",
+  "source": "AWS News",
+  "title": "Amazon RDS for MariaDB 支持 MariaDB 次要版本 10.11.20、11.4.14、11.8.10 和 12.3.4",
+  "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/amazon-rds-mariadb-community-versions",
+  "last_seen_at": "2026-12-22T18:05:50.628564Z",
+  "summary": "即日起， Amazon Relational Database Service（Amazon RDS）for MariaDB 支持 MariaDB 次要版本 10.11.20、11.4.14、11.8.10 和 12.3.4，这是 MariaDB 社区发布的最新次要版本。我们建议升级到更新的次要版本，以获得针对 MariaDB 早期版本中通用漏洞披露（CVE）的修复，并受益于 MariaDB 社区提供的错误修复和性能改进。请在 Amazon RDS 用户指南 和 MariaDB 10.11.20、11.4.14、11.8.10 和 12.3.4 发行说明中详细了解 RDS for MariaDB 10.11.20、11.4.14、11.8.10 和 12.3.4 的增强功能。 您可以使用自动次要版本升级在计划维护时段内升级数据库。要大规模简化操作，请启用 自动次要版本升级 ，并使用 AWS Organizations 升级部署策略 分阶段编排各个实例的升级，先在低优先级环境中完成验证，然后再升级最重要的环境。您可以就地或通过快照还原执行次要版本升级。有关执行版本升级的更多信息，请参阅 Amazon RDS 用户指南 。已提供 Amazon RDS for MariaDB 的所有 AWS 区域 都支持此版本。 Amazon RDS for MariaDB 可让您轻松地在云中设置、操作和扩展 MariaDB 部署。在 Amazon RDS 管理控制台 中或使用 AWS 命令行界面（AWS CLI）创建或更新完全托管式 Amazon RDS 数据库。",
+  "publisher_links": [
+    "https://aws.amazon.com/rds/mariadb/",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
+    "https://mariadb.com/docs/release-notes/community-server/10.11",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Upgrading.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/RDS.Maintenance.AMVU.UpgradeRollout.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.MariaDB.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.RegionsAndAvailabilityZones.html",
+    "https://console.aws.amazon.com/rds/"
+  ],
+  "ingress": {
+    "kind": "public_feed",
+    "site_id": "official_ai",
+    "source_id": "aws_news",
+    "name": "AWS News",
+    "feed_url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+  },
+  "publisher": {
+    "schema_version": 1,
+    "publisher_id": "amazon",
+    "name": "AWS",
+    "domain": "aws.amazon.com",
+    "status": "identified",
+    "basis": [
+      "article_host"
+    ],
+    "evidence": {
+      "rss_source_name": null,
+      "rss_source_url": null,
+      "article_url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/amazon-rds-mariadb-community-versions",
+      "article_host": "aws.amazon.com",
+      "expected_publisher_id": null,
+      "conflicts": []
+    }
+  },
+  "security_topic": false,
+  "source_policy": {
+    "schema_version": 1,
+    "policy_id": "publisher-governance-v1",
+    "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+    "scope_id": "amazon",
+    "publisher_kind": "official",
+    "admission_status": "limited",
+    "source_tier": "official",
+    "source_tier_label": "官方一手源",
+    "source_tier_rank": 0,
+    "allow_general": true,
+    "allow_featured": true,
+    "allow_radar": true,
+    "reason_codes": [
+      "identified_host",
+      "limited_scope"
+    ]
+  }
+}
