@@ -1,17 +1,110 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T00:05:45.462694Z",
+  "generated_at": "2026-12-22T00:35:46.827505Z",
   "window_hours": 24,
-  "total_events": 0,
-  "events": [],
+  "total_events": 1,
+  "events": [
+    {
+      "id": "model_release::207237da90f3aad12c8f77d97c47460407ba8e0c",
+      "kind": "model_release",
+      "category": "model_release",
+      "verification_status": "reported",
+      "verification_label": "媒體報導",
+      "title": "「DeClaude」爭議未歇，Anthropic 新推出 Opus / Sonnet 5.6 雙模型",
+      "summary": "面對「DeClaude」風波，Anthropic 21 日新推出 Claude Opus 5.6 與 Clau […]",
+      "provider": "",
+      "product": "",
+      "detected_at": "2026-12-22T00:35:46.827505Z",
+      "effective_at": "2026-12-22T00:29:00Z",
+      "source_name": "TechNews 科技新報",
+      "source_url": "https://technews.tw/2026/12/22/anthropic-launches-opus-5-6-and-sonnet-5-6",
+      "evidence_url": "https://technews.tw/2026/12/22/anthropic-launches-opus-5-6-and-sonnet-5-6",
+      "ingress": {
+        "kind": "public_feed",
+        "site_id": "tw_media",
+        "source_id": "technews_tw",
+        "name": "TechNews 科技新報",
+        "feed_url": "https://technews.tw/feed/"
+      },
+      "publisher": {
+        "schema_version": 1,
+        "publisher_id": "technews",
+        "name": "TechNews 科技新報",
+        "domain": "technews.tw",
+        "status": "identified",
+        "basis": [
+          "article_host"
+        ],
+        "evidence": {
+          "rss_source_name": null,
+          "rss_source_url": null,
+          "article_url": "https://technews.tw/2026/12/22/anthropic-launches-opus-5-6-and-sonnet-5-6",
+          "article_host": "technews.tw",
+          "expected_publisher_id": null,
+          "conflicts": []
+        }
+      },
+      "source_policy": {
+        "schema_version": 1,
+        "policy_id": "publisher-governance-v1",
+        "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+        "scope_id": "technews",
+        "publisher_kind": "media",
+        "admission_status": "limited",
+        "source_tier": "tw_media",
+        "source_tier_label": "台灣繁中媒體",
+        "source_tier_rank": 2,
+        "allow_general": true,
+        "allow_featured": true,
+        "allow_radar": true,
+        "reason_codes": [
+          "identified_host",
+          "limited_scope"
+        ]
+      },
+      "source_material": {
+        "title_original": "",
+        "title": "「DeClaude」爭議未歇，Anthropic 新推出 Opus / Sonnet 5.6 雙模型",
+        "summary": "面對「DeClaude」風波，Anthropic 21 日新推出 Claude Opus 5.6 與 Clau […]"
+      },
+      "qualification": {
+        "scope": "in_scope",
+        "core_evidence": [
+          {
+            "kind": "model_release",
+            "status": "supported",
+            "basis": "editorial_report",
+            "spans": [
+              {
+                "field": "title",
+                "start": 0,
+                "end": 50,
+                "text": "「DeClaude」爭議未歇，Anthropic 新推出 Opus / Sonnet 5.6 雙模型"
+              },
+              {
+                "field": "summary",
+                "start": 0,
+                "end": 59,
+                "text": "面對「DeClaude」風波，Anthropic 21 日新推出 Claude Opus 5.6 與 Clau […]"
+              }
+            ],
+            "urls": [
+              "https://technews.tw/2026/12/22/anthropic-launches-opus-5-6-and-sonnet-5-6"
+            ]
+          }
+        ],
+        "reason_codes": []
+      }
+    }
+  ],
   "publisher_governance_meta": {
     "schema_version": 2,
     "policy_id": "publisher-governance-v1",
     "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
-    "generated_at": "2026-12-22T00:05:45.462694Z",
-    "brief_generation_id": "bg1_e9144fac13561f823444574d",
-    "brief_state_revision": "7bb6e9fe10ee218e629d010f6f78278e355c3ca934a95587a79ef67fc0d6dc57",
-    "generation_id": "pg2_02cfe4b3811d034860a4fbaa",
+    "generated_at": "2026-12-22T00:35:46.827505Z",
+    "brief_generation_id": "bg1_cccbe7930ca7e0d4daa30495",
+    "brief_state_revision": "15dc9f4790752ac4d163397560e536b31ae13fbf792cfee8f540799fd2bbc2fb",
+    "generation_id": "pg2_7322c2a8e9e4551e2ae1e4d1",
     "status": "ready",
     "selection_policy": "impact-v6.6-funding-evidence",
     "default_visible_limit": 5
