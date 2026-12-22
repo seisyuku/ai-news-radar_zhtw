@@ -1,0 +1,62 @@
+{
+  "id": "dca60be75ece297940727f2f5d0e011f7d7955f4",
+  "published_at": "2026-12-15T08:00:00Z",
+  "first_seen_at": "2026-12-22T05:05:33.864433Z",
+  "site_id": "official_ai",
+  "site_name": "Official AI Updates",
+  "source": "AWS News",
+  "title": "适用于 Lustre 的 Amazon FSx 通过新的 Amazon CloudWatch 指标提高了自动导出和导入的可观测性",
+  "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/amazon-fsx-lustre-cloudwatch-metrics",
+  "last_seen_at": "2026-12-22T05:05:33.864433Z",
+  "summary": "适用于 Lustre 的 Amazon FSx 现在为数据存储库关联（DRA）上的自动导出和导入，提供另外四项 Amazon CloudWatch 指标。通过这些指标，您可以了解有多少导出和导入成功完成，有多少失败。 适用于 Lustre 的 Amazon FSx 提供基于 Lustre 构建的完全托管式文件系统，Lustre 是全球最受欢迎的开源高性能文件系统。您可以将 CompletedOperations 和 FailedOperations 指标与现有的 AgeOfOldestQueuedMessage 和 RepositoryRenameOperations 指标搭配使用，以提高自动导出和导入的可观测性。例如，如果自动导出的 AgeOfOldestQueuedMessage 正在上升，您可以检查对应的 CompletedOperations 指标，以确认导出是否正在进行中。您还可以使用 FailedOperations 来监控自动导出和导入中的错误率，并设置 Amazon CloudWatch 警报，以便在错误发生时收到通知。 在提供适用于 Lustre 的 Amazon FSx 的所有 AWS 区域（Amazon Web Services 中国区域除外），这些指标适用于启用了自动导出或导入的所有适用于 Lustre 的 FSx 文件系统，不收取额外费用。要了解完整的区域可用性，请参阅 AWS 区域表 。要了解更多信息，请参阅 适用于 Lustre 的 Amazon FSx 用户指南 中的 Monitoring automatic export 和 Monitoring automatic import 。",
+  "publisher_links": [
+    "https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/",
+    "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html",
+    "https://docs.aws.amazon.com/fsx/latest/LustreGuide/autoexport-data-repo-dra.html#monitoring-autoexport",
+    "https://docs.aws.amazon.com/fsx/latest/LustreGuide/autoimport-data-repo-dra.html#monitoring-autoimport"
+  ],
+  "ingress": {
+    "kind": "public_feed",
+    "site_id": "official_ai",
+    "source_id": "aws_news",
+    "name": "AWS News",
+    "feed_url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+  },
+  "publisher": {
+    "schema_version": 1,
+    "publisher_id": "amazon",
+    "name": "AWS",
+    "domain": "aws.amazon.com",
+    "status": "identified",
+    "basis": [
+      "article_host"
+    ],
+    "evidence": {
+      "rss_source_name": null,
+      "rss_source_url": null,
+      "article_url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/amazon-fsx-lustre-cloudwatch-metrics",
+      "article_host": "aws.amazon.com",
+      "expected_publisher_id": null,
+      "conflicts": []
+    }
+  },
+  "security_topic": false,
+  "source_policy": {
+    "schema_version": 1,
+    "policy_id": "publisher-governance-v1",
+    "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+    "scope_id": "amazon",
+    "publisher_kind": "official",
+    "admission_status": "limited",
+    "source_tier": "official",
+    "source_tier_label": "官方一手源",
+    "source_tier_rank": 0,
+    "allow_general": true,
+    "allow_featured": true,
+    "allow_radar": true,
+    "reason_codes": [
+      "identified_host",
+      "limited_scope"
+    ]
+  }
+}
