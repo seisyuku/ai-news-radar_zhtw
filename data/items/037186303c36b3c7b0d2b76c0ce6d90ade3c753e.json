@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "AWS Network Firewall 针对容器属性筛选器新增逻辑运算符",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/network-firewall-logical-operators",
-  "last_seen_at": "2026-12-22T23:05:35.967823Z",
+  "last_seen_at": "2026-12-22T23:35:38.694322Z",
   "summary": "AWS Network Firewall 现支持在适用于 Amazon Elastic Kubernetes Service（Amazon EKS）和 Amazon Elastic Container Service（Amazon ECS）的容器属性检测筛选器中使用逻辑运算符（OR 和 NOT）。以前，筛选器将所有条件都视为严格的 AND，因此您需要为每个标签组合建立单独的容器关联。借助 OR 和 NOT，您可以在一个容器关联中放置多个条件。 逻辑运算符让您可以按照自己思考工作负载的方式来编写规则。例如，`app=payments OR app=checkout` 将一项策略应用于两个相关的应用程序，而 `!sys:cluster` 将系统工作负载排除在规则之外。这意味着您需要的容器关联要少得多，防火墙策略更易于管理，并且覆盖范围会随着容器环境的增长而保持一致。您还可以将逻辑运算符与通配符模式搭配使用，例如 `app=payments-*`，从而通过单个筛选器覆盖更多工作负载。 适用于容器属性筛选器的逻辑运算符已在 AWS Network Firewall 支持容器属性检测的所有 AWS 区域推出。要查看受支持的区域的完整列表，请参阅 AWS 区域表 。 要了解更多信息，请参阅 AWS Network Firewall 开发人员指南 和 AWS Network Firewall 产品页面 。",
   "publisher_links": [
     "https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/",
