@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "AWS Marketplace 面向 SaaS 卖家推出 Buyer Eligibility Level 事件",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/marketplace-buyer-eligibility-events",
-  "last_seen_at": "2026-12-22T15:35:57.245100Z",
+  "last_seen_at": "2026-12-22T15:48:27.723380Z",
   "summary": "AWS Marketplace 现在通过 Amazon EventBridge 向软件即服务（SaaS）卖家发送 Buyer Eligibility Level 事件。如果卖家能够更好地了解客户，他们便可更好地防范不良行为者、降低交易风险，或根据需要以其他方式调整访问控制或服务限制。Buyer Eligibility Level 事件为卖家提供额外的账户级别指标。卖家可以将该级别作为输入之一，从而决定提供多少初始访问权限，以及在其 SaaS 产品中应用哪些服务限制、速率限制或监控措施。 当买家创建协议时，AWS Marketplace 会发送 Purchase Agreement Buyer Eligibility Updated - Manufacturer 事件。该事件包含五个级别之一，从最低到最高依次为：MINIMAL、BASIC、STANDARD、RECOGNIZED 和 ESTABLISHED。随着 AWS 收集新信息，级别可能会随着时间的推移上升或下降。每当级别发生变化时，AWS Marketplace 都会发送另一个事件。该事件仅供参考，不会阻止、限制或取消协议。级别反映的是 AWS 已收集的信息，而不是对买家商业状态或业务意图的判定。 Buyer Eligibility Level 事件向 AWS Marketplace SaaS 卖家免费提供。AWS Marketplace 会将事件传送到卖家在美国东部（弗吉尼亚州北部）区域的默认事件总线。要开始使用，请为该事件创建一条 EventBridge 规则。要了解更多信息，请参阅《AWS Marketplace 卖家指南》中的 Buyer Eligibility Level notifications 。",
   "publisher_links": [
     "https://docs.aws.amazon.com/marketplace/latest/userguide/saas-eventbridge-integration.html#saas-eventbridge-buyer-eligibility"
