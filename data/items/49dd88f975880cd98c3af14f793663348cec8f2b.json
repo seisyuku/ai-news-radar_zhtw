@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "Amazon VPC 流日志新增对 AWS Transit Gateway NAT、路由策略和防火墙上下文的支持",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/vpc-flow-logs-tgw-nat-routing-firewall",
-  "last_seen_at": "2026-12-23T09:06:03.218987Z",
+  "last_seen_at": "2026-12-23T09:35:42.900515Z",
   "summary": "Amazon VPC 流日志现在可以让您更轻松地对 AWS Transit Gateway 网络进行操作和故障排除。为了让您了解 Transit Gateway 的最新功能： 1:1 NAT 、 基于策略的路由 以及 与防火墙的上下文共享 ，VPC 流日志新增了四个字段。其中，两个显示 NAT 转换后的地址。一个统计由于没有匹配的策略规则而被丢弃的数据包。一个记录发送到防火墙的源上下文。有了这些字段，您可以更快地排查连接问题。 以前，流日志不会显示这些 Transit Gateway 功能如何影响您的流量。通过 Transit Gateway 和防火墙跟踪连接，意味着将 NAT 规则、策略表和防火墙日志拼接在一起，这可能需要数小时，并且会给业务连续性带来风险。使用 1:1 NAT，您现在可以在每条流的原始地址旁看到 NAT 地址，因此您可以将转换后的流量追溯到其来源。使用基于策略的路由，您可以看到由于没有匹配的策略规则而丢弃了多少数据包，从而找出您的策略未覆盖的流量。使用上下文共享，您可以看到编码的源上下文，例如子网和安全组，因此您的防火墙供应商或 AWS Support 可以验证防火墙收到了什么。这样可以更快地对重叠网络、路由策略和防火墙决策进行故障排除。 要开始使用，请 为您的中转网关或附件创建流日志 ，并将新字段添加到日志格式中。日志会发送到与以前相同的目的地：Amazon CloudWatch Logs、Amazon S3 或 Amazon Data Firehose。所有 AWS 商业区域、AWS GovCloud（美国）和中国区域均免费提供这些新字段。标准 VPC 流日志的传输和存储费用仍然适用。有关更多信息，请参阅 Amazon VPC Flow Logs 。",
   "publisher_links": [
     "https://aws.amazon.com/about-aws/whats-new/2026/10/aws-transit-gateway-cloud-wan-1-1-nat/",
