@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "AWS 私有 CA 现在支持同步颁发和更高的请求速率",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/private-ca-synchronous-issuance",
-  "last_seen_at": "2026-12-23T05:05:39.402385Z",
+  "last_seen_at": "2026-12-23T05:27:24.078979Z",
   "summary": "AWS 私有证书颁发机构（AWS 私有 CA）现在支持同步证书颁发和更高的证书颁发请求速率。应用程序、工作负载和设备可以在需要时获取证书，包括在员工登录、工作负载横向扩展和设备部署带来的需求高峰期。通过同步颁发，IssueCertificate 会在相同的响应中返回已颁发的证书及其证书链，因此您只需调用一次 API 即可请求并收到证书。要使用它，请在 IssueCertificate 请求中将 ReturnValues 设置为 CERTIFICATE。 以前，IssueCertificate 会返回证书 ARN，因此您必须围绕 GetCertificate 构建轮询和重试逻辑。为了在需求高峰期保持在请求速率配额内，团队还会分散颁发，或提前颁发证书。同步颁发无需轮询 GetCertificate。默认配额不变。随着配额的增加，AWS 私有 CA 现在支持更高的 IssueCertificate 请求速率，因此您可以在需求高峰期颁发证书。 如果您没有设置 ReturnValues，IssueCertificate 会返回证书 ARN，而调用 GetCertificate 的现有集成无需更改即可继续工作。同步颁发和更高的请求速率无需额外付费。您颁发的证书适用标准 AWS 私有 CA 定价。 这些功能已在提供 AWS 私有 CA 的所有 AWS 区域推出。要了解更多信息，请参阅 AWS 私有 CA 用户指南 。",
   "publisher_links": [
     "https://docs.aws.amazon.com/privateca/latest/userguide/PcaIssueCert.html"
