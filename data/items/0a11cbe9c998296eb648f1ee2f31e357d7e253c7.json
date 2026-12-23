@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "AWS Direct Connect 宣布推出维护信号 BGP 团体属性",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/direct-connect-maintenance-bgp",
-  "last_seen_at": "2026-12-23T18:35:39.794927Z",
+  "last_seen_at": "2026-12-23T19:05:50.597376Z",
   "summary": "AWS Direct Connect 现在使用 BGP 团体属性发出计划维护事件信号，为客户提供明确的触发条件，以便在路由被撤回之前进行流量失效转移。以前，Direct Connect 会在维护前预置 AS 路径，但这种做法并非总能有效转移流量，尤其是客户在自己的网络中使用不同长度的 AS 路径预置时。现有的预置仍会保留，此外 Direct Connect 现在还会为来自维护中端点的路由附加两个 BGP 团体属性：7224:2200 和 RFC 8326 GRACEFUL_SHUTDOWN 知名团体属性（65535:0）。 客户可以配置其路由器以匹配这些团体属性，并在路由仍通过维护路径发布时根据自己的路由策略重新规划流量路径。例如，当存在 7224:2200 时，导入策略可以降低本地优先级或预置客户自己的 ASN。实现了 RFC 8326 的路由器也可以原生对 GRACEFUL_SHUTDOWN 团体属性做出反应。配置完成后，该策略会自动应用于所有未来的维护事件，无需逐个事件地执行操作。 此功能在所有 AWS Direct Connect 站点的私有虚拟接口和中转虚拟接口上提供。 要了解更多信息，请参阅 Direct Connect maintenance 文档。",
   "publisher_links": [
     "https://docs.aws.amazon.com/directconnect/latest/UserGuide/dx-maintenance.html"
