@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "Amazon Aurora DSQL 现在支持通过 AWS CloudFormation 管理 CDC 流",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/aurora-dsql-cloudformation-cdc-streams",
-  "last_seen_at": "2026-12-23T12:35:44.900565Z",
+  "last_seen_at": "2026-12-23T13:05:40.153542Z",
   "summary": "Amazon Aurora DSQL 现在支持通过 AWS CloudFormation 管理变更数据捕获（CDC）流。使用新的 AWS::DSQL::Stream 资源，您可以在集群及其 Kinesis 目标所在的同一堆栈中，将 CDC 流作为代码进行管理。 CDC 流会将已提交的变更发送到您账户中的 Kinesis 数据流，每行一条 JSON 记录，其中包含净变更。使用 CloudFormation 模板，您可以将 Aurora DSQL 流的 ARN 和 ID 传递给其他资源或堆栈输出。您可以就地更新流的标签；在多区域集群中，任一区域中的单个流都会捕获在集群的每个区域中提交的变更。《Aurora DSQL 用户指南》中包含一个示例模板，可供为现有集群创建 Kinesis 数据流、IAM 角色和 CDC 流。 CloudFormation 对 CDC 流的支持已在提供 Aurora DSQL 的所有 AWS 区域 推出。收取标准 Aurora DSQL 和 Amazon Kinesis Data Streams 费用。要了解更多信息，请参阅《Aurora DSQL 用户指南》中的 Configuring Aurora DSQL CDC streams using AWS CloudFormation ，以及《AWS CloudFormation 模板参考》中的 AWS::DSQL::Stream 。",
   "publisher_links": [
     "https://aws.amazon.com/rds/aurora/dsql/",
