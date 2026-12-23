@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "Amazon MSK 快速代理（包括向 Apache Iceberg 流式表传输数据的功能）现已在 AWS European Sovereign Cloud（德国）区域推出",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/amazon-msk-express-streaming-tables-for-apache-iceberg-additional-regions",
-  "last_seen_at": "2026-12-23T04:35:41.258506Z",
+  "last_seen_at": "2026-12-23T05:05:39.402385Z",
   "summary": "现在，您可以在 AWS European Sovereign Cloud（德国）区域，使用快速代理在 M7g 和基于 AWS Graviton4 的 M8g 实例上创建预置的 Amazon Managed Streaming for Apache Kafka（Amazon MSK）集群。您还可以使用快速代理将数据传输到 Amazon S3 表类数据存储服务上用于 Apache Iceberg 的流式表。 快速代理是 Amazon MSK 预置的一种新代理类型，与运行 Apache Kafka 的标准代理相比，其设计可使每个代理的吞吐量提高多达 3 倍，纵向扩展速度加快 20 倍，恢复时间缩短 90%。默认情况下，快速代理预先配置了 Kafka 最佳实践，支持所有 Kafka API，并提供 Amazon MSK 客户所期望的相同低延迟性能，这样您无需进行任何更改就可以继续使用现有的客户端应用程序。与 M7g 实例上的快速代理相比，基于 AWS Graviton4 的 M8g 实例上的快速代理可将计算成本降低 15%，P99 生产延迟最多降低 45%，并使落后消费者的追平速度快 2 倍。 借助向流式表传输数据的功能，快速代理会将 Apache Kafka 主题持续具体化为 Amazon S3 表类数据存储服务上的 Apache Iceberg 表，因此您无需运维自定义管道即可将实时数据与分析数据统一起来。智能内联压缩可在不牺牲数据新鲜度的前提下确保查询性能可预测，并且您可以使用所选引擎（包括 Apache Spark、Trino 或 Apache Flink）查询或转换数据。与自管理部署相比，此功能可将 Kafka 数据摄取并传输到 Amazon S3 表类数据存储服务的成本降低多达 60%，并将下游查询成本降低多达 30%。 要开始使用，请通过 AWS 管理控制台或 AWS CLI 使用快速代理创建新集群，然后在 Amazon MSK 控制台中或使用 MSK API 在快速集群上启用向流式表传输数据的功能。要了解更多信息，请参阅 Amazon MSK 开发人员指南 。",
   "publisher_links": [
     "https://docs.aws.amazon.com/msk/latest/developerguide/msk-broker-types-express.html"
