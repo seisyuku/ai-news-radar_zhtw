@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "AWS Organizations 推出用于接受账户邀请的一次性密码验证",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/aws-orgs-one-time-passcode-verification",
-  "last_seen_at": "2026-12-23T13:05:40.153542Z",
+  "last_seen_at": "2026-12-23T13:24:34.443077Z",
   "summary": "AWS Organizations 现在支持用于接受账户邀请的一次性密码 (OTP) 验证。借助 OTP 验证，只有在有权访问账户的主电子邮件地址的人员批准邀请后，账户才能加入组织。这有助于保护您的账户，防止其在组织之间被未经授权地转移。 此前，受邀账户中任何拥有 organizations:AcceptHandshake 权限的 IAM 主体都可自行接受邀请。通过本次发布，当邀请需要 OTP 验证时，AWS Organizations 会向受邀账户的主（根用户）电子邮件地址发送 OTP，受邀者必须在 AWS 管理控制台中或通过 AcceptHandshake API 输入该密码才能完成转移。在需要 OTP 时，仅凭 IAM 权限不足以接受邀请；账户所有者的电子邮件地址充当带外的第二重验证因子。对于需要安全管控大型多账户资产，以及在组织之间进行账户迁移的客户而言，这一点尤为有价值。 此功能已在美国东部（弗吉尼亚州北部）区域推出。要了解更多信息，请参阅 Accepting or declining account invitations with AWS Organizations 和 AWS Organizations adds one-time passcode verification to organization invitations 。",
   "publisher_links": [
     "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_accept-decline-invite.html",
