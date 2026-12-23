@@ -2,6 +2,12 @@
   "version": 1,
   "prompt_version": "zh-tw-news-summary-v3",
   "entries": {
+    "8ebc5135ab95e4a5e47613d9253558333cc0500b23dde4c8ffed67f5788c95c7": {
+      "summary": "OpenAI 使用安全案例決定啟動或暫停訓練，並評估對齊、遏制與監控。",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "created_at": "2026-12-23T08:35:57.330968Z"
+    },
     "36ae81a3cbae938b7e22450638a9959cf0b5cd8605221f4396950e475fd0018a": {
       "summary": "Moonshot 推出 Kimi K3.2 Flash，跑分追平 Pro，但輸出 token 暴增 3.4 倍。",
       "provider": "groq",
@@ -2995,15 +3001,21 @@
       "provider": "groq",
       "model": "qwen/qwen3.8-27b",
       "created_at": "2026-12-06T10:05:32.542474Z"
-    },
-    "06bcaa9d2d7f161102ee6ae67e743576dcc13e4d3ae16b1ff414d1b1548f2f39": {
-      "summary": "Ai2以17.52美元建置搜尋環境訓練DR Tulu 2，該40億參數模型在十項測試中九項勝過較大開源對手。",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "created_at": "2026-12-06T10:05:32.542474Z"
     }
   },
   "rejections": {
+    "9fe2a5733b8788d06545dcc44de6b9ffb4a5f7454aec2a64cab34e468bb3547d": {
+      "reason": "insufficient_context",
+      "created_at": "2026-12-23T08:35:57.330968Z"
+    },
+    "2fd8d2171a40afa402ce319fd5594dea72577c740728e9089c1f8ce3332469d4": {
+      "reason": "validation_numeric_grounding",
+      "created_at": "2026-12-23T03:05:40.093242Z"
+    },
+    "17c68677c97098e08fa4c5413a135847ffb7dbb92f2a15a88c3cee0b490fb6bc": {
+      "reason": "validation_numeric_grounding",
+      "created_at": "2026-12-23T01:05:41.543644Z"
+    },
     "5948bf9fc6156cabab0f9a4c4a4502eccfd9db3b4136dad04f73e7984f3290bd": {
       "reason": "validation_length",
       "created_at": "2026-12-21T20:05:56.814332Z"
@@ -4991,18 +5003,6 @@
     "26c2a655b49f7003e3b0d15bd1541b1ef56a5a97510f3ada4c138ed0f9ba085b": {
       "reason": "insufficient_context",
       "created_at": "2026-08-29T14:05:26.509344Z"
-    },
-    "989e36dd733d1c62ab125b9d9070c7e16f008def796eae7687d7061ace3b2e4c": {
-      "reason": "insufficient_context",
-      "created_at": "2026-08-29T11:35:23.501400Z"
-    },
-    "17c68677c97098e08fa4c5413a135847ffb7dbb92f2a15a88c3cee0b490fb6bc": {
-      "reason": "validation_numeric_grounding",
-      "created_at": "2026-12-23T01:05:41.543644Z"
-    },
-    "2fd8d2171a40afa402ce319fd5594dea72577c740728e9089c1f8ce3332469d4": {
-      "reason": "validation_numeric_grounding",
-      "created_at": "2026-12-23T03:05:40.093242Z"
     }
   }
 }
