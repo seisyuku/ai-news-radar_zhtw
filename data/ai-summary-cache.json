@@ -2,6 +2,12 @@
   "version": 1,
   "prompt_version": "zh-tw-news-summary-v3",
   "entries": {
+    "ca660141226266a458312950e8253dae1c7ccb80e2bfac8b8c769b3d92872b2f": {
+      "summary": "METR獨立審計Anthropic內部AI系統逾10週，檢視逾1億份工作紀錄，未發現嚴重安全風險，但發現混亂行為。",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "created_at": "2026-12-23T14:05:50.370156Z"
+    },
     "48bcf6396a320b7f0c89c7b6a92b3a92065abde90f726dd9d925ea206a9f65f0": {
       "summary": "Google DeepMind 發布其內建 AI 代理安全監督代理的早期評估。",
       "provider": "groq",
@@ -2995,15 +3001,17 @@
       "provider": "groq",
       "model": "qwen/qwen3.8-27b",
       "created_at": "2026-12-06T13:01:53.858043Z"
-    },
-    "f6a3a27ad48ffc13ab35fb4952a413df72964ac5c00a9f5692dc66689dcc7fdf": {
-      "summary": "Pangram CEO稱其AI偵測器在混合人機寫作測試中準確率僅65%。",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "created_at": "2026-12-06T12:05:36.129760Z"
     }
   },
   "rejections": {
+    "e4aadd417e730bc657dd5ba1a393570de15d1f13375b03c185a40023c298e1f3": {
+      "reason": "validation_numeric_grounding",
+      "created_at": "2026-12-23T14:05:50.370156Z"
+    },
+    "2fd8d2171a40afa402ce319fd5594dea72577c740728e9089c1f8ce3332469d4": {
+      "reason": "validation_numeric_grounding",
+      "created_at": "2026-12-23T09:06:03.218987Z"
+    },
     "9fe2a5733b8788d06545dcc44de6b9ffb4a5f7454aec2a64cab34e468bb3547d": {
       "reason": "insufficient_context",
       "created_at": "2026-12-23T08:35:57.330968Z"
@@ -4995,14 +5003,6 @@
     "83fd896e31877909641aa59d5c3aca1849389cc2384715d47fc77df5064d1bee": {
       "reason": "insufficient_context",
       "created_at": "2026-08-30T02:35:29.784447Z"
-    },
-    "26c2a655b49f7003e3b0d15bd1541b1ef56a5a97510f3ada4c138ed0f9ba085b": {
-      "reason": "insufficient_context",
-      "created_at": "2026-08-29T14:05:26.509344Z"
-    },
-    "2fd8d2171a40afa402ce319fd5594dea72577c740728e9089c1f8ce3332469d4": {
-      "reason": "validation_numeric_grounding",
-      "created_at": "2026-12-23T09:06:03.218987Z"
     }
   }
 }
