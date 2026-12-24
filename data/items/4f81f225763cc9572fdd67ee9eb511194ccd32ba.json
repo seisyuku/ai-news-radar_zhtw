@@ -1,0 +1,59 @@
+{
+  "id": "4f81f225763cc9572fdd67ee9eb511194ccd32ba",
+  "published_at": "2026-12-16T19:00:00Z",
+  "first_seen_at": "2026-12-24T00:57:13.634155Z",
+  "site_id": "official_ai",
+  "site_name": "Official AI Updates",
+  "source": "AWS News",
+  "title": "Amazon WorkSpaces Applications 推出 WorkSpaces 网络优化功能",
+  "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/amazon-workspaces-applications-network-optimization",
+  "last_seen_at": "2026-12-24T00:57:13.634155Z",
+  "summary": "今天，Amazon WorkSpaces Applications 宣布推出 WorkSpaces 网络优化功能，有助于提升那些距离托管其实例集的 AWS 区域较远的用户的流式传输响应速度和稳定性。 启用 WorkSpaces 网络优化功能后，用户的流式传输流量会在靠近用户的位置进入 AWS 全球网络，并通过该网络传输到实例集所在区域，而不必全程穿越公共互联网。这将有助于减少远距离连接用户的延迟和卡顿情况。在此过程中，流量可能会经由更靠近用户的其他 AWS 区域路由，包括客户未明确选择的商业区域和选择加入区域。在这些区域中，流量在内存中处理，不存储任何会话内容。 该功能默认关闭。管理员可以在流式传输体验设置中为每个堆栈开启该功能。WorkSpaces 网络优化功能已在支持 WorkSpaces Applications 的所有 AWS 商业区域推出。 要开始使用，请打开 WorkSpaces Applications 控制台，并在堆栈的流式传输体验设置中启用 WorkSpaces 网络优化功能。要了解更多信息，请访问 Amazon WorkSpaces Applications 文档 。",
+  "publisher_links": [
+    "https://docs.aws.amazon.com/appstream2/latest/developerguide/network-optimization.html"
+  ],
+  "ingress": {
+    "kind": "public_feed",
+    "site_id": "official_ai",
+    "source_id": "aws_news",
+    "name": "AWS News",
+    "feed_url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+  },
+  "publisher": {
+    "schema_version": 1,
+    "publisher_id": "amazon",
+    "name": "AWS",
+    "domain": "aws.amazon.com",
+    "status": "identified",
+    "basis": [
+      "article_host"
+    ],
+    "evidence": {
+      "rss_source_name": null,
+      "rss_source_url": null,
+      "article_url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/amazon-workspaces-applications-network-optimization",
+      "article_host": "aws.amazon.com",
+      "expected_publisher_id": null,
+      "conflicts": []
+    }
+  },
+  "security_topic": false,
+  "source_policy": {
+    "schema_version": 1,
+    "policy_id": "publisher-governance-v1",
+    "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+    "scope_id": "amazon",
+    "publisher_kind": "official",
+    "admission_status": "limited",
+    "source_tier": "official",
+    "source_tier_label": "官方一手源",
+    "source_tier_rank": 0,
+    "allow_general": true,
+    "allow_featured": true,
+    "allow_radar": true,
+    "reason_codes": [
+      "identified_host",
+      "limited_scope"
+    ]
+  }
+}
