@@ -1,0 +1,61 @@
+{
+  "id": "92af0cd21847b75889f4c5defa5878a31b6385ff",
+  "published_at": "2026-12-18T19:23:00Z",
+  "first_seen_at": "2026-12-24T22:06:06.176348Z",
+  "site_id": "official_ai",
+  "site_name": "Official AI Updates",
+  "source": "AWS News",
+  "title": "Amazon Aurora DSQL 现在支持 PostgreSQL 触发器",
+  "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/aurora-dsql-triggers",
+  "last_seen_at": "2026-12-24T22:06:06.176348Z",
+  "summary": "Amazon Aurora DSQL 现在支持 PostgreSQL 触发器。当 INSERT、UPDATE 或 DELETE 操作更改表或视图时，触发器会自动运行一个函数。 您可以在操作之前或之后运行触发器（每修改一行就触发一次，或者每条语句触发一次），并可以在视图上使用 INSTEAD OF 触发器。触发器支持 WHEN 条件、UPDATE OF 列清单和过渡表，约束触发器可以推迟到事务结束时执行。您可以使用 PL/pgSQL 编写触发器函数，例如将订单表上的每次状态变更记录到审计表中。 触发器已在提供 Aurora DSQL 的所有 AWS 区域 推出，无需额外付费。要了解更多信息，请参阅《Aurora DSQL 用户指南》中的 Aurora DSQL 中的触发器 。",
+  "publisher_links": [
+    "https://aws.amazon.com/rds/aurora/dsql/",
+    "https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/",
+    "https://docs.aws.amazon.com/aurora-dsql/latest/userguide/working-with-triggers.html"
+  ],
+  "ingress": {
+    "kind": "public_feed",
+    "site_id": "official_ai",
+    "source_id": "aws_news",
+    "name": "AWS News",
+    "feed_url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+  },
+  "publisher": {
+    "schema_version": 1,
+    "publisher_id": "amazon",
+    "name": "AWS",
+    "domain": "aws.amazon.com",
+    "status": "identified",
+    "basis": [
+      "article_host"
+    ],
+    "evidence": {
+      "rss_source_name": null,
+      "rss_source_url": null,
+      "article_url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/aurora-dsql-triggers",
+      "article_host": "aws.amazon.com",
+      "expected_publisher_id": null,
+      "conflicts": []
+    }
+  },
+  "security_topic": false,
+  "source_policy": {
+    "schema_version": 1,
+    "policy_id": "publisher-governance-v1",
+    "registry_revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+    "scope_id": "amazon",
+    "publisher_kind": "official",
+    "admission_status": "limited",
+    "source_tier": "official",
+    "source_tier_label": "官方一手源",
+    "source_tier_rank": 0,
+    "allow_general": true,
+    "allow_featured": true,
+    "allow_radar": true,
+    "reason_codes": [
+      "identified_host",
+      "limited_scope"
+    ]
+  }
+}
