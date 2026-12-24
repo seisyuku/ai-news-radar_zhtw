@@ -1,5 +1,14 @@
 # Operations Notes
 
+## 來源時間校正
+
+在套用讀者時間窗、事件分組與排名前校正時間。一般文章沿用既有規則。校正文章的 `published_at` 是系統使用的估計時間，`source_published_at` 保留修正前解析成 UTC 的值，並非已證實的發稿時間。查證時依 `publication_time_basis` 判讀，編輯候選的 `sources` 同步提供這兩個附加欄位。
+
+- `ithome_first_seen` 適用於 iThome RSS 無時區、時數介於 1 至 12 且分鐘等於月份的格式。舊快照沒有原始格式旗標時依來源及數值辨認。以臺北日期判斷，若同日最近可能的整點距首次觀測不足三小時或時刻超前，採首次觀測時間。
+- `ithome_hour_estimate` 適用於延遲收錄，採推估整點。跨日匯入時取原日期較早的可能整點，避免舊文因匯入而重啟時間窗。無法確知上午、下午或實際分秒。
+- `infoq_utc8` 僅適用於 InfoQ 中文站 OPML 文章的解析時間比首次觀測超前 6 至 8 小時時，按 UTC+8 換算。這是依偏差推定的時區。
+- `source-status.json` 的 `source_time_health` 以當輪保留的整份 archive 計算。核對 `archive_checked`、`future_before`、`future_after`、`corrected` 和 `unresolved_future`。後者只分已知來源與 other。殘留未來時間需核對來源原值、首次觀測及排程發稿情況。跨輪相加會重複計入相同文章。
+
 ## 編輯查證候選
 
 Lulu 讀取 `data/editorial-candidates.json` 時，先核對 `schema_version=1`、`status=ready`、`generated_at` 及 `generation_id`。後兩者須與同輪 `stories-merged.json` 的 `publisher_governance` 相符。治理失效時本輪輸出 `unavailable` 及空陣列，應等待下一輪。讀取時再確認 `effective_at ≤ 現在 < expires_at`。以 `event_id` 和 `phase_id` 追蹤事件，以 `article_id` 辨識後續文章。

@@ -640,6 +640,7 @@ PUBLIC_RAW_META_FIELDS: tuple[str, ...] = (
     "ingress",
     "publisher",
     "infoq_technical_feed",
+    "ithome_naive_clock",
     "provided_title_en",
     "provided_title_zh",
     "summary",
@@ -2890,6 +2891,10 @@ def fetch_tw_media_with_status(
                 seen_urls.add(normalized_url)
                 if title_key:
                     seen_title_keys.add(title_key)
+                if feed.get("source_id") == "ithome":
+                    value = entry.get("published") or entry.get("pubDate") or ""
+                    evidence["ithome_naive_clock"] = bool(re.fullmatch(
+                        r"\d{4}-\d\d-\d\d\s+\d{1,2}:\d\d:\d\d", str(value).strip()))
                 feed_items.append(
                     RawItem(
                         site_id=site_id,
@@ -3666,6 +3671,10 @@ def merge_raw_items_into_archive(
             "title": title, "url": url, "last_seen_at": iso(now),
         })
         if raw.published_at:
+            # Compare provider timestamps, not last run's corrected estimate.
+            if "source_published_at" in existing:
+                previous["published_at"] = existing.pop("source_published_at")
+                existing.pop("publication_time_basis", None)
             existing["published_at"] = iso(raw.published_at)
         apply_public_raw_meta(existing, raw)
         if aibase:
@@ -3691,6 +3700,57 @@ def merge_raw_items_into_archive(
             existing["content_language"] = merged_languages.get("title", default_language)
         article_versions.retain_change(existing, previous, now)
     return seen
+
+
+def normalize_source_times(archive: Archive, now: datetime) -> dict[str, Any]:
+    """Correct only known feed signatures before windowing, grouping and ranking."""
+    offset = timedelta(hours=8)
+    stats = {"archive_checked": len(archive), "future_before": 0, "future_after": 0,
+             "corrected": {}, "unresolved_future": {}}
+    for row in archive.values():
+        raw = brief_events.parse(row.get("source_published_at") or row.get("published_at"))
+        if not raw:
+            continue
+        stats["future_before"] += int(raw > now)
+        if row.get("site_id") not in {"tw_media", "opmlrss"} and raw <= now:
+            continue
+        seen = brief_events.parse(row.get("first_seen_at"))
+        host = host_of_url(row.get("url") or "")
+        resolved, basis = raw, None
+        if seen and seen <= now:
+            if (row.get("site_id") == "tw_media" and str(row.get("source")).casefold() == "ithome"
+                    and host in {"ithome.com.tw", "www.ithome.com.tw"}
+                    and row.get("ithome_naive_clock", True)
+                    and 1 <= raw.hour <= 12 and raw.minute == raw.month):
+                # The feed repeats the month in the minute field and omits AM/PM.
+                # Use observation for recent or impossible future hours on that local date.
+                # Older dates use the earlier possible hour to avoid reviving stale items.
+                local = seen + offset
+                hour = raw.replace(hour=raw.hour % 12, minute=0, second=0, microsecond=0)
+                if local.date() == raw.date() and local >= hour + timedelta(hours=12):
+                    hour += timedelta(hours=12)
+                if raw.date() == local.date() and local - hour < timedelta(hours=3):
+                    resolved, basis = seen, "ithome_first_seen"
+                elif hour <= local:
+                    # Never make a delayed historical import fresh at collection time.
+                    resolved, basis = hour - offset, "ithome_hour_estimate"
+            elif (row.get("site_id") == "opmlrss" and host in {"infoq.cn", "www.infoq.cn"}
+                  and timedelta(hours=6) <= raw - seen <= offset):
+                resolved, basis = raw - offset, "infoq_utc8"
+        if basis:
+            row["source_published_at"] = iso(raw)
+            row["published_at"] = iso(resolved)
+            row["publication_time_basis"] = basis
+            counts = stats["corrected"]
+            counts[basis] = counts.get(basis, 0) + 1
+        elif row.pop("publication_time_basis", None):
+            row["published_at"] = row.pop("source_published_at")
+        if resolved > now:
+            stats["future_after"] += 1
+            counts = stats["unresolved_future"]
+            key = host if host in {"ithome.com.tw", "www.ithome.com.tw", "infoq.cn", "www.infoq.cn"} else "other"
+            counts[key] = counts.get(key, 0) + 1
+    return stats
 
 
 def prune_archive_records(
@@ -5760,7 +5820,7 @@ def story_item_link(item: dict[str, Any]) -> dict[str, Any]:
     }
     if isinstance(item.get("publisher_links"), list):
         ref["publisher_links"] = item["publisher_links"][:24]
-    for key in ("source_published_date", "source_time_precision"):
+    for key in ("source_published_date", "source_time_precision", "source_published_at", "publication_time_basis"):
         if key in item:
             ref[key] = item[key]
     return ref
@@ -6548,6 +6608,7 @@ def main() -> int:
 
         # Resolver files inherit the same last-seen-based retention as archive.json.
         archive = prune_archive_records(archive, now, args.archive_days)
+        time_health = normalize_source_times(archive, now)
 
         # 24h view
         latest_items_all: list[dict[str, Any]] = []
@@ -6796,6 +6857,7 @@ def main() -> int:
                 and int(s.get("item_count") or 0) == 0
                 and not s.get("skipped")
             ],
+            "source_time_health": time_health,
             "fetched_raw_items": len(raw_items),
             "items_before_topic_filter": len(latest_items_all),
             "items_in_24h": len(latest_items_ai_dedup),

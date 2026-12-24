@@ -83,6 +83,7 @@ def public_article(ref, annotation):
     return {
         "article_id": ref["id"], "url": url, "domain": host,
         "published_at": ref.get("published_at"), "title": title, "summary": summary,
+        **{k: ref[k] for k in ("source_published_at", "publication_time_basis") if k in ref},
         "publisher_status": publisher["status"], "publisher_kind": policy["publisher_kind"],
         "retrieval": "bridge" if parsed.hostname in BRIDGE else "article",
         "admission": policy["admission_status"], "signals": signals, "topics": topics,

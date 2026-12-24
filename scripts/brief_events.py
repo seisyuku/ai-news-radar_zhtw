@@ -258,7 +258,8 @@ def _extract_claim(row: dict[str, Any], now: datetime) -> Claim:
     fallback = key_for(article_subject, "article")
     c = Claim(row, fallback, article_subject, "article",
               effective=min(when, now) if when else None,
-              basis="source_report" if parse(row.get("published_at")) else "first_observed")
+              basis=("first_observed" if row.get("publication_time_basis") == "ithome_first_seen"
+                     or not parse(row.get("published_at")) else "source_report"))
     if not when or when > now + timedelta(hours=6) or row.get("duplicate_of"):
         c.effective = None
         return c
@@ -984,7 +985,7 @@ def build_brief_events(*, stories: list[dict[str, Any]], archive_records: list[d
             r = {**c.row, **display.get(rid, {})}
             pub, status = corroboration.identity(c.row)
             refs.append({k: r.get(k) for k in ("id", "title", "title_zh", "title_en", "title_original", "summary", "summary_zh", "url", "source", "site_id", "published_at")} | {
-                k: r[k] for k in ("ingress", "publisher", "source_published_date", "source_time_precision") if k in r} | {
+                k: r[k] for k in ("ingress", "publisher", "source_published_date", "source_time_precision", "source_published_at", "publication_time_basis") if k in r} | {
                 "corroboration_key": pub, "corroboration_status": status,
                 "role": "context_unknown" if c.unknown_update else "active_phase" if rid in eligible_current_ids else "past_phase",
                 "phase_id": phases[assignment[rid]]["phase_id"]})
