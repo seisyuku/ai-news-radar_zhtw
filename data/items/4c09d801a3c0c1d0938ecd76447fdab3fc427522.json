@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "Amazon SES Mail Manager 现在会记录 SMTP 中继拒绝情况",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/ses-mail-manager-smtp-relay-logs",
-  "last_seen_at": "2026-12-24T01:35:38.803984Z",
+  "last_seen_at": "2026-12-24T02:05:39.716219Z",
   "summary": "Amazon Simple Email Service（SES）Mail Manager 规则集日志现在可以识别目标邮件服务器在 SMTP 中继操作期间拒绝的每位收件人，并包括有关每个规则操作所用资源的详细信息。SES Mail Manager 提供集中式网关，用于管理入站和出站电子邮件流量，并具备路由、筛选和归档功能。企业通常使用它来取代传统的托管 SMTP 中继，或简化与第三方邮箱提供商的集成。以前，SMTP 中继日志条目无法确定目标拒绝了哪些收件人或拒绝原因，因此客户无法判断哪些邮件需要跟进。 现在，当目标拒绝任何收件人时，SMTP 中继操作会记录失败，日志条目会列出每个被拒绝的收件人以及服务器返回的 SMTP 响应，例如 550 5.1.1 用户未知。规则操作的日志条目还包括操作上下文，例如 SMTP 中继 ID、邮件被写入的 Amazon S3 存储桶和对象键、邮件发布到的 Amazon SNS 主题、AWS Lambda 请求 ID 和返回的处置结果，以及 SES 发送的电子邮件的 ID。IT 和消息传递团队可以使用这些日志在传送失败时发出提醒，向原始发件人发送未送达通知，并跟踪每封邮件到达了哪些资源。 这些增强功能已在提供 SES Mail Manager 的所有 AWS 区域推出。 要了解更多信息，请参阅 Amazon SES 开发人员指南 中的 SES Mail Manager logging ，或访问 Amazon SES 产品页面。",
   "publisher_links": [
     "https://docs.aws.amazon.com/ses/latest/dg/eb-logging.html",
