@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "Amazon CloudWatch Logs 订阅筛选条件现在支持 OpenTelemetry 协议传输",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/cloudwatch-logs-otlp-delivery",
-  "last_seen_at": "2026-12-24T23:05:35.759604Z",
+  "last_seen_at": "2026-12-24T23:35:48.341005Z",
   "summary": "Amazon CloudWatch Logs 订阅筛选条件现在可以通过 HTTP 将日志和跟踪直接传输到 OpenTelemetry 协议（OTLP）端点。订阅筛选条件可将 CloudWatch 中的日志和跟踪事件近乎实时地传输到 Amazon Kinesis Data Streams、Amazon Data Firehose 和 AWS Lambda 等目标。 将 OpenTelemetry 作为统一标准的团队会通过 OTLP 将遥测数据发送到其选定后端。以前，将 CloudWatch 数据接入到这些工具需要构建并运维自定义解决方案，或使用 OpenTelemetry Collector 将流式数据转换为 OTLP 格式。现在，您可以将订阅筛选条件指向 OTLP 端点，CloudWatch 会在数秒内以原生 OTLP 格式传输日志和跟踪。未以 OpenTelemetry 格式摄取的日志将被转换为 OTLP 日志记录并补充其源日志组和源日志流信息，因此您可以在任何支持 OTel 的工具中根据跟踪查看关联日志。 订阅筛选条件的 OTLP 传输已所有 AWS 商业区域推出，但中东（巴林）和中东（阿联酋）区域除外。您可以使用 Amazon CloudWatch 控制台、AWS CLI 或 AWS SDK 创建订阅筛选条件。要开始使用，请参阅 CloudWatch Logs 订阅筛选条件文档 。",
   "publisher_links": [
     "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html"
