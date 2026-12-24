@@ -7,7 +7,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from functools import partial
-from email.utils import parseaddr
+from email.utils import parseaddr, parsedate_to_datetime
 import html
 import hashlib
 import json
@@ -85,7 +85,8 @@ def _subsource_failure(exc: Exception) -> dict[str, Any]:
         code = getattr(response, "status_code", None)
         return {"failure_kind": "http", "http_status": code,
                 "rate_limit_exhausted": code == 429 or headers.get("X-RateLimit-Remaining") == "0"}
-    for error, kind in ((requests.Timeout, "timeout"), (TimeoutError, "timeout"),
+    for error, kind in ((requests.TooManyRedirects, "redirect_loop"),
+                        (requests.Timeout, "timeout"), (TimeoutError, "timeout"),
                         (requests.exceptions.SSLError, "tls"), (requests.ConnectionError, "connection"),
                         (ValueError, "invalid_source")):
         if isinstance(exc, error):
@@ -1526,6 +1527,9 @@ def feed_entry_summary(entry: dict[str, Any], max_chars: int = 1600) -> str:
 
 
 def make_item_id(site_id: str, source: str, title: str, url: str) -> str:
+    if (site_id == "official_ai" and source == claude_code_source.SOURCE_NAME
+            and claude_code_source.is_release_url(url)):
+        source = claude_code_source.LEGACY_SOURCE_NAME
     key = "||".join(
         [
             site_id.strip().lower(),
@@ -1724,6 +1728,36 @@ def add_general_reader_fields(record, archive):
     return out
 
 
+class GoogleNewsAdapter(HTTPAdapter):
+    """One shared retry budget for the sequential Google News feeds per refresh."""
+
+    def __init__(self):
+        super().__init__(max_retries=0)
+        self.retries_used = 0
+        self.failures = 0
+
+    def send(self, request, **kwargs):
+        # Keep one attempt per feed even after a peer failed. Never inherit
+        # independent three-retry loops for a shared upstream outage.
+        for attempt in range(2):
+            try:
+                response = super().send(request, **kwargs)
+            except (requests.Timeout, requests.ConnectionError):
+                self.failures += 1
+                raise
+            if request.method != "GET" or response.status_code not in (429, 500, 502, 503, 504):
+                return response
+            self.failures += 1
+            if attempt or self.retries_used >= 2 or response.status_code == 429:
+                return response
+            delay = response.headers.get("Retry-After", "1").strip()
+            if not re.fullmatch(r"[0-2]", delay):
+                return response
+            response.close()
+            self.retries_used += 1
+            time.sleep(max(1, int(delay)))
+
+
 def create_session() -> requests.Session:
     session = requests.Session()
     retry = Retry(
@@ -1742,6 +1776,7 @@ def create_session() -> requests.Session:
     # 45-second provider call into a hidden multi-minute request and prevent
     # the translation loop from enforcing that budget.
     session.mount(GEMINI_API_ORIGIN, HTTPAdapter(max_retries=0))
+    session.mount("https://news.google.com/rss", GoogleNewsAdapter())
     # This optional source makes one request per refresh, including on 429.
     session.mount(claude_code_source.API_URL, HTTPAdapter(max_retries=0))
     session.headers.update({"User-Agent": BROWSER_UA, "Accept-Language": "zh-CN,zh;q=0.9"})
@@ -2583,8 +2618,53 @@ def fetch_runtimewire_models(session: requests.Session, now: datetime) -> list[R
     )
 
 
+def claude_retry_at(previous: dict[str, Any], now: datetime) -> datetime | None:
+    """Honor only a bounded cooldown for this child, including intervening skips."""
+    sites = (previous or {}).get("sites")
+    if not isinstance(sites, list):
+        return None
+    for site in sites:
+        if not isinstance(site, dict) or site.get("site_id") != "official_ai":
+            continue
+        if not isinstance(site.get("subsources"), list):
+            continue
+        for child in site["subsources"]:
+            if not isinstance(child, dict) or child.get("source_id") != claude_code_source.SOURCE_ID:
+                continue
+            deadline = parse_iso(child.get("retry_at"))
+            failed = parse_iso(child.get("last_failure_at"))
+            if (child.get("last_attempt_ok") is False and failed and deadline
+                    and failed <= now < deadline <= failed + timedelta(hours=1)):
+                return deadline
+    return None
+
+
+def _release_cooldown(exc: Exception, now: datetime) -> datetime | None:
+    """Only trust rate limits backed by the official release response."""
+    response = getattr(exc, "response", None)
+    if getattr(response, "status_code", None) not in (403, 429):
+        return None
+    headers = getattr(response, "headers", {}) or {}
+    reset = str(headers.get("X-RateLimit-Reset", "")).strip()
+    delay = str(headers.get("Retry-After", "")).strip()
+    if re.fullmatch(r"[0-9]{1,6}", delay):
+        return now + timedelta(seconds=min(3600, int(delay)))
+    if delay:
+        try:
+            when = parsedate_to_datetime(delay)
+            if when.tzinfo and when > now:
+                return min(when, now + timedelta(hours=1))
+        except (ValueError, TypeError, OverflowError):
+            pass
+    if headers.get("X-RateLimit-Remaining") == "0" and re.fullmatch(r"[0-9]{10}", reset):
+        when = datetime.fromtimestamp(int(reset), UTC)
+        if now < when <= now + timedelta(hours=1):
+            return when
+    return None
+
+
 def fetch_official_ai_updates_with_status(
-    session: requests.Session, now: datetime,
+    session: requests.Session, now: datetime, *, retry_at: datetime | None = None,
 ) -> tuple[list[RawItem], dict[str, Any]]:
     out: list[RawItem] = []
     subsources: list[dict[str, Any]] = []
@@ -2619,14 +2699,27 @@ def fetch_official_ai_updates_with_status(
     out.extend(items)
     subsources.append(status)
 
-    items, status = _group_subsource_status(
-        claude_code_source.SOURCE_ID,
-        lambda: [RawItem(site_id="official_ai", site_name="Official AI Updates",
-                         source=claude_code_source.SOURCE_NAME, title=row["title"], url=row["url"],
-                         published_at=row["published_at"], meta={"summary": row["summary"]})
-                 for row in claude_code_source.fetch_releases(session, now)],
-    )
-    out.extend(items)
+    if retry_at and retry_at > now:
+        status = {"source_id": claude_code_source.SOURCE_ID, "skipped": True, "ok": None,
+                  "item_count": 0, "duration_ms": 0, "error": None,
+                  "skip_reason": "release_rate_limit", "retry_at": iso(retry_at)}
+    else:
+        def fetch_versions():
+            nonlocal retry_at
+            try:
+                rows = claude_code_source.fetch_releases(session, now)
+            except requests.HTTPError as exc:
+                retry_at = _release_cooldown(exc, now)
+                raise
+            return [RawItem(site_id="official_ai", site_name="Official AI Updates",
+                            source=claude_code_source.SOURCE_NAME, title=row["title"], url=row["url"],
+                            published_at=row["published_at"], meta={"summary": row["summary"]})
+                    for row in rows]
+
+        items, status = _group_subsource_status(claude_code_source.SOURCE_ID, fetch_versions)
+        if retry_at and retry_at > now:
+            status["retry_at"] = iso(retry_at)
+        out.extend(items)
     subsources.append(status)
 
     return out, _group_source_details(subsources)
@@ -2991,7 +3084,7 @@ def fetch_aibase_with_status(
     ) for row in rows], status
 
 
-def collect_all(session: requests.Session, now: datetime) -> tuple[list[RawItem], list[dict[str, Any]]]:
+def collect_all(session: requests.Session, now: datetime, *, release_retry_at: datetime | None = None) -> tuple[list[RawItem], list[dict[str, Any]]]:
     tasks = [
         ("official_ai", "Official AI Updates", fetch_official_ai_updates),
         ("mistral_news", "Mistral News", fetch_mistral_news),
@@ -3023,7 +3116,10 @@ def collect_all(session: requests.Session, now: datetime) -> tuple[list[RawItem]
                     "curated_media": fetch_curated_ai_media_with_status,
                     "tw_media": fetch_tw_media_with_status,
                 }[site_id]
-                items, source_details = group_fetch(session, now)
+                if site_id == "official_ai" and release_retry_at:
+                    items, source_details = group_fetch(session, now, retry_at=release_retry_at)
+                else:
+                    items, source_details = group_fetch(session, now)
             else:
                 items = fn(session, now)
             count = len(items)
@@ -3031,7 +3127,11 @@ def collect_all(session: requests.Session, now: datetime) -> tuple[list[RawItem]
                 fetch_path = str(items[0].meta.get("feed_path") or "").strip() or None
             raw_items.extend(items)
         except Exception as exc:
-            error = str(exc)
+            if site_id == "kr36_ai":
+                source_details = _subsource_failure(exc)
+                error = source_details["failure_kind"]
+            else:
+                error = str(exc)
         elapsed_ms = int((time.perf_counter() - start) * 1000)
         status = {
             "site_id": site_id,
@@ -3233,6 +3333,19 @@ def parse_jike_public_items(
     return out
 
 
+def opml_children(feeds: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Use the subscription (not a mutable label or bridge target) for history."""
+    children = []
+    for feed in feeds:
+        key = hashlib.sha1(feed["feed_url"].encode("utf-8")).hexdigest()[:10]
+        child = {field: feed[field] for field in (
+            "ok", "skipped", "item_count", "duration_ms", "error", "failure_kind",
+            "http_status", "rate_limit_exhausted") if field in feed}
+        child["source_id"] = f"opmlrss:{key}"
+        children.append(child)
+    return children
+
+
 def fetch_opml_rss(
     now: datetime,
     opml_path: Path,
@@ -3291,6 +3404,7 @@ def fetch_opml_rss(
         feed_id = hashlib.sha1(feed_url.encode("utf-8")).hexdigest()[:10]
         start = time.perf_counter()
         error = None
+        diagnostics = {}
         local_items: list[RawItem] = []
 
         try:
@@ -3351,7 +3465,14 @@ def fetch_opml_rss(
                         )
                     )
         except Exception as exc:
-            error = str(exc)
+            diagnostics = _subsource_failure(exc)
+            error = diagnostics["failure_kind"]
+            if error == "http":
+                code = diagnostics.get("http_status")
+                if type(code) is not int or not 400 <= code <= 599:
+                    diagnostics.pop("http_status", None)
+                if not diagnostics.get("rate_limit_exhausted"):
+                    diagnostics.pop("rate_limit_exhausted", None)
 
         duration_ms = int((time.perf_counter() - start) * 1000)
         status = {
@@ -3364,6 +3485,7 @@ def fetch_opml_rss(
             "item_count": len(local_items),
             "duration_ms": duration_ms,
             "error": error,
+            **diagnostics,
             "skipped": False,
             "skip_reason": None,
             "replaced": bool(original_feed_url != feed_url),
@@ -3387,10 +3509,14 @@ def fetch_opml_rss(
     skipped_feeds = sum(1 for s in feed_statuses if s.get("skipped"))
     replaced_feeds = sum(1 for s in feed_statuses if s.get("replaced"))
 
+    partial = bool(failed_feeds and ok_feeds > skipped_feeds)
     summary_status = {
+        "subsources": opml_children(feed_statuses),
+        "degraded": partial,
+        "degraded_reason": "partial_subsource_failure" if partial else None,
         "site_id": "opmlrss",
         "site_name": "OPML RSS",
-        "ok": ok_feeds > 0,
+        "ok": ok_feeds > skipped_feeds or (ok_feeds > 0 and not failed_feeds),
         "partial_failures": failed_feeds,
         "item_count": len(out),
         "duration_ms": total_duration_ms,
@@ -3406,7 +3532,7 @@ def fetch_opml_rss(
 
 
 def normalize_reader_source_identity(record: dict[str, Any]) -> dict[str, Any]:
-    """Migrate legacy AIBASE reader records into the curated-media pool.
+    """Normalize historical source labels without changing article IDs.
 
     The source-health task remains internally named ``aibase`` so maintainers
     can diagnose it independently. Reader data uses the curated-media site ID
@@ -3415,6 +3541,13 @@ def normalize_reader_source_identity(record: dict[str, Any]) -> dict[str, Any]:
     """
 
     normalized = dict(record)
+    if (normalized.get("site_id") == "official_ai"
+            and normalized.get("source") == claude_code_source.LEGACY_SOURCE_NAME
+            and claude_code_source.is_release_url(str(normalized.get("url") or ""))):
+        normalized["source"] = claude_code_source.SOURCE_NAME
+        ingress = normalized.get("ingress")
+        if isinstance(ingress, dict) and ingress.get("source_id") == claude_code_source.SOURCE_ID:
+            normalized["ingress"] = {**ingress, "name": claude_code_source.SOURCE_NAME}
     if str(normalized.get("site_id") or "") == "aibase":
         normalized["site_id"] = "curated_media"
         normalized["site_name"] = "精選媒體"
@@ -5960,7 +6093,8 @@ def build_brief_event_payloads(stories, archive_records, previous_state, now, wi
                        and not evidence_policy.exclusion_reason(record)]
     rollout_anchor = None
     if (governance_api is signal_selection and signal_selection.SELECTION_POLICY
-            in {signal_selection.FUNDING_POLICY, signal_selection.ROLLOUT_POLICY, signal_selection.ROLLOUT_LEGACY_SELECTION}):
+            in {signal_selection.PRIVACY_POLICY, signal_selection.PRODUCT_POLICY, signal_selection.FUNDING_POLICY,
+                signal_selection.ROLLOUT_POLICY, signal_selection.ROLLOUT_LEGACY_SELECTION}):
         def rollout_anchor(row):
             annotated = add_reader_source_policy_fields(row)
             if not publisher_governance.admitted(annotated, "featured"):
@@ -6026,7 +6160,9 @@ def apply_brief_event_result(result, daily, merged):
         daily["selection_diagnostics"]["empty_reason"] = "governance_unavailable"
     if governance["schema_version"] == 2:
         daily["selection_diagnostics"].update(
-            selection_policy=signal_selection.SELECTION_POLICY,
+            rejection_counts=signal_selection.rejection_counts(
+                governance["events"], governance["daily_selected_event_ids"]),
+            selection_policy=governance["selection_policy"],
             core_count=sum(d["selection_class"] == "core" for d in qualified),
             supplement_candidate_count=sum(d["selection_class"] == "supplement" for d in candidates),
             default_visible_limit=signal_selection.DEFAULT_VISIBLE_LIMIT)
@@ -6357,7 +6493,13 @@ def main() -> int:
         session = create_session()
 
     with phase_timer("collect") as phase:
-        raw_items, statuses = collect_all(session, now)
+        retry_at = claude_retry_at(previous_source_status, now)
+        raw_items, statuses = collect_all(session, now, **({"release_retry_at": retry_at} if retry_at else {}))
+        if isinstance(session, requests.Session):
+            adapter = session.get_adapter("https://news.google.com/rss")
+            if isinstance(adapter, GoogleNewsAdapter):
+                phase["google_news_retries"] = adapter.retries_used
+                phase["google_news_failed_attempts"] = adapter.failures
         if aws_trial_active:
             raw_items.extend(collect_aws_english_trial(now, statuses))
 
@@ -6705,6 +6847,12 @@ def main() -> int:
         atomic_write_text(latest_all_path, json.dumps(sanitize_public_payload(latest_all_payload), ensure_ascii=False, separators=(",", ":")))
         status_payload["brief_events"] = brief_result.diagnostics
         status_payload["brief_selection"] = daily_brief_payload["selection_diagnostics"]
+        coverage = source_health.brief_coverage(
+            previous_source_status, int(now.timestamp()), len(daily_brief_payload["items"]),
+            stories_merged_payload["publisher_governance"]["status"] == "ready")
+        status_payload["brief_coverage"] = coverage
+        if coverage["over_12h"]:
+            print("::warning file=data/source-status.json,title=Brief coverage::No featured news for over 12 hours")
         status_payload["news_quality"] = news_quality.build(
             [record for record in archive.values() if not aws_english_trial.is_trial(record)],
             latest_items_all_dedup, [row for row in latest_items_ai_dedup if not aws_english_trial.is_trial(row)],

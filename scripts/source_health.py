@@ -27,6 +27,7 @@ class HealthHistory(TypedDict, total=False):
     first_failure_at: str | None
     last_failure_at: str | None
     last_success_at: str | None
+    recovered_at: str | None
     last_run_at: str | None
     persistent_failure: bool
     degraded: bool
@@ -84,7 +85,7 @@ def fetch_subsource_with_status(
         if classify:
             details = classify(exc)
             kind = details.get("failure_kind")
-            if kind in ("timeout", "connection", "http", "tls", "invalid_source", "other"):
+            if kind in ("timeout", "connection", "http", "tls", "redirect_loop", "invalid_source", "other"):
                 status["failure_kind"] = kind
             code = details.get("http_status")
             if type(code) is int and 400 <= code <= 599:
@@ -232,6 +233,10 @@ def apply_subsource_health_history(
             row, old, now_iso, threshold, outcome=None if skipped else row.get("ok") is True,
             last_success_at=last_success_at,
         )
+        if not skipped and row.get("ok") and old.get("last_attempt_ok") is False:
+            row["recovered_at"] = now_iso
+        elif _history_timestamp(old.get("recovered_at")):
+            row["recovered_at"] = old["recovered_at"]
         if skipped:
             if row["last_attempt_ok"] is False:
                 row["degraded"] = True
@@ -331,3 +336,39 @@ def report_persistent_source_failures(persistent_failures: list[PersistentFailur
                 f"| {source_label} | {failure['consecutive_failures']} | "
                 f"{failure.get('first_failure_at') or 'unknown'} | {error} |\n"
             )
+
+
+def brief_coverage(previous, timestamp, selected_count, ready):
+    """Observe completed refreshes only. Never feed this history to selection."""
+    prior = previous.get("brief_coverage")
+    history = prior.get("samples") if isinstance(prior, dict) else None
+    day = 86400
+    # UTC seconds, 1 = empty, 0 = populated, -1 = unavailable.
+    samples = {}
+    if isinstance(history, list):
+        for row in history[-4096:]:
+            if (isinstance(row, list) and len(row) == 2 and all(type(v) is int for v in row)
+                    and timestamp - 14 * day <= row[0] < timestamp and row[1] in (-1, 0, 1)):
+                samples[row[0]] = row[1]
+    samples[timestamp] = int(selected_count == 0) if ready else -1
+    rows = sorted(samples.items())[-4096:]
+    result = {"samples": [[ts, value] for ts, value in rows]}
+    for days in (7, 14):
+        start = timestamp - days * day
+        window = [(ts, v) for ts, v in rows if ts > start]
+        observed = sum(v >= 0 for _, v in window)
+        empty = sum(v == 1 for _, v in window)
+        result[f"last_{days}d"] = {
+            "observed": observed, "empty": empty, "unavailable": len(window) - observed,
+            "empty_percent": round(100 * empty / observed, 2) if observed else None,
+            "partial": window[0][0] > start + 7200 or any(
+                b[0] - a[0] > 7200 for a, b in zip(window, window[1:])),
+        }
+    since = timestamp
+    for ts, value in reversed(rows):
+        if value != 1 or since - ts > 7200:
+            break
+        since = ts
+    result["empty_seconds"] = timestamp - since
+    result["over_12h"] = timestamp - since > 12 * 3600
+    return result

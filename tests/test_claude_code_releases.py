@@ -195,3 +195,21 @@ def test_slow_release_body_stops_without_delaying_other_feeds(monkeypatch):
     monkeypatch.setattr(source, "monotonic", lambda: next(ticks))
     _, group, child = fetch_group(monkeypatch, ReleaseResponse())
     assert group["ok"] and group["degraded"] and child["error"] == "fetch_failed"
+
+
+def test_release_rename_preserves_legacy_archive_and_permalink(tmp_path):
+    url = source.RELEASE_URL_PREFIX + "v2.1.352"
+    key = "7a32eb3f9be118761a7380dce1058619d2d83c00"
+    old = {"id": key, "site_id": "official_ai", "source": "Claude Code Releases",
+           "title": "Claude Code v2.1.352", "url": url,
+           "ingress": {"source_id": source.SOURCE_ID, "name": "Claude Code Releases"}}
+    path = tmp_path / "archive.json"
+    path.write_text(json.dumps({"items": [old]}))
+    archive = u.load_archive(path)
+    row = archive[key]
+    assert source.SOURCE_NAME == "GitHub 公開版本公告（Claude Code）"
+    assert row["source"] == row["ingress"]["name"] == source.SOURCE_NAME
+    assert corroboration.identity(old) == corroboration.identity(row) == ("publisher:anthropic", "identified")
+    assert u.make_item_id("official_ai", row["source"], row["title"], url) == key
+    assert u.normalize_reader_source_identity({**old, "site_id": "opmlrss"})["source"] == old["source"]
+    assert u.normalize_reader_source_identity({**old, "url": "https://example.org/"})["source"] == old["source"]

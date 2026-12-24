@@ -12,9 +12,11 @@ AIBase 已退出正式自動採集。歷史文章沿用原有 ID 與永久連結
 
 依維護者裁決，既有正式刷新以 `--aws-english-trial` 持續啟用，累積足夠的平日資料後再決定是否取消。從 `source-status.json` 的英文子來源讀健康與單輪收件量，`aws_english_trial` 記錄當期合格、獨有、同事件與原卡補證數。評估時按 AWS 公告網址合併跨輪重複計數。
 
-## 2026-12-01 Claude Code Releases P1
+## 2026-12-01 GitHub 公開版本公告（Claude Code）P1
 
-來源入口為 `official_ai/claude_code_releases`。每輪透過 [GitHub Releases API](https://api.github.com/repos/anthropics/claude-code/releases?per_page=8) 讀取固定一頁，最多 8 筆與 1 MB，回補窗為七天。只收正式發布且有具體功能、權限、相容性、成本、工作流或重大修正的版本。每個版本保留官方連結、`published_at` 和最多三項原始版本說明。一次請求，遇限流或逾時由既有子來源健康記錄。相同版本重抓保留文章 ID；同一窗口中的不同版本分別保留。
+若 GitHub 回傳 403 或 429 且附有效 Retry-After，或明示配額耗盡並提供一小時內的重設時間，記錄 `retry_at`，最多暫停一小時。期間只跳過此子來源，保留失敗歷史，到期後由例行刷新再試。缺乏時間證據時下輪照常請求。保留 API 的正式版與發布時間判斷。
+
+來源入口為 `official_ai/claude_code_releases`。讀者顯示名稱為「GitHub 公開版本公告（Claude Code）」。永久文章 ID 沿用原來源名稱計算，重新收件不另建文章。每輪透過 [GitHub Releases API](https://api.github.com/repos/anthropics/claude-code/releases?per_page=8) 讀取固定一頁，最多 8 筆與 1 MB，回補窗為七天。只收正式發布且有具體功能、權限、相容性、成本、工作流或重大修正的版本。每個版本保留官方連結、`published_at` 和最多三項原始版本說明。一次請求，遇限流或逾時由既有子來源健康記錄。相同版本重抓保留文章 ID；同一窗口中的不同版本分別保留。
 
 來源範圍限 `github.com/anthropics/claude-code/releases/tag/` 的正式版網址，沿用 Anthropic 身分與同一佐證鍵。此範圍為官方 rank 0，使用權限限一般新聞。兩份實網樣本與實際收件入口均解析出 `v2.1.333`、`v2.1.332`。
 

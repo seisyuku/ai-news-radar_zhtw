@@ -6,6 +6,8 @@ their registries, paid-source interval gates and public payload sanitization
 remain in `scripts/update_news.py`. Source acceptance and product boundaries
 remain governed by [SOURCE_COVERAGE.md](SOURCE_COVERAGE.md).
 
+OPML subscriptions use `opmlrss:` plus the first ten hexadecimal digits of the original feed URL's SHA-1 digest. Duplicate display names remain independent. A redirect loop reports `redirect_loop` without the exception text. Three consecutive failed attempts trigger persistent reporting even when peers succeed. Skips preserve history. A successful attempt after failure clears the streak and records `recovered_at`.
+
 ## Module API
 
 | Function | Input and result | Effects |

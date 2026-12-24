@@ -1,5 +1,19 @@
 # Operations Notes
 
+## 今日重點空白監測
+
+`source-status.json` 的 `brief_coverage` 只做觀察，不參與選稿。每輪以生成時間（UTC 秒）及狀態記錄一筆，保留 14 天，最多 4096 筆。1 代表空白、0 代表有入選、-1 代表治理不可用。相同秒重跑覆蓋當輪。部署後由例行刷新累積，沒有歷史資料時不回填。
+
+`last_7d` 和 `last_14d` 排除窗口起點及治理不可用的輪次，以空白輪數除以有效輪數計算百分比。無有效樣本時為 null。窗口開頭或相鄰紀錄缺口超過兩小時，標記 `partial`。沒有執行的刷新不計空白。對照時一併看 observed、unavailable 與 partial。
+
+`empty_seconds` 記錄本段可觀察的連續空白時長。有入選、治理不可用、刷新間隔超過兩小時均中斷計時。超過 12 小時後 `over_12h` 為 true，例行刷新日誌顯示警告。沿用既有工作流程，不外發通知。
+
+## 共用來源及摘要補試
+
+Google News RSS（含 36Kr）每個來源保留首次請求。500、502、503、504 每個來源最多補試一次，每輪合計兩次。429 或要求等待超過兩秒時不立即補試。採集階段以 `google_news_retries` 與 `google_news_failed_attempts` 分別記錄補試及失敗嘗試。
+
+摘要以 `repair_outcomes` 依首輪錯因統計補試結果，`final_failure_reasons` 記錄最終錯因。同一素材與模型連續兩輪初稿及補試皆因相同原因失敗，六小時冷卻到期後仍可產生初稿。若再次遇到同一原因，略過補試並增加 `repeated_repair_skips`。
+
 ## 2026-11-28 全系統狀態機重構正式發布
 
 `6914f48cc0e2` 後端、`aca6e13bab42` 正常刷新、`a2b936eaf015` 前端依序發布。[後端離線 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46101020209)、[後端 Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46101019558)、[正常刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46101142952)、[資料 Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46101277612)、[前端離線 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46101403543)、[資產版本](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46101403526)、[前端 Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46101402847)均成功。前端六份共同資產採 `20261128-reader-time1`。

@@ -5,7 +5,9 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
   const POLICY = "publisher-governance-v1";
-  const CURRENT_POLICY = "impact-v6.6-funding-evidence";
+  const CURRENT_POLICY = "impact-v6.8-data-use";
+  const V67 = "impact-v6.7-product-evidence";
+  const V66 = "impact-v6.6-funding-evidence";
   const V65 = "impact-v6.5-rollout-plans";
   const V64 = "impact-v6.4-rollout-identity";
   const ROLLOUT_LEGACY_SELECTION = "impact-v6.5-rollout-legacy-selection";
@@ -69,7 +71,7 @@
       || !unique(s.qualifiers) || !subset(s.qualifiers, ["provider_claim", "unreleased"])
       || !validSpans(s, ref) || !Array.isArray(ref.source_links) || ref.source_links.length > 24
       || ref.source_links.some((u) => !safeUrl(u)) || typeof ref.source_site_name !== "string") return false;
-    if (Object.hasOwn(s, "personnel_impact") && (![V4, V5, V51, V52, V6, V61, V62, V63, V64, CURRENT_POLICY, V65, ROLLOUT_LEGACY_SELECTION].includes(selectionPolicy)
+    if (Object.hasOwn(s, "personnel_impact") && (![V4, V5, V51, V52, V6, V61, V62, V63, V64, V66, V67, CURRENT_POLICY, V65, ROLLOUT_LEGACY_SELECTION].includes(selectionPolicy)
       || s.kind !== "industry_news" || ![15, 20, 30].includes(s.personnel_impact))) return false;
     if (s.kind === null) return !s.spans.length && !s.urls.length && !s.qualifiers.length;
     if (a.qualification.scope !== "in_scope" || !s.spans.length || a.qualification.core_evidence.some((e) => e.status === "conflict")) return false;
@@ -112,7 +114,7 @@
   const ACCESS_BLOCKED = /傳聞|據傳|暫不開放|不再支援|否認開放|not yet available|denies launching|預計|將於|即將|計畫|尚未開放|未來.{0,12}(?:開放|預覽)|rumou?r|plans? to|will launch|coming soon|how to|懶人包|總整理|raises? .{0,15}million|募資|融資/i;
   function accessBlocked(title, summary) {
     const text = title + "\n" + summary;
-    return ACCESS_BLOCKED.test(text) || /[?？]|尚未|未開放|未开放|尚不|無法註冊|无法注册|限(?:受邀|邀請)|僅限|候補|候补|邀請碼|邀请码|限量測試|封閉測試|封闭测试|尚待|下(?:月|週|周|季度)|明年|預告|預計|即將|計畫|傳聞|據傳|如果|如何|教學|心得|懶人包|\b(?:if|might|may|could|rumou?rs?|reportedly|plans? to|expected to|will (?:launch|open|roll out|be available)|not|never|denies|waitlist(?:ed)?|waiting list|invite.only|invitation.only|select (?:accounts|users)|next (?:month|week|year)|closed (?:beta|preview)|how to|tutorial)\b/i.test(text);
+    return ACCESS_BLOCKED.test(text) || /[?？…]|尚未|未開放|未开放|尚不|無法註冊|无法注册|限(?:受邀|邀請)|僅限|候補|候补|邀請碼|邀请码|限量測試|封閉測試|封闭测试|尚待|下(?:月|週|周|季度)|明年|預告|預計|即將|計畫|傳聞|據傳|如果|如何|教學|心得|懶人包|\b(?:if|might|may|could|rumou?rs?|reportedly|plans? to|expected to|will (?:launch|open|roll out|be available)|not|never|denies|waitlist(?:ed)?|waiting list|invite.only|invitation.only|select (?:accounts|users)|next (?:month|week|year)|closed (?:beta|preview)|how to|tutorial)\b/i.test(text);
   }
 
   function accessSubject(title, summary) {
@@ -420,7 +422,78 @@
       && !hedge.test(assertion) && !UNCONFIRMED.test(assertion);
   }
 
-  function impactScore(native, basis, personnelImpact, modelRelease = false, current = true, access = true, generalAccess = true, namedAccess = true, pathways = true, boundPurchase = true, boundEvidence = true, boundFunding = false) {
+  // Keep native evidence aligned with scripts/product_evidence.py.
+  function productEvidence(title, summary, modelRelease = false) {
+    const BLOCK = /傳聞|否認|預計|尚未|即將|將於|未來|不再|無法|未開放|傳出|不支援|取消|停止|未推出|尚無|[?？…]|\.\.\.|\b(?:rumou?rs?|may|might|could|plans? to|will|not|never|denies|no longer|coming soon|reportedly)\b/iu;
+    const VERTICAL = /^(?:The (?:new )?)?([A-Z][A-Za-z0-9.-]+ for [A-Z][A-Za-z]+(?: [A-Z][A-Za-z]+){0,2}) (?:gets smarter with|adds support for|now supports|adds|gets new) /u;
+    const FEATURE = /\b(?:improved|expanded|adds?|new|enhanced) [a-z -]{1,45}(search|data|tools|analysis|screening|reports|workflows)\b/gu;
+    const MOBILE = /([A-Za-z][A-Za-z0-9.-]+)\s*推出\s*([A-Za-z][A-Za-z0-9.-]+)\s*(?:手機版|行動版|原生行動應用)/u;
+    const CONTROL = /(?:可|能|透過手機)[^。；！？\n]{0,65}(?:核准|拒絕|審查|控制|指派)[^。；！？\n]{0,25}(?:指令|程式碼|變更|代理|任務)/u;
+    const MODEL = /(?:launches|releases|introduces) ([A-Za-z][A-Za-z0-9-]+) [A-Za-z]*[0-9]+(?:\.[0-9]+)+/iu;
+    const LIVE = /^(?:The (?:smaller |new )?model|It) (?:takes|supports|accepts) [^.;!?\n]{1,80} (?:input|inputs) and is (?:rolling out now across|now available in) ([A-Za-z0-9-]+)(?:'s|’s) apps\b/iu;
+    const VERSION = /推出\s*([A-Za-z][A-Za-z0-9-]+)\s*([0-9]+(?:\.[0-9]+)+)(?![0-9.])/u;
+    const TERMS = /(?:維持|沿用)(?:原有|既有)?定價|價格不變|免費開放|開放下載/u;
+    if (!summary || BLOCK.test(title)) return null;
+    const live = modelRelease && title.match(MODEL);
+    if (live) {
+      const clause = summary.split(",", 1)[0], match = clause.match(LIVE);
+      if (match && match[1].toLowerCase() === live[1].toLowerCase() && !BLOCK.test(clause)) return "model";
+    }
+    if (BLOCK.test(summary)) return null;
+    const product = title.match(VERTICAL);
+    if (product) {
+      const name = product[1].replace(/\./g, "\\.");
+      const prefix = summary.match(new RegExp("^(?:Explore (?:the new )?)?" + name + "(?: with [\\w.-]+(?: [\\w.-]+)?)?: "));
+      if (prefix && new Set([...summary.slice(prefix[0].length).split(/[.;\n]/)[0].toLowerCase().matchAll(FEATURE)].map(m => m[1])).size >= 2) return "vertical";
+    }
+    const mobile = title.match(MOBILE);
+    if (mobile) {
+      const [, vendor, name] = mobile;
+      const clause = summary.split(/[。；！？\n]/)[0];
+      const subject = new RegExp("^" + vendor.replace(/\./g, "\\.") + "(?![A-Za-z0-9.-]).{0,52}推出.{0,24}(?<![A-Za-z0-9.-])"
+        + name.replace(/\./g, "\\.") + "(?![A-Za-z0-9.-])", "u");
+      if (!["Android", "iOS"].includes(name) && subject.test(clause)
+          && clause.includes("Android") && clause.includes("iOS")
+          && CONTROL.test(clause) && /AI\s*代理/.test(clause)) return "mobile:" + vendor.toLowerCase() + ":" + name.toLowerCase();
+    }
+    const version = modelRelease && title.match(VERSION);
+    if (version) {
+      const name = version[1], number = version[2].replace(/\./g, "\\.");
+      if (new RegExp("推出\\s*" + name + "(?: [A-Za-z]+)?\\s*" + number
+        + "(?![0-9.])[^。；\\n]{1,120}(?:能力|推理|視覺|程式設計)[^。；\\n]{0,60}(?:" + TERMS.source + ")", "u").test(summary)) return "model";
+    }
+    return null;
+  }
+
+  function privacyChange(title, summary) {
+    const DATA_TITLE = /(?<![A-Za-z0-9])(?:AI|ChatGPT|Claude|Gemini)\s*(?:chats?|conversations?|assistant|agent|對話|聊天|助理|代理)/iu;
+    const USE = /(?:ad system|targeted ads|personalized (?:[a-z]+ ){0,4}(?:ads|advertising)|ad targeting|advertising|廣告系統|個人化廣告|廣告投放|cross-service (?:sharing|personalization)|across (?:apps|services)|model training|跨服務(?:共享|分享|串接)|模型訓練)/iu;
+    const FLOW = /(?:\b(?:feeds?|sends?|shares?|uses?|passes?|connects?)\b|提供|用於|傳送|分享|匯入|送入|串接)[^。；.!?\n]{0,90}(?:ad system|\bads\b|advertising|ad targeting|廣告|across (?:apps|services)|cross-service (?:sharing|personalization)|(?:train models|model training)|跨服務(?:共享|分享|串接)|模型訓練)/iu;
+    const DEFAULT_ON = /(?:data sharing|sharing|personalization|model training) is (?:turned |switched )?(?:on|enabled) by default|(?:資料分享|資料共享|個人化設定|資料分享設定|模型訓練)(?:已|為)?預設(?:為)?(?:開啟|啟用|開放)/iu;
+    const CONTROL_OFF = /(?:can|may) (?:turn (?:it|this|sharing) off|opt out|disable (?:it|sharing|this))|(?:可|能)(?:以|自行|手動|隨時|在設定中|選擇){0,3}(?:關閉|停用|退出)/iu;
+    const UNCERTAIN = /(?:[?？…]|\.\.\.|尚未|否認|傳聞|計畫|預計|將於|即將|不能|不可|無法|取消|並未|不會|不再|未經|\b(?:will|would|could|might|never|not|denies|plans? to|no longer|reportedly|rumou?rs?|cannot|can['’]t|won['’]t|doesn['’]t|isn['’]t)\b)/iu;
+    if (!DATA_TITLE.test(title) || !USE.test(title) || UNCERTAIN.test(title)) return false;
+    const clauses = summary.split(/[。！!\n]|[.](?=\s|$)/u);
+    const names = title.match(/(?<![A-Za-z0-9])[A-Z][A-Za-z0-9-]{2,}/g) || [];
+    return clauses.some((clause, index) => {
+      if (!DEFAULT_ON.test(clause) || !CONTROL_OFF.test(clause)) return false;
+      const context = clauses.slice(Math.max(0, index - 1), index + 1).join(" ");
+      const flow = FLOW.test(clause) ? clause : clauses[index - 1] || "";
+      if (!/\b(?:chat[s]?|conversations?|preferences|data|history|messages?)\b|對話|偏好|資料|聊天/iu.test(flow)) return false;
+      if (flow !== clause && !/^\s*(?:Data sharing|Sharing|Personalization|Model training|資料分享|資料共享|個人化設定|模型訓練)/iu.test(clause)) return false;
+      return !UNCERTAIN.test(context) && FLOW.test(flow) && names.some(name =>
+        !["The", "New", "How", "Why", "For", "Ads", "Your", "Chat", "Data"].includes(name)
+        && new RegExp("(?<![A-Za-z0-9])" + name + "(?![A-Za-z0-9])").test(flow));
+    });
+  }
+
+  function productKey(native) {
+    const bounded = s => Array.from(String(s || "").split(/延伸閱讀|延伸阅读|相關文章|相关文章|read more|related articles/i)[0]).slice(0, 1600).join("");
+    const key = productEvidence(bounded(native?.title_original || native?.title), bounded(native?.summary));
+    return key?.startsWith("mobile:") ? key : null;
+  }
+
+  function impactScore(native, basis, personnelImpact, modelRelease = false, current = true, access = true, generalAccess = true, namedAccess = true, pathways = true, boundPurchase = true, boundEvidence = true, boundFunding = false, products = true, privacy = true) {
     const bounded = (s) => Array.from(String(s || "").split(/延伸閱讀|延伸阅读|相關文章|相关文章|read more|related articles/i)[0]).slice(0, 1600).join("");
     const title = bounded(native?.title_original || native?.title), summary = bounded(native?.summary);
     if (!title) return { i: 0, p: 0, e: 0, c: 0, total: 0, passes: false };
@@ -532,6 +605,14 @@
       }
     }
     if (pathways && access && c === 20 && !funding) i = Math.max(i, pathwayImpact(title, summary));
+    if (products && access && c === 20 && !funding && !capital && !content) {
+      const evidence = productEvidence(title, summary, modelRelease);
+      if (privacy && basis === "industry_news" && privacyChange(title, summary)) {
+        i = Math.max(i, 5); p = 20; e = 20;
+      }
+      if (evidence) e = 20;
+      if (evidence === "vertical") { i = Math.max(i, 5); p = 20; }
+    }
     const total = i + p + e + c;
     return { i, p, e, c, total, passes: total >= 70 && (i >= 30 || p === 20) };
   }
@@ -557,7 +638,7 @@
     return primary.length ? primary : fallback;
   }
 
-  function selectIds(decisions, limit = 20, target = 5, mixed = true, boundPurchase = true, boundEvidence = true, protectFallback = false, dedupeLegacyRollout = false) {
+  function selectIds(decisions, limit = 20, target = 5, mixed = true, boundPurchase = true, boundEvidence = true, protectFallback = false, dedupeLegacyRollout = false, products = true) {
     const selected = [], counts = new Map();
     const rest = selectionPool(decisions, mixed);
     const primaries = rest.filter(d => d.supplement_impact.passes).length;
@@ -583,34 +664,37 @@
         if (seenRollouts.has(product)) continue;
         seenRollouts.add(product);
       }
+      const productId = products && productKey(native);
+      if (productId && seenRollouts.has(productId)) continue;
+      if (productId) seenRollouts.add(productId);
       selected.push(d.brief_event_id); counts.set(key(d),(counts.get(key(d)) || 0)+1);
     }
     return selected;
   }
 
-  const MIXED_POLICIES = [V5, V51, V52, V6, V61, V62, V63, V64, CURRENT_POLICY, V65, ROLLOUT_LEGACY_SELECTION];
-  const BOUND_PURCHASE_POLICIES = [V61, V62, V63, V64, CURRENT_POLICY, V65, ROLLOUT_LEGACY_SELECTION];
-  const BOUND_EVIDENCE_POLICIES = [V62, V63, V64, CURRENT_POLICY, V65, ROLLOUT_LEGACY_SELECTION];
+  const MIXED_POLICIES = [V5, V51, V52, V6, V61, V62, V63, V64, V66, V67, CURRENT_POLICY, V65, ROLLOUT_LEGACY_SELECTION];
+  const BOUND_PURCHASE_POLICIES = [V61, V62, V63, V64, V66, V67, CURRENT_POLICY, V65, ROLLOUT_LEGACY_SELECTION];
+  const BOUND_EVIDENCE_POLICIES = [V62, V63, V64, V66, V67, CURRENT_POLICY, V65, ROLLOUT_LEGACY_SELECTION];
 
   function impactForPolicy(native, basis, personnel, modelRelease, policy) {
     const access = MIXED_POLICIES.includes(policy);
     return impactScore(native, basis, personnel, modelRelease, access || policy === V4, access,
-      [V51, V52, V6, V61, V62, V63, V64, CURRENT_POLICY, V65, ROLLOUT_LEGACY_SELECTION].includes(policy),
-      [V52, V6, V61, V62, V63, V64, CURRENT_POLICY, V65, ROLLOUT_LEGACY_SELECTION].includes(policy),
-      [V6, V61, V62, V63, V64, CURRENT_POLICY, V65, ROLLOUT_LEGACY_SELECTION].includes(policy),
-      BOUND_PURCHASE_POLICIES.includes(policy), BOUND_EVIDENCE_POLICIES.includes(policy), policy === CURRENT_POLICY);
+      [V51, V52, V6, V61, V62, V63, V64, V66, V67, CURRENT_POLICY, V65, ROLLOUT_LEGACY_SELECTION].includes(policy),
+      [V52, V6, V61, V62, V63, V64, V66, V67, CURRENT_POLICY, V65, ROLLOUT_LEGACY_SELECTION].includes(policy),
+      [V6, V61, V62, V63, V64, V66, V67, CURRENT_POLICY, V65, ROLLOUT_LEGACY_SELECTION].includes(policy),
+      BOUND_PURCHASE_POLICIES.includes(policy), BOUND_EVIDENCE_POLICIES.includes(policy), [V66, V67, CURRENT_POLICY].includes(policy), [V67, CURRENT_POLICY].includes(policy), policy === CURRENT_POLICY);
   }
 
   function selectForPolicy(decisions, policy) {
     return selectIds(decisions, 20, 5, MIXED_POLICIES.includes(policy),
-      BOUND_PURCHASE_POLICIES.includes(policy), BOUND_EVIDENCE_POLICIES.includes(policy), ![V63, V64, CURRENT_POLICY, V65, ROLLOUT_LEGACY_SELECTION].includes(policy), ![V64, CURRENT_POLICY, V65].includes(policy));
+      BOUND_PURCHASE_POLICIES.includes(policy), BOUND_EVIDENCE_POLICIES.includes(policy), ![V63, V64, V66, V67, CURRENT_POLICY, V65, ROLLOUT_LEGACY_SELECTION].includes(policy), ![V64, V66, V67, CURRENT_POLICY, V65].includes(policy), [V67, CURRENT_POLICY].includes(policy));
   }
 
   function valid(parent, now = Date.now()) {
     try {
       const g = parent?.publisher_governance, p = parent?.brief_events;
       if (!g || !p || g.record_type !== "publisher_governance_projection" || g.schema_version !== 2
-        || !["impact-v3-empty-fallback", V4, V5, V51, V52, V6, V61, V62, V63, V64, CURRENT_POLICY, V65, ROLLOUT_LEGACY_SELECTION].includes(g.selection_policy) || g.default_visible_limit !== 5
+        || !["impact-v3-empty-fallback", V4, V5, V51, V52, V6, V61, V62, V63, V64, V66, V67, CURRENT_POLICY, V65, ROLLOUT_LEGACY_SELECTION].includes(g.selection_policy) || g.default_visible_limit !== 5
         || g.policy_id !== POLICY || g.status !== "ready" || !/^[0-9a-f]{64}$/.test(g.registry_revision || "")
         || !/^pg2_[0-9a-f]{24}$/.test(g.generation_id || "") || !/^bg1_[0-9a-f]{24}$/.test(p.generation_id || "")
         || !/^[0-9a-f]{64}$/.test(p.state_revision || "") || !["ready", "recovered"].includes(p.status)
@@ -818,7 +902,11 @@
     const mixed = MIXED_POLICIES.includes(g.selection_policy);
     const chosen = new Set(selectForPolicy(eligible, g.selection_policy));
     const pool = selectionPool(eligible, mixed).filter(d => !mixed || d.selection_tier === "primary" || chosen.has(d.brief_event_id));
-    const ids = new Set(pool.filter(d => !cached || d.selection_tier === "primary").map(d => d.brief_event_id));
+    const selectedProducts = new Set([V67, CURRENT_POLICY].includes(g.selection_policy)
+      ? pool.filter(d => chosen.has(d.brief_event_id)).map(d => productKey(d.featured_primary_item.source_material)).filter(Boolean) : []);
+    const ids = new Set(pool.filter(d => (!cached || d.selection_tier === "primary")
+      && (chosen.has(d.brief_event_id) || !selectedProducts.has(productKey(d.featured_primary_item.source_material))))
+      .map(d => d.brief_event_id));
     const events = active.filter(e => ids.has(e.brief_event_id)).map((e) => view(e, decisions.get(e.brief_event_id)));
     return { projection: { ...p, events }, governance: g, cached };
   }

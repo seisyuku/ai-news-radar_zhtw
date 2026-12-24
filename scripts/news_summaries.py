@@ -50,7 +50,7 @@ _OUTPUT_BLOCKLIST = (
     "AIza",
     "gsk_",
 )
-_VERSIONED_NAME_RE = re.compile(r"[A-Za-z][A-Za-z0-9]*(?:[._-][A-Za-z0-9]+)+")
+_VERSIONED_NAME_RE = re.compile(r"(?<![a-zA-Z0-9])[A-Za-z][A-Za-z0-9]*(?:[._-][A-Za-z0-9]+)+")
 _SUMMARY_S2T = None
 _SUMMARY_S2T_LOAD_FAILED = False
 
@@ -238,9 +238,9 @@ def make_groq_generator(
 
 def _repair_instruction(reason: str) -> str:
     feedback = {
-        "validation_length": "長度不合格；重新寫成 50 至 90 個總字元，只採來源中的核心事實，不補背景或截斷句子。",
-        "validation_numeric_grounding": "數字不合格；只使用來源已有的數值、單位與幣別，這次請沿用來源的數字與單位原樣，不換算。",
-        "validation_required_name": "遺漏必要模型版本；保留標題中的完整模型版本，刪減其他非核心細節。",
+        "validation_length": "長度不合格。用兩個短句交代主體、行動與適用條件，合計 50 至 90 字元。英文、數字、空格與標點也計入。資訊不足時依原規則回覆。",
+        "validation_numeric_grounding": "數字不合格。先保留標題必要版本。刪除非必要數字、排名及倍數。必要金額、日期或量測值須連同原單位、幣別與條件直接沿用，不換算、不推算，無法保留條件就省略該項主張。",
+        "validation_required_name": "遺漏必要版本。逐一核對標題內含數字的完整版本名稱，保留連字號、小數點與後綴，刪減其他細節。",
         "validation_language": "語言不合格；使用臺灣繁體中文，保留產品專名。",
         "provider_schema": "格式不合格；只輸出具有非空 summary 字串的 JSON 物件。",
     }[reason]
@@ -428,6 +428,9 @@ def summarize_stories(
         "repair_attempts": 0,
         "repair_success": 0,
         "final_failed": 0,
+        "repair_outcomes": {},
+        "repeated_repair_skips": 0,
+        "final_failure_reasons": {},
         "rejection_cache_hits": 0,
         "ineligible": 0,
         "max_new": max(0, int(max_new)),
@@ -483,15 +486,21 @@ def summarize_stories(
         if isinstance(rejection, Mapping) and _negative_cache_is_fresh(rejection, current_now):
             status["rejection_cache_hits"] += 1
             continue
-        if rejection is not None:
-            rejections.pop(key, None)
+        # Expiry still permits a fresh generation. Bound identical repairs
+        # only after two unsuccessful cycles on this exact material and model.
+        previous_reason = rejection.get("reason") if isinstance(rejection, Mapping) else None
+        previous_cycles = rejection.get("failed_cycles", 0) if isinstance(rejection, Mapping) else 0
+        if type(previous_cycles) is not int or previous_cycles not in (1, 2):
+            previous_cycles = 0
         # `max_new` governs successfully persisted summaries, not attempts.
         # A few rejected provider replies must not permanently starve a
         # lower-ranked but visible story that has valid RSS context.
         if status["generated"] >= status["max_new"]:
             break
+        rejections.pop(key, None)
         prompt = build_story_summary_prompt(output[index], context)
         summary = None
+        repair_reason = None
         for attempt in range(2):
             if attempt:
                 status["repair_attempts"] += 1
@@ -513,15 +522,29 @@ def summarize_stories(
                     status["last_error_detail"] = detail
                 else:
                     status.pop("last_error_detail", None)
-                if attempt == 0 and detail in _REPAIRABLE_REASONS:
+                repeated = previous_cycles == 2 and previous_reason == detail
+                if attempt == 0 and detail in _REPAIRABLE_REASONS and not repeated:
                     # Retry with trusted, bounded feedback only. Never echo
                     # rejected provider text or exception messages into a prompt.
+                    repair_reason = detail
                     prompt += _repair_instruction(detail)
                     continue
                 if detail in _NEGATIVE_CACHE_REASONS:
-                    rejections[key] = {"reason": detail, "created_at": created_at}
+                    entry = {"reason": detail, "created_at": created_at}
+                    if repeated and not attempt and detail in _REPAIRABLE_REASONS:
+                        status["repeated_repair_skips"] += 1
+                        entry["failed_cycles"] = 2
+                    elif repair_reason == detail:
+                        entry["failed_cycles"] = min(2, previous_cycles + 1) if previous_reason == detail else 1
+                    rejections[key] = entry
                 break
+        if repair_reason:
+            counts = status["repair_outcomes"].setdefault(repair_reason, {"success": 0, "failed": 0})
+            counts["success" if summary is not None else "failed"] += 1
         if summary is None:
+            reason = detail or "other"
+            failures = status["final_failure_reasons"]
+            failures[reason] = failures.get(reason, 0) + 1
             status["final_failed"] += 1
             continue
         status["repair_success" if attempt else "first_pass_success"] += 1

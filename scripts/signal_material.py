@@ -17,6 +17,11 @@ except ModuleNotFoundError:  # direct generator invocation
     import service_terms
 
 
+try:
+    from scripts import product_evidence
+except ModuleNotFoundError:
+    import product_evidence
+
 INDUSTRY_LABELS = frozenset({"model_release", "ai_product_update", "industry_business",
     "infra_compute", "infrastructure", "developer_tool", "developer_tooling",
     "ai_tech", "agent_workflow"})
@@ -273,7 +278,7 @@ def named_product_access(title, summary):
     return access_subject(title, summary) is not None
 
 
-def supplement(row, material, qualification):
+def supplement(row, material, qualification, *, products=True, privacy=True):
     """Specific news or attributed measured disclosure, not a seventh core kind."""
     result = {"kind": None, "spans": [], "urls": [], "qualifiers": []}
     _, title, summary = native(material)
@@ -302,6 +307,8 @@ def supplement(row, material, qualification):
         if UNRELEASED.search(text):
             result["qualifiers"].append("unreleased")
     elif ((relevance["label"] in INDUSTRY_LABELS and NEWS_ACTION.search(title))
+          or (privacy and product_evidence.privacy_change(title, summary))
+          or (products and product_evidence.evidence(title, summary) == "vertical")
           or named_product_access(title, summary)
           or service_change(material) == "policy" or research_report(title, summary)
           or concrete_funding(title)

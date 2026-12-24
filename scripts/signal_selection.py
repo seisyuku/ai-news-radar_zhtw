@@ -27,7 +27,9 @@ INITIAL_ROLLOUT_POLICY = "impact-v6.4-rollout-identity"
 ROLLOUT_POLICY = "impact-v6.5-rollout-plans"
 ROLLOUT_LEGACY_SELECTION = "impact-v6.5-rollout-legacy-selection"
 FUNDING_POLICY = "impact-v6.6-funding-evidence"
-SELECTION_POLICY = FUNDING_POLICY
+PRODUCT_POLICY = "impact-v6.7-product-evidence"
+PRIVACY_POLICY = "impact-v6.8-data-use"
+SELECTION_POLICY = PRIVACY_POLICY
 MAX_BYTES, MAX_EVENTS, MAX_ARTICLES = legacy.MAX_BYTES, legacy.MAX_EVENTS, legacy.MAX_ARTICLES
 BASES = {"supported_core", "industry_news", "capability_disclosure"}
 REASONS = legacy.REASONS | BASES
@@ -78,7 +80,9 @@ def decide(event, annotations, rows, now, scorer, *, selection_policy=None):
         basis = "supported_core" if core else evidence["kind"]
         return supplement_impact.score(ref["source_material"], basis, evidence.get("personnel_impact"),
                                        model_release="model_release" in kinds,
-                                       bound_funding=(selection_policy or SELECTION_POLICY) == FUNDING_POLICY,
+                                       bound_funding=(selection_policy or SELECTION_POLICY) in {FUNDING_POLICY, PRIVACY_POLICY, PRODUCT_POLICY},
+                                       products=(selection_policy or SELECTION_POLICY) in {PRODUCT_POLICY, PRIVACY_POLICY},
+                                       privacy=(selection_policy or SELECTION_POLICY) == PRIVACY_POLICY,
                                        bound_evidence=(selection_policy or SELECTION_POLICY) != TRANSACTION_POLICY)
     scored = [(supplement_impact.rank(impact_for(ref, kinds), selection_class, b.parse(event["effective_at"]), now), ref, kinds)
               for ref, kinds in candidates]
@@ -146,6 +150,35 @@ def access_rollout_key(decision):
     return None
 
 
+def product_key(decision):
+    native = decision["featured_primary_item"].get("source_material") or {}
+    _, title, summary = material.native(native)
+    key = material.product_evidence.evidence(title, summary)
+    return key if key and key.startswith("mobile:") else None
+
+
+def rejection_counts(decisions, selected):
+    """One mutually exclusive reason per omitted event, without article text."""
+    chosen = set(selected)
+    keys = {product_key(d) for d in decisions if d["brief_event_id"] in chosen}
+    counts = Counter()
+    for d in decisions:
+        if d["brief_event_id"] in chosen:
+            continue
+        a = d["supplement_impact"]
+        if not d["featured_eligible"]:
+            reason = d["reason_codes"][0]
+        elif not selection_tier(a):
+            reason = "incomplete_evidence" if a["e"] < 20 else (
+                "insufficient_substance" if a["p"] < 20 else "insufficient_impact")
+        elif (key := product_key(d)) and key in keys:
+            reason = "duplicate_product"
+        else:
+            reason = "capacity_or_fallback_limit"
+        counts[reason] += 1
+    return dict(counts)
+
+
 def select(decisions, *, limit=20, target=DEFAULT_VISIBLE_LIMIT, selection_policy=None):
     """Keep primary priority and fill up to three seats with at most two fallbacks."""
     if not 0 <= target <= limit <= 20:
@@ -169,7 +202,9 @@ def select(decisions, *, limit=20, target=DEFAULT_VISIBLE_LIMIT, selection_polic
             protect_fallback and newly_admitted(d, selection_policy=selection_policy),
             -d["featured_score"] + .03 * counts[key(d)], d["brief_event_id"]))
         chosen = remaining.pop(0)
-        rollout = access_rollout_key(chosen) if active_policy not in {INITIAL_ROLLOUT_POLICY, FUNDING_POLICY, ROLLOUT_POLICY} else None
+        rollout = access_rollout_key(chosen) if active_policy not in {INITIAL_ROLLOUT_POLICY, FUNDING_POLICY, PRIVACY_POLICY, PRODUCT_POLICY, ROLLOUT_POLICY} else None
+        if active_policy in {PRODUCT_POLICY, PRIVACY_POLICY}:
+            rollout = product_key(chosen)
         if rollout and rollout in seen_rollouts:
             continue
         seen_rollouts.add(rollout)
@@ -236,7 +271,7 @@ def build(projection, records, *, now, annotate, scorer, sanitize):
                     rows[rid] = row
                     annotations[rid] = {"id": rid, **{k: row[k] for k in ("ingress", "publisher", "source_policy")},
                         "qualification": qualification,
-                        "supplement_evidence": material.supplement(row, native, qualification)}
+                        "supplement_evidence": material.supplement(row, native, qualification, privacy=SELECTION_POLICY == PRIVACY_POLICY)}
                     if len(annotations) > MAX_ARTICLES:
                         return unavailable(projection, revision, "projection_capacity")
                 raw = raw_rows.get(rid)
@@ -285,7 +320,7 @@ def validate(g, projection):
     try:
         if (g["record_type"] != "publisher_governance_projection" or type(g["schema_version"]) is not int
                 or g["schema_version"] != SCHEMA_VERSION or g["policy_id"] != policy.POLICY_ID
-                or g["selection_policy"] not in {TRANSACTION_POLICY, EVENT_EVIDENCE_POLICY, FALLBACK_RANKING_POLICY, INITIAL_ROLLOUT_POLICY, FUNDING_POLICY, ROLLOUT_POLICY, ROLLOUT_LEGACY_SELECTION}
+                or g["selection_policy"] not in {TRANSACTION_POLICY, EVENT_EVIDENCE_POLICY, FALLBACK_RANKING_POLICY, INITIAL_ROLLOUT_POLICY, FUNDING_POLICY, PRIVACY_POLICY, PRODUCT_POLICY, ROLLOUT_POLICY, ROLLOUT_LEGACY_SELECTION}
                 or type(g["default_visible_limit"]) is not int
                 or g["default_visible_limit"] != DEFAULT_VISIBLE_LIMIT
                 or not re.fullmatch(r"[0-9a-f]{64}", g["registry_revision"])):
@@ -343,7 +378,10 @@ def validate(g, projection):
                 row = _native_row(ref)
                 rows[rid] = row
                 expected = material.qualify_core(row, ref["source_material"])
-                if a["qualification"] != expected or a["supplement_evidence"] != material.supplement(row, ref["source_material"], expected):
+                if a["qualification"] != expected or a["supplement_evidence"] != material.supplement(
+                        row, ref["source_material"], expected,
+                        products=g["selection_policy"] in {PRODUCT_POLICY, PRIVACY_POLICY},
+                        privacy=g["selection_policy"] == PRIVACY_POLICY):
                     return False
                 for evidence in [*a["qualification"]["core_evidence"], a["supplement_evidence"]]:
                     for span in evidence["spans"]:

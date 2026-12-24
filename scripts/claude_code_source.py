@@ -7,7 +7,9 @@ from time import monotonic
 
 
 SOURCE_ID = "claude_code_releases"
-SOURCE_NAME = "Claude Code Releases"
+SOURCE_NAME = "GitHub 公開版本公告（Claude Code）"
+# The original feed label is part of permanent article IDs.
+LEGACY_SOURCE_NAME = "Claude Code Releases"
 RELEASE_URL_PREFIX = "https://github.com/anthropics/claude-code/releases/tag/"
 PAGE_SIZE = 8
 API_URL = f"https://api.github.com/repos/anthropics/claude-code/releases?per_page={PAGE_SIZE}"

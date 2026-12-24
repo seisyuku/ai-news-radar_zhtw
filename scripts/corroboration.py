@@ -11,9 +11,9 @@ from typing import Any
 from urllib.parse import urlsplit
 
 try:
-    from scripts.claude_code_source import is_release_url
+    from scripts.claude_code_source import LEGACY_SOURCE_NAME, SOURCE_NAME, is_release_url
 except ModuleNotFoundError:  # direct generator CLI
-    from claude_code_source import is_release_url
+    from claude_code_source import LEGACY_SOURCE_NAME, SOURCE_NAME, is_release_url
 
 
 LABELS = {
@@ -95,7 +95,7 @@ def _legacy_identity(item: dict[str, Any]) -> tuple[str | None, str]:
         if source == "OpenAI Skills" and (parsed.path == "/openai/skills/commits/main.atom"
                 or re.fullmatch(r"/openai/skills/commit/[0-9a-f]{3,64}", parsed.path)):
             by_host = "openai"
-        if source == "Claude Code Releases" and is_release_url(str(item.get("url") or "")):
+        if source in (LEGACY_SOURCE_NAME, SOURCE_NAME) and is_release_url(str(item.get("url") or "")):
             by_host = "anthropic"
     # Private OPML labels are not authority. A known public article host is.
     by_label = LABELS.get(source) if site in CONFIGURED_SITES else None

@@ -479,7 +479,7 @@ def bound_live_change(actor, clause, index):
                 and not UNCONFIRMED.search(assertion))
 
 
-def score(native, basis, personnel_impact=None, *, model_release=False, access=True, bound_evidence=True, bound_funding=False):
+def score(native, basis, personnel_impact=None, *, model_release=False, access=True, bound_evidence=True, bound_funding=False, products=True, privacy=True):
     """Score a qualified article from its bounded native material."""
     _, title, summary = signal_material.native(native)
     text = title + "\n" + summary
@@ -588,6 +588,14 @@ def score(native, basis, personnel_impact=None, *, model_release=False, access=T
             title, summary, (impact, proximity, evidence, centrality), model_release)
     if access and centrality == 20 and not funding:
         impact = max(impact, pathway_impact(title, summary))
+    if products and access and centrality == 20 and not (funding or capital or CONTENT_ONLY.search(title)):
+        detail = signal_material.product_evidence.evidence(title, summary, model_release)
+        if privacy and basis == "industry_news" and signal_material.product_evidence.privacy_change(title, summary):
+            impact, proximity, evidence = max(impact, 5), 20, 20
+        if detail:
+            evidence = 20
+            if detail == "vertical":
+                impact, proximity = max(impact, 5), 20
     total = impact + proximity + evidence + centrality
     return {"i": impact, "p": proximity, "e": evidence, "c": centrality,
             "total": total, "passes": total >= 70 and (impact >= 30 or proximity == 20)}

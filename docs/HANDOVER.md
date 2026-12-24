@@ -1,6 +1,26 @@
 # AI News Radar 交接摘要
 
-更新：2026-12-19（臺北）。本頁保留目前有效狀態與 2026-12-10 起的交接紀錄。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
+更新：2026-12-24（臺北）。本頁保留目前有效狀態與 2026-12-15 起的交接紀錄。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
+
+## 12/24 B07-B、D、E 本機驗證
+
+已加入 AI 對話資料使用設定的產業動態判定與 7／14 日空白監測。B07-A、C 保留。臺北 12/12 22:54 至 12/24 10:35 共 565 輪，空白 102 → 75，最近 235 輪 59 → 32，未移除原入選事件。差異集中在一篇 Muse 報導，樣本未滿 14 天。回放未寫入正式快照。
+
+發布者用途放寬僅作研究。對可進一般清單且已識別的來源離線放寬重點資格，新增 18 個合格候選事件，未改變入選清單。保留正式發布者政策與未證實報導規則。尚未提交、推送或部署。
+
+## 12/24 B06 本機實作及回放
+
+`impact-v6.7-product-evidence` 已完成具名產品更新、模型上線材料、雙平台行動版去重、淘汰統計及讀者相容檢查。[評分規則](FEATURED_IMPACT_20261031.md) 保留 70 分主要門檻與 65 分且 P、E 均 20 的候補條件。未提交或發布。
+
+回放臺北 12/19 17:15 至 12/24 10:35，至 `1bbc0453696d0` 共 235 輪。舊版及重算後的快照皆通過瀏覽器驗證器。空白 104 → 59 輪，最長連續空白 61 → 43 輪，未移除既有入選事件。29 輪行動版候選重疊，無同輪重複入選。新增 Kimi K3.2 Flash 與 Claude 5.6 各 75 分。OpenAI 金融服務公告與 Antigravity 行動版各 65 分。金融服務一篇即涵蓋 45 輪原空白，勿將樣本降幅當作長期預估。
+
+GitHub 公開版本公告（Claude Code）已在本機改名。回放 7,891 筆封存僅 16 筆改名，文章 ID、發布者與來源代碼不變。尚未推送。
+
+## 12/24 B01～B05 本機驗證
+
+基準 `640568358705`，尚未發布。回放 234 輪，Microsoft AI Blog 連續 136 輪轉址失敗，套用新規則第 3 輪告警，12/22 23:48 臺北時間恢復。歷史 Claude Code 21 次 403 顯示配額耗盡，缺少重設時間，無法推算能省下幾次請求。Google News 共用重試上限已離線模擬。
+
+摘要 36 次最終失敗涉及 17 組素材。已修正人民幣等價表示與英文日期誤認版本，限制同一錯因反覆補試。發布後沿用自然刷新核對來源恢復及各類補試結果。
 
 ## 12/19 刷新可靠性
 
@@ -13,104 +33,6 @@
 僅 OpenAI Codex Changelog 的共用頁面以條目 ID 做新聞池去重、故事分組和簡報文章匹配。舊的整頁事件隨原有期限汰換，不繼承其過期時間。保留公開網址與既有文章 ID。同標題跨刊時碰撞以刊時區分，同批同刊時碰撞再用來源錨點區分。未儲存原始錨點，無法反推已覆蓋的舊條目或可靠追蹤改標題。
 
 以 `9edab3cafc1c` 的故事成員、封存文章和前輪簡報狀態離線回放。Chat and Work 和 Skydive 分別在窗口內，原 51 筆整頁事件不再連帶排除新公告，其他群組成員及兩則入選結果不變。另驗 `f421a1f1a6b2` 的分組與選稿無變化。回歸案例見 `tests/test_changelog_entries.py`。
-
-## 12/13 A04 至 A12 營運複查
-
-- A06 [809a82a7284d](https://github.com/seisyuku/ai-news-radar_zhtw/commit/809a82a7284defb27697702b2e5738999e7b21b2) 在生成前重新取得同分支進度。三筆排隊時已有新快照的案例均符合快轉條件。生成途中發生競爭仍依原保護處理。[CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/49041864423)
-- A11 [abdeae17a112](https://github.com/seisyuku/ai-news-radar_zhtw/commit/abdeae17a112d97e6dd5c86033eb35cdd23e3237) 只讀來源明列的更新時間，XML 備援保留 Atom 更新欄。2,599 項離線測試通過，原 109 則 feedparser 警告消失。Pages 內建 upload-artifact 警告仍屬平台工作。[CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/49042088710)
-- 07:51:45 [正式刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/49042416912) 的 `528293902c83` 已[部署](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/49042558105)，13 個公開檔逐位元相符。12 個主要來源成功，official_ai 因 Claude Code Releases 單次擷取失敗而降級。A05 原窗口 17 次失敗未留 HTTP 碼，此輪亦同。維持每輪一請求。A04 四輪 Google News 群聚失敗中，36Kr 三輪 503、一輪 429。A08 TechNews 七次擷取失敗與一次格式拒絕，MarkTechPost 兩次擷取失敗，現已恢復。
-- 原稽核 339 份快照中，A07 的 104 次摘要失敗含補試，53 筆拒絕快取寫入涉及 20 個鍵。A09 計入來源首段後 9 篇缺原始摘要或首段，另 414 篇依既有前端規則略過文字。A10 未有獨立計票來源的 243 個事件均未入選，出版者辨識和獨立計票分開。保留現有材料、資格與評分規則。
-- A12 [12/06](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/47600484939) 及 [12/10](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48558323918) 建置日誌中 checkout 分別為 `f1370b7faddc`、`57d780c937ab`。兩者與任務標示的舊 SHA 不同，無從僅據該標示判定漏部署。
-
-## 12/13 A03-B 翻譯診斷
-
-已發布 `f0c1a54d88f4`，首輪驗收 `93c45ce5bbe3`。原稽核 53 輪 HTTP 錯誤未保存狀態碼，無法追溯。本版只在發生 HTTP 錯誤的輪次新增 `source-status.json` 的 `translations.http_errors`。13 組離線情境對照既有版本，請求、等待、快取、譯文及既有統計均一致。已核准隨例行刷新啟用。12/19 已取得自然錯誤樣本，見本頁刷新可靠性紀錄。
-
-## 12/13 A01-C 正式發布
-
-[程式 5b8714e554ff](https://github.com/seisyuku/ai-news-radar_zhtw/commit/5b8714e554ff83523a20156c3ec66232f09bc4ee) 已移除模型市場動態、價格與 OpenRouter 型錄抓取及三份專用資料。保留 LLM 發布雷達、定價新聞及發布者政策歷史識別碼。IPEC 與來源資格不變。離線測試 2,576 項通過。以 `e366b44e0984`、`dfe9e2ff271f` 回放，事件、今日重點、雷達與永久連結均一致。
-
-首輪刷新 `efce8548753f` 至臺北 06:35:31 的 `c90ca01d99bf` 共 13 輪，均為 12 個來源成功、零失敗及降級。該輪 13 個公開檔與提交逐位元相符，三份退場檔均回傳 404。Chrome 1440×1000、390×844 驗證今日重點、全量與 AI 列表切換，均未請求市場資料，無橫向溢出或執行例外。資產版本 `20261213-a01c`。[離線 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48998411597) · [資產版本](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48998411632) · [刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48998434274) · [資料 Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/49035296154)
-
-## 12/12 IPEC R08 正式發布
-
-[程式 ad95fa220d56](https://github.com/seisyuku/ai-news-radar_zhtw/commit/ad95fa220d562241aced0402f7f64b2cb26d0583) 採用 `impact-v6.6-funding-evidence`，共同資產 `20261212-funding-evidence`。[正常刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48988081024) 後驗證[快照 76dd8819aabc](https://github.com/seisyuku/ai-news-radar_zhtw/commit/76dd8819aabcc9f2e3e288ae2989770fc877b142) 與 [Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48988228000)。臺北 22:54:08 的一般 AI 新聞 80 則，主要 1 則、候補 0 則。首頁、六份資產與七份 JSON 逐位元一致，治理、狀態版本、桌機與手機同代驗證通過。該輪 13 個來源成功，OpenRouter 模型目錄自 12/08 起持續出現 `catalog_count_mismatch`，本次未變動來源政策或抓取邏輯。
-
-R08 修正營運合約與融資分類、已生效變更歸屬及中文空格辨識。保留純募資上限、人事級距與各項門檻。[正式規格與回退](FEATURED_IMPACT_20261031.md#契約與發布)。218 份歷史快照中，新增一件合約事件共五次，沒有原入選事件退出。否認、跨主體與中文空格差異由控制案例重現。正式版完整回歸 2,647 項通過，另驗證 149 個案例、13 份舊快照與 6 個錯誤版本。[離線 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48988050636) · [資產檢查](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48988050503)
-
-本輪審查結案。R01、R02、R05 已發布。R03、R04 完成 63 份歷史快照比較，維持影響途徑、權重及門檻。R06 依 B1 封存，盲測嚴格子集的實質資訊識別從 19/40 降至 17/40，未採用原型。R07 依 A 維持現行衰減，123 個時點中較緩曲線均未改變首則。未變更其他產品、排程或來源治理。
-
-## 12/12 IPEC R05 正式發布
-
-程式提交 `906862e5414f` 快轉進入 `master`，正式刷新產生 `5433a4f03f0a`，臺北 13:35:33。發布政策為 `impact-v6.5-rollout-plans`，共同資產版號為 `20261212-rollout-plans`。首頁、六份資產與七份公開 JSON 和生成提交逐位元一致。保留事件狀態與公開投影的 revision 一致，Python 與正式讀者端同代驗證通過。桌面與手機 Chrome 皆顯示主要 1 則與候補 0 則，無 JavaScript 例外或頁面橫向溢出。正式快照共 106 則一般 AI 新聞。[程式提交](https://github.com/seisyuku/ai-news-radar_zhtw/commit/906862e5414f67bfc21d1dc10c74e1faaeec1c96) · [正式刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48936986401) · [資料部署](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48937134966)
-
-14 個固定快照共 2,343 筆事件觀測，選集及順序與封存原型一致。Dots 連續三輪各保留一則，到期後退出。跨輪測試驗證原文離開輸入後，補齊付費方案仍保有原 ID 與到期時間。完整 Python 測試 2,641 項通過，並通過 [GitHub 離線 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48936986616) 與本機五項資產版本檢查。辨識及相容回退見[契約與發布](FEATURED_IMPACT_20261031.md#契約與發布)。
-
-本輪 OpenRouter 模型型錄仍有既有的計數不符，來源健康記錄其餘 13 個來源成功。[排隊的手動刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48937002001) 遇到另一輪先提交新快照，依並行保護停止推送。
-
-## 12/12 IPEC R02、R01 正式發布
-
-R02 先將非併購 I 的資本、財務、監控、實現節省與發布鏈實害連到原文所述事件。接著 R01 移除候補保護，使同階候補依新鮮度、發布者扣分及事件 ID 決定席次。舊政策各按原規則驗證。正式規格、驗收與結果見[契約與發布](FEATURED_IMPACT_20261031.md#契約與發布)。
-
-97 份固定快照共 15,694 筆事件、592 筆支持文章評分。R02 只調整兩筆文章的 I，P／E／C 逐篇一致。歷史 Amazon 財報預告退出，Microsoft 籌債計畫降低 I 但原本就未入選。R01 在這 97 份未改變選集，三則同分的固定對照確認新舊版選入差異。Python 與讀者端均接受配對資料，讀者拒收跨代資料。
-
-程式提交 `332eb37a155b` 由最新 `master` 快轉發布，保留原有自動快照。正常刷新產生 `7626c10e2e28`，臺北 11:18:04。政策為 `impact-v6.3-fallback-ranking`，共同資產版號為 `20261212-fallback-ranking`。首頁、六份資產、七份公開 JSON 均與生成提交逐位元相符，Python 與正式讀者端同代驗證通過。正式站桌面與手機 Chrome 均顯示同一則 GPT‑6.3 Astra 主要重點（75 分），候補 0 則，一般 AI 新聞 118 則。兩種尺寸均無執行錯誤或頁面橫向溢出。[程式提交](https://github.com/seisyuku/ai-news-radar_zhtw/commit/332eb37a155bcdf370dd961780d605844229f0d1) · [正式刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48924238264) · [資料部署](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48924378395)
-
-最新 master 整合版完整離線測試 2,613 項通過，有 109 則既有 feedparser 棄用警告。發布時 OpenRouter 維持原有型錄計數不符，Claude Code Releases 此輪擷取失敗，產品與材料評分使用其餘可用來源。驗收雜湊與 Chrome 結果存於 `/Users/lordmi/Downloads/radar-ipec-review.ivCLBT/release.pULhUi/`。[GitHub 離線 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48924070710) · [資產檢查](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48924070720)
-
-## 12/11 評分與併購辨識正式發布
-
-程式提交 `72eea69e2f78` 推送至 master，納入既有自動快照。正式刷新產生 `d418b727728d`，臺北 08:08:21。首頁、六份共用資產及七份生成檔與各自提交逐位元相符，資產版號為 `20261210-transaction-consideration`，評分政策為 `impact-v6.1-transaction-consideration`。Python 與正式讀者 JavaScript 同代驗證通過。[程式提交](https://github.com/seisyuku/ai-news-radar_zhtw/commit/72eea69e2f782c05af54f45cd9ef9c8dd80f5fba) · [程式 Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48678499963) · [正常刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48678806658) · [資料 Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48679085398)
-
-正式快照共 167 則一般 AI 新聞、193 則全量、169 個事件候選。Adobe FY26 財報及 Muse 台灣開放註冊同為 80 分主要重點，候補 0 則。來源成功 13，OpenRouter 型錄維持刷新前已有的計數不符，其他來源未降級。整合版完整測試 2,591 項通過，GitHub 離線測試成功。[離線 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48678502350) · [資產版本檢查](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/48678502428)
-
-## 12/11 交易對價後續驗收
-
-維持單篇原文對價歸屬。在既有材料判定中，把「斥資／斥资＋金額＋併購」視為「以＋金額＋併購」的同義句型。疑問、否認、洽談或計畫仍經原有排除。P／E／C 及門檻沿用既有規則。另做 P 改用已歸屬金額的唯讀試算，在原 146 筆可用快照回放、868 筆支持文章分數中無差異，現有 P 無需為這次修正調整。
-
-把原快照清單統一為完整 SHA 後，有 145 份不同快照。扣除 2 份缺治理資料，回放 143 份共 20,407 筆事件觀測。相對只修對價的版本，兩件已公告交易各在三輪進入主要，沒有擠出或新增重複。Palo Alto Networks 收購 Applied Compute 改由標的完整的 iThome 原文入選，I=40、P=20、總分 90（`49400a766fa3`、`078e4825457e`、`eb9268adc627`）。F5 併購 Zenity 由同篇完整資料入選，I=30、P=20、總分 80（`0ed60e5d2483`、`2f462607d165`、`670e718ef004`）。
-
-全部六個變動窗口的讀者端與 Python 選集一致。完整測試 2,591 項通過，另有既有 feedparser 棄用警告 109 項。正式發布結果見上方章節。
-
-## 12/10 交易對價歸屬本機驗收
-
-候選政策 `impact-v6.1-transaction-consideration` 用同篇原始標題與摘要綁定買方、標的、併購動作及階段。I 使用可歸屬的對價。千分位、完整美元和 B／M／億／萬支援一致。保留 P 的原財務訊號、P／E／C 算法、材料資格與入選門檻。以原政策和新政策對照，兩版讀者端各自重算。完整測試 2,586 項通過。[本機評分規格](FEATURED_IMPACT_20261031.md#契約與發布)
-
-Oura 合格原文維持 I=30、P=20、總分 90、主要。加入同公司另一筆 IPO 或跨公司交易，舊版 I=40／100 分，新版回到 I=30／90 分，仍為主要。5,000 萬美元或金額未明的收購，加上另一家公司交易的兩組控制，I 40 → 15，總分 90 → 65 且退出選集，P=20。Marvell 只擷取 1,150 億美元收購對價；不以 5,500 億美元市場推估計分。歷史報導自身材料資格未過，這筆金額為評分器診斷。
-
-凍結案例窗口的 28 份可回放快照中，188 筆支持文章的 P／E／C 相同。唯一選集差異是 Palo Alto Networks 收購稿，標題有 45 億美元，摘要的標的截為 `Applied Compu […]`。I 40 → 15，總分 90 → 65，因 E=10 未遞補。同期有其他報導寫全標的和對價，但各入不同事件記錄且未取得材料資格。要允許以同事件的合格原文補足截斷標的，須另行裁決事件配對與引用範圍。Oura 的中文截斷版本也有類似界線，歷史上該版本並未進入評分。
-
-最終版擴大回放 146 份快照（另 2 份缺治理資料），共 20,848 筆事件觀測及 868 筆支持文章評分。P／E／C 均相同。同一篇 Palo Alto 報導在臺北 11/19 17:35、11/20 01:35 及 09:35 三輪退出。新增 0 筆。30 份含全部變動的快照通過新版 JavaScript 對新舊政策的驗證，選集與 Python 一致。對照明細為 `historical-final.jsonl`、`frozen-final.jsonl` 及 `controls-final.jsonl`。
-
-本階段保留 P 的舊金額訊號，待決是否讓僅靠旁支金額成立的 P 後續也使用新歸屬。明確宣布／簽約與交割分開綁金額，兩階段仍使用同一 I 級距。是否分級及 IPO、純募資、投資額等非併購的歸屬檢查另案決定。逐份結果、工具與評分前版本封存於 `/Users/lordmi/Downloads/pulse-impact-transaction-20261210`。
-
-## 12/10 第三階段歷史案例校準
-
-在同一隔離工作樹唯讀驗證第二階段政策。本階段從臺北 10/24 至 12/10 的 148 份快照擷取 9,463 個原文版本，凍結 37 份來源材料與 33 個事件／狀態後才讀取程式分數。凍結檔 SHA-256 為 `8b1b7656c8d04e63012b104b924a77aff6e9d509b588160efa3884221c8d8d18`。四途徑都有非 Muse 的 20／30 分案例及低分或排除對照；40 分有商業兩件、產品與安全各一件，技術仍缺足夠原文。案例由單一審查者標註，以歷史收件原文為準，未估計全站精度。
-
-凍結的 37 份材料只有 10 份是重點決策的評分支持文章。其中 6 份 I 與人工相同、4 份較低、0 份較高，7 份入選。人工 I≥20 但未評分的 16 份中，12 份缺當期合格材料，3 份受來源用途限制，1 份缺歷史治理資料。8 份技術材料在選定快照均未進評分。Gemini Tasks 全球免費為人工 30、程式 5、總分 65 候補。Anything 退場為人工 20、程式 15、總分 75 主要。LiteLLM 發布鏈實害人工與程式皆為 40、總分 100 主要。
-
-Oura 6.25 億美元收購報導真實樣本中，附帶 22 億美元舊 IPO 資訊的稿件材料未通過。The Verge 同題版本通過，I=30、總分 90。將另外一筆同公司 IPO 或另一家公司收購的金額接到可評分原文，兩種受控重組皆升至 I=40、總分 100。這是誤綁機制驗證，未見摘錄中相應歷史稿件因此誤入選。Marvell 稿件同時出現 1,150 億交易對價及 5,500 億市場預估，另揭露逗點分組會被截讀。本階段只記錄，正式評分規格待核准。
-
-146 份快照可用現行政策重播，共 20,848 筆事件觀測；2 份缺當期治理資料。28 份案例快照的 JavaScript 接受現行重播且選集一致。32 份第一、第二階段直接對照只有已知 Muse 的兩輪選集差異，兩輪各新增 Messenger，無退出或擠出。額外三輪有 6／8／8 件主要候選，兩版排序及前五件相同。歷史發布政策跨數版本，避免把與歷史選集的差異直接歸因於第二階段。
-
-先裁決證據歸屬修正是否只觸及 I，並確認已簽署與已交割是否按不同事件階段看待。技術／研究材料資格與產品主要市場屬分開的政策裁決。凍結案例、逐份回放與受控重組腳本位於 `/Users/lordmi/Downloads/pulse-impact-phase3-20261210`。
-
-## 12/10 四途徑影響評分本機驗收
-
-同一隔離分支的 `impact-v6-impact-pathways` 與第一階段 `impact-v5.2-product-access` 以相同原始標題、摘要、事件階段和生成時鐘對照。六份快照共 742 筆事件觀測，材料資格逐筆相同，所有取得評分的支持文章 P、E、C 相符。入選門檻沿用主要 70 分及 I≥30 或 P=20，候補 65 分及 P=E=20。[四途徑原文證據](FEATURED_IMPACT_20261031.md#第二階段原文影響證據本機候選-v6)
-
-臺北 12/10 07:05（`f663925a`）的 Messenger 渠道由 55 升至 70 分並進入主要，選集由 0 增為 1。09:35（`11437c51`）台灣註冊由候補 65 升至主要 80 分，Messenger 同為主要 70 分，選集由 1 增為 2。兩件 I 均為 20，分別依據原文的市場註冊可用性與免另裝應用程式。兩輪均無其他升降分、合併或擠出。
-
-規則凍結後回放 12/08 09:35、17:35（`670e718ef004`、`5bed41db7f60`），另驗 12/06 09:35（`a7d7dbbd2847`）及 12/07 09:28（`92a67116a30d`）。合計 392 筆事件觀測，11 筆取得評分。沒有升降分、新增入選或新增誤收。唯一入選事件是 Anything 關閉 AI app builder，兩版均為 75 分。四輪未出現新規則升到 30／40 的自然案例。合成正反例覆蓋高分級距，尚無高分命中率估計。
-
-完整回歸 2,557 項通過。兩代選稿與讀者端 JavaScript 重算一致，混代 daily brief 被拒收。Python 評分程式 SHA-256 前 16 碼 `bb0cc7d59b7e58bf`，讀者端驗證程式 `d8129d32e62fe5bc`。本機重播腳本與第一階段對照檔保存在 `/Users/lordmi/Downloads/pulse-impact-phase2-752yrte5`。本階段止於本機驗收。
-
-## 12/10 產品取得條件第一階段本機驗收
-
-工作分支 `codex/pulse-product-access`，基線 `79e5bc49f85b`，候選政策 `impact-v5.2-product-access`。具名 AI 產品的原文開放條件已接入材料資格與既有影響評分。臺北 07:05 的 179 個事件中，取得評分由 9 增為 10，選集仍為空。09:35 的 171 個事件中，取得評分由 8 增為 10。Muse 台灣註冊得 65 分，選入一則候補。Messenger 渠道兩輪皆為 55 分。兩份快照的既有事件、階段與時鐘逐筆相符。Python 與讀者端 JavaScript 接受同代資料，混代重點資料遭拒。
-
-固定快照 [07:05](https://github.com/seisyuku/ai-news-radar_zhtw/tree/f663925a49e74d72ef30b75843b1a2b52abc13e8/data) 與 [09:35](https://github.com/seisyuku/ai-news-radar_zhtw/tree/11437c512ffde10e3c5e776b35f505a923ab7383/data)。本階段為本機候選版。完整測試 2,535 項通過。第二階段結果見上方四途徑影響評分驗收。
 
 ## 人工查漏參考
 

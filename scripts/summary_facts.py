@@ -61,7 +61,7 @@ _NUMBER = r"(?:[+-]?\d+(?:,\d{3})*(?:\.\d+)?|" + _WORD + "|" + _CHINESE + ")"
 _FACT = re.compile(
     r"(?P<currency>" + _CURRENCY + r")?\s*(?P<number>" + _NUMBER + r")"
     r"\s*(?P<scale>" + _SCALE + r")?\s*"
-    r"(?P<unit>%|百分點|百分点|percent(?:age)?(?:\s+points)?(?![a-z])|per\s+cent(?![a-z])|" + _CURRENCY
+    r"(?P<unit>(?:chinese\s+)?yuan(?![a-z])|元\s*人民幣|%|百分點|百分点|percent(?:age)?(?:\s+points)?(?![a-z])|per\s+cent(?![a-z])|" + _CURRENCY
     + "|" + _alternatives(_UNITS) + r"(?![a-z]))?",
     re.IGNORECASE,
 )
@@ -109,6 +109,9 @@ def _value(text: str) -> Decimal:
 def numeric_facts(text: str) -> set[tuple[str, object]]:
     """Normalize only supported quantities; preserve opaque model identifiers."""
     text = unicodedata.normalize("NFKC", text).casefold().replace("−", "-")
+    # Only explicit renminbi denominations disambiguate 元. Keep ¥ and
+    # unqualified 元 distinct, including when comparing other currencies.
+    text = text.replace("人民币", "人民幣")
     text = re.sub(r"([+-])\s*(" + _CURRENCY + r")\s*(?=\d)", r"\2\1", text)
     facts: set[tuple[str, object]] = set()
     masked = list(text)
@@ -134,8 +137,11 @@ def numeric_facts(text: str) -> set[tuple[str, object]]:
         value = _value(raw) * _SCALES.get((match.group("scale") or "").casefold(), 1)
         prefix = (match.group("currency") or "").casefold()
         unit = (match.group("unit") or "").casefold()
+        if unit.endswith("yuan") or unit.startswith("元") and unit.endswith("人民幣"):
+            unit = "人民幣"
         currency = _CURRENCIES.get(prefix) or _CURRENCIES.get(unit)
-        if prefix and unit in _CURRENCIES and _CURRENCIES[prefix] != _CURRENCIES[unit]:
+        if (prefix and unit in _CURRENCIES and _CURRENCIES[prefix] != _CURRENCIES[unit]
+                and not (currency == "CNY" and unit == "元")):
             facts.add(("invalid_currency", match.group()))
         kind = currency or ("percent" if unit.startswith(("%", "percent", "per ")) else "number")
         if unit.endswith("points") or unit in {"百分點", "百分点"}:
