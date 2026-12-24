@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "Amazon Neptune 宣布推出 NeptuneMemory，为 AI 智能体提供开源持久记忆",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/neptunememory-amazon-neptune",
-  "last_seen_at": "2026-12-24T14:57:48.144077Z",
+  "last_seen_at": "2026-12-24T15:35:38.814392Z",
   "summary": "今天，我们宣布发布 NeptuneMemory，这是一个基于图的开源记忆系统，为 AI 智能体提供跨会话、团队和项目的长期记忆。大多数智能体都从零开始每次会话。它们会重复犯错、丢失决策背后的依据，也无法分享所学知识。NeptuneMemory 可将这些知识保存在 Amazon Neptune Analytics 分析数据库引擎上的共享上下文图中，因此每个智能体都能从团队已知的知识开始，无需管理记忆文件以及在项目与工具之间复制它们。 NeptuneMemory 是一个模型上下文协议（MCP）服务器，可与 Kiro CLI、Claude Code、Codex、Cursor 以及任何其他兼容 MCP 的工具配合使用，因此记忆不会绑定到单一工具。多个用户和多个智能体可以共享同一份记忆，每个都能从另一个上次停下来的地方继续。每轮会话都会被捕获，当前项目的规则会添加到每个提示词中，因此智能体无需被提醒就能遵循团队惯例。 该图会保留决策及其推理和证据、由此产生的规则，以及智能体在使用后评分的流程，因此最佳流程会显示在顶部。智能体按含义进行搜索，并通过链接找到相关知识。 在内部测试中，基于图的检索和注入使用的上下文 Token 比从 Markdown 文件加载相同知识少了多达 80 倍。 NeptuneMemory 在您自己的 AWS 账户中运行，可部署在预置的 Neptune Analytics 分析数据库引擎图上，适合持续、大量使用的团队；或部署在 Neptune Graph Sessions 上，适合较少或偶尔使用的个人和团队，空闲时可缩减至零。它基于 Apache 2.0 许可证在 GitHub 上提供；您只需为其使用的 Neptune Analytics 分析数据库引擎资源付费。 要开始使用，请告知您的编程智能体：“使用 NeptuneMemory 的 get-started 技能 为我设置 NeptuneMemory。” 该技能会为您或您的团队选择正确类型的图，并将您的智能体与之连接起来。",
   "publisher_links": [
     "https://github.com/aws/neptune-memory/blob/main/skills/neptune-memory-get-started/SKILL.md"
