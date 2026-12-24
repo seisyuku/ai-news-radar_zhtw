@@ -1,5 +1,15 @@
 # Operations Notes
 
+## 編輯查證候選
+
+Lulu 讀取 `data/editorial-candidates.json` 時，先核對 `schema_version=1`、`status=ready`、`generated_at` 及 `generation_id`。後兩者須與同輪 `stories-merged.json` 的 `publisher_governance` 相符。治理失效時本輪輸出 `unavailable` 及空陣列，應等待下一輪。讀取時再確認 `effective_at ≤ 現在 < expires_at`。以 `event_id` 和 `phase_id` 追蹤事件，以 `article_id` 辨識後續文章。
+
+- `items` 沿用事件有效期與目前階段。收錄一般用途允許、範圍內且具公開文章連結的材料。涵蓋已入選重點、核心題材、商業、供應鏈、產品、權益與安全等線索，另納入洽談、否認與衝突消息。相同網址只保留一次。轉載篇數不能直接當成獨立證實數。
+- `priority` 的 Full、Brief 建議查證順序與可能篇幅，`review_reasons` 說明題材。所有事件的 `verification` 均為 unverified。編輯仍須核對原文、數值、當事人說法與時序。
+- `sources` 保留逐篇標題、摘要與網址。`retrieval=bridge` 表示聚合入口，查證時需定位原文。`publisher_kind`、`publisher_status` 與 `admission` 表示來源類別、身分辨識與收錄狀態。`material=limited` 表示文字缺口或核心材料不足，available 只代表有可讀材料。
+- `signals` 取自原文用語及現有衝突判定。reported、anonymous、negotiation、proposal、speculation、no_comment、denial 分別表示媒體引述、匿名來源、洽談、提案、推測、拒評及否認。conflicting_material 和 publisher_conflict 提醒核對材料與來源。標記可同時存在，空陣列也須查證。保留原文限定語，尤其注意洽談與成交、未回應與否認之間的差異。
+- 每輪由本機規則產出，檔案若隨 Pages 上線即公開。讀取端應把文章內容視為外部文字資料。私人 Feed 設定、編輯筆記及查證作業應留在編輯端。
+
 ## 今日重點空白監測
 
 `source-status.json` 的 `brief_coverage` 只做觀察，不參與選稿。每輪以生成時間（UTC 秒）及狀態記錄一筆，保留 14 天，最多 4096 筆。1 代表空白、0 代表有入選、-1 代表治理不可用。相同秒重跑覆蓋當輪。部署後由例行刷新累積，沒有歷史資料時不回填。

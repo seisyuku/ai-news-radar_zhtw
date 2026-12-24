@@ -2,6 +2,12 @@
 
 更新：2026-12-24（臺北）。本頁保留目前有效狀態與 2026-12-15 起的交接紀錄。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
 
+## 12/24 B08 第一階段本機驗收
+
+基準 `cb2f105b3ae8`。例行刷新額外輸出 `data/editorial-candidates.json`，供 Lulu 按事件查證。[欄位與取用方式](OPERATIONS.md#編輯查證候選)。公開站的今日重點沿用 v6.8。候選取自當期一般用途允許的事件原文，採用原有的事件分組及時間窗。上游漏收、過期與範圍外文章仍有缺口。
+
+臺北 12/12 22:54 至 12/24 10:35 的 565 輪以 v6.8 回放，400 個不同候選事件中含全部 21 個曾入選重點的事件。75 輪重點空白仍有候選，129 個事件含未審來源。五則 B08 案例與 OpenAI 金融服務公告均可取回。瀏覽器資料驗證全數通過。新增測試 20 項，完整套件 2,714 項通過。16:29 正式快照在本機產生 34 個候選，尚待發布及 Lulu 端取用驗收。
+
 ## 12/24 B01～B07 正式發布
 
 程式 `7afb8683a59f`，資料 `6ccb8eff0004`，讀者資產 `20261224-b07`。本機 2,694 項通過。[離線測試](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/51545701803)、[刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/51545735783)與[資料部署](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/51546051631)成功。

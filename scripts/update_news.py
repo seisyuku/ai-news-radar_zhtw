@@ -33,8 +33,10 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 try:
+    from scripts import editorial_candidates
     from scripts import archive_output, source_health, corroboration, brief_events, publisher_identity, publisher_policy, publisher_governance, signal_selection, reader_excerpts, article_versions, news_quality, evidence_policy, security_topics, blocktempo_source, claude_code_source, review_official_material, aws_english_trial
 except ModuleNotFoundError:  # pragma: no cover - direct script invocation
+    import editorial_candidates
     import archive_output
     import source_health
     import corroboration
@@ -6860,6 +6862,9 @@ def main() -> int:
             window_hours=args.window_hours, fetched_ids=fetched_ids, reader_exclusions=reader_exclusions)
         if args.official_material_reports:
             attach_official_material(archive_payload, status_payload, stories_merged_payload)
+        editorial = editorial_candidates.build(stories_merged_payload)
+        atomic_write_text(output_dir / "editorial-candidates.json",
+                          json.dumps(sanitize_public_payload(editorial), ensure_ascii=False, separators=(",", ":")))
         write_brief_projections(stories_merged_path, stories_merged_payload, daily_brief_path, daily_brief_payload)
         resolver_count = write_item_resolvers(output_dir, archive, prune=False)
         html_adapter_count = write_item_html_adapters(output_dir, archive, prune=False)
