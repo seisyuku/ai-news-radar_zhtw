@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "AWS Quick 将可信身份传播扩展至 IAM 联合用户",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/aws-quick-extends-trusted-identity-propagation-iam-federated-users",
-  "last_seen_at": "2026-12-25T08:05:42.643998Z",
+  "last_seen_at": "2026-12-25T08:35:40.735404Z",
   "summary": "AWS Quick 现支持 IAM 联合用户的可信身份传播。当用户通过 Amazon Redshift 和 Amazon Athena 连接器查询数据，或从 Amazon Bedrock 托管知识库检索内容时，Quick 会将每个用户的身份随请求传递，AWS CloudTrail 会记录是哪个用户发起的请求。对于由 AWS Lake Formation 管理的数据，Lake Formation 中定义的权限（包括表和列级访问权限）会针对该用户强制执行，而不是仅依赖共享执行角色。客户可以在保留现有 IAM 联合身份验证设置的同时，将现有数据治理扩展到分析和 AI 体验。这将 Quick 通过 IAM Identity Center 提供的现有支持扩展到了 IAM 联合账户。 要开始使用，管理员需在其 IAM SAML 身份提供商上配置可信身份传播，然后在 Quick 中为需要按用户访问的每个数据来源或知识库启用该功能。 对于 Athena 和 Redshift，管理员还需授予 Quick 对这些服务的访问权限，并在 Lake Formation 中为用户分配所需权限。对于 Athena，他们需配置客户管理的引擎版本 3 工作组以用于可信身份传播。对于预置 Redshift，他们需配置 Lake Formation 外部架构或目录挂载以使用用户的会话身份，并单独授予所需的 SQL 权限。此配置涵盖同账户数据访问。 对于使用 IAM 和 IdC 的 AWS Quick Essential、Professional 和 Enterprise 计划客户，IAM 联合用户的可信身份传播在 所有提供 AWS Quick 的 AWS 区域 中可用。 有关入门步骤，请参阅 AWS Quick 中的可信身份传播 。要了解有关知识库的更多信息，请参阅 自带 Amazon Bedrock 托管知识库 。",
   "publisher_links": [
     "https://docs.aws.amazon.com/quick/latest/userguide/regions.html",
