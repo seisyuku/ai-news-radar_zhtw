@@ -6869,7 +6869,7 @@ def main() -> int:
             "total_items_ai_raw": latest_items_ai_raw_count,
             "total_items_raw": len(latest_items_all),
             "total_items_all_mode": len(latest_items_all_dedup),
-            "topic_filter": "ai_relevance_scoring_v0_5",
+            "topic_filter": "ai_relevance_scoring_v0_6",
             "ai_relevance_threshold": 0.65,
             "archive_total": len(archive),
             "site_count": len(site_stat),

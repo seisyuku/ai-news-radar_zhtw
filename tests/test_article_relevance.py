@@ -144,3 +144,40 @@ def test_device_context_does_not_hide_ai_software_research_or_policy(title, summ
     result = score_ai_relevance(dict(site_id="curated_media", source="TechCrunch AI",
                                      title=title, summary=summary))
     assert result["is_ai_related"]
+
+
+@pytest.mark.parametrize("title,summary,signal,score", [
+    ("Musk：Grok 4.8 將採用 1.8T 循環模型，聖誕節後不久推出 Beta 版",
+     "尚未發布產品或基準測試結果", "model_preview", .75),
+    ("使用者回報，Sound 外掛推出後，Codex 和 ChatGPT 現在拒絕創作原創 MIDI 或樂譜",
+     "尚無官方聲明", "reported_capability_loss", .77),
+    ("OpenRouter 在模型頁面新增 Personality 和 MisalignmentBench",
+     "在 Compare 和 Rankings 中新增兩項基準測試", "benchmark_tool_update", .75),
+    ("使用者回報 Claude Opus 悄悄移除其工作內容；Anthropic 尚未證實",
+     "兩位開發者各自回報", "reported_work_loss", .77),
+    ("Qwen plans to launch a 120B MoE model", "", "model_preview", .75),
+    ("Users report Gemini can no longer export PDF files", "", "reported_capability_loss", .75),
+    ("Developers report Codex silently deleted files", "", "reported_work_loss", .77),
+    ("Model pages added two benchmarks", "Compare model rankings", "benchmark_tool_update", .77),
+])
+def test_specific_updates_across_feeds(title, summary, signal, score):
+    for site, source in [("curated_media", "AI Tracker"), ("curated_media", "TechCrunch AI"),
+                         ("opmlrss", "Example"), ("official_ai", "OpenAI News")]:
+        row = score_ai_relevance(dict(site_id=site, source=source, title=title, summary=summary))
+        assert row["is_ai_related"] and row["reason"] == "article_" + signal
+        assert signal in row["signals"]
+        assert row["score"] == score
+
+
+@pytest.mark.parametrize("title,summary", [
+    ("Grok 將採用全新模型，預計下月推出", "尚未公布細節"),
+    ("Qwen 將採用 120B 混合專家模型", "尚未發布"),
+    ("使用者回報 Claude 現在很難用", ""),
+    ("使用者回報 Claude 拒絕生成檔案", "未提到行為變化"),
+    ("使用者回報 Claude 刪除檔案", "按照使用者指示處理"),
+    ("模型頁面新增配色", "可以選擇暗色模式"),
+    ("影像轉影片排行榜新增評測項目", "活動開放報名"),
+])
+def test_vague_reports_or_unrelated_changes_get_no_update_bonus(title, summary):
+    result = score_ai_relevance(dict(site_id="curated_media", source="AI Tracker", title=title, summary=summary))
+    assert result["score"] < .75

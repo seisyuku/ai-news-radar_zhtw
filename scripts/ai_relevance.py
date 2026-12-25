@@ -696,6 +696,42 @@ def analysis_signal(title, text):
     return None
 
 
+def concrete_update(title, text):
+    """Identify specific changes without treating a report as a confirmed release."""
+    def match(pattern, value=text):
+        return re.search(pattern, value, re.I)
+
+    if (match(r"模型頁面|模型页面|模型比較|模型对比|模型評測|模型评测|model (?:pages?|comparison|rankings?)", title)
+            and match(r"新增|加入|納入|纳入|adds?\b|added|integrat\w+", title)
+            and match(r"基準測試|基准测试|評測指標|评测指标|benchmarks?|evaluation metrics?")
+            and match(r"(?:比較|排名|排行|對比|对比|compare|rankings?)|[a-z]+bench\b")):
+        return "benchmark_tool_update"
+
+    if not match(r"Claude|GPT|Gemini|Grok|Qwen|DeepSeek|Llama|Mistral|Codex|Copilot|"
+                 r"AI\s*(?:代理|助手|助理|模型|agents?|models?)|語言模型|语言模型|大模型|\bLLMs?\b", title):
+        return None
+    if (match(r"將採用|将采用|預告|預計|预计|will (?:use|adopt)|plans? to", title)
+            and match(r"\d+(?:\.\d+)?\s*(?:[BT](?![a-z])|億|亿|兆|billion|trillion)")
+            and match(r"循環模型|循环模型|稀疏|混合專家|混合专家|\b(?:MoE|recurrent|looped|transformer)\b")
+            and match(r"推出|發布|发布|上線|上线|beta|launch|release", title)):
+        return "model_preview"
+
+    if not match(r"使用者回報|用戶回報|用户反馈|用户报告|開發者回報|开发者反馈|"
+                 r"(?:users?|developers?) (?:report|say|claim)|reports? of", title):
+        return None
+    if (match(r"悄悄|擅自|未告知|未經允許|未经允许|未經授權|意外|silently|without (?:warning|permission)|unexpectedly")
+            and match(r"(?:刪除|删除|移除|覆寫|覆盖|delet\w*|remov\w*|overwr\w*).{0,30}"
+                      r"(?:工作內容|工作内容|檔案|文件|程式碼|代码|資料|数据|files?|code|work\b|data\b)")):
+        return "reported_work_loss"
+    if (match(r"現在|现在|原本|更新後|更新后|推出後|推出后|不再|now\b|no longer|after (?:an? |the )?update")
+            and match(r"(?:拒絕|拒绝|無法|无法|不再|refus\w*|cannot|can't|no longer).{0,20}"
+                      r"(?:創作|创作|生成|匯出|导出|讀取|读取|編輯|编辑|執行|执行|generat\w*|export|read|edit|run|creat\w*)"
+                      r".{0,24}(?:檔案|文件|程式|代码|音樂|音乐|樂譜|乐谱|圖片|图片|圖像|图像|影片|视频|"
+                      r"\b(?:MIDI|PDF|CSV|JSON|files?|code|scripts?|music|images?|videos?)\b)")):
+        return "reported_capability_loss"
+    return None
+
+
 def assess_article(record):
     """Return the source admission result and the common article assessment."""
     base = _admission(record)
@@ -709,7 +745,8 @@ def assess_article(record):
     if is_device_feature_only(title, text, topic):
         return base, _result(is_ai_related=False, score=0.15, label="commerce_noise",
                              reason="incidental_ai_feature", noise=["incidental_ai_feature"])
-    if not base["is_ai_related"] and not topic:
+    update = concrete_update(title, text)
+    if not base["is_ai_related"] and not (topic or update):
         return base, base
 
     ai = matched_keywords(title, AI_KEYWORDS)
@@ -725,12 +762,15 @@ def assess_article(record):
     # One score for every admitted publisher. Count the subject once even
     # when the headline repeats the same keyword or lists many model names.
     score = AI_RELEVANCE_THRESHOLD
-    if ai or topic:
+    if ai or topic or update:
         score += .04
     score += .02 * min(2, max(0, len(ai) - 1)) + .02 * min(2, len(tech))
     if topic and topic not in signals:
         signals.append(topic)
-    if not TENTATIVE.search(title):
+    if update:
+        signals.append(update)
+        score += .06
+    elif not TENTATIVE.search(title):
         detail = analysis_signal(title, text) if ai or topic else None
         if detail:
             signals.append(detail)
@@ -754,7 +794,7 @@ def assess_article(record):
     score = max(AI_RELEVANCE_THRESHOLD, score - min(.16, .04 * len(noise)))
     return base, _result(is_ai_related=True, score=score, label=(
         base["label"] if base["is_ai_related"] else _label_for_text(title.lower(), bool(tech))),
-        reason="article_" + topic if topic else base["reason"], signals=signals, noise=noise)
+        reason="article_" + (update or topic) if update or topic else base["reason"], signals=signals, noise=noise)
 
 
 def score_ai_relevance(record: dict[str, Any]) -> dict[str, Any]:
