@@ -8,8 +8,6 @@
 **A03：done。下一步A04（S06）：GPT-6.1 Sol／High。**
 使用者授權「執行a03」，本階段完成裁決及實作交接；尚未改正式程式、生成資料、提交或推送。
 本文件接續[A02評估](SOURCE_GOVERNANCE_A02_ASSESSMENT_20261022.md)，並依[方案A](SOURCE_GOVERNANCE_EARLY_CLOSE_20261022.md)縮小收尾範圍。
-完整53筆逐來源裁決、原證據引用、驗證與交接在Downloads：
-`/Users/lordmi/Downloads/ai-news-radar-source-governance-a03-20261022/`。
 本頁的「退役／修正」均是A04待實作決策，不代表已部署。
 使用者暫停後已授權續接；最後12項完整性／狀態檢查通過，REPORT／HANDOFF／CHECKPOINT及manifest完成封存。
 這些檢查只驗A03交付完整性，不代替A04程式回歸、來源品質或七日可靠性驗收。

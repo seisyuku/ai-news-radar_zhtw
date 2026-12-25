@@ -11,12 +11,13 @@
 
 ## 執行與重播
 
-在 repo 根目錄使用既有 Python 環境：
+在倉庫根目錄使用既有 Python 環境。先指定當次採樣的獨立輸出目錄：
 
 ```bash
+ADMISSION_DIR="$(mktemp -d "$HOME/Downloads/tw-source-admission.XXXXXX")"
 .venv/bin/python scripts/evaluate_tw_source_admission.py \
   --live --baseline data/archive.json --lookback-days 7 \
-  --output-dir /Users/lordmi/Downloads/ai-news-radar-tw-source-admission-20261021/new-capture
+  --output-dir "$ADMISSION_DIR/capture"
 ```
 
 只有明示 `--live` 才連網；五站固定 host 清單不開放任意 URL。
@@ -37,13 +38,13 @@ crawl-delay/request-rate，超過 30 秒要求另作人工安排。每次請求�
 
 不保存首頁全文、文章全文、`content:encoded` 或 Atom `content`；
 原生摘要可能截斷，不自行補全文。回應 hash 是原 HTTP body 的 hash，
-不是所保留短摘要的 hash。離線重播重做篩選／比較，不假裝重新驗證網路：
+不是所保留短摘要的 hash。離線重播使用同次採樣產生的輸入，只重做篩選與比較：
 
 ```bash
 .venv/bin/python scripts/evaluate_tw_source_admission.py \
-  --replay /Users/lordmi/Downloads/ai-news-radar-tw-source-admission-20261021/probe-2/capture.json \
-  --baseline /Users/lordmi/Downloads/ai-news-radar-tw-source-admission-20261021/probe-2/baseline.json \
-  --output-dir /Users/lordmi/Downloads/ai-news-radar-tw-source-admission-20261021/replay
+  --replay "$ADMISSION_DIR/capture/capture.json" \
+  --baseline "$ADMISSION_DIR/capture/baseline.json" \
+  --output-dir "$ADMISSION_DIR/replay"
 ```
 
 採樣中的 `canonical_url` 是移除追蹤參數／片段的 feed alternate link；
@@ -189,14 +190,11 @@ Codex 對 12 篇候選二次審閱：2 篇事件已覆蓋、3 篇可能新增實
 本次離線驗收 **56 passed in 0.10s**；真實採樣離線重播四個輸出檔案
 位元組一致；12 個正式程式／資料／workflow 保護檔案前後 hash 相同。
 沒有程式修改，未重跑全套，不把前輪 1240 項當本次紀錄。
-完整逐站報告、13 筆事件 CSV（12 候選＋1 篇邊界樣本）、原文／基準連結、
-命令／時間／exit code 與 hashes 在本機 Downloads：
-`ai-news-radar-tw-source-admission-20261021/acceptance-01/ACCEPTANCE_REPORT.md`。
 
 ```bash
 .venv/bin/python -m py_compile scripts/evaluate_tw_source_admission.py scripts/update_news.py
 .venv/bin/python -m pytest -q -p no:cacheprovider \
-  --basetemp /Users/lordmi/Downloads/ai-news-radar-tw-source-admission-20261021/pytest \
+  --basetemp "$(mktemp -d "$HOME/Downloads/tw-source-admission-test.XXXXXX")" \
   tests/test_tw_source_admission.py
 git diff --check
 ```
@@ -211,7 +209,5 @@ fixtures 是明確標示的合成 RSS/Atom，不是新聞量測母體。涵蓋�
 `source-status.json` 唯讀檢視仍為四站成功；沒有運行正式生成或重寫快照。
 新工具獨立且不匯入正式產生器，因此未以全站網路刷新代替隔離驗收。
 
-完整 HTTP 診斷、短摘要、基準副本及重播報告在本機 Downloads 的
-`ai-news-radar-tw-source-admission-20261021/`，最終版本在 `final/`。
 刪除對應本機輸出即可清理採樣；移除獨立 script、fixtures、測試及本頁即可
 撤回工具，正式來源與排程沒有遷移需要。正式准入仍是下一次獨立決策。

@@ -37,8 +37,6 @@
 
 ## 交接
 
-證據在Downloads `ai-news-radar-pg05-repair2-20261024/`。先核`SEAL.sha256`／`MANIFEST.json`，再讀`HANDOFF.md`、`VALIDATION.json`、`PYTEST_CLOSURE.log`、22案例、`HISTORY_COMPARISON.json`及瀏覽器結果。`INTERMEDIATE_*`與較早pytest是過程紀錄，最終程式由`FROZEN_CODE.json`綁定。
-
 下一階段獨立複驗R01～R03的正反關係與額外假正例，核對最終唯一分類差異、隔離及原始事件保持；不得為改善數量改來源、去重或門檻。通過後才能接PG06，依後端／registry→同代正常刷新→前端順序發布。
 
 **下一階段：PG05複驗，GPT-6 Astra／High。**

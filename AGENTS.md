@@ -35,11 +35,7 @@ GitHub Actions refresh jobs, and GitHub Pages publishing.
 
 ## Conversation Output and Candidate Lists
 
-- At the end of each step in a multi-step task, state the next step, its
-  recommended model and reasoning effort, and a brief reason in the
-  user-facing reply. If the current step needs more
-  work, give the recommendation for resuming it. When all steps are
-  complete, state that the task is complete.
+- 每完成一個工作步驟，都要在該步驟的完成回報中列出下一步要做的事。自動接續執行時也適用。若整項任務已結束且沒有下一步，明示「已完成，無下一步」。
 
 - Keep task ledgers and handoff documents current, retaining only current
   status and items/history from the last ten days in Taipei time. Remove older

@@ -59,4 +59,4 @@ PG01有九個簡化案例，在過期、無效投影、scope不明／排除、�
 
 PG05先驗本階段MANIFEST／HANDOFF，複核核心材料保守規則與九筆計票補正，完成固定14日回放、所有允許人工審查的進／退出差異、混版／容量／回復與獨立複核。零則輸出是已接受代價，不能為補席位放寬門檻；若要改凍結政策，必須另列理由與新revision。
 
-證據封存在Downloads `ai-news-radar-publisher-governance-pg04-20261023/`，含逐事件用途理由、schema／state比較、測試log、Chrome、精確patch及交接。本階段未發布，PG05也不push／dispatch；PG06才依既定順序部署。**下一步PG05：GPT-6 Astra／High。**
+本階段未發布，PG05也不push／dispatch；PG06才依既定順序部署。**下一步PG05：GPT-6 Astra／High。**

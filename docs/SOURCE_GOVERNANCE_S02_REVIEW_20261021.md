@@ -12,8 +12,6 @@ GitHub停用API或私人設定寫入。S01以前的未提交成果保留，正�
 入口：[總計畫](SOURCE_GOVERNANCE_PLAN_20261021.md)、
 [評估契約v1](SOURCE_EVALUATION_CONTRACT_20261021.md)、
 [D00退役交接](DIGEST_RETIREMENT_HANDOFF_20261021.md)。
-本機驗收／差異／檢查點／可重現命令在
-`/Users/lordmi/Downloads/ai-news-radar-source-governance-s02-20261021/`。
 
 ## 審查範圍與結論
 
@@ -65,14 +63,13 @@ digest-cloud-contract保持原狀；生成／Drive模組不擴大刪碼。
 五支觀察程式py_compile通過，git diff --check通過。
 actionlint對退役workflow的兩個`if: false`提出常數條件警告；此處是刻意永久禁用，
 保留false並僅豁免該診斷，其餘檢查通過。原始警告保留在log。
-完整檔案hash保護檢查與本機文件連結結果見Downloads驗收紀錄。
 
 沒有真來源HTTP、SMTP、來源生成或snapshot更新；測試使用Downloads暫存輸出。
 這些結果只驗本機邏輯，不代表GitHub部署、真實收件或來源品質已通過。
 
 ## S03可直接接續的順序
 
-1. 讀本文件、D00交接、評估契約與Downloads/HANDOFF；核對工作區HEAD、差異
+1. 讀本文件、D00交接、評估契約，核對工作區HEAD、差異
    與遠端master。S01遠端已領先11個資料提交；S02未fetch／merge，不能把舊快照
    推回去或reset未提交工作。先保存差異，再整合最新遠端。
 2. D00優先獨立批次：核對兩個專用workflow與在途run；依當次授權停用、推送

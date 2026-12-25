@@ -96,8 +96,6 @@ API 失敗、35 列七日矩陣、候選跨日去重、結案綁定、固定停�
 另執行七個邏輯日期的端到端模擬：七封 SMTP 替身接受、35 次來源替身呼叫，
 只有 D7 且結案 receipt 保存後才產生 stop=true。這不是七天實際經過或實際寄信。
 
-完整驗收紀錄在 Downloads
-`ai-news-radar-tw-source-observation-03-20261021/ACCEPTANCE_REPORT.md`。
 實際 290 項離線測試通過（本步 60＋Actions 61＋協調器 113＋來源准入 56），
 五支程式 py_compile、兩份 workflow 草稿 actionlint、diff 檢查通過；7470 個正式
 程式／設定／資料／既有 workflow hash 未變。真實 GitHub／來源 HTTP／SMTP 連線、

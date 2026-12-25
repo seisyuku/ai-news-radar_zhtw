@@ -40,8 +40,6 @@
 
 ## 交接
 
-新證據目錄：Downloads `ai-news-radar-pg05-repair-20261023/`，名稱保留開始日期；先核 `MANIFEST.json`，再讀 `HANDOFF.md`、七反例、最終pytest紀錄、`HISTORY_COMPARISON.json`、新隔離閉包與人工審查結論。原PG01～PG05封存保持唯讀。
-
 複驗應獨立核對F01～F04、財務期間／交易關係、模型發布狀態及一般列表對照，確認沒有為修漏判引入跨主體假正例；核對固定選集與雷達的一則新增，並保持原去重、state、來源准入、計票鍵、.65／.72及既有權重。通過後才交PG06，按後端／registry→同代刷新→前端的既定順序發布。
 
 **下一階段：PG05複驗，GPT-6 Astra／High。**

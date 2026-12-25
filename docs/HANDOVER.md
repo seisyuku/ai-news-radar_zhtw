@@ -1,6 +1,10 @@
 # AI News Radar 交接摘要
 
-更新：2026-12-24（臺北）。本頁保留目前有效狀態與 2026-12-15 起的交接紀錄。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
+更新：2026-12-25（臺北）。本頁保留目前有效狀態與 2026-12-16 起的交接紀錄。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
+
+## 12/25 一般新聞與精選列表
+
+[AI Tracker 繁中 RSS 一般收錄](SOURCE_COVERAGE.md#ai-tracker-繁中-rss-一般收錄)納入一般新聞流程。精選列表一次顯示所有符合條件的文章與發布者，其他閱讀模式維持分組展開。12/25 正式收件器實抓 19 篇，本機生成均進一般 AI 清單。
 
 ## 12/24 B09 來源時間校正正式發布
 
@@ -49,12 +53,6 @@ GitHub 公開版本公告（Claude Code）已在本機改名。回放 7,891 筆�
 基準 `305d15e5bdaf`。12/15 至 12/19 臺北 15:05 的 204 輪資料中，60 輪含翻譯 503，30 輪下一次刷新相隔 25 至 30 分鐘（不含 30）。本機改為標題優先，503 標題冷卻縮為 25 分鐘並限制連續失敗。診斷口徑見 [OPERATIONS](OPERATIONS.md#provider-與失效界線) 與 [SOURCE_HEALTH](SOURCE_HEALTH.md#public-diagnostics-and-extension-requirements)。保留請求預算。Claude Code Releases 的 22 次歷史失敗無法由舊欄位確認原因。75 次摘要失敗含補試，新增最終結果統計。
 
 日期來源僅回放。兩條新 Codex CLI 公告分別出現 3 與 2 輪，六條 Claude 公告各出現 10 至 15 輪。無精確發布證據，維持原刊時與 24 小時窗口。本機 2,627 項通過。發布後以自然樣本檢查待翻標題、恢復數、來源狀態碼與最終摘要缺口。
-
-## 12/15 Codex Changelog 聚合修復
-
-僅 OpenAI Codex Changelog 的共用頁面以條目 ID 做新聞池去重、故事分組和簡報文章匹配。舊的整頁事件隨原有期限汰換，不繼承其過期時間。保留公開網址與既有文章 ID。同標題跨刊時碰撞以刊時區分，同批同刊時碰撞再用來源錨點區分。未儲存原始錨點，無法反推已覆蓋的舊條目或可靠追蹤改標題。
-
-以 `9edab3cafc1c` 的故事成員、封存文章和前輪簡報狀態離線回放。Chat and Work 和 Skydive 分別在窗口內，原 51 筆整頁事件不再連帶排除新公告，其他群組成員及兩則入選結果不變。另驗 `f421a1f1a6b2` 的分組與選稿無變化。回歸案例見 `tests/test_changelog_entries.py`。
 
 ## 人工查漏參考
 

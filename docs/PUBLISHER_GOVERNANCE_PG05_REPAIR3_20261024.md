@@ -51,8 +51,6 @@
 
 ## 證據與交接
 
-證據根：`/Users/lordmi/Downloads/ai-news-radar-pg05-repair3-20261024/`。先核 `SEAL.sha256`／`MANIFEST.json`，再讀 `HANDOFF.md`、`VALIDATION.json`、`FROZEN_CODE.json`。`START_STATE` 綁複驗封存，`before/` 保留起點 40 檔，`ROOT_STATE` 綁本次最終累積候選，階段 patch 只呈現本次差異。
-
 `PYTEST_CLOSURE` 與最終 history／reader 檔才是最終結果；`PYTEST_RED`、較早測試及 `INTERMEDIATE*` 為過程，不可混用。前階段封存保持唯讀；正式 data hash 維持既有錨點。
 
 強隔離閉包保持 1,039 IDs，包含原 72 protected、448 reserved、先前污染稿、完整／裸 Claude 版本及六 CN 家族。先整組 `Boundary.allowed` 再 `safe`；禁止直接展示原 archive／history／parent 正文。此次無新保護曝光，既有污染標記保留；`independent_precision=not_evaluable`。

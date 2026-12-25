@@ -58,18 +58,16 @@ plan_hash 鎖定同一計畫；設定漂移必須停止，不能重置每日名�
 
 CLI 只接受明確 `--simulate`，讀取含 plan／context／history／now 的 scenario，
 將決策輸出至 stdout；blocked 回傳 exit 2。沒有 collect、deploy、寄信指令。
-完整 scenario 與真實執行紀錄放在 Downloads 的本步驗收目錄：
-`ai-news-radar-tw-source-observation-01-20261021/`。
+範例中的 `SCENARIO_FILE` 請指定為實際的情境 JSON 路徑。
 
 ```bash
 .venv/bin/python scripts/tw_source_observation.py --simulate \
-  --scenario /Users/lordmi/Downloads/ai-news-radar-tw-source-observation-01-20261021/scenarios/primary.json
+  --scenario "$SCENARIO_FILE"
 .venv/bin/python -m pytest -q tests/test_tw_source_observation.py tests/test_tw_source_admission.py
 ```
 
 本步實際驗收 166 項離線測試通過（新協調器 110、既有來源准入 56），另執行
 9 組 CLI 情境。py_compile、diff 檢查通過，7470 個既有正式檔案 hash 未變。
-完整執行紀錄見上述 Downloads 目錄的 `ACCEPTANCE_REPORT.md`。
 
 本步不等於 GitHub artifact 持久化、線上補觸發、Email 投遞或七日觀察驗收。
 目前兩份 workflow 草稿仍位於 docs、jobs 硬性 false；計畫 disabled、日期與 SHA

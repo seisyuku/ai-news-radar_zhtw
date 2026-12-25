@@ -37,7 +37,3 @@
 免費額度監測的能力。若獲准完整移除，需一併清理來源健康、舊 free_tier
 比較基準及其留存訊號，避免產生假移除事件；區塊名稱宜改為「模型價格變更」。
 本輪沒有執行上述移除或更名。
-
-詳細 HTTP 證據與數值評估位於 Downloads 的
-`ai-news-radar-source-incidents-20261021/`、
-`ai-news-radar-anthropic-fix-20261021/`，不覆寫正式資料快照。

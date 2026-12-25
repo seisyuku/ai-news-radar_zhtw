@@ -37,8 +37,6 @@
 
 ## 補修交接
 
-證據：Downloads `ai-news-radar-pg05-recheck-20261024/`。先驗`SEAL.sha256`／`MANIFEST.json`，再讀`HANDOFF.md`、`FINDINGS.json`、`adversarial_probes.py`／`ADVERSARIAL_RESULTS.json`及`BROWSER_COUNTEREXAMPLES.json`。前階段封存保持唯讀。
-
 1. 把八個失敗情境及十四個對照轉為正式回歸；優先處理交易狀態、發布受詞與財務主體三種關係，不新增逐篇ID／URL或逐品牌例外。
 2. 修改限於資格與材料關係層；保持來源准入、計票鍵、matcher／state／時間、importance權重與.65／.72。不新增遠端LLM、全文、跳轉、來源、觀察或排程。
 3. 使用新Downloads目錄驗證完整suite、原七反例、新22反例、固定14日資料與真Chrome正反例；實際選集改變須先經強隔離閉包再閱讀。

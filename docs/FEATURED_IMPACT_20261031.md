@@ -86,12 +86,12 @@ Factory Droid品牌名稱及直接發布該產品的句型，不作工廠產業�
 
 以正式已存2026-10-30T16:48:35.061276Z快照同輸入重跑已發布版與本機版：重點4→2，微軟AI建設籌資影響90、排序0.5843；Anthropic／SpaceX營收影響80、排序0.5419。ADT影響55（I15／P20／E10／C10），Dessa影響65，均不過門檻，不用其他低分候選填版。這是固定材料下的機械結果，不是新聞真實性或獨立precision驗收。
 
-一般AI168篇、全量列表內容與順序、archive7596筆、事件state／時間及快取，在同輸入前後完全一致；來源失敗0，回放資料通過新瀏覽器guard。比較基準先重跑舊程式，以排除既有全量列表隨機去重的干擾。輸出為 /Users/lordmi/Downloads/ai-news-impact-20261031/ 的replay-before與replay-final；測試暫存為pytest-sealed。
+一般AI168篇、全量列表內容與順序、archive7596筆、事件state／時間及快取，在同輸入前後完全一致；來源失敗0，回放資料通過新瀏覽器guard。比較基準先重跑舊程式，以排除既有全量列表隨機去重的干擾。
 
 ## 正式發布與驗收完成
 
 後端80085cca0c03先行、正常刷新生成impact-v2，再以4a1148c616d4部署配對前端；共同資產20261031-impact3。[離線CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41102288333)、[資產版本](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41102288393)均成功。首次發布曾受GitHub Actions／Pages事故延遲，該狀態已解除，不再列待辦。
 
-10/31本次Groq修正程式5e911b10e93e與正常刷新e19bf57e1ebb的Pages均成功；臺北10:47:34快照139篇一般AI、0則重點，來源失敗／降級0，事件與治理ready。首頁、六資產、八份公開JSON與摘要快取共16檔HTTP和生成提交逐檔一致，正式資料通過實際讀者guard與混排檢查。未覆寫舊state或關閉驗證。CI／刷新／Pages連結見[交接摘要](HANDOVER.md)，HTTP證據位於 /Users/lordmi/Downloads/ai-news-groq-fixes-20261031/release/。
+10/31本次Groq修正程式5e911b10e93e與正常刷新e19bf57e1ebb的Pages均成功；臺北10:47:34快照139篇一般AI、0則重點，來源失敗／降級0，事件與治理ready。首頁、六資產、八份公開JSON與摘要快取共16檔HTTP和生成提交逐檔一致，正式資料通過實際讀者guard與混排檢查。未覆寫舊state或關閉驗證。CI／刷新／Pages連結見[交接摘要](HANDOVER.md)。
 
 10/31空區研究當時維持現狀；11/1維護者已核准本頁的空白候補與Factory誤判修正，取代先前對候補不啟動的裁決。中文E詞彙判讀與Groq第五項不在本輪範圍。

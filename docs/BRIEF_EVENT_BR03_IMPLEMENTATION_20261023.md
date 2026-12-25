@@ -29,6 +29,6 @@ BR01五個固定窗口都通過公開schema及相同asof的狀態／事件重跑
 
 固定7,427列archive的當期處理約0.4秒；state **163,904 bytes**、事件投影約**954 KB**，各低於8MiB上限。五窗口state約86～179KB、處理約0.23～0.4秒；單機離線測量不是Actions SLA或來源穩定性驗收。
 
-候選與REPORT／BACKEND_REPLAY／CHECKPOINT／HANDOFF／MANIFEST在Downloads `ai-news-radar-brief-event-br03-20261023/`。sealed含保護資料，只做機械讀取；BR02替代13群73篇仍未展開或調參。來源／schema契約之外的未知保留，沒有獨立品質通過宣稱。
+sealed含保護資料，只做機械讀取；BR02替代13群73篇仍未展開或調參。來源／schema契約之外的未知保留，沒有獨立品質通過宣稱。
 
 **下一步BR04：GPT-6.1 Sol／High**，接入前端所有brief路徑、盲標候選、十四日離線與Chrome桌面／手機驗證；依使用者指示自動接續。

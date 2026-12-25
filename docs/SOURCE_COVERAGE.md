@@ -4,6 +4,16 @@ InfoQ CN 的原站 RSS 限 AI 與相關工程報導；GitHub 官方部落格兩�
 
 AIBase 已退出正式自動採集。歷史文章沿用原有 ID 與永久連結。
 
+## AI Tracker 繁中 RSS 一般收錄
+
+2026/12/25 維護者結束隔離試收，已暫停本機七日排程。沿用 curated_media 子來源健康與刷新。只讀[繁中 RSS](https://ai-tracker.rootstudio.io/zh-tw/news/feed.xml)，限制 2 MB、本站繁中單篇連結及有時區的 pubDate。完整解析後依 24 小時窗口、URL 去重、時間降序取最多 30 篇。不追抓引用。沿用未審 rank 6，一般收錄，不授予今日重點、模型雷達或獨立佐證票。
+
+只在通過來源及網址檢查、原本因一般媒體標題門檻未過時，採標題與摘要配對補收模型評測、模型價格與免費使用、生成 API、程式代理工具更新。12/25 17:41 用正式入口與實際 RSS 搭配測試資料生成，收件與一般 AI 清單均為 19 篇，Meta 相機眼鏡禁售未收。這是收件結果，未計算全站新增事件數。
+
+### 停用與還原
+
+若出現大量重複、低價值短訊或來源失效，將 scripts/ai_tracker_source.py 的 ENABLED 設為 False，發布並正常刷新。驗證 source-status 的 curated_media 不再請求 ai_tracker，當期列表不含 AI Tracker，其他來源正常。歷史封存與永久連結依既有期限保留。若要完全移除整合，待最後一篇超過 24 小時後單獨撤回來源程式與相關測試，保留精選全列、其他工作及並行快照。不要回推舊 data 或重設整個分支。
+
 ## 2026-12-03 AWS 英文 RSS 定向試行
 
 核准的新子來源為 `official_ai/aws_news_en`。現有中文 AWS 來源與其請求方式照常運作。英文以 `en-US` 單次讀取同一 [AWS 官方 RSS](https://aws.amazon.com/about-aws/whats-new/recent/feed/)，僅接受原站當期公告網址及近 24 小時有效刊日。每輪最多一次，回應非 200、逾時、跳轉或內容格式無效，均由英文子來源個別回報。資料採 RSS 原文與現有可用翻譯快取。
@@ -38,7 +48,9 @@ Anthropic Newsroom 改用 `data-listing-row` 標記新聞列。原解析器只�
 
 原 `/news/` 範圍另納入 Newsroom 列出的同站、帶版本號的 Claude Opus、Sonnet、Haiku、Fable、Mythos 及 Fable／Mythos 聯合發布根路徑。沿用 Anthropic 發布者身分。依維護者裁決，Claude Desktop 更新頻道與 Help Center 版本說明不接入。
 
-兩次實網解析結果相同，各 18 篇。以臺北 11/20 10:41:11 正式快照 `6c9416941a22` 隔離生成，封存 8,204→8,220。其中 IPO 定價、路演、Fable／Mythos 5.2 及 Haiku 5.5 均以原發布日期入庫，文章解析資料與封存一致。一般 AI 194 篇、全部 225 篇、重點 0 則的 ID 及順序與對照組相同。完整 Python 測試 2,336 項通過。本機驗收完成，正式刷新與 Pages 驗收待發布。
+兩次實網解析結果相同，各 18 篇。以臺北 11/20 10:41:11 正式快照 `6c9416941a22` 隔離生成，封存 8,204→8,220。其中 IPO 定價、路演、Fable／Mythos 5.2 及 Haiku 5.5 均以原發布日期入庫，文章解析資料與封存一致。一般 AI 194 篇、全部 225 篇、重點 0 則的 ID 及順序與對照組相同。完整 Python 測試 2,336 項通過。
+
+程式 `f51deb13cf18` 已發布。臺北 11/20 11:09:30 正式快照 `f90593a6f071` 收到 Anthropic News 18 篇、Claude Product Updates 12 篇，兩者連續失敗皆為 0。四篇指標公告以原發布日期封存，正式首頁、讀者資料、來源健康與文章解析等 17 檔逐檔吻合生成提交，讀者端資料驗證通過。[離線 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/44665717538) · [正式刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/44665734934) · [資料部署](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/44665954660)
 
 ## 2026-11-18 官方來源裁決與 Claude 入口修復
 
@@ -46,7 +58,26 @@ Anthropic Newsroom 改用 `data-listing-row` 標記新聞列。原解析器只�
 - Thinking Machines Lab 的官方 Feed 依裁決退出 `official_ai`，收錄案結案。最近檢查的正式快照中，舊 `index.xml` 已連續 220 次 `fetch_failed`。新收件設定移除該子來源，既存封存和其他媒體的相關報導仍沿用一般規則。
 - Claude 舊入口 `/resources/product-announcements` 回 HTTP 308，轉到 [Claude 官方 Product updates](https://claude.com/resources/product-updates)。新頁內嵌的分類為 `product-updates`，舊檢查因此回報 `invalid_source`。收件器改為直接讀取新頁，沿用既有子來源 ID、本站文章範圍與僅有日期的時間精度。兩次公開 HTTP 回應皆可取得結構化索引，未找到官方 RSS。
 
-兩次實網收件各取得相同 12 篇。以臺北 11/18 11:24:08 正式快照 `30621f390007` 隔離生成，封存 8,152→8,160 篇，新增 8 個文章網址，近七天占 4 個。一般 AI 208 篇、全部 248 篇及重點 2 則的 ID 和順序相同。回放中 Claude 的連續失敗 602→0，Thinking Machines Lab 退出來源健康與持續失敗清單。完整 2,330 項測試與讀者端資料檢查通過。修正已在本機驗證，待發布後查核正式刷新。
+兩次實網收件各取得相同 12 篇。以臺北 11/18 11:24:08 正式快照 `30621f390007` 隔離生成，封存 8,152→8,160 篇，新增 8 個文章網址，近七天占 4 個。一般 AI 208 篇、全部 248 篇及重點 2 則的 ID 和順序相同。回放中 Claude 的連續失敗 602→0，Thinking Machines Lab 退出來源健康與持續失敗清單。完整 2,330 項測試與讀者端資料檢查通過。
+
+程式 `41098af09436` 已發布。臺北 11/18 11:48:02 正式快照 `c9d32fcf77e2` 中 Claude 收件 12 篇、連續失敗 0 次、新增封存 8 篇。Thinking Machines Lab 已退出子來源與持續失敗清單。失敗與降級來源、持續失敗及 RSS 失敗均為 0。公開首頁、來源健康、讀者資料與文章解析共 11 檔與快照逐檔一致，前端治理驗證通過。[離線 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/44232861516) · [正式刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/44232882957) · [資料部署](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/44233087277)
+
+## 2026-11-09 Hacker News重新導入取消（已結案）
+
+維護者明確裁決取消HN讀取／導入規劃，記錄錯誤後結案。停止後續網路比對、請求設定調查、影子收件及14日觀察；不保留HN待辦，不自動續行。正式collector、來源registry、OPML、分數、公開data及排程從未接入本次HN方案；沒有commit／push或部署。
+
+| 已確認事項 | 證據與判定邊界 |
+| --- | --- |
+| RSS本身曾可正常取得 | 維護者一般Terminal的curl回HTTP200；真實XML11737 bytes、30筆，包含MaxxBench與HN ID50406222。RSS pubDate為UTC11/7 17:19＝臺北11/8 01:19。不能把整案失敗寫成「RSS不存在／格式損壞」。 |
+| Python實網入口連續失敗 | 臺北11/8 23:56及11/9 00:07 CLI均回rss_http_419。最後回應為HTTP419、Server nginx、Content-Type text/plain; charset=utf-8、本文Sorry；當時無環境proxy，請求沿用Chrome/122瀏覽器UA與zh-CN語言。 |
+| 根因尚未查明 | curl成功與Python失敗顯示客戶端／時點差異；現有回應不足以證明反爬、CSRF、限流、UA或TLS是哪個原因，不將推測寫成根因。依取消裁決停止追查。 |
+| 代理環境另有存取限制 | 代理命令工具網路受限而DNS失敗；Computer Use又明確禁止存取Terminal。不能因此判定使用者Mac DNS有問題。 |
+| 新聞增益未驗收 | 最新完整基準為臺北11/8 23:35:31的7730筆，無MaxxBench字樣／canonical URL機械匹配，但不等於事件層級已確認獨有。原站完整兩階段實網及14日觀察均未完成，D0從未開始。 |
+| 日期校正 | 研究正文顯示10/20、changelog初次Release10/29，另有11/2與11/7新增結果；不可將合成測試日期當實際原文日，或逕稱本次僅舊文重炒。 |
+
+## 2026-11-08獨立來源健康查核（非HN續行）
+
+臺北11/8 23:05:31同代正式健康中，Claude公告子來源invalid_source連續139次、最後成功11/6 03:03:56；其餘34個分組子來源及10個OPML Feed健康ok。Claude後續處理見11/18入口修復。
 
 ## BlockTempo AI 一般來源（2026-11-18 提前驗收）
 
@@ -61,15 +92,28 @@ Anthropic Newsroom 改用 `data-listing-row` 標記新聞列。原解析器只�
 | 配對生成 | 以公開提交`bad44835cc014f7bf8fe63bcb36c790780cffced`、臺北11/5 14:05:30同代資料固定時間完整離線生成：archive7681→7689，一般AI188→195。原7681筆完整記錄保持，8個resolver逐筆等於archive；原2223個事件的initial／effective／expiry／phase保持，4則重點及雷達事件逐項相同，治理valid。新增8篇均rank6且無重點／雷達權限。無真實模型呼叫，不以回放輸出覆寫正式data。 |
 | 回歸 | 新增50項來源／健康／完整生成測試，完整2295項通過（98個既有feedparser警告）；編譯與差異檢查通過。 |
 
-試接前研究以同一14:05:30快照7681筆Archive為基準，七日窗口10/29 14:05:30～11/5 14:05:30，六頁RSS樣本54筆對1442筆同窗封存（排除13筆未來日期）機械hard 0／possible 4。RSS首頁10篇至少5個已有事件，Postman的AlphaLab首次收錄比動區發稿早約12小時；Google學校搜尋稿則可能有提早發現價值。未匹配不等於新增事件，也不以後來抓到的Feed倒推當時可見性。研究原始證據在Downloads的`ai-news-blocktempo-20261105/`。
+試接前研究以同一14:05:30快照7681筆Archive為基準，七日窗口10/29 14:05:30～11/5 14:05:30，六頁RSS樣本54筆對1442筆同窗封存（排除13筆未來日期）機械hard 0／possible 4。RSS首頁10篇至少5個已有事件，Postman的AlphaLab首次收錄比動區發稿早約12小時；Google學校搜尋稿則可能有提早發現價值。未匹配不等於新增事件，也不以後來抓到的Feed倒推當時可見性。
 
 ### 提前驗收結論
 
 臺北 11/5 14:35:12 至 11/18 09:35:29 正式封存共有 78 篇，含上線首輪回補 8 篇。維護者依標題評估，多數文章具顯示價值，裁決保留一般收錄並提前結案。文章使用全站既有分類、評分與去重規則，來源維持未審 rank 6、一般排序來源分數 0.3，適用一般收錄權限。此裁決取代原定 11/19 到期及三則新增事件的試接驗收條件。
 
-本機試接與配對證據保存於`/Users/lordmi/Downloads/ai-news-blocktempo-implementation-20261105/`，含單一公開提交基準與雜湊、原始API、before／after完整生成、配對驗證及隔離來源健康；保存供重查，主要結果直接在對話回報。正式D0與最終發布證據亦保存於該目錄的`release/`及`final-release/verification.json`。
-
 正式發布：收件程式[1e81a325cc0c](https://github.com/seisyuku/ai-news-radar_zhtw/commit/1e81a325cc0cab647f4f1ff71940b23531c11f7f)及一般排序補正[5ee10deee385](https://github.com/seisyuku/ai-news-radar_zhtw/commit/5ee10deee385770c3f2bfcc8a7328fad027a47e2)均已保留並行快照整合master；[最終CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41982133775)、[程式Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41982132138)、[正常刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41982156290)及資料4f267b443b95的[Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41982361632)均成功。臺北11/5 14:42:18快照收件8篇／一般AI7篇，全站AI195篇／重點4則，來源失敗／降級0；26份正式HTTP與生成提交bytes一致，8份resolver等於Archive，Python及讀者JS治理valid／meta／resolve通過。實際BlockTempo一般故事的來源分數均為0.3，公開政策rank6且無重點／雷達權限。
+
+## 2026-11-05 阿梨早晚報查漏與官方來源實測（本機完成，未發布）
+
+依維護者授權執行前輪建議：阿梨AI早晚報保留為人工查漏參考，vLLM正式發布入口與LiberAI官網完成一次公開HTTP驗真；本輪沒有新增正式collector、私人OPML、發布者權限或排程，也沒有恢復X收件。這是有限樣本來源評估，不宣稱長期穩定性、整站precision或完整漏報率。
+
+| 對象 | 結果與目前用途 |
+| --- | --- |
+| [阿梨AI早晚報](https://www.bilibili.com/toy/AI-Daily/index.html) | 已檢視11/5早報26則與11/4晚報18則；早報25/26則至少列一個X連結，混合官方聲明、轉述、傳聞與跨期重複。僅供人工發現線索，再回到一手文字或原始媒體；不給聚合頁或同源轉述額外獨立證據票。 |
+| [vLLM Atom](https://github.com/vllm-project/vllm/releases.atom) | 一般HTTP200，733598 bytes、10筆；保存材料經既有OPML解析器離線回放10筆成功。截止臺北11/5 09:59:55的七日窗口（10/29 09:59:55起）有3筆，對公開archive同窗1433筆機械比對hard／possible均0；不足5筆。Atom包含tag紀錄，不能每筆當正式Release，亦不能只看標題或刪除rc字樣網址來判斷正式版。收錄評估依11/18裁決取消。 |
+| [vLLM正式Release](https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3) | 官方API中名稱v0.33.0、tag為v0.33.0rc3、prerelease=false，published_at為11/2 18:10:05臺北；Atom updated為18:11:34。另一v0.33.0 tag僅有12字元正文，未對應API返回的正式Release。這個樣本正式發布已超出當期24小時，不能以11/4社群貼文時間當新發布；不能宣稱全部rc網址都是預發布。 |
+| [LiberAI官方正文](https://www.liberai.com/blog/liber0/) | 原提供的無www網域在本次HTTP環境DNS失敗，搜尋定位www官方站後首頁／正文均HTTP200。官方原生文字支持「發布方自報：60項任務600次測試，整體36%、抓放63.5%、複雜多步10.5%」；Astra對照為180次而非600次，不能當整體智能領先或獨立驗證。首頁與正文未發現Feed自動探索、time／日期metadata或JSON-LD發布日。收錄評估依11/18裁決取消。 |
+
+查漏基準為臺北11/5 09:35:31正式公開archive（7665筆）。標題／URL及摘要線索確認Pierre、Hy4、Kimi權重、Ripple-65B、TwIL-8B與Auto Ontology已有相關記錄；這只證明封存收件，不代表當期可見、重點入選或全部細節已證實。未找到LiberAI／Liber-0，不能由字串未命中推成完整語意漏報統計。vLLM七日正式發布樣本有1筆。
+
+本次使用公開 HTTP、官方 Release API、同代封存及既有解析器回放。回放狀態僅適用於本次檢查。讀者介面、正式data與現行准入均保持。
 
 ## 2026-11-03 Claude Product announcements與漏報流程（已發布並驗收）
 
@@ -79,13 +123,13 @@ Anthropic Newsroom 改用 `data-listing-row` 標記新聞列。原解析器只�
 
 收件器單頁2MiB、最多20篇、固定本站文章URL、`blogPost`與`product-announcements`分類、嚴格ISO日曆日期，先驗證再去重限量；回補沿用官方45日、讀者仍24小時。日期只有天時沿用UTC零時換算，以可選欄位`source_published_date`及`source_time_precision=date`保留原始精度，涵蓋archive、一般池、resolver與事件引用，舊文章不補造欄位；不使用first_seen延長窗口。未來日期排除，有效但無可收近期文章或只含已排除類型／外站連結的索引可健康回零；結構失效或本案候選必要欄位全失效仍回報錯誤。獨立子來源失敗會顯示群組降級並保留正常同伴。健康正常僅代表該索引可解析，不代表整個官方網站完整覆蓋。
 
-第1階段臺北11/3 16:13:15隔離HTTP取得13篇／13不同URL，Message Threads原始標題、URL、摘要與2026-11-02日期正常；固定時間回放可發現，當期24小時已過期。第1、2階段合計新增79項測試，相關250項及完整2242項通過。固定08:46快照反事實離線生成：archive7601→7614，一般AI172、全部183、重點2及173個當期事件ID／時鐘保持，Python／讀者JS治理ready。七日4候選對1449筆hard／possible重複0，樣本太小不作整站品質結論。原始文字樣本與配對證據分別位於Downloads的`ai-news-claude-announcements-stage1-20261103/`及`ai-news-claude-announcements-stage2-20261103/`。跨網址且大幅改寫的標題可能分成兩事件，沿用既有去重邊界。
+第1階段臺北11/3 16:13:15隔離HTTP取得13篇／13不同URL，Message Threads原始標題、URL、摘要與2026-11-02日期正常；固定時間回放可發現，當期24小時已過期。第1、2階段合計新增79項測試，相關250項及完整2242項通過。固定08:46快照反事實離線生成：archive7601→7614，一般AI172、全部183、重點2及173個當期事件ID／時鐘保持，Python／讀者JS治理ready。七日4候選對1449筆hard／possible重複0，樣本太小不作整站品質結論。跨網址且大幅改寫的標題可能分成兩事件，沿用既有去重邊界。
 
-第3階段已補既有Issue回報欄位與OPERATIONS六步定位，不另建CLI／前端／排程。六份歷史快照確認API credits、Alphabet Q3均有一般池報導，部分材料分別受對照源、用途／教學邊界或重點材料資格限制；不能一律視為未抓取。兩個已知官方URL在查核快照中均未見，現在metadata可讀並不能證明當時Feed的提供情況。當時HTTP回應與下游選稿紀錄缺失，原回報時間亦未知，僅對已查快照下結論；詳細時間、SHA與證據界線見HANDOVER，機器查核紀錄位於Downloads的`ai-news-claude-announcements-stage3-20261103/`。既有品質／文字邊界77項通過。
+第3階段已補既有Issue回報欄位與OPERATIONS六步定位，不另建CLI／前端／排程。六份歷史快照確認API credits、Alphabet Q3均有一般池報導，部分材料分別受對照源、用途／教學邊界或重點材料資格限制；不能一律視為未抓取。兩個已知官方URL在查核快照中均未見，現在metadata可讀並不能證明當時Feed的提供情況。當時HTTP回應與下游選稿紀錄缺失，原回報時間亦未知，僅對已查快照下結論；詳細時間、SHA與證據界線見HANDOVER。既有品質／文字邊界77項通過。
 
-第4階段已完成整體複核，修正有效索引全部被收錄範圍過濾時的健康誤報，新增3個回歸；最終合計82項新增、完整2245項通過，編譯與差異檢查通過。保存索引13篇與已驗配對結果逐項相同，政策與事件時鐘契約保持；最終本機雜湊與驗證保存於Downloads的`ai-news-claude-announcements-stage4-20261103/`。
+第4階段已完成整體複核，修正有效索引全部被收錄範圍過濾時的健康誤報，新增3個回歸；最終合計82項新增、完整2245項通過，編譯與差異檢查通過。保存索引13篇與已驗配對結果逐項相同，政策與事件時鐘契約保持。
 
-正式發布：程式[fc96e417d4bd](https://github.com/seisyuku/ai-news-radar_zhtw/commit/fc96e417d4bd0c58797413f4230adea25d0609b9)已整合最新master並保留18筆並行快照；[CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41617120442)、[程式Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41617120019)、[正常刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41617142956)及6d58d3d27c8d的[資料Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41617441392)均成功。臺北11/3 18:11:39快照的18份正式HTTP與生成提交bytes一致，13篇Claude文章均保留官方政策／日期精度且resolver等於archive；子來源13篇成功，失敗／降級0。Python與實際讀者JS治理valid／resolve／meta通過，184篇AI／203篇全部／3則可讀重點。Message Threads已封存且原始URL／日期保持，超出24小時未強制回到當期列表。發布驗證位於Downloads的`ai-news-claude-announcements-release-20261103/http-6d58d3d27c8d/verification.json`。前端與排程保持，正式資料由既有Actions生成，已發布驗收結案。
+正式發布：程式[fc96e417d4bd](https://github.com/seisyuku/ai-news-radar_zhtw/commit/fc96e417d4bd0c58797413f4230adea25d0609b9)已整合最新master並保留18筆並行快照；[CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41617120442)、[程式Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41617120019)、[正常刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41617142956)及6d58d3d27c8d的[資料Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41617441392)均成功。臺北11/3 18:11:39快照的18份正式HTTP與生成提交bytes一致，13篇Claude文章均保留官方政策／日期精度且resolver等於archive；子來源13篇成功，失敗／降級0。Python與實際讀者JS治理valid／resolve／meta通過，184篇AI／203篇全部／3則可讀重點。Message Threads已封存且原始URL／日期保持，超出24小時未強制回到當期列表。前端與排程保持，正式資料由既有Actions生成，已發布驗收結案。
 
 ## 2026-11-03 來源審查裁決（已發布並驗收）
 
@@ -93,9 +137,9 @@ Anthropic Newsroom 改用 `data-listing-row` 標記新聞列。原解析器只�
 
 審查窗口臺北2026-10-27 08:05:32～11-03 08:05:32，五份正式HTTP資料同代。AIBase149筆／149網址，採固定分位抽樣加證據狀態案例，共查27篇原文材料；不宣稱隨機抽樣或整站precision。新例包括[Grok水印](https://news.aibase.com/tw/news/31999)將11/7未來生效與當下已啟用混寫（[官方文件](https://docs.x.ai/developers/advanced-api-usage/watermarking)也有endpoint enabled措辭，故判時間狀態不清而非整篇造假）、[新旗艦曝光](https://news.aibase.com/tw/news/32000)缺可追溯依據的確定式能力／流量敘述、[Genie 4](https://news.aibase.com/tw/news/31921)「永久記憶」描述超出官方有限一致性邊界，雖後段補有限制。另有保留限制的正例，故縮減用途而不再全面降等。InfoQ樣本混合稿型；TechNews子站五篇各自受阻，存取失敗不計為品質錯誤；RuntimeWire多篇只有截斷預覽，均不足以支持升級。
 
-完整2163項測試通過（98個既有feedparser警告）。固定正式材料離線重算：治理ready，合格重點候選15→11，退出4個僅由AIBase支持的候選，沒有新增；已選2則及順序不變。AIBase31筆當期治理文章不再提供重點支持，雷達重算無AIBase；事件ID、phase、有效／到期時間與成員保持。此為發布前用途重投影，沒有新抓取或健康探測，保存快照的來源失敗／降級為空；正式發布驗收見下段。審查與驗證證據位於`/Users/lordmi/Downloads/ai-news-source-review-20261103/`，含`review-decision.json`與`applied-verification.json`。
+完整2163項測試通過（98個既有feedparser警告）。固定正式材料離線重算：治理ready，合格重點候選15→11，退出4個僅由AIBase支持的候選，沒有新增；已選2則及順序不變。AIBase31筆當期治理文章不再提供重點支持，雷達重算無AIBase；事件ID、phase、有效／到期時間與成員保持。此為發布前用途重投影，沒有新抓取或健康探測，保存快照的來源失敗／降級為空；正式發布驗收見下段。
 
-裁決提交[757fcbcbd135](https://github.com/seisyuku/ai-news-radar_zhtw/commit/757fcbcbd135c47b140990f84cf271537cfd2ed3)已整合最新master並推送；[CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41555128484)與[正常刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41555128982)成功，資料提交2819ba05e83b的[Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41555340395)成功。臺北11/3 08:46:04快照：18份正式HTTP檔與生成提交位元一致，465筆AIBase封存政策均為rank 4／僅一般收錄，當期重點支持與雷達均無AIBase。治理ready、Python與讀者JS同代驗證通過，重點2則、來源失敗／降級0；正式資料由正常Actions生成，沒有以離線輸出覆寫。驗收證據位於`/Users/lordmi/Downloads/ai-news-source-review-20261103/release/verification.json`。本案已發布驗收，無必須續行項目。
+裁決提交[757fcbcbd135](https://github.com/seisyuku/ai-news-radar_zhtw/commit/757fcbcbd135c47b140990f84cf271537cfd2ed3)已整合最新master並推送；[CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41555128484)與[正常刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41555128982)成功，資料提交2819ba05e83b的[Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41555340395)成功。臺北11/3 08:46:04快照：18份正式HTTP檔與生成提交位元一致，465筆AIBase封存政策均為rank 4／僅一般收錄，當期重點支持與雷達均無AIBase。治理ready、Python與讀者JS同代驗證通過，重點2則、來源失敗／降級0；正式資料由正常Actions生成，沒有以離線輸出覆寫。本案已發布驗收，無必須續行項目。
 
 2026-10-31發布狀態：本頁10/30新增的新聞版本／品質診斷與有界官方文字查漏已合併master並完成正式刷新、CI與HTTP驗收，詳見[TASK_LEDGER](TASK_LEDGER.md)最新節；10/28來源品質修正及AIBase降級亦早已發布。
 
@@ -103,7 +147,7 @@ Anthropic Newsroom 改用 `data-listing-row` 標記新聞列。原解析器只�
 
 已整合新聞同URL版本歷史與最新內容投影、來源／篩選／事件／入選排除原因，以及Juya線索的有界官方純文字政策查漏。僅一份當期對照早報、最多兩個直接官方政策正文；沒有新增排程或任意連結爬取，未知原發布時間保持first_observed，不補造發布日期。
 一併整合Hugging Face首段補讀／翻譯展示、今日重點摘要優先、來源摘要回退、金額譯文修正及既有補位分數相容修正。前端共同版本20261030-quality1；維持AI門檻與24h窗口、來源治理與用途限制。
-私人早報整組移除與PDF／多媒體附件不作證據的裁決保持。實作已落於正式專案工作目錄，完整1913項回歸通過；固定輸入與候選結果一致，原始7489筆新聞內容保留，官方文字查漏與Hugging Face首段回放通過。沒有commit、push、部署或改線上設定。完整交接：/Users/lordmi/Downloads/ai-news-quality-integration-20261030/HANDOFF.md。
+私人早報整組移除與PDF／多媒體附件不作證據的裁決保持。實作已落於正式專案工作目錄，完整1913項回歸通過；固定輸入與候選結果一致，原始7489筆新聞內容保留，官方文字查漏與Hugging Face首段回放通過。沒有commit、push、部署或改線上設定。
 
 ## 官方文字來源與格式邊界
 
@@ -114,7 +158,6 @@ Pulse 按設定入口取得原始公告或原始報導並保留出處與歸因�
 一手材料限官方RSS／Atom的實際文字與官方可讀正文；現有媒體新聞按既有規則收錄。附件、圖片與影音不作證據，不開發文件解析、OCR或轉錄。正文不足就保留缺口。
 
 既有當期Juya對照早報可提供直接官方連結線索；政策頁補讀限developers.openai.com/api/docs/guides/，每輪最多一份早報與兩頁正文，原早報不增加證據票。這是已依維護者核准整合的有界額外網頁請求；不擴大成任意連結爬取。沒有人工財報／文件JSON匯入或Alphabet專用准入例外。
-
 
 This project should help readers track material AI-industry events without
 forcing them to follow noisy timelines or manage many source choices.
@@ -179,55 +222,55 @@ forcing them to follow noisy timelines or manage many source choices.
 
 15:05臺北快照105一般AI篇、0重點／daily、1雷達；82 identified／3 reported／20 unknown，46篇未審來源保留一般列表且不進精選。來源健康、價格及兩canary正常。1,085ID隔離與既有污染保持，precision仍not_evaluable；不因正式部署宣稱所有來源已識別或自然新聞品質已獨立驗收。
 
-**PG01～PG06結案，無下一必跑階段。日常維護GPT-6.1 Sol／Medium，修程式High。** 來源重新准入另案處理，不新增觀察排程。
+**PG01～PG06結案，無下一必跑階段。** 來源重新准入另案處理，不新增觀察排程。
 
 ## PG05最後一輪定稿（2026-10-24，歷史階段）
 
 [PG05最後補修／定稿](PUBLISHER_GOVERNANCE_PG05_FINAL_20261024.md)通過本機驗收。相同95個合成案例比較，本輪0個已知錯誤，少於補修（三）的17個；完整2,150項及Chrome150個contexts通過。依使用者最後一輪指示，本輪定稿、停止追加補修，交接PG06。
 
-14日與固定讀者選集保持，沒有新的真實進退出材料或來源品質結論。來源registry、39入口、准入、計票鍵與封存裁決保持；1,039ID隔離及既有污染保持，先前隔離重點退出仍未人工判定，precision仍not_evaluable。正式版本尚未部署。**下一步PG06：GPT-6.1 Sol／High。**
+14日與固定讀者選集保持，沒有新的真實進退出材料或來源品質結論。來源registry、39入口、准入、計票鍵與封存裁決保持；1,039ID隔離及既有污染保持，先前隔離重點退出仍未人工判定，precision仍not_evaluable。正式版本尚未部署。**下一步PG06。**
 
 ## PG05補修（三）複驗未通過（2026-10-24，歷史階段）
 
 [補修（三）複驗](PUBLISHER_GOVERNANCE_PG05_RECHECK3_20261024.md)的新20個合成案例有4個誤收、2個誤排，仍是材料述語範圍／肯定狀態／完整受詞缺陷。2,110項既有回歸與固定回放通過，不足以放行發布。來源registry、39入口、准入、計票鍵與封存裁決保持，沒有新增來源品質或升降級結論。
 
-本輪未人讀新的實際新聞內容，1,039ID隔離與既有污染標記保持；先前隔離重點退出仍未人工判定，precision仍not_evaluable。**下一步PG05補修（四）：GPT-6.1 Sol／High，之後GPT-6 Astra／High複驗。** 通過前不進PG06。
+本輪未人讀新的實際新聞內容，1,039ID隔離與既有污染標記保持；先前隔離重點退出仍未人工判定，precision仍not_evaluable。**下一步PG05補修（四），之後複驗。** 通過前不進PG06。
 
 ## PG05補修（三）候選完成（2026-10-24，歷史階段）
 
 [PG05補修（三）](PUBLISHER_GOVERNANCE_PG05_REPAIR3_20261024.md)已修交易肯定框架與模型完整發布受詞，2,110項回歸、原七／22／24例及Chrome驗證通過。來源registry、39入口、准入、計票鍵及封存裁決保持，沒有新的來源品質或升降級結論。
 
-一般列表保持；固定雷達一則維持。14日有一則隔離重點退出，只作機械核對、不宣稱人工品質已驗。**下一步PG05複驗：GPT-6 Astra／High**，通過前不進PG06。
+一般列表保持；固定雷達一則維持。14日有一則隔離重點退出，只作機械核對、不宣稱人工品質已驗。**下一步PG05複驗**，通過前不進PG06。
 
 ## PG05補修二複驗未通過（2026-10-24，歷史階段）
 
 [補修二複驗](PUBLISHER_GOVERNANCE_PG05_RECHECK2_20261024.md)的新24個合成案例有11個誤收：未確認交易及帶修飾詞的模型附屬文件仍可取得首頁／雷達資格。來源registry、39入口、准入與計票鍵保持；這是材料關係判斷缺陷，沒有新的來源升降級或品質結論。
 
-原回歸、反例及固定14日重建通過且選集不變。發布驗收仍未通過。**下一步PG05補修（三）：GPT-6.1 Sol／High，之後GPT-6 Astra／High複驗。**
+原回歸、反例及固定14日重建通過且選集不變。發布驗收仍未通過。**下一步PG05補修（三），之後複驗。**
 
 ## PG05補修二候選完成（2026-10-24，歷史階段）
 
 [PG05補修二](PUBLISHER_GOVERNANCE_PG05_REPAIR2_20261024.md)已修交易狀態、模型文件受詞及跨公司財務借用；1,983項回歸與22個複驗案例通過。來源registry、39新聞入口、准入、計票鍵與封存裁決保持。
 
-本次沒有新的來源品質結論或正式部署；實際首頁、一般列表及雷達選集與補修二前相同。**下一步PG05複驗：GPT-6 Astra／High**，通過前不進PG06。
+本次沒有新的來源品質結論或正式部署；實際首頁、一般列表及雷達選集與補修二前相同。**下一步PG05複驗**，通過前不進PG06。
 
 ## PG05複驗未通過（2026-10-24，歷史階段）
 
 [PG05複驗](PUBLISHER_GOVERNANCE_PG05_RECHECK_20261024.md)確認否定／未定案交易、模型文件發布與跨公司財務材料仍可誤取得用途資格。三個合成代表案例已重現首頁影響，需修材料關係；不是來源升降級或新增准入問題。
 
-本輪未改來源registry、39新聞入口、計票鍵與封存裁決。四篇隔離允許的實際讀者變化重核合理，沒有新增來源品質結論；發布仍未通過。**下一步PG05補修（二）：GPT-6.1 Sol／High，之後GPT-6 Astra／High複驗。**
+本輪未改來源registry、39新聞入口、計票鍵與封存裁決。四篇隔離允許的實際讀者變化重核合理，沒有新增來源品質結論；發布仍未通過。**下一步PG05補修（二），之後複驗。**
 
 ## PG05補修候選完成（2026-10-24，歷史階段）
 
 [PG05補修](PUBLISHER_GOVERNANCE_PG05_REPAIR_20261023.md)已修正四類文章資格／範圍缺陷；七個原反例及1,904項回歸通過。十四日相較PG05追加排除3篇教學、促銷或泛建議稿；固定194篇一般新聞保持，雷達恢復1則媒體報導，沒有提高來源等級或變更39個新聞入口、既有票數鍵及封存決策。
 
-原有隔離及PG05污染稿持續排除，沒有新的來源品質／獨立precision結論。正式網站尚未部署。**下一步PG05複驗：GPT-6 Astra／High**，通過後再進PG06。
+原有隔離及PG05污染稿持續排除，沒有新的來源品質／獨立precision結論。正式網站尚未部署。**下一步PG05複驗**，通過後再進PG06。
 
 ## PG05發布驗收未通過（2026-10-23，本機候選）
 
 [PG05審查](PUBLISHER_GOVERNANCE_PG05_REVIEW_20261023.md)確認來源身分／政策與事件歷史鏈路保持，但文章資格仍有字界與金額漏判、封閉主體詞表、教學／活動漏排及未定案併購材料誤收。必須先補修，不因零則推薦或測試通過便發布；不調高來源准入或降低門檻。
 
-14日機械回放、1,857項回歸及42個Chrome contexts完成；291個允許案例已審。來源registry、39新聞入口、既有計票鍵及封存候選均未變。縮寫型號閉包另增30ID，有1筆一般列表檢查先前曝光已標污染；不宣稱獨立品質或即時可靠性通過。**下一步PG05補修：GPT-6.1 Sol／High，補修後GPT-6 Astra／High複驗；PG06暫不進入。**
+14日機械回放、1,857項回歸及42個Chrome contexts完成；291個允許案例已審。來源registry、39新聞入口、既有計票鍵及封存候選均未變。縮寫型號閉包另增30ID，有1筆一般列表檢查先前曝光已標污染；不宣稱獨立品質或即時可靠性通過。**下一步PG05補修，補修後複驗；PG06暫不進入。**
 
 ## PG04用途資格完成（2026-10-23，本機候選）
 
@@ -235,7 +278,7 @@ forcing them to follow noisy timelines or manage many source choices.
 
 固定11:35快照194一般AI篇保持、183 raw根保持，新精選／daily／雷達均零；沒有刪除原事件或為補席位提高來源資格。原scope不足的子站與八家動態媒體不因有名稱就升級。這不是來源品質或即時可靠性通過。
 
-1,845項、五窗口state不變及Chrome8contexts通過；正式網站尚未部署。下一步 **PG05：GPT-6 Astra／High**，複核14日影響與允許審查的進退出案例；所有保護／預留資料邊界維持。
+1,845項、五窗口state不變及Chrome8contexts通過；正式網站尚未部署。下一步 **PG05**，複核14日影響與允許審查的進退出案例；所有保護／預留資料邊界維持。
 
 ## PG03來源政策完成（2026-10-23，本機候選）
 
@@ -243,21 +286,21 @@ forcing them to follow noisy timelines or manage many source choices.
 
 一般列表使用新tier及來源許可，archive保留原內容與舊tier並附目前政策。固定快照42篇標為未審，其中37篇rank改為6；1篇人工對照稿退出一般列表但未刪歷史。TechNews主站不自動覆蓋finance／infosecu子站，Meet／未來商務同樣獨立；所有變化均有scope理由。
 
-1,727項、五窗口、Chrome桌面／手機驗收通過；正式網站尚未部署。首頁／雷達用途gate仍待 **PG04：GPT-6.1 Sol／High**；本階段不宣稱來源穩定性或獨立品質通過。
+1,727項、五窗口、Chrome桌面／手機驗收通過；正式網站尚未部署。首頁／雷達用途gate仍待 **PG04**；本階段不宣稱來源穩定性或獨立品質通過。
 
 ## PG02身分資料鏈完成（2026-10-23，本機候選）
 
 [PG02實作與交接](PUBLISHER_GOVERNANCE_PG02_IMPLEMENTATION_20261023.md)完成實際發布者metadata與顯示、可撤回矛盾舊票的防線；來源准入／tier仍待PG03，首頁資格待PG04，正式網站尚未部署。identified只表示身分歸屬，reported表示聚合方提供名稱，均不等於品質准入。
 
-MCP／Mistral實際feed輸出official_ai／rank0，PG01矩陣的collector鍵估級須按本階段更正；沒有實際升降級。**下一步PG03：GPT-6.1 Sol／High**。既有39入口、計票字典、cn_aggregator群組、封存候選與退役分支保持。
+MCP／Mistral實際feed輸出official_ai／rank0，PG01矩陣的collector鍵估級須按本階段更正；沒有實際升降級。**下一步PG03**。既有39入口、計票字典、cn_aggregator群組、封存候選與退役分支保持。
 
 ## PG01發布者治理契約凍結（2026-10-23，歷史階段）
 
-[PG01契約／驗收基線](PUBLISHER_GOVERNANCE_PG01_CONTRACT_20261023.md)凍結實際發布者、來源准入與首頁用途的分離規則；下一步PG02（GPT-6.1 Sol／High）。正式版本目前仍採原分級與首頁gate，不能把本節當成已部署政策。
+[PG01契約／驗收基線](PUBLISHER_GOVERNANCE_PG01_CONTRACT_20261023.md)凍結實際發布者、來源准入與首頁用途的分離規則；下一步PG02。正式版本目前仍採原分級與首頁gate，不能把本節當成已部署政策。
 
 開放Google主題查詢是入口保留，不代表動態返回的媒體整站准入。後續以有範圍的發布者政策取代父層繼承；八家新見媒體及未審子站預設watchlist／rank6、沒有精選／雷達資格，一般列表仍依文章範圍判斷。既有來源的明確人工裁決保留，沒有新增抓取、逐篇跳轉或七日觀察。
 
-現有計票字典不自動擴充；身分識別、來源品質與事實證據分別記錄。完整初始矩陣、案例預期與證據在Downloads `ai-news-radar-publisher-governance-pg01-20261023/`；PG03才建立可啟用registry，PG06才發布。
+現有計票字典不自動擴充；身分識別、來源品質與事實證據分別記錄。PG03 建立可啟用的 registry，PG06 正式發布。
 
 ## A06正式發布與來源治理結案（2026-10-22）
 
@@ -429,10 +472,8 @@ P2 僅建檔、P3／商傳媒不自動抓取。
 | Look AI 一分鐘 | https://lukeverstopia.com/ | 整期多事件日報，沒有單則新聞 feed。 |
 | Array 報報 | https://ai-5min-news.israynotarray.dev/ | 日報混 glossary，逐則原始出處不足。 |
 
-9/21 的 RSS/API、文章品質、重疊及成本驗證保留為歷史證據；當時的
+9/21 完成 RSS/API、文章品質、重疊及成本驗證。當時的
 YunNEWS／TheAI 試行建議已被本次決策取代，兩站試行程式及專用測試已撤回。
-完整歸檔（18 份 JSON、校驗碼、撤回前差異及文件）在本機：
-`/Users/lordmi/Downloads/ai-news-radar-source-review-20260922/`。
 保留摘要歸因限制與資安新聞誤判回歸，不擴張 README 產品邊界。
 
 YunNEWS 上游來源另做一次公開資料盤點與逐站探測：使用公開歷期文章的
@@ -444,11 +485,9 @@ YunNEWS 上游來源另做一次公開資料盤點與逐站探測：使用公開
 通過兩次欄位解析，4 個為第三方搜尋轉接、4 個有解析警告、85 個未找到
 有效標準 feed、8 個因社群／橋接邊界排除，另 1 個 Anthropic 既有靜態
 解析器成功。未找到 feed 僅代表本次有限探測結果，不是永久不支援。
-完整逐站列表與證據見歸檔中的 `sources-verified.csv`、`REPORT.md`。
 
 2026-09-23 已完成下列直接 feed 的欄位、45 日文章及線上 archive 對照。
-Mistral、MCP Blog 與 ARC Prize 已依准入範圍部署於正式生成任務；完整逐站證據存於本機
-`/Users/lordmi/Downloads/ai-news-radar-source-review-20260923/ADMISSION_REVIEW.md`。
+Mistral、MCP Blog 與 ARC Prize 已依准入範圍部署於正式生成任務。
 
 | 出處 | 公開 Feed | 目前狀態 |
 | --- | --- | --- |

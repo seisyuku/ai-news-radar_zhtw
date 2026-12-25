@@ -15,7 +15,6 @@
 - 本機master HEAD：`4036a57c87ea6e31169d3abcd7301d0e543ef630`；既有未提交成果全保留。
 - 入場核對A04的212個證據檔及全部候選檔案雜湊，完全一致；另驗A01的171檔、A02的64檔、A03的23檔，均無差異。
 - A04的15個受測程式／測試檔案雜湊未變，沿用其完整**1,533項通過**及語法檢查結果，本輪不重複執行相同全套測試。
-- 新證據在Downloads `ai-news-radar-source-governance-a05-20261022/`：ENTRY_INTEGRITY、PRIOR_EVIDENCE_INTEGRITY、BROWSER_REVIEW、ROLLBACK_REVIEW、REMOTE_READONLY、RELEASE_PREFLIGHT_READONLY、HANDOFF及MANIFEST。
 - A04封存不重寫；A05只追加治理文件與證據。A05 manifest提供新的完整候選清單，含未追蹤的新程式、測試及治理文件；不能只憑`git diff`收集發布檔案。
 
 ## 複核結論

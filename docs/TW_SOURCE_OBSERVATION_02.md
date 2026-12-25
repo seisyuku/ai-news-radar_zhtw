@@ -80,8 +80,7 @@ report workflow 另外 sparse checkout config，不需私人日報或 Drive 設�
 本機離線測試涵蓋端到端主成功、跨 runner 還原、部分來源補試、intent 未上傳、
 重複 collect、遺失／過期／篡改 artifact、錯誤 workflow／run／scope、API 失敗、
 分頁不全、來源診斷重算、簽名下載不帶 token、時間過窗、D7／缺測監督、CLI 接線。
-workflow 草稿另以 actionlint 驗證。完整執行紀錄保存在 Downloads：
-`ai-news-radar-tw-source-observation-02-20261021/ACCEPTANCE_REPORT.md`。
+workflow 草稿另以 actionlint 驗證。
 
 實際共 230 項通過（Actions 接線 61、協調器 113、既有來源准入 56），
 三支程式 py_compile、兩份草稿 actionlint 及 diff 檢查均通過。這些是本機

@@ -69,9 +69,6 @@ INSIDE、RuntimeWire 與共享平台事件規則已實作並推送，驗證／�
 ## 證據與接續方式
 
 - GitHub 來源治理：`docs/SOURCE_COVERAGE.md`。
-- 私人來源審查：`/Users/lordmi/Downloads/ai-news-radar-source-architecture-review-20261018/REPORT.md`。
-- 三來源移除交接：`/Users/lordmi/Downloads/ai-news-radar-source-removal-20261018/HANDOFF.md`。
-- 媒體入口探測：`/Users/lordmi/Downloads/ai-news-radar-media-coverage-research-20261018/`。
 
 研究中的內容統計來自 10/18 20:35 臺北的 GitHub archive；健康資料取自 21:05，
 不混稱同一輪生成。只代表保留且已收錄的資料，未評估所有媒體全文。

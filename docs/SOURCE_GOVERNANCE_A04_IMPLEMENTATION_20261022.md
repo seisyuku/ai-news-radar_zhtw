@@ -8,7 +8,6 @@
 **A04本機實作完成；下一步A05複核：GPT-6 Astra／High。**
 依[A03裁決](SOURCE_GOVERNANCE_A03_DECISIONS_20261022.md)完成B01／B02，B03同步治理文件及既有停用包。
 這是本機發布候選，尚未提交／推送／部署；正式線上行為不以本文件宣稱已更新。
-Downloads `ai-news-radar-source-governance-a04-20261022/`保存before、原輸入、逐批patch、完整回歸、重播、CHECKPOINT／HANDOFF與manifest。
 
 ## B01：引用與佐證分開
 

@@ -37,7 +37,7 @@ Google News RSS（含 36Kr）每個來源保留首次請求。500、502、503、
 
 `6914f48cc0e2` 後端、`aca6e13bab42` 正常刷新、`a2b936eaf015` 前端依序發布。[後端離線 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46101020209)、[後端 Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46101019558)、[正常刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46101142952)、[資料 Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46101277612)、[前端離線 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46101403543)、[資產版本](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46101403526)、[前端 Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/46101402847)均成功。前端六份共同資產採 `20261128-reader-time1`。
 
-臺北 11:05:31 快照共 95 篇一般 AI 新聞、108 篇全量新聞、0 則重點、0 則模型雷達。治理為 ready，14 個來源成功，失敗及降級各 0／0，OPML 失敗 0。24 個正式 HTTP 檔與部署提交逐位元相符，包含首頁、共同資產、公開資料及三篇舊文章的雙格式永久連結。Chrome 1440×1000 與 390×844 通過一般／全量切換、去重、來源篩選、清除與同代治理。生成故障與從較新資料回退的結果見 [R11 交接摘要](HANDOVER.md#1128-全系統狀態機重構-r11-已驗收)。本次發布證據見 `/Users/lordmi/Downloads/ai-news-radar-refactor-r12-20261128/HANDOFF.md`。
+臺北 11:05:31 快照共 95 篇一般 AI 新聞、108 篇全量新聞、0 則重點、0 則模型雷達。治理為 ready，14 個來源成功，失敗及降級各 0／0，OPML 失敗 0。24 個正式 HTTP 檔與部署提交逐位元相符，包含首頁、共同資產、公開資料及三篇舊文章的雙格式永久連結。Chrome 1440×1000 與 390×844 通過一般／全量切換、去重、來源篩選、清除與同代治理。生成故障與從較新資料回退的結果見 [R11 交接摘要](HANDOVER.md#1128-全系統狀態機重構-r11-已驗收)。
 
 ## RSS 與 Atom 的時間欄位
 
@@ -51,7 +51,7 @@ Google News RSS（含 36Kr）每個來源保留首次請求。500、502、503、
 
 ## 11/3 AIBase用途裁決正式發布
 
-裁決提交[757fcbcbd135](https://github.com/seisyuku/ai-news-radar_zhtw/commit/757fcbcbd135c47b140990f84cf271537cfd2ed3)已整合最新master並推送；[CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41555128484)與[正常刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41555128982)成功，資料提交2819ba05e83b的[Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41555340395)成功。臺北11/3 08:46:04快照：18份正式HTTP檔與生成提交位元一致，465筆AIBase封存政策均為rank 4／僅一般收錄，當期重點支持與雷達均無AIBase。治理ready、Python與讀者JS同代驗證通過，重點2則、來源失敗／降級0；正式資料由正常Actions生成，沒有以離線輸出覆寫。驗收證據位於`/Users/lordmi/Downloads/ai-news-source-review-20261103/release/verification.json`。本案已發布驗收，無必須續行項目。
+裁決提交[757fcbcbd135](https://github.com/seisyuku/ai-news-radar_zhtw/commit/757fcbcbd135c47b140990f84cf271537cfd2ed3)已整合最新master並推送；[CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41555128484)與[正常刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41555128982)成功，資料提交2819ba05e83b的[Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41555340395)成功。臺北11/3 08:46:04快照：18份正式HTTP檔與生成提交位元一致，465筆AIBase封存政策均為rank 4／僅一般收錄，當期重點支持與雷達均無AIBase。治理ready、Python與讀者JS同代驗證通過，重點2則、來源失敗／降級0；正式資料由正常Actions生成，沒有以離線輸出覆寫。本案已發布驗收，無必須續行項目。
 
 ## 10/31 社群退役與資安分類（已發布並驗收）
 
@@ -59,7 +59,7 @@ Google News RSS（含 36Kr）每個來源保留首次請求。500、502、503、
 
 後端a910ced30573、[正常公開刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41187350005)資料738a761f45d2與前端a5c54b36cb71已依序發布，保留較新的bot快照。[後端CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41187240534)1969項／[前端CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41187611633)1975項通過，各分流1項資產比較；[資產版本](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41187611542)、[後端Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41187240328)、[資料Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41187471281)及[前端Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41187610914)均成功。
 
-發布快照臺北17:07:26：AI96篇、精選27篇、資安3篇（精選2篇、具體事件2篇）、重點0則；14/14來源正常，來源失敗／降級與RSS失敗皆0。首頁、manifest、六資產、九份JSON及一份資安新聞HTML／JSON resolver共19檔正式HTTP與發布提交一致；正式站桌面／手機篩選、模式、合併與標籤去重均通過，治理ready。正式站：[GitHub Pages](https://seisyuku.github.io/ai-news-radar_zhtw/?review=20261031-security1)。本案結案，發布證據在 /Users/lordmi/Downloads/ai-news-security-20261031/release/ 。
+發布快照臺北17:07:26：AI96篇、精選27篇、資安3篇（精選2篇、具體事件2篇）、重點0則；14/14來源正常，來源失敗／降級與RSS失敗皆0。首頁、manifest、六資產、九份JSON及一份資安新聞HTML／JSON resolver共19檔正式HTTP與發布提交一致；正式站桌面／手機篩選、模式、合併與標籤去重均通過，治理ready。正式站：[GitHub Pages](https://seisyuku.github.io/ai-news-radar_zhtw/?review=20261031-security1)。本案結案。
 
 社群API專用workflow接線、強制TikHub輸入、付費狀態讀寫及前端作者／X健康顯示已移除，舊變數與測試憑證不能啟動收件；共用RSS／OPML與健康歷史保留。正式data／item由正常刷新產生，沒有用離線輸出覆寫、更改排程、回推舊state或重啟社群收件。
 
@@ -67,7 +67,7 @@ Google News RSS（含 36Kr）每個來源保留首次請求。500、502、503、
 
 程式[692c0e9c1d18](https://github.com/seisyuku/ai-news-radar_zhtw/commit/692c0e9c1d18bf9a1d78abdc3478cf4167a2de24)已整合master，保留並行自動刷新歷史；共同資產20261031-wording1。本機完整1991項通過，[離線CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41182642617)1990項通過／1項資產比較分流，[資產檢查](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41182642586)及[程式Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41182641617)成功。
 
-[正常公開刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41182725807)產生940aaf86a7ee，[資料Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41182843549)成功。臺北15:59:35快照105篇AI新聞、30篇精選、0則重點，來源失敗／降級及RSS訂閱失敗皆0；治理ready。首頁、manifest、六資產、九份JSON及中文新聞資訊頁共18檔正式HTTP與生成提交一致，1440桌面／390手機實際切換模式、來源篩選與合併開關皆正常，無JS例外或整頁橫向溢出。證據位於 /Users/lordmi/Downloads/ai-news-wording-review-20261031/release/。
+[正常公開刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41182725807)產生940aaf86a7ee，[資料Pages](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/41182843549)成功。臺北15:59:35快照105篇AI新聞、30篇精選、0則重點，來源失敗／降級及RSS訂閱失敗皆0；治理ready。首頁、manifest、六資產、九份JSON及中文新聞資訊頁共18檔正式HTTP與生成提交一致，1440桌面／390手機實際切換模式、來源篩選與合併開關皆正常，無JS例外或整頁橫向溢出。
 
 [正式站](https://seisyuku.github.io/ai-news-radar_zhtw/?review=20261031-wording1)已通過維護者人工審閱，用詞統一結案，無需後續追蹤。只改呈現與入口命名；70分、來源／材料資格、排序、新鮮度、24小時窗口與資料契約不變，正式data／item由既有正常刷新生成。沒有新增監控或排程。
 
@@ -77,7 +77,7 @@ Groq修正程式[5e911b10e93e](https://github.com/seisyuku/ai-news-radar_zhtw/co
 
 臺北10:47:34快照：Groq新增6則、失敗0次、成功快取重用14筆，prompt版本v3；來源失敗／降級皆0。一般AI139篇，事件與治理ready，重點0則符合維持70分的裁決。首頁＋六資產＋八份公開JSON與摘要快取共16檔HTTP bytes和生成提交一致；正式下載資料通過讀者端guard與實際混排選集檢查。這是單次正式執行結果，不宣稱長期成功率或獨立新聞precision。
 
-先前影響排序的GitHub事故待辦已核對解除：impact-v2與共同資產20261031-impact3正式上線，原CI及資產檢查成功，本輪同代HTTP與讀者guard再驗通過。維持70分與24小時規則；降標研究結案，不更動門檻或中文E判讀。發布證據位於 /Users/lordmi/Downloads/ai-news-groq-fixes-20261031/release/。
+先前影響排序的GitHub事故待辦已核對解除：impact-v2與共同資產20261031-impact3正式上線，原CI及資產檢查成功，本輪同代HTTP與讀者guard再驗通過。維持70分與24小時規則；降標研究結案，不更動門檻或中文E判讀。
 
 ## 2026-10-31 正式發布與驗收完成
 
@@ -89,11 +89,11 @@ Groq修正程式[5e911b10e93e](https://github.com/seisyuku/ai-news-radar_zhtw/co
 
 私人早報84檔已從master移除，3份私人workflow不再出現在正式清單，3個舊說明頁HTTP均404。七日來源觀察／報告／SMTP三流程仍disabled_manually；私人稿件、Drive、OAuth／secret與其他歷史artifact未操作，T04摘要備援未恢復。正式data／item／state只由正常公開刷新更新，未以Downloads離線輸出覆寫。
 
-固定輸入7504檔與已驗整合結果一致，僅source-status實測耗時不同；這不宣稱獨立新聞precision。程式／移除／發布驗收已完成，無下一個必跑功能階段。備份及HTTP／離線證據位於 /Users/lordmi/Downloads/ai-news-release-20261031/；下方10/30「未發布」及較早狀態均為當時階段紀錄。
+固定輸入7504檔與已驗整合結果一致，僅source-status實測耗時不同；這不宣稱獨立新聞precision。程式／移除／發布驗收已完成，無下一個必跑功能階段。下方10/30「未發布」及較早狀態均為當時階段紀錄。
 
 ## 2026-10-30 私人早報程式移除（本機已驗證，未發布）
 
-已移除31個私人生成／派送／Drive／雲端校稿模組、27份專用測試、3份workflow、專用雲端依賴、18份舊操作／設計文件、3頁私人工具說明及1份部署範本；同步清理一般CI引用。RSS原文連結測試改驗公開新聞archive及故事來源投影。完整階段交接位於 /Users/lordmi/Downloads/ai-news-private-digest-removal-20261030/HANDOFF.md。
+已移除31個私人生成／派送／Drive／雲端校稿模組、27份專用測試、3份workflow、專用雲端依賴、18份舊操作／設計文件、3頁私人工具說明及1份部署範本；同步清理一般CI引用。RSS原文連結測試改驗公開新聞archive及故事來源投影。
 
 公開新聞與既有核准保留功能不變，私人稿件／Drive／憑證／資料與state未刪改。本機全套離線驗證已通過：正式1817項、候選1913項；兩版本各7503個同輸入輸出內容一致，僅7項實測耗時不同。沒有commit、push、部署或改遠端設定。遠端手動雲端合約流程仍以發布前狀態為準；不能因本機刪檔宣稱遠端已移除。
 
@@ -136,7 +136,7 @@ Groq修正程式[5e911b10e93e](https://github.com/seisyuku/ai-news-radar_zhtw/co
 
 未新增或更動排程，沒有助理額外dispatch；五份觀察／日報／SMTP workflow仍disabled_manually，觀察enabled=false，free-tier自動分支退役。PG06本案已結束，不恢復下方歷史日報與來源觀察流程。
 
-回復必須保留有效state與事件時間、保留用途gate，展示變更另升共同資產版本；後端不能供應新資格資料時，重點／雷達明示不可用，一般新聞繼續。不得回放舊資料、刪歷史或將未審來源自動升級。完整封存與下一次維護入口見PG06交接；日常維護GPT-6.1 Sol／Medium，程式變更High。
+回復必須保留有效state與事件時間、保留用途gate，展示變更另升共同資產版本；後端不能供應新資格資料時，重點／雷達明示不可用，一般新聞繼續。不得回放舊資料、刪歷史或將未審來源自動升級。完整封存與下一次維護入口見PG06交接。
 
 ## 2026-10-22 A06正式發布與驗收完成
 

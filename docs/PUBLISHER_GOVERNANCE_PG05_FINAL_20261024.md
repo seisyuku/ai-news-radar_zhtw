@@ -56,8 +56,6 @@
 
 ## 封存與完整交接
 
-證據目錄：`/Users/lordmi/Downloads/ai-news-radar-pg05-final-20261024/`。先驗SEAL.sha256及MANIFEST的全部files與repo_files，再讀HANDOFF、VALIDATION、FINAL_DECISION與ROOT_STATE。
-
 - START_STATE／before：前輪594檔與43候選起點；PG05_FINAL_ONLY.patch只含本輪七檔變更。
 - STOP_RULE／FINAL_CHECK_CASES／FROZEN_CODE：事前標準、24個最後案例、最後檢查前凍結hash；凍結後無runtime變更。
 - CANDIDATE_COMPARISON／comparison-code／COMPARISON_SOURCE_AUDIT：95例共同比較、歷輪程式快照及前輪封存hash核對。

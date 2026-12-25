@@ -10,8 +10,6 @@
 
 ## 整體驗收
 
-封存根目錄：`/Users/lordmi/Downloads/ai-news-radar-i03-20261024/`。先驗SEAL／MANIFEST，再讀HANDOFF；原始新聞材料不在本文件或log展示。
-
 - 入場I02的52份產物與21個專案候選檔案全部符合原hash；完成整體驗收時再次核對，I01／I02候選程式未變。
 - 新增`tests/test_signal_integration.py`七項整合測試：真實main、價格JSON及兩個Canary Atom解析、全部公開payload與寫入；事件建置故障、state寫入失敗、merged／daily部分寫入失敗；價格或一個Canary故障的隔離。網路禁止，來源回應為明示合成材料，不放鬆產品gate。
 - 最終完整**2,304項通過**。受影響Python模組編譯、五個JavaScript語法及diff檢查另記於TESTS。

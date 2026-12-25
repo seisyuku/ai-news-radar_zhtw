@@ -31,4 +31,4 @@ BR06 先完整 fetch／核遠端差異並保留 bot data，再推後端、相容
 
 回復時先保留有效 state；可只回前端並升新共同版本，後端問題則部署接受 v1 且輸出 unavailable 的修復，不能刪 state、直接回放舊快照或重啟退役日報／來源觀察。
 
-證據入口：Downloads `ai-news-radar-brief-event-br05-20261023/` 的 REVIEW／ROLLBACK_EXERCISE、完整測試、修正後重播、候選清單及 MANIFEST。**下一步 BR06：GPT-6.1 Sol／High**，依使用者授權自動接續發布與結案。
+**下一步 BR06：GPT-6.1 Sol／High**，依使用者授權自動接續發布與結案。

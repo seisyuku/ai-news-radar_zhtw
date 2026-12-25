@@ -7,7 +7,7 @@
 
 完成於2026-10-23（臺北）；承接2026-10-22 BR01。狀態：契約已凍結，BR03實作尚未開始。
 
-正式基準HEAD `c43816047bc388ff9b94382ca3523ffa0d9a39e3`。本輪只增加規格及交接文件，未改正式程式、來源、輸出資料或工作流，未提交／推送。過程證據與逐案預期在 `/Users/lordmi/Downloads/ai-news-radar-brief-event-br02-20261022/`（按開始日期命名，沒有搬移）。
+正式基準HEAD `c43816047bc388ff9b94382ca3523ffa0d9a39e3`。本輪只增加規格及交接文件，未改正式程式、來源、輸出資料或工作流，未提交／推送。
 
 機器可讀契約：[brief-events-v1.schema.json](contracts/brief-events-v1.schema.json)。18組案例逐案預期、20個故障／邊界情境、26項schema／隔離／完整性核對已備；這些不是新matcher的品質通過結果。
 

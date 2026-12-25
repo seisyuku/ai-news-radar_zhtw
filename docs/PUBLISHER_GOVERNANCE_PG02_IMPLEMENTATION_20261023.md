@@ -41,4 +41,4 @@ Google固定媒體bridge若RSS資訊與舊歸屬矛盾，撤為null並記conflic
 
 PG03開始先驗本階段MANIFEST／HANDOFF，建立 `config/publisher-policy.json`，分開套用身分、scoped准入、來源tier及一般／精選／雷達用途；未審預設rank6。不得把本階段identified／reported視為整站已准入，亦不得將scoped新rank回灌事件matcher或同源選版。首頁資格gate仍接PG04。
 
-完整證據、逐檔hash、精確patch、測試log及交接在Downloads `ai-news-radar-publisher-governance-pg02-20261023/`。PG01封存與schema保持，原保護／預留內容仍隔離；未新增來源、逐篇跳轉、全文抓取、LLM呼叫、觀察、日報或排程。
+PG01封存與schema保持，原保護／預留內容仍隔離；未新增來源、逐篇跳轉、全文抓取、LLM呼叫、觀察、日報或排程。

@@ -57,8 +57,6 @@
 
 ## 下一階段完整交接
 
-證據目錄：`/Users/lordmi/Downloads/ai-news-radar-pg05-recheck3-20261024/`。先驗SEAL.sha256、MANIFEST全部檔案與repo_files，再讀HANDOFF、VALIDATION、FINDINGS、NEW_REVIEW_RESULTS及new_review_probes.py。START_STATE保留補修（三）manifest hash與42檔起點；before與PG05_RECHECK3_ONLY.patch可核對本輪僅四份文件變更。
-
 **下一步PG05補修（四）：GPT-6.1 Sol／High；完成後GPT-6 Astra／High複驗。**
 
 1. 限於material述語範圍、模型動作肯定狀態及完整受詞補修，先加入六個失敗及十四個控制的正式回歸；保留既有127個補修（三）新增測試。

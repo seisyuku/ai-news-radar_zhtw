@@ -34,6 +34,6 @@ HTTP快照為 **2026-10-24 15:05:29臺北時間**（UTC `2026-10-24T07:05:29.896
 
 回復沿PG01／PG05：保留state、phase與時間，保留用途gate；後端不能提供完整新版資料時，重點／雷達保守不可用，一般列表繼續。可回復展示實作但需新共同資產版本，不恢復舊來源精選權限、舊資料時間或退役工作流。
 
-完整證據在Downloads `ai-news-radar-pg06-20261024/`。先驗SEAL／MANIFEST，再讀HANDOFF／RELEASE_PROGRESS／CI_ACCEPTANCE／HTTP_BACKEND／HTTP_FINAL／BROWSER_LIVE／RETIRED_WORKFLOWS／REVIEW_BOUNDARY_AFTER。發布副本的初始測試環境問題已修正為正確的工作目錄與模組優先序，未修改產品程式；最終2,095與2,150項通過。
+先驗SEAL／MANIFEST，再讀HANDOFF／RELEASE_PROGRESS／CI_ACCEPTANCE／HTTP_BACKEND／HTTP_FINAL／BROWSER_LIVE／RETIRED_WORKFLOWS／REVIEW_BOUNDARY_AFTER。發布副本的初始測試環境問題已修正為正確的工作目錄與模組優先序，未修改產品程式；最終2,095與2,150項通過。
 
 **本案結束，無下一個必跑階段。日常維護建議GPT-6.1 Sol／Medium；需要修程式時High。** 來源重新准入、語意去重擴充與其他擱置案件需另行處理；本案不自動建立提醒或新工作。

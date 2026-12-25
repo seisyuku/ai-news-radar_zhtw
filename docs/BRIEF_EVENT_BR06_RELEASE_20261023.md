@@ -36,6 +36,4 @@
 
 回復依 BR05：先保留有效 state，可只回前端並升新共同版本；後端故障則接受 v1 並輸出 unavailable，一般新聞維持。不可刪記憶、回放舊快照或重啟退役工作流。
 
-完整證據位於 Downloads `ai-news-radar-brief-event-br06-20261023/`：REMOTE_INTEGRATION、RELEASE_PROGRESS、CI_ACCEPTANCE、HTTP_BACKEND／HTTP_FINAL、WARM_ACCEPTANCE、BROWSER_LIVE、WORKFLOWS_BEFORE／AFTER、RETIRED_WORKFLOWS，以及 CHECKPOINT／HANDOFF／MANIFEST。sealed HTTP 僅供機械查核，勿批次展開受保護正文。
-
 **本案無下一必跑階段。** 日常維護建議 GPT-6.1 Sol／Medium；需要修程式時 High。來源封存、不相關擱置議程與通用語意擴充不在本案自動執行範圍。

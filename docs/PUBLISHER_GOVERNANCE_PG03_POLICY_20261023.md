@@ -40,7 +40,7 @@ LLM Stats保留模型追蹤與雷達許可，不取得一般精選許可；36Kr�
 
 固定顯示fixture沿用11:35公開JSON與09:35精確RSS證據，沒有混用不同代local state；producer／state另由歷史成對重播及合成離線main測試驗證。後者驗禁止範圍離開一般列表但保留archive／resolver，來源健康不受政策影響。舊72保護ID、448預留ID、6個CN家族隔離不變；只做機械比較，不讀保護內容。independent precision維持not_evaluable。
 
-逐筆tier變更／一般列表移除理由、測試log、瀏覽器結果、精確階段patch及完整交接封存在Downloads `ai-news-radar-publisher-governance-pg03-20261023/`。原PG01／PG02封存只讀，未新增觀察、日報、Email、排程、來源抓取、逐篇跳轉或LLM請求。
+原PG01／PG02封存只讀，未新增觀察、日報、Email、排程、來源抓取、逐篇跳轉或LLM請求。
 
 ## PG04交接
 

@@ -34,6 +34,4 @@ canonical `/Users/lordmi/Documents/ai-news-radar_zhtw`已保留原候選並快�
 
 本輪無需再修改I01／I02產品程式。其餘已接受限制與T01～T06保持；本案不自動開下一個案件。
 
-完整證據：Downloads `ai-news-radar-i04-release-20261024/` 的SEAL／MANIFEST、RELEASE、BACKEND_CI／FRONTEND_CI、REFRESH_COMMIT、HTTP_BACKEND／HTTP_FINAL／HTTP_ASSETS、BROWSER_LIVE、RETIRED_WORKFLOWS與CANONICAL_BACKUP。
-
 後續日常維護建議 **GPT-6.1 Sol／Medium**；需要修程式時High。

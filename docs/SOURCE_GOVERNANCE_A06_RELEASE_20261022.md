@@ -18,8 +18,7 @@
 | 最終前端Asset version | [39777396255](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/39777396255)，success。 |
 | 最終前端Pages | [39777394890](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/39777394890)，success。 |
 
-最初三批發布版本亦已通過Offline tests／Asset version／Pages；完整run回應、HTTP雜湊與最後結案文件部署回執保存在Downloads
-`ai-news-radar-source-governance-a06-20261022/`。私人日報契約workflow為既有手動入口，本輪未觸發，相關離線測試已包含在完整套件。
+最初三批發布版本亦已通過Offline tests／Asset version／Pages。私人日報契約workflow為既有手動入口，本輪未觸發，相關離線測試已包含在完整套件。
 
 ## 完整性與整合
 

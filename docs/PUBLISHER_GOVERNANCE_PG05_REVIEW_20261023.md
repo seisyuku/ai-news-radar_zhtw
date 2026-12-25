@@ -58,4 +58,4 @@ PG01 九筆簡化計票案例的補正經複核符合 D03／D06：不在當期�
 3. 在新的 Downloads 目錄重用固定14日時鐘／資料與新隔離閉包，重驗完整回歸、所有反例、schema／跨檔一致性、實際進退出差異及Chrome。人工已讀案例只能當開發／回歸資料，不計獨立 precision。
 4. F01～F04與隔離修正通過後，才重開PG06發布入口；仍依後端／registry→既有刷新產生同代資料→核對影響→前端與共用asset版本的順序。PG05不推送或dispatch。
 
-證據：Downloads `ai-news-radar-publisher-governance-pg05-20261023/`。**下一步PG05補修：GPT-6.1 Sol／High；補修後PG05複驗：GPT-6 Astra／High。** PG06發布目前不具備進入條件。
+**下一步PG05補修：GPT-6.1 Sol／High；補修後PG05複驗：GPT-6 Astra／High。** PG06發布目前不具備進入條件。

@@ -44,9 +44,7 @@
   08:05:32臺北快照，AI192／all238／精選20；13新聞任務健康。
 - 35個來源日主鍵：D1已觀察5、D2～D7未來待觀察30；未來不是缺測或失敗。
   候選／排除池與固定hash抽樣先封存，發文日期按臺北日，初始庫存另列。
-- 原始資料、逐篇判讀、原始證據連結、重播工具、CHECKPOINT／HANDOFF／MANIFEST在
-  `/Users/lordmi/Downloads/ai-news-radar-source-governance-s04-20261022/`；完整報告為`REPORT.md`。
-  原始／私人來源內容不放入repo。
+- 原始及私人來源內容保留在倉庫外。
 
 ## 新來源D1
 

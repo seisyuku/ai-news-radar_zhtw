@@ -28,21 +28,9 @@
   A02已交付53筆逐來源／感測器輸入、14日URL與版本母體及200固定樣本範圍檢視；七日穩定性及分類規則未驗收通過。
   已交A03裁決完成；下一步A04（S06）：GPT-6.1 Sol／High。[S03原始交接](SOURCE_GOVERNANCE_S04_HANDOFF_20261022.md)保留作歷史。
 - **P01→P02→P03：done（本機前置分析，未提交／推送）**。使用者另行授權等待期間
-  自動完成評估介面／缺口、既有來源預審與感測器獨立診斷；各步及總交接在Downloads
-  `ai-news-radar-preparation-p01-p03-20261022/`，摘要見HANDOVER最新節。
+  自動完成評估介面與缺口檢查、既有來源預審和感測器獨立診斷。
   不取代D1實際名冊／首日證據或S04七日同期觀察，不提前作S05裁決／S06改碼。
 - [S01來源與正式狀態基準](SOURCE_GOVERNANCE_BASELINE_20261021.md)。
-- 本機證據／檢查點／交接：
-  `/Users/lordmi/Downloads/ai-news-radar-source-governance-s01-20261021/`。
-- S02證據／檢查點／交接：`/Users/lordmi/Downloads/ai-news-radar-source-governance-s02-20261021/`。
-- S03證據／檢查點／交接：`/Users/lordmi/Downloads/ai-news-radar-source-governance-s03-20261022/`。
-- S04證據／檢查點／交接：`/Users/lordmi/Downloads/ai-news-radar-source-governance-s04-20261022/`。
-- 方案A／A01停止與封存：`/Users/lordmi/Downloads/ai-news-radar-source-governance-a01-close-20261022/`。
-- A02集中評估／A03交接：`/Users/lordmi/Downloads/ai-news-radar-source-governance-a02-20261022/`。
-- A03裁決／A04交接：`/Users/lordmi/Downloads/ai-news-radar-source-governance-a03-20261022/`。
-- A04實作／A05交接：`/Users/lordmi/Downloads/ai-news-radar-source-governance-a04-20261022/`。
-- A05複核／A06交接：`/Users/lordmi/Downloads/ai-news-radar-source-governance-a05-20261022/`。
-- A06正式發布／結案：`/Users/lordmi/Downloads/ai-news-radar-source-governance-a06-20261022/`。
 
 ## 新決策：日報改為使用者發起的文檔工作
 

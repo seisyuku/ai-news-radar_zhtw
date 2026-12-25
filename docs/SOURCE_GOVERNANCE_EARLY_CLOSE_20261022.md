@@ -5,7 +5,7 @@
 > 現行任務見[TASK_LEDGER](TASK_LEDGER.md)，方向見[ROADMAP](ROADMAP.md)。
 <!-- /task-ledger-history -->
 
-使用者明確要求「進行方案A，分階段執行，每次執行後都推薦下一個階段的模型跟思考強度」。
+使用者要求分階段執行方案A。
 本決策取代原S04等待10/28七日日曆結束，以及使用者10/29異常停用的待辦。
 原[契約v2](SOURCE_EVALUATION_CONTRACT_20261022.md)、計畫與實驗證據保留作歷史，不改寫為七日通過。
 來源准入品質門檻、未知分母、固定抽樣與共享規則14日回測要求持續適用；
@@ -28,9 +28,6 @@
 - **A01當時外部停用立即生效、遠端Git仍為enabled=true；A06已正式同步false。** 下述為A01歷史狀態；
   不可把它描述成遠端設定已同步，也不能依遠端舊plan自動重新啟用這兩個workflow。
   原始plan hash用來驗歷史artifact，與本機停用設定分開保存。
-- 證據、CHECKPOINT／HANDOFF／REPORT、完整封存與manifest：
-  `/Users/lordmi/Downloads/ai-news-radar-source-governance-a01-close-20261022/`。
-  原P01～P03、S04本機差異均保留。
 
 ## A02：done，集中評估
 
@@ -83,7 +80,7 @@ A01～A06已完成並正式結案。八個新候選已裁定本輪不准入並�
 
 ## A02第一動作
 
-讀本文件及A01 Downloads交接，驗manifest與停用狀態。沿用原plan驗歷史artifact，
+先確認相關 workflow 的停用狀態。沿用原plan驗歷史artifact，
 使用閉合來源日矩陣，不再依舊交接等待D2或重新抓D1。
 14日2,497來源+URL開發母體／200樣本的發布者與版本缺口先解；不得宣稱它是已完成的正式回測。
 OPML維持混合入口或去識別別名，橘鴉維持控制母體；未見留出不可當開發案例。

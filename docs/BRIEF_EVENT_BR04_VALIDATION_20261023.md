@@ -28,6 +28,6 @@ BR03 規則凍結後才展開 BR02 替代 13 群 73 篇，先按整群盲標、�
 
 保留樣本未發現誤併；兩組不同事件正確分開，一組 NVHBM／三星與台積電 3nm 決策報導仍漏併。這是目前有界身份規則未涵蓋的主題，不以驗證樣本調參修補。一般語意 precision 保持 **not_evaluable**，不把小樣本或縮減量當品質通過。原保護留出及已隔離 448 預留未展開正文；共享 AI 分類品質也不在本輪驗收範圍。
 
-Downloads `ai-news-radar-brief-event-br04-20261023/` 保留 BLIND_LABELS_FROZEN／BLIND_RESULTS、HISTORY_14D、FRONTEND_14D、BROWSER_VERIFY／BROWSER_FAULTS、完整測試與候選 manifest。sealed_history 僅供機械核對，勿批次展示正文。
+sealed_history 僅供機械核對，勿批次展示正文。
 
 **下一步 BR05：建議 GPT-6 Astra／High**。自動續行發布前複核、精確候選封存與相容回復演練；模型建議不代表本聊天已自動切換模型。

@@ -13,8 +13,6 @@ canonical 為 `/Users/lordmi/Documents/ai-news-radar_zhtw`，master，HEAD `8dea
 
 本次只更新本說明、HANDOVER、SOURCE_COVERAGE、ROADMAP。沒有修改 runtime、測試、來源 registry、事件去重、state／phase／時間、資料快照或工作流；沒有提交、推送、dispatch、部署或啟動下一階段。
 
-證據：`/Users/lordmi/Downloads/ai-news-radar-pg05-recheck2-20261024/`。先核 `SEAL.sha256`／`MANIFEST.json`，再讀 `HANDOFF.md`、`VALIDATION.json`、`FINDINGS.json`。原各階段封存保持唯讀。
-
 ## 阻擋發布的兩項發現
 
 全部案例都是合成材料；官方 URL 僅用作 fixture，並非指稱官方真的發布過這些內容。案例先定預期，再經實際 business_event_score、AI relevance、材料資格、事件 producer 及 radar，不注入入選分數。

@@ -110,8 +110,6 @@ D1來源unmet、七日品質、D7結案與自停均維持各自實際狀態，�
 report／郵件intent／provider receipt、自然去重、使用者當日實收及實際負荷均已驗。
 S03完成只表示部署與首日鏈路驗收完成；來源失敗照實保存，七日品質與准入仍待S04／S05。
 
-主／補／報告實際run與最終交接在
-`/Users/lordmi/Downloads/ai-news-radar-source-governance-s03-20261022/schedule-0800-20261022/`。
 **下一步S04：GPT-6.1 Sol／High**；完整輸入、缺口與退出條件見[S04交接](SOURCE_GOVERNANCE_S04_HANDOFF_20261022.md)。
 
 ## 下列為08:00改版前的部署與D0歷史紀錄
@@ -204,7 +202,7 @@ mail_due=false、stop=false；D1起rows不得空，真ledger故障仍封鎖通�
 
 ## 恢復S03的第一個動作
 
-先讀Downloads/HANDOFF、READINESS.json與本文件，再核對master、兩個退役workflow
+先讀本文件，再核對 master、兩個退役 workflow
 狀態及七日啟用版遠端版本。不要重做D00、重寄驗收信或寄送歷史日報。
 SMTP與實收已完成；核對正式workflow、config的確切byte/hash、固定code SHA及評估契約指紋。
 10/23首日以前不製造假D1或提早採樣。首次真run後核對主／補去重、baseline時效、

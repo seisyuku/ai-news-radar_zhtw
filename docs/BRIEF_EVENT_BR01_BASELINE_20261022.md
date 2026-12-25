@@ -13,8 +13,7 @@
 
 - HEAD：`c43816047bc388ff9b94382ca3523ffa0d9a39e3`；起始工作目錄乾淨。
 - 快照：`2026-10-22T12:13:58.089128Z`，187 篇 AI／179 故事／11 筆內部 brief；AIBASE 26 篇。
-- 過程證據：`/Users/lordmi/Downloads/ai-news-radar-brief-event-br01-20261022/`。
-- 前序方案：Downloads `ai-news-radar-brief-event-plan-20261022/PLAN.md`，階段 BR01～BR06，每次只執行指定階段。
+- 前序方案分為 BR01～BR06，每次只執行指定階段。
 
 本案「PHP」是收錄新聞中的漏洞披露事件，不是本專案使用 PHP。本專案為 Python 生成與靜態 HTML／JavaScript 網站；tracked 檔案未找到 PHP 程式或 Composer 清單，本案也不是依賴安全稽核。
 

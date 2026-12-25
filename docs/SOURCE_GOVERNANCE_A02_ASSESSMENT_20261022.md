@@ -57,12 +57,10 @@ TorchTPU由可能漏收升為已核一般AI基礎設施新聞入口漏收；科�
 
 ## A03第一動作與驗收邊界
 
-先讀Downloads的REPORT、SOURCE_DECISION_TABLE及A03_PACKET，逐列定案並固定A04最小批次與回復順序。
+A03 的逐來源裁決見 [A03 紀錄](SOURCE_GOVERNANCE_A03_DECISIONS_20261022.md)。
 重複佐證、文章分流／漏收、分級、新源封存、感測器分開裁決。沒有足夠驗收條件的廣域改動不列本次必做。
 共享分類／AI relevance／.65變更仍須完整14日回測、負例查漏與獨立留出；
 本輪只完成正例固定抽樣範圍檢視與已核負例案例，不宣稱所有14日負例已查核或規則驗收通過。
 既有來源沒有完整真實事件全集，實際刪源損失仍未知；URL／ID缺席不能當已確認事件損失。
 
-完整資料／CHECKPOINT／HANDOFF：
-`/Users/lordmi/Downloads/ai-news-radar-source-governance-a02-20261022/`。
 **本輪止於A02；A03：GPT-6 Astra／High。A03完成後A04：GPT-6.1 Sol／High。**

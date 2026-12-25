@@ -58,9 +58,6 @@
 
 <一個可直接接續的動作；不要寫「繼續完成」這類空泛指示>
 - next_task_id: <若本任務未完成，仍是本 ID>
-- recommended_model: <實際可用的模型名稱>
-- reasoning_effort: <Low / Medium / High / Extra high 等>
-- reason: <下一步的複雜度／風險；何時可調低或應調高>
 ```
 
 ## HANDOFF.md（任務完成或停止時）
@@ -101,8 +98,6 @@
 - task_id: <下一個可執行任務；若中斷則本任務>
 - dependencies: <已滿足／仍缺哪項>
 - first_action: <一個具體且可恢復的動作>
-- recommended_model / reasoning_effort: <模型／強度>
-- rationale: <理由、降級／升級條件>
 - external_gate: <如無則明示無；不要重問已同意的本機工作>
 
 ## Repo updates
@@ -117,7 +112,6 @@
 交接：<可點開的文件與證據目錄>
 未完成：<重要剩餘範圍>
 下一任務：<ID與目標>
-建議模型／思考：<名稱／強度>；<理由>
 ```
 
 不得輸出 credential 值、私人 OPML、未清理的私人 provider payload。
