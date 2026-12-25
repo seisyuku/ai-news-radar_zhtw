@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "Amazon ElastiCache 现在支持 Valkey 9.2",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/amazon-elasticache-valkey-9-2",
-  "last_seen_at": "2026-12-25T03:35:31.274474Z",
+  "last_seen_at": "2026-12-25T04:05:36.646138Z",
   "summary": "Amazon ElastiCache 现已支持 Valkey 9.2，带来 Valkey 开源项目的最新社区驱动创新。客户使用 ElastiCache 在数据库和 AI 应用前端进行缓存，并运行对延迟敏感的读密集型工作负载，例如游戏排行榜、广告技术竞价和实时会话存储。随着这些应用扩展，团队通常会在缓存周边构建逻辑以填补其不足，例如用于匹配前缀或合并搜索结果的客户端代码、用于查找过载节点的键空间扫描，以及用于确保简单更新安全的脚本。Valkey 9.2 将更多此类工作移入引擎，并以更少的内存完成。 Valkey 9.2 引入 Path Hash，这是一种用于精确路径查找、最长前缀匹配和前缀遍历的新数据类型，并新增 Amazon CloudWatch 指标来衡量其使用情况和延迟。通过 HOTKEYS 命令进行服务器端热键检测，无需键空间扫描或 LFU 驱逐策略，即可找到每个节点上访问量最大的键。Valkey Search 1.3 通过 FT.HYBRID 为 RAG 和智能体记忆带来更智能的排序，将文本和向量排名融合为一个结果，同时提供 BM25 相关性评分、12 种语言的全文本搜索以及游标。新的条件命令（包括 DELEX 和条件 EXEC）让您可以在一步中检查条件并执行操作，而无需编写 Lua 脚本。Valkey 9.2 还提高了性价比。它降低了大型有序集合的内存开销，并通过共享向量存储以及 FLOAT16 和 BFLOAT16 向量降低搜索索引内存，从而减少向量内存占用，让您能在现有节点上容纳更多数据，或迁移到更小的节点。这些改进以及另外 250 多项增强功能，帮助您在引擎中做更多事，并更充分地利用现有内存。 Valkey 9.2 面向 ElastiCache 基于节点的集群提供， 不额外收费 ，适用于提供 ElastiCache 的商业 AWS 区域 。Valkey 是 Redis 最宽松且供应商中立的开源替代方案，也是 ElastiCache 上推荐使用的引擎。Valkey 9.2 是一次次要版本发布，没有破坏性变更，新功能为可选启用，因此升级无需更改应用程序。要开始使用，请使用 AWS 管理控制台、AWS SDK 或 AWS CLI 创建新的 Valkey 9.2 集群，或 就地升级现有的 Valkey 或 Redis OSS 集群 ，并保持相同端点。要了解更多信息，请阅读 发布博客 ，并访问 Amazon ElastiCache 文档 和 Valkey 9.2 社区公告 。",
   "publisher_links": [
     "https://aws.amazon.com/elasticache/",
