@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "Amazon RDS 简化了加密更改和跨账户快照还原",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/amazon-rds-simplifies-encryption-changes-cross-account-snapshot-restores",
-  "last_seen_at": "2026-12-25T02:05:39.363194Z",
+  "last_seen_at": "2026-12-25T02:16:18.334045Z",
   "summary": "现在，当您从数据库快照还原、还原到某个时间点或创建只读副本时，Amazon RDS 支持对未加密的数据库实例进行加密或更改已加密数据库实例的 AWS KMS 密钥。此外，您现在可以直接从其他 AWS 账户与您共享的加密数据库快照还原数据库实例。 以前，您只能在创建数据库实例时开启存储加密，因此要更改加密就需要先创建快照，使用新密钥复制该快照，再还原副本。现在，您可以将 KmsKeyId 传递到 RestoreDBInstanceFromDBSnapshot、RestoreDBInstanceToPointInTime 或 CreateDBInstanceReadReplica，以加密未加密的源实例或将已加密实例迁移至使用其他 KMS 密钥。为了最大限度地减少停机时间，请在蓝绿部署中设置 TargetKmsKeyId 以使用新密钥构建绿色环境，然后切换。 对于跨账户数据库快照还原，您之前必须先将共享的加密快照复制到目标账户，然后再还原副本。现在您可以直接在目标账户中还原，从而省去复制步骤、相关存储成本和遗留快照，并缩短总还原时间。该快照必须是使用客户自主管理型密钥加密的手动快照，且源账户必须授予您对该密钥的访问权限。 这些功能适用于所有 AWS 商业区域和 AWS GovCloud（美国）区域中的所有 Amazon RDS 数据库引擎。要开始使用，请使用 Amazon RDS 控制台、AWS 命令行界面（CLI）或 AWS SDK。要了解更多信息，请参阅《Amazon RDS 用户指南》中的 加密 Amazon RDS 资源 和 从数据库快照还原 。",
   "publisher_links": [
     "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html#Overview.Encryption.Changing",
