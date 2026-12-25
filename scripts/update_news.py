@@ -33,10 +33,11 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 try:
-    from scripts import editorial_candidates
+    from scripts import editorial_candidates, ai_tracker_source
     from scripts import archive_output, source_health, corroboration, brief_events, publisher_identity, publisher_policy, publisher_governance, signal_selection, reader_excerpts, article_versions, news_quality, evidence_policy, security_topics, blocktempo_source, claude_code_source, review_official_material, aws_english_trial
 except ModuleNotFoundError:  # pragma: no cover - direct script invocation
     import editorial_candidates
+    import ai_tracker_source
     import archive_output
     import source_health
     import corroboration
@@ -436,6 +437,7 @@ CURATED_AI_MEDIA_FEEDS: tuple[dict[str, Any], ...] = (
         "html_url": "https://epoch.ai/",
         "max_entries": 8,
     },
+    ai_tracker_source.FEED,
     {
         "source_id": "sulat_evaluation",
         "title": "Sulat Evaluation",
@@ -2374,6 +2376,49 @@ def parse_curated_ai_media_feed_items(
     return out
 
 
+def fetch_ai_tracker(session, now):
+    feed = ai_tracker_source.FEED
+    response = session.get(feed["xml_url"], stream=True, timeout=20, allow_redirects=False,
+                           headers={"User-Agent": BROWSER_UA, "Accept": "application/rss+xml, application/xml"})
+    try:
+        response.raise_for_status()
+        if response.status_code != 200:
+            raise ValueError("unexpected_status")
+        mime = response.headers.get("Content-Type", "")
+        evidence_policy.validate_text_mime(mime, feed=True)
+        body = bytearray()
+        for chunk in response.iter_content(65536):
+            if len(body) + len(chunk) > 2_000_000:
+                raise ValueError("feed_too_large")
+            body.extend(chunk)
+        content = evidence_policy.validate_text_bytes(bytes(body), mime, feed=True)
+    finally:
+        response.close()
+
+    rows = {}
+    valid = False
+    for entry in parse_group_feed_entries(content, now):
+        title = (entry.get("title") or "").strip()
+        url = (entry.get("link") or "").strip().rstrip("/")
+        published = ai_tracker_source.published_at(entry)
+        summary = feed_entry_evidence(entry, max_chars=320)["summary"]
+        if not (title and summary and ai_tracker_source.ARTICLE.fullmatch(url) and published):
+            continue
+        valid = True
+        if not now - timedelta(hours=24) < published <= now or url in rows:
+            continue
+        raw = RawItem(site_id="curated_media", site_name="精選媒體", source=feed["title"],
+                      title=title, url=url, published_at=published,
+                      meta={"feed_url": feed["xml_url"], "feed_home": feed["html_url"], "summary": summary})
+        record = dict(site_id=raw.site_id, source=raw.source, title=title, summary=summary, url=url)
+        record["ingress"] = publisher_identity.ingress_for(record, [("curated_media", feed)])
+        if score_ai_relevance(record)["is_ai_related"]:
+            rows[url] = raw
+    if not valid:
+        raise ValueError("invalid_feed_fields")
+    return sorted(rows.values(), key=lambda row: row.published_at, reverse=True)[:feed["max_entries"]]
+
+
 def fetch_curated_ai_media_with_status(
     session: requests.Session, now: datetime,
 ) -> tuple[list[RawItem], dict[str, Any]]:
@@ -2381,7 +2426,13 @@ def fetch_curated_ai_media_with_status(
     subsources: list[dict[str, Any]] = []
 
     for feed in CURATED_AI_MEDIA_FEEDS:
+        tracker = feed["source_id"] == "ai_tracker"
+        if tracker and not ai_tracker_source.ENABLED:
+            continue
+
         def fetch_one() -> list[RawItem]:
+            if tracker:
+                return fetch_ai_tracker(session, now)
             resp = session.get(
                 str(feed["xml_url"]),
                 timeout=20,
@@ -6616,8 +6667,11 @@ def main() -> int:
         aws_trial_items = []
         # Trial copies may share a URL with current articles. Project versions
         # separately so a later trial observation cannot replace a current ID.
+        active_archive = archive if ai_tracker_source.ENABLED else {
+            key: row for key, row in archive.items() if not ai_tracker_source.is_tracker(row)
+        }
         ordinary_records, trial_records = [], []
-        for record in archive.values():
+        for record in active_archive.values():
             (trial_records if aws_english_trial.is_trial(record) else ordinary_records).append(record)
         projected_records = article_versions.project(ordinary_records)
         if aws_trial_active:
@@ -6697,8 +6751,8 @@ def main() -> int:
         # Copy current views; archive rows keep their historical schema.
         latest_items = [corroboration.annotate(add_publisher_identity_fields(item)) for item in latest_items]
         latest_items_all = [corroboration.annotate(add_publisher_identity_fields(item)) for item in latest_items_all]
-        model_releases_24h = [corroboration.annotate(item) for item in build_model_releases_24h_items(archive, now)]
-        llm_radar_payload = build_llm_radar_payload(latest_items, now, raw_records=archive)
+        model_releases_24h = [corroboration.annotate(item) for item in build_model_releases_24h_items(active_archive, now)]
+        llm_radar_payload = build_llm_radar_payload(latest_items, now, raw_records=active_archive)
         latest_items_ai_dedup = filter_pool(latest_items, lambda rows: dedupe_items_by_title_url(rows, random_pick=False), 'ai_pool_title_url_duplicate')
         latest_items_ai_dedup = filter_pool(latest_items_ai_dedup, suppress_near_duplicate_items, 'ai_pool_near_duplicate')
         latest_items_ai_dedup = filter_pool(latest_items_ai_dedup, apply_reader_source_limits, 'ai_pool_source_limit')
@@ -6713,7 +6767,7 @@ def main() -> int:
         # Event selection and ordinary story ranking differ. Prioritize the
         # actual visible primaries without changing selection or API limits.
         try:
-            summary_selection = build_brief_event_payloads(stories, list(archive.values()), brief_event_state,
+            summary_selection = build_brief_event_payloads(stories, list(active_archive.values()), brief_event_state,
                 now, args.window_hours, archive_meta=brief_archive_meta)
             priority_article_ids = [(s.get("primary_item") or {}).get("id") for s in summary_selection.daily_items]
         except Exception:
@@ -6734,7 +6788,7 @@ def main() -> int:
         daily_brief_payload = build_daily_brief_payload(stories, generated_at=generated_at, window_hours=args.window_hours)
         stories_merged_payload = build_stories_payload(stories, generated_at=generated_at, window_hours=args.window_hours)
         try:
-            brief_result = build_brief_event_payloads(stories, list(archive.values()), brief_event_state,
+            brief_result = build_brief_event_payloads(stories, list(active_archive.values()), brief_event_state,
                 now, args.window_hours, archive_meta=brief_archive_meta)
         except Exception as exc:
             # Logical event failures don't stop the ordinary news reader. Do

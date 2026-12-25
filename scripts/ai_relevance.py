@@ -8,6 +8,11 @@ from typing import Any
 from urllib.parse import urlparse
 
 try:
+    from . import ai_tracker_source
+except ImportError:  # direct script execution
+    import ai_tracker_source
+
+try:
     from .publisher_material import event_promotion, football_prediction_comparison
     from .personnel_changes import detect as personnel_change
 except ImportError:
@@ -591,6 +596,18 @@ def score_ai_relevance(record: dict[str, Any]) -> dict[str, Any]:
             return _result(is_ai_related=True, score=max(AI_RELEVANCE_THRESHOLD, base["score"]),
                            label="industry_business", reason="named_ai_personnel_change",
                            signals=base["signals"], noise=base["noise"])
+    if ai_tracker_source.ENABLED and ai_tracker_source.is_tracker(record):
+        ingress = record.get("ingress") or {}
+        if ingress.get("feed_url") == ai_tracker_source.RSS:
+            topic = ai_tracker_source.supplement({
+                **record, "source_id": ingress.get("source_id"),
+                "title": record.get("title_original") or record.get("title") or "",
+                "summary": (record.get("summary") or "")[:320],
+            }, base)
+            if topic:
+                return _result(is_ai_related=True, score=AI_RELEVANCE_THRESHOLD,
+                               label=_label_for_text(record.get("title", ""), False),
+                               reason="ai_tracker_" + topic, signals=[topic])
     return base
 
 
