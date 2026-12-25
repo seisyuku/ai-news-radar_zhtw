@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "AWS Lambda 耐用函数现在支持批量停止执行",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/lambda-bulk-stop-executions",
-  "last_seen_at": "2026-12-25T07:05:36.539506Z",
+  "last_seen_at": "2026-12-25T07:07:27.493847Z",
   "summary": "AWS Lambda 耐用函数现在支持批量停止持久执行。当程序错误或运维事件导致需要停止多个持久执行时，您现在只需一次 API 请求即可停止一组执行，从而简化在生产环境中大规模运行时的运维操作。 借助 Lambda 耐用函数，您可以构建韧性多步骤应用程序和 AI 工作流，这些应用程序和工作流可运行长达一年，并具备内置的检查点功能和自动重试机制。通过此次发布，您可以通过调用新的 StopDurableExecutionsByFunction API 来批量停止执行。该新 API 会启动一个后台作业，以停止给定函数的所有执行或停止您指定的一组执行。您可以指定函数版本、开始前已启动时间，以及是停止正在运行的执行还是已暂停的执行。在运行批量停止操作之前，您可以通过在试运行模式下运行该 API 来预览作业。您可以使用 GetDurableExecutionJob 和 ListDurableExecutionJobs API 跟踪作业，并可以使用 CancelDurableExecutionJob 取消作业。您可以使用该新 API 终止因上游中断或错误部署而卡住的执行、停止使用旧版代码的执行，并清理已暂停的执行或者测试或一次性回填遗留的执行。 用于批量停止执行的新 API 已在提供 Lambda 耐用函数的所有 AWS 商业区域推出。使用这些新 API 无需额外付费。要了解更多信息，请参阅 AWS Lambda 开发人员指南 中的 持久执行作业 和 批量停止执行 。",
   "publisher_links": [
     "https://docs.aws.amazon.com/lambda/latest/api/API_StopDurableExecutionsByFunction.html",
