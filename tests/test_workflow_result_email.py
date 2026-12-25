@@ -27,7 +27,7 @@ def test_query_failure_still_uses_existing_smtp_adapter_without_logging_error_te
     monkeypatch.setenv("WORKFLOW_RECEIPT_PATH", str(tmp_path / "receipt.json"))
     monkeypatch.setattr(notify, "report", lambda *_: (_ for _ in ()).throw(RuntimeError("unlogged request text")))
     payloads = []
-    monkeypatch.setattr(notify.tw_source_email, "send", lambda payload, _settings: payloads.append(payload) or {
+    monkeypatch.setattr(notify.smtp_delivery, "send", lambda payload, _settings: payloads.append(payload) or {
         "status": "provider_accepted", "smtp_code": 250})
     assert notify.main() == 0
     assert "RuntimeError" in payloads[0]["body"]

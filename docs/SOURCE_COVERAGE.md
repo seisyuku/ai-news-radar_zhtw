@@ -186,136 +186,15 @@ forcing them to follow noisy timelines or manage many source choices.
 
 正式發布：以最新 master 保留全部 bot 資料與 `20261026-impact2` 前端補修，只整合本次來源 commit 為 `aaba6389dbb0`，完整 **2,402 項測試通過**。master 離線 CI `40626275722`、程式 Pages `40626275654`、既有公開刷新 `40626297765`、資料 Pages `40626443195` 皆成功；資料提交 `ff3912e294be` 生成於臺北 **10/28 11:22:43**。正式站 16 個前端／資料檔與該提交 bytes 相同；一般 AI 171 篇、重點 4 則（2 核心＋2 補位）、雷達 1 則，14/14 頂層來源正常，28 篇 AIBase 皆 rank 4。瀏覽器確認重點四則、IPO 偵測稿退出重點及 Epoch 文件目錄退出一般列表。861 個既有根皆保留或由 alias 延續，initial／phase 時鐘無向後移動。原工作目錄未提交的其他文件保持；沒有改排程或重啟退役流程。發布證據保存於原 Downloads 審核資料夾的 `release-http.json`。
 
-2026-10-25 的[全站來源盤點](SOURCE_AUDIT_20261025.md)為歷史基準：當時未調整來源等級；讀者名稱顯示修正後來已發布。現行 AIBase 分級以上節為準。
-
 ## CyberQ／AlphaLab 正式一般入口（2026-10-25）
 
 兩站各以公開原站 RSS 接入既有 `tw_media` 收件群組，使用獨立 `source_id`，新聞入口由 39 增至 41；不新增排程、前端模式、來源計票鍵或上方重點／雷達權限。AlphaLab 只接受 RSS 標為本站 AI 分類的文章；CyberQ 排除整期彙整、教學及已知 AI 附帶提及的稿件。兩站都只收原站 HTTPS 文章、明確原發布時間與短摘要，並經現行 AI／PG 判定；每站最多八篇，收件回補上限五日。讀者可見時間仍為全站滾動 24 小時。
 
 兩站政策為明確 host scope 的 `unreviewed`／watchlist rank 6：可進一般池並照單篇分數競爭下方精選，預設折疊；`allow_featured=false`、`allow_radar=false`。來源身分仍可能是 unknown，不新增獨立佐證票。先前 `shadow/cyberq` 是歷史隔離紀錄，新 `tw_media/cyberq` 為本次正式 RSS 路線，不重啟舊觀察 workflow。七日回放僅用於來源評估，不是此接入的驗收門檻。
 
-## CyberQ／AlphaLab 隔離驗證第二階段（2026-10-25，當時仍未准入）
+## 發布者治理與用途資格
 
-全站正式讀者視窗維持滾動 24 小時。下述七日回放僅供來源評估與查漏，不是實作或發布驗收規格；五日 RSS 收件限制也不延長讀者可見時間。
-
-補上兩站**來源限定**的漏收處理：AlphaLab 的本站 AI 分類稿改由現行 AI 判定接受 Kimi／Agent Skills 等標題，不把分類本身當分數；CyberQ 只讓標題為「實測／深度實測」且現行 AI 判定通過的稿件補過通用標題詞表。全域 AI 詞表、0.65 與下方精選 75／82 門檻均未改。
-
-固定七日 120 篇的隔離回放：CyberQ 8 篇、AlphaLab 18 篇，共 26 篇符合目前預篩、AI 與 PG 一般範圍；其中 16 篇為前階段暫判有效，新增 10 篇亦按標題與原站短摘要暫判適合一般 AI 情報（含一篇明確標為預測的算力展望）。這是同一批開發樣本的回看，不能當獨立 precision 或七日單次 RSS 收件能力。AlphaLab 85 篇中的 43 篇可對上當前 RSS 分類，其餘 42 篇用文章 `article:section` 核對；64 篇標為 AI。仍有至少 13 篇看似有價值的 AlphaLab AI 分類分析稿被現行 AI 判定排除，另有 CyberQ 個別漏收待審，因此 26 **不是來源全部有效稿件的上限**。
-
-當時若依既定接線設計，兩站保留各自 `source_id` 並使用 `tw_media` 的 `site_id`，26 篇中有 2 篇可在七日回放的下方精選門檻競爭勝出；當時單頁 RSS 隔離收得 10 篇，最近 24 小時有 3 篇可進一般池、0 篇達下方精選。當時預設政策為未審／rank 6：允許一般，禁止上方重點與雷達；正式入口及 scope 尚未接入。後續 2026-10-25 正式 RSS 接入見本頁首節；不得把七日回放、同 URL 零重複或同批正反例全通過當成來源准入結論。詳細審查在 Downloads `ai-radar-candidate-probe-20261025-stage2/STAGE2_VALIDATION.md`。
-
-## CyberQ／AlphaLab 隔離收件第一階段（2026-10-25，當時未准入）
-
-`scripts/candidate_feed_admission.py` 已加入兩站官方 RSS 的隔離解析與來源專屬預篩；正式 collector、來源 registry、政策、排程、網站與既有快照均未接入。AlphaLab 須由 RSS 分類 scheme 指向本站 `/category/ai/`，CyberQ 須排除已知整期彙整與 AI 僅作背景的標題；兩站都要求本站 HTTPS 文章連結、明確帶時區的原發布時間、五日內稿件，先篩後套每站八篇上限。分類及標題僅決定候選，不授予 AI 分數或精選資格。
-
-七日來源評估曾人工審閱 27 篇現行機械範圍稿，標題預篩保留 16 篇暫判有效稿並排除 11 篇已知誤收。這不是七日完整 RSS 回放，也未驗證未入機械範圍稿件；這批歷史樣本不列為實作驗收門檻。該階段 CyberQ 和 AlphaLab 仍是**未准入候選來源**，當時未增加 39 個新聞入口。
-
-手動隔離探測：`python -m scripts.candidate_feed_admission --output-dir /Users/lordmi/Downloads/ai-radar-candidate-probe`；只寫短候選與 `source-status.json`，不更新 `data/`。
-
-## D+用途選稿已發布（2026-10-24）
-
-[I04正式發布](SIGNAL_SELECTION_I04_RELEASE_20261024.md)接續PG06來源治理：來源registry、39入口、准入／封存裁決、發布者身分與計票鍵均未變，沒有新增來源品質升降級。schema2用途投影將合格核心優先、具體產業動態與有材料的能力／安全披露補位，保留廠商宣稱及未發布標示；首頁／daily升版，雷達仍沿用原材料資格。這不是讓reported／unknown／unreviewed繼承聚合入口精選資格。原PG06結案及隔離限制保持，independent_precision仍not_evaluable。
-
-## PG06正式發布完成（2026-10-24，歷史基礎）
-
-[PG06發布與結案](PUBLISHER_GOVERNANCE_PG06_RELEASE_20261024.md)已正式部署發布者識別、scoped來源政策及共用首頁／daily／雷達資格。後端先由既有刷新產生ready資料，再上前端；正式HTTP、CI／Pages與Chrome桌機／手機通過。來源registry、39新聞入口、准入裁決與既有計票鍵均沿用定稿，沒有新增來源品質升降級。
-
-15:05臺北快照105一般AI篇、0重點／daily、1雷達；82 identified／3 reported／20 unknown，46篇未審來源保留一般列表且不進精選。來源健康、價格及兩canary正常。1,085ID隔離與既有污染保持，precision仍not_evaluable；不因正式部署宣稱所有來源已識別或自然新聞品質已獨立驗收。
-
-**PG01～PG06結案，無下一必跑階段。** 來源重新准入另案處理，不新增觀察排程。
-
-## PG05最後一輪定稿（2026-10-24，歷史階段）
-
-[PG05最後補修／定稿](PUBLISHER_GOVERNANCE_PG05_FINAL_20261024.md)通過本機驗收。相同95個合成案例比較，本輪0個已知錯誤，少於補修（三）的17個；完整2,150項及Chrome150個contexts通過。依使用者最後一輪指示，本輪定稿、停止追加補修，交接PG06。
-
-14日與固定讀者選集保持，沒有新的真實進退出材料或來源品質結論。來源registry、39入口、准入、計票鍵與封存裁決保持；1,039ID隔離及既有污染保持，先前隔離重點退出仍未人工判定，precision仍not_evaluable。正式版本尚未部署。**下一步PG06。**
-
-## PG05補修（三）複驗未通過（2026-10-24，歷史階段）
-
-[補修（三）複驗](PUBLISHER_GOVERNANCE_PG05_RECHECK3_20261024.md)的新20個合成案例有4個誤收、2個誤排，仍是材料述語範圍／肯定狀態／完整受詞缺陷。2,110項既有回歸與固定回放通過，不足以放行發布。來源registry、39入口、准入、計票鍵與封存裁決保持，沒有新增來源品質或升降級結論。
-
-本輪未人讀新的實際新聞內容，1,039ID隔離與既有污染標記保持；先前隔離重點退出仍未人工判定，precision仍not_evaluable。**下一步PG05補修（四），之後複驗。** 通過前不進PG06。
-
-## PG05補修（三）候選完成（2026-10-24，歷史階段）
-
-[PG05補修（三）](PUBLISHER_GOVERNANCE_PG05_REPAIR3_20261024.md)已修交易肯定框架與模型完整發布受詞，2,110項回歸、原七／22／24例及Chrome驗證通過。來源registry、39入口、准入、計票鍵及封存裁決保持，沒有新的來源品質或升降級結論。
-
-一般列表保持；固定雷達一則維持。14日有一則隔離重點退出，只作機械核對、不宣稱人工品質已驗。**下一步PG05複驗**，通過前不進PG06。
-
-## PG05補修二複驗未通過（2026-10-24，歷史階段）
-
-[補修二複驗](PUBLISHER_GOVERNANCE_PG05_RECHECK2_20261024.md)的新24個合成案例有11個誤收：未確認交易及帶修飾詞的模型附屬文件仍可取得首頁／雷達資格。來源registry、39入口、准入與計票鍵保持；這是材料關係判斷缺陷，沒有新的來源升降級或品質結論。
-
-原回歸、反例及固定14日重建通過且選集不變。發布驗收仍未通過。**下一步PG05補修（三），之後複驗。**
-
-## PG05補修二候選完成（2026-10-24，歷史階段）
-
-[PG05補修二](PUBLISHER_GOVERNANCE_PG05_REPAIR2_20261024.md)已修交易狀態、模型文件受詞及跨公司財務借用；1,983項回歸與22個複驗案例通過。來源registry、39新聞入口、准入、計票鍵與封存裁決保持。
-
-本次沒有新的來源品質結論或正式部署；實際首頁、一般列表及雷達選集與補修二前相同。**下一步PG05複驗**，通過前不進PG06。
-
-## PG05複驗未通過（2026-10-24，歷史階段）
-
-[PG05複驗](PUBLISHER_GOVERNANCE_PG05_RECHECK_20261024.md)確認否定／未定案交易、模型文件發布與跨公司財務材料仍可誤取得用途資格。三個合成代表案例已重現首頁影響，需修材料關係；不是來源升降級或新增准入問題。
-
-本輪未改來源registry、39新聞入口、計票鍵與封存裁決。四篇隔離允許的實際讀者變化重核合理，沒有新增來源品質結論；發布仍未通過。**下一步PG05補修（二），之後複驗。**
-
-## PG05補修候選完成（2026-10-24，歷史階段）
-
-[PG05補修](PUBLISHER_GOVERNANCE_PG05_REPAIR_20261023.md)已修正四類文章資格／範圍缺陷；七個原反例及1,904項回歸通過。十四日相較PG05追加排除3篇教學、促銷或泛建議稿；固定194篇一般新聞保持，雷達恢復1則媒體報導，沒有提高來源等級或變更39個新聞入口、既有票數鍵及封存決策。
-
-原有隔離及PG05污染稿持續排除，沒有新的來源品質／獨立precision結論。正式網站尚未部署。**下一步PG05複驗**，通過後再進PG06。
-
-## PG05發布驗收未通過（2026-10-23，本機候選）
-
-[PG05審查](PUBLISHER_GOVERNANCE_PG05_REVIEW_20261023.md)確認來源身分／政策與事件歷史鏈路保持，但文章資格仍有字界與金額漏判、封閉主體詞表、教學／活動漏排及未定案併購材料誤收。必須先補修，不因零則推薦或測試通過便發布；不調高來源准入或降低門檻。
-
-14日機械回放、1,857項回歸及42個Chrome contexts完成；291個允許案例已審。來源registry、39新聞入口、既有計票鍵及封存候選均未變。縮寫型號閉包另增30ID，有1筆一般列表檢查先前曝光已標污染；不宣稱獨立品質或即時可靠性通過。**下一步PG05補修，補修後複驗；PG06暫不進入。**
-
-## PG04用途資格完成（2026-10-23，本機候選）
-
-[PG04共用資格](PUBLISHER_GOVERNANCE_PG04_QUALIFICATION_20261023.md)將PG03政策接到首頁／daily／雷達，以當期合格材料與既有發布者鍵計票；未審可留一般列表，不能提供重點支持。原39入口、來源准入表、計票字典、cn_aggregator與封存／退役決策保持。
-
-固定11:35快照194一般AI篇保持、183 raw根保持，新精選／daily／雷達均零；沒有刪除原事件或為補席位提高來源資格。原scope不足的子站與八家動態媒體不因有名稱就升級。這不是來源品質或即時可靠性通過。
-
-1,845項、五窗口state不變及Chrome8contexts通過；正式網站尚未部署。下一步 **PG05**，複核14日影響與允許審查的進退出案例；所有保護／預留資料邊界維持。
-
-## PG03來源政策完成（2026-10-23，本機候選）
-
-[PG03分級與准入](PUBLISHER_GOVERNANCE_PG03_POLICY_20261023.md)新增唯一有範圍registry及公開source_policy；已知身分不等於品質准入，開放query／未知子站不繼承父層rank。八家新見媒體保持未審，沒有新來源升級或collectors；原39新聞入口、OPML池、人工對照、封存候選與sensor狀態保持。
-
-一般列表使用新tier及來源許可，archive保留原內容與舊tier並附目前政策。固定快照42篇標為未審，其中37篇rank改為6；1篇人工對照稿退出一般列表但未刪歷史。TechNews主站不自動覆蓋finance／infosecu子站，Meet／未來商務同樣獨立；所有變化均有scope理由。
-
-1,727項、五窗口、Chrome桌面／手機驗收通過；正式網站尚未部署。首頁／雷達用途gate仍待 **PG04**；本階段不宣稱來源穩定性或獨立品質通過。
-
-## PG02身分資料鏈完成（2026-10-23，本機候選）
-
-[PG02實作與交接](PUBLISHER_GOVERNANCE_PG02_IMPLEMENTATION_20261023.md)完成實際發布者metadata與顯示、可撤回矛盾舊票的防線；來源准入／tier仍待PG03，首頁資格待PG04，正式網站尚未部署。identified只表示身分歸屬，reported表示聚合方提供名稱，均不等於品質准入。
-
-MCP／Mistral實際feed輸出official_ai／rank0，PG01矩陣的collector鍵估級須按本階段更正；沒有實際升降級。**下一步PG03**。既有39入口、計票字典、cn_aggregator群組、封存候選與退役分支保持。
-
-## PG01發布者治理契約凍結（2026-10-23，歷史階段）
-
-[PG01契約／驗收基線](PUBLISHER_GOVERNANCE_PG01_CONTRACT_20261023.md)凍結實際發布者、來源准入與首頁用途的分離規則；下一步PG02。正式版本目前仍採原分級與首頁gate，不能把本節當成已部署政策。
-
-開放Google主題查詢是入口保留，不代表動態返回的媒體整站准入。後續以有範圍的發布者政策取代父層繼承；八家新見媒體及未審子站預設watchlist／rank6、沒有精選／雷達資格，一般列表仍依文章範圍判斷。既有來源的明確人工裁決保留，沒有新增抓取、逐篇跳轉或七日觀察。
-
-現有計票字典不自動擴充；身分識別、來源品質與事實證據分別記錄。PG03 建立可啟用的 registry，PG06 正式發布。
-
-## A06正式發布與來源治理結案（2026-10-22）
-
-[A04實作與交接](SOURCE_GOVERNANCE_A04_IMPLEMENTATION_20261022.md)已修正發布者計數及前端標籤，單獨退役免費額度自動分支。
-引用／篇數完整保留，`corroboration_count`為已辨識發布者／既有聚合群組數，未知不加票；同群組或同發布者多版不加熱度。
-[A06正式版本與驗收](SOURCE_GOVERNANCE_A06_RELEASE_20261022.md)已推送並驗CI／刷新／Pages與讀者路徑；下方描述已生效。兩實驗工作流維持停用，遠端觀察false已同步。
-[A05複核](SOURCE_GOVERNANCE_A05_REVIEW_20261022.md)保留作審查歷史；A06另修高階多方篩選漏項，完整1,534項通過。53列最終裁決不變，未提升品質／可靠性結論。
-
-## A03治理裁決（2026-10-22；裁決歷史）
-
-[最終規格與53筆名冊](SOURCE_GOVERNANCE_A03_DECISIONS_20261022.md)裁定：39既有新聞入口、OPML池、橘鴉對照及價格／兩canary保留；來源rank與cap維持。
-臺灣五站（資安人、CyberQ、網管人、DIGITIMES、Meet）及Cloudflare／Modular／Zed本輪不准入並封存，沒有持續觀察待辦。
-Free LLM APIs自動感測分支及同發布者多版本佐證已交A04本機實作，保留原始引用與正式來源。
-一般分類／0.65不改，教學誤收及基礎設施漏收仍是已知限制。
-本次裁決不是品質門檻通過或七日可靠性證明；兩觀察workflow持續停用，沒有新增採樣／寄信。
+[發布者識別契約](PUBLISHER_GOVERNANCE_PG01_CONTRACT_20261023.md)及[資料鏈](PUBLISHER_GOVERNANCE_PG02_IMPLEMENTATION_20261023.md)記錄來源身分及去重邊界。現行准入與分級以[政策表](../config/publisher-policy.json)為準，來源、轉載平台與獨立佐證不可混用。一般收錄不自動授予今日重點或雷達資格。歷史入口裁決見[來源名冊](SOURCE_GOVERNANCE_A03_DECISIONS_20261022.md)。
 
 ## 10/31 社群來源退役與資安分類（已發布並驗收）
 
@@ -425,39 +304,11 @@ private forks because they need credentials, bridges, or ongoing maintenance.
 
 ## Source Selection Rules
 
-### 2026-10-21 整體修正入口與正式基準（歷史）
+### 來源准入與人工評估
 
-新來源准入與既有來源刪減／優化統一依[來源治理計畫](SOURCE_GOVERNANCE_PLAN_20261021.md)
-接續；S01的[來源名冊與正式狀態](SOURCE_GOVERNANCE_BASELINE_20261021.md)涵蓋實際
-fetch路徑、OPML邊界及獨立感測器。正式22:58臺北快照確認INSIDE、RuntimeWire、
-Anthropic抓取成功，三個已移除入口不在curated_media；不代表長窗品質審查完成。
-當時未新增或調級來源。電腦王阿達依使用者明確裁決排除，不列P2候選。
-S02已完成[審查](SOURCE_GOVERNANCE_S02_REVIEW_20261021.md)及
-[評估契約v1](SOURCE_EVALUATION_CONTRACT_20261021.md)：凍結分母、最低樣本、未知案例、
-穩定性與事件增益規則；S03固定版本後才做真實觀察。
+評估新增來源時，分開檢查可讀性、穩定性、重複率、事件增益與來源獨立性。短期收件量不能證明長期品質。電腦王阿達依使用者裁決排除。
 
-日報自動生成／派送／排程目標已撤回，[D00](DIGEST_RETIREMENT_HANDOFF_20261021.md)已於S03
-外部停用並推送封存差異，私人開關false讀回；來源觀察code與有限七日workflow曾推送啟用。
-原訂10/22～10/28、臺北08:00／08:30採樣，後依使用者選擇[方案A](SOURCE_GOVERNANCE_EARLY_CLOSE_20261022.md)，
-10/22 12:41兩實驗workflow已停用並封存；不再等待後續日期，七日穩定性未驗收、品質門檻不降。
-[A02集中評估](SOURCE_GOVERNANCE_A02_ASSESSMENT_20261022.md)後，A03當時裁定八候選本輪不准入封存，A06正式結案；後續 CyberQ 以新官方 RSS 路線接入一般池，舊 `shadow/cyberq` 封存裁決不變，亦未恢復持續採樣。
-首日技術驗真見[S03狀態](SOURCE_GOVERNANCE_S03_STATUS_20261022.md)。
-上方私人日報摘要／補讀等為既有技術行為記錄，不代表繼續啟用該工作。
-公開RSS摘要保存、Radar精選及來源治理繼續維護。
-
-### 2026-10-21 台灣媒體候選：隔離影子測試，未正式准入
-
-新增維護者工具 `scripts/evaluate_tw_source_admission.py`，僅在明示
-`--live` 時探測資安人、CyberQ、網管人、DIGITIMES 與 Meet 的原生入口，
-支援離線重播及人工事件／新增證據裁決。輸出強制在 repo 外，不寫
-正式新聞池、來源健康、分級、配額或日報，也沒有新增排程。
-CyberQ、網管人與 DIGITIMES 找到可解析 feed；資安人本輪未找到可用
-feed；Meet 官方內容站轉至另一 host，受限未確認，沒有繞過或第三方接法。
-單次 50 篇有效文章、12 篇初篩候選，不能推論新增事件或長期可靠性。
-Meet 與數位時代同屬 `bnext_media` 出版群組，不增加獨立 corroboration。
-逐站證據、分母、操作方式及准入前仍缺的人工／時間窗量測見
-[台灣來源影子准入評估](TW_SOURCE_ADMISSION.md)。所有候選仍未正式加入；
-P2 僅建檔、P3／商傳媒不自動抓取。
+[台灣來源評估](TW_SOURCE_ADMISSION.md)保留離線分析與明示 `--live` 的人工入口，不寫入正式新聞池或來源健康。舊候選未獲自動准入，CyberQ 和 AlphaLab 另以正式 RSS 接入。
 
 ### 2026-09-22 五站決策：僅供未來人工查漏
 
@@ -628,9 +479,7 @@ reports. The release radar does not change global news scores.
   step to `advanced` rank 4 / `次級AI媒體`, below established professional
   media. The high-volume automated Head-to-Head feed is not enabled.
 
-Intake evidence is stored in
-`reports/source-intake/llm-rumors-overlap.json` and
-`reports/source-intake/runtimewire-overlap.json`. Further promotion requires a
+Further promotion requires a
 longer editorial-accuracy record; current signal density alone does not justify
 professional-media weight.
 
@@ -777,21 +626,9 @@ Added:
   failures still carry a cross-run streak and become `persistent_failures`
   after three consecutive runs.
 
-- **AIBASE** keeps its shared `curated_media` / `AIBASE` data identity and
-  existing relevance/tier scoring, but the general reader list now presents it
-  in **聚合／二次整理**, below original publishers and professional media.
-  It remains in the Chinese aggregator ecosystem for duplicate corroboration.
-  The source adapter reads the public news-list payloads at
-  `https://news.aibase.com/tw/news` (primary) and
-  `https://news.aibase.com/news` (English supplementation), using the same
-  first-page scope. Native Traditional fields win; English fills missing fields
-  and articles through the existing translation pipeline. No full bodies are
-  scraped. Publication dates come from the list payload, never fetch time;
-  undated records remain archived but cannot enter the 24-hour reader window.
-  Cross-language publisher article IDs reuse existing Radar IDs. Historical
-  duplicate IDs retain their resolvers until normal retention expiry while
-  being excluded from reader counts and heat. Per-language health and fallback
-  mode are exposed in the existing source-status task.
+- **AIBASE** is no longer collected. Historical articles keep their existing
+  Radar IDs and resolvers until normal retention expiry. The archive still
+  groups language variants by publisher article ID to avoid double counting.
 
 zh-TW keyword support: `AI_KEYWORDS`/`TECH_KEYWORDS` in both
 `scripts/ai_relevance.py` (the gatekeeper used for `ai_is_related`/`ai_score`)

@@ -1,16 +1,6 @@
 # A03來源裁決與A04實作規格（2026-10-22）
 
-<!-- task-ledger-history: v1 -->
-> **2026-10-24狀態：方案A已結案／階段歷史。** A01～A06已完成正式發布與驗收；下方待複核、待推送與下一步只記當時狀態。裁決及未完成品質限制仍保留，不重啟來源觀察。見[A06](SOURCE_GOVERNANCE_A06_RELEASE_20261022.md)及後續[PG06](PUBLISHER_GOVERNANCE_PG06_RELEASE_20261024.md)。
-> 現行任務見[TASK_LEDGER](TASK_LEDGER.md)，方向見[ROADMAP](ROADMAP.md)。
-<!-- /task-ledger-history -->
-
-**A03：done。下一步A04（S06）：GPT-6.1 Sol／High。**
-使用者授權「執行a03」，本階段完成裁決及實作交接；尚未改正式程式、生成資料、提交或推送。
-本文件接續[A02評估](SOURCE_GOVERNANCE_A02_ASSESSMENT_20261022.md)，並依[方案A](SOURCE_GOVERNANCE_EARLY_CLOSE_20261022.md)縮小收尾範圍。
-本頁的「退役／修正」均是A04待實作決策，不代表已部署。
-使用者暫停後已授權續接；最後12項完整性／狀態檢查通過，REPORT／HANDOFF／CHECKPOINT及manifest完成封存。
-這些檢查只驗A03交付完整性，不代替A04程式回歸、來源品質或七日可靠性驗收。
+本頁保留歷史入口與識別裁決。現行准入以[來源覆蓋](SOURCE_COVERAGE.md)及[政策表](../config/publisher-policy.json)為準。
 
 ## 裁決與可接受的損失
 
@@ -64,55 +54,6 @@ A04須將採用的確切別名／host對照與依據列入變更及測試；可�
 - 多方標籤採「多方報導」，不用「多源驗證」暗示事實已核實。標籤／熱度／展開引用必須一致，但引用總數可大於發布者數。
 - 不改事件聚類、canonical URL選擇、文章篩選、來源優先級或多樣性cap。主文可能因修正熱度而變更，必須列出並解釋；不能以保留舊錯分達成快照相等。
 - 全repo搜尋兩個舊count欄位的消費端，清楚區分原始引用統計與佐證用途；私人日報仍退役，不為配合欄位而恢復其工作流。
-
-## B02：單獨退役免費額度自動分支
-
-- `run_market_sensors`不再請求`FREE_TIER_URL`或執行自動free-tier diff；預設及排程路徑都不可再重試。保留純解析／安全驗證函式及既有防線作歷史／離線回歸，不建立替代服務或開關工程。
-- 活躍`statuses`移除`market_free_tier`，不偽造ok、不當成本輪失敗／持續失敗；以治理及維運文件明列退役。其餘三個感測器照常報實際成功或錯誤。一般健康史規則不為此放寬。
-- 原`state.free_tier`原樣保留；不清baseline、不更新其觀察時間、不製造全部provider移除事件。頂層state時間只能代表其他當輪工作，文件不把它解讀為free-tier新鮮度。
-- 目前公開signal payload排除已退役分支的既有`free_tier`事件，避免繼續呈現為當期服務；原payload須先封存於A04 Downloads，歷史state／Git紀錄保留。這是退出讀者清單，不是上游供應商真的取消服務。
-- 價格及兩canary的fetch、比較、保留窗口與失敗隔離均維持。公共新聞中的價格方案報導不受此退役影響。
-- 更新README中英文、SOURCE_COVERAGE、OPERATIONS及實際前端區名／空狀態，清楚呈現現行價格偵測，不再宣稱自動覆蓋免費額度。改動限於受影響描述，不重新設計整個產品。
-- A04以固定回應／禁止FREE_TIER_URL的fake session驗收；不需要真來源probe、帳號或secret。
-
-## B03：候選封存與停用發布包
-
-八個候選全部`not_admitted_closed`；沒有觀察待辦，保存原有限樣本、錯誤與未知。不得重啟兩實驗或重寄結案信。
-兩實驗workflow已外部停用；A01本機`config/tw-source-observation.json`為false，遠端Git目前仍true，留A06同步。
-保留原始enabled=true plan與artifact hash供查核，不能用新false plan核舊manifest。七日可靠性與正常七日自停仍未驗收。
-本批只整理治理文件／現有false差異，不刪觀察程式、不新增schema遷移或清理歷史資料。
-公開Radar刷新／watchdog／Pages及公開daily-brief保留；私人日報由使用者在Web Chat要求文檔，D00維持退役。
-
-## A04驗收與拒絕發布條件
-
-| 檢查 | 必須證明 |
-| --- | --- |
-| 身份與計數 | 同Reuters 5／3／2、Wired2各計1；同發布者跨入口1、Reuters+CNBC2、既有cn群組1；全未知0、已知+未知不加票；衝突／相似域名／主題品牌不誤辨。所有原引用保留。 |
-| 後端選稿 | 重播D1完整管線；原192個AI ID與183個故事成員集合不變，計數／分數／主文／排序／brief差異逐故事列出。兩個已知Reuters案例不能再靠虛增來源通過；0.72單源路徑及已知不同發布者路徑仍可用。不得把純計數診斷分數硬寫成完整重播預期。 |
-| 14日影響界線 | 固定同錨點資料離線比較所有受影響count與score；文章AI判定及來源集合不得改。保護留出只做不展開內容的機械比較，不能消耗或聲稱通過獨立分類驗收；可讀解釋用既有開發案例。 |
-| 前端 | 用真實call chain驗brief+merged聯集、熱點／時間線、非story合併、排序及來源展開；多版單發布者無多方標籤／篇數加分。新舊JSON混用與unknown顯示驗收；記錄實際讀者清單差異，不拿內部brief差額代替首頁損失。 |
-| 感測器 | free-tier網路請求0、活躍狀態／失敗數不含退役分支、原baseline內容hash不變、新舊free-tier事件不流入當期payload、無假大量移除；價格合法變化、兩canary去重與單分支失敗照常。 |
-| 回歸與產物 | 先相關測試，最終完整Python套件（共享生成／schema／評分變更）、py_compile、node --check、git diff --check。輸出一律Downloads，檢查source-status、AI列表、merged、daily-brief、market-signals與state；不覆寫tracked snapshots作驗證。 |
-| 發布邊界 | A04不push、dispatch或寄信。兩實驗仍停用、觀察config false、D00退役；A05審確切差異，A06另依發布授權同步與驗真。 |
-
-最終A04應具備：逐批diff、必要新回歸、全套結果、D1及14日機械差異、受影響前端驗收、source-status與感測器狀態比較、回復說明及A05交接。
-若測試失敗先修本批；無法在邊界內修妥則明列該批未完成並阻擋該批發布，不恢復七日觀察或把它悄悄移出必修清單。
-B01即使不改AI分類仍改共享評分與schema，因此不能免完整回歸；原分類品質門檻沒有通過，也不冒稱通過。
-
-## 批次順序與回復
-
-1. A04先讀本文件與Downloads HANDOFF，驗A03 manifest與現有差異；以目前HEAD加既有未提交差異作基準，不reset或覆寫P01～A03成果。
-2. B01先改後端／前端計數，同批完整驗收；B02獨立退役感測器並驗收；B03同步文件與現有停用包。每批分開保存差異與證據，不要求先commit。
-3. B01、B02可獨立撤回，逆序B02→B01；只反向套用該批patch，不用git reset／整份覆蓋。既有A01 false與實驗停用不隨行為回復撤回。
-4. free-tier退役後若正式回復舊code會重啟壞分支；發布事故應優先只撤B01，保留B02退役。如果B02自身有問題，採局部前修或保留停用的回復候選，不能以回復為由重新抓取。
-5. 發布時code與生成JSON／asset版本需一致，舊JSON採上述保守fallback；A06若需回復，使用A05審過的版本並重新生成／部署，不能只換程式保留不相容新資料。
-6. A06之前先唯讀比較遠端差異；遠端bot的data提交須保留，不能force push。最後再確認兩實驗及D00未復活。
-
-此裁決讓本輪可以完成明確缺陷修正與實驗結案，仍承認誤收、漏收、新源可靠性及獨立事實品質未解決。
-沒有自動重開條件或延後提醒；日後要擴大規則／來源範圍，需另一次明確需求。
-
-下一階段選GPT-6.1 Sol／High，是對上述跨後端、前端及回歸工作的建議；官方模型頁列出High支援，並非保證任務成功或自動切換模型。
-[OpenAI Docs模型頁](https://developers.openai.com/api/docs/models/gpt-6.1-sol)。
 
 ## 53筆裁決名冊
 

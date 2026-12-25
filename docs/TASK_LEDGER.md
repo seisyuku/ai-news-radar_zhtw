@@ -2,6 +2,10 @@
 
 更新：2026-12-26（臺北）。本頁保留目前有效狀態與 2026-12-17 起的任務紀錄。產品、來源與操作規則分別依 README、SOURCE_COVERAGE 及 OPERATIONS。發布證據與續接入口見 [交接摘要](HANDOVER.md)。
 
+## 12/26 維護清理
+
+已清理舊試收、七日觀察、私人校稿介面及過時產物。保留 AIBase 歷史識別、共用通知傳輸與人工來源評估。
+
 ## 12/26 第三輪全站篩選
 
 第三輪全站篩選採用 ai_relevance_scoring_v0_6。模型預告、使用者回報功能退化或工作成果遺失、評測工具更新共用內容判斷，保留原文對證據狀態的描述。
@@ -22,8 +26,6 @@
 | --- | --- |
 | 公開刷新與來源健康 | 沿用既有source-status、刷新、watchdog、heartbeat及Pages處理，不另建監控或提醒。 |
 | 阿梨 AI 早晚報 | 保留為人工查漏參考。 |
-| 七日來源觀察／報告／SMTP工具 | 三份workflow均停用，設定enabled=false；可另案整組清理，目前沒有必刪裁決，不補D7／D8或寄信。 |
-| 舊Gemini翻譯工作目錄 | 功能已在master；/Users/lordmi/Downloads/ai-news-radar-gemini仍保留，可另行指定清理。 |
 
 ## 最近十天已完成
 

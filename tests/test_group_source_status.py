@@ -183,7 +183,6 @@ def test_collect_all_preserves_group_health_details(monkeypatch):
         "fetch_kr36_ai", "fetch_juya_daily",
     ):
         monkeypatch.setattr(update_news, fn, lambda *_: [])
-    monkeypatch.setattr(update_news, "fetch_aibase_with_status", lambda *_: ([], {}))
     _, statuses = update_news.collect_all(object(), NOW)
     by_id = {status["site_id"]: status for status in statuses}
     for site_id, details in group_details.items():

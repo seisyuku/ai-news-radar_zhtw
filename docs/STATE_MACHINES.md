@@ -46,9 +46,7 @@
 | --- | --- |
 | **定時刷新與補跑** | [Heartbeat](../.github/workflows/update-news.yml) 讀發布分支的 `data/daily-brief.json.generated_at`。未滿 25 分鐘跳過，缺檔、時間無效或查詢失敗時執行刷新。[Watchdog](../.github/workflows/watchdog.yml) 看最近一筆排程 run 的建立時間，整分鐘商大於 90 才代觸發。缺歷史時跳過，查詢失敗時回報 job 失敗。 |
 | **單輪或程序內部** | [生成器](../scripts/update_news.py) 的 HTTP 退避、生成階段紀錄、轉換器延遲初始化及失敗旗標；[摘要模組](../scripts/news_summaries.py) 的轉換器旗標；[政策模組](../scripts/publisher_policy.py) 的每輪固定修訂與按內容快取。這些狀態不新增跨輪檔案。 |
-| **臺灣來源觀察與探測** | 觀察計畫停用。[觀察決策](../scripts/tw_source_observation.py) 由 [run 與 artifacts](../scripts/tw_source_actions.py) 還原未認領、意圖、進行中、完成或結果未知；主採不完整才可能補採。[探測器](../scripts/evaluate_tw_source_admission.py) 在單次 client 保留 robots 結果、抓取節奏和停止主機名單。 |
-| **觀察報告、SMTP 與結案** | [報告帳本](../scripts/tw_source_reporting.py) 先封存內容和意圖，再由 [SMTP 階段](../scripts/tw_source_email.py) 產生接受、未接受或未知收據。只有確定未接受且可重試才重送；結案需驗證結案包與對應的接受收據。[一次性驗收](../.github/workflows/tw-source-mail-check.yml) 的既有意圖及未知結果會阻止再次驗收寄送。 |
-| **私人校稿與手動工具** | [私人校稿前端](../private_preview/preview.js) 的草稿、版本衝突與讀回屬歷史介面。Gemini 診斷、工作結果通知與 free-tier 比較維持獨立入口。舊 `paid-source-state.json` 保留於歷史資料，公開生成器不讀寫。 |
+| **人工維護工具** | [來源准入評估](TW_SOURCE_ADMISSION.md)獨立於正式刷新。[通知傳輸](../scripts/smtp_delivery.py)僅供既有的休眠工作結果通知輔助工具使用。 |
 
 ## 變更驗收
 
@@ -92,9 +90,6 @@
 | 24 部分 | `.github/workflows/update-news.yml`、`watchdog.yml` | heartbeat 讀已生成時間，整分鐘未滿 25 跳過；watchdog 讀排程觸發，整分鐘超過 90 才代觸發。無歷史及 API 故障判據各異。 | S06 離線邊界 |
 | 25 部分 | `.github/workflows/update-news.yml` 的 generation base、stage／push；`asset-version.yml` | 無變更停步，有變更才提交；被拒後按基準、並行差異及次數重試或停止。資產 CI 按事件選比較基準。 | S06 雙 clone |
 | 26 隱式 | `evaluate_tw_source_admission.ProbeClient` | robots 快取、主機停止名單、上次請求時間及配額限制後續請求。 | S06 模擬探測 |
-| 27 部分 | `tw_source_observation.decide / LocalIntentStore`、`tw_source_actions.restore`、`observe_tw_sources.collect` | 認領前、已保存意圖、採樣中、完整／部分／未知；復核遠端 artifact、當日時段與基線後才可能補採。 | S06 模擬，觀察停用 |
-| 28 部分 | `tw_source_reporting.prepare / notify / audit_stop`、`tw_source_email.send`、三份 TW workflows | 每次通知先封存意圖，SMTP DATA 前後決定確定拒收或交付未知；已接受或未知阻止重寄。結案驗包與收據，一次性信件另有認領。 | S06 模擬，停用現況續用 |
-| 29 隱式 | `private_preview/preview.js:collectPatch / verifiedEdit / load`、選版與匯出 handlers | 原稿／髒稿、busy、送出、修訂衝突、指定 revision 與雜湊讀回、重新載入；復原／選版／匯出各用其版本。 | S06 只驗已有客戶端契約 |
 | 30 部分 | `replay_news_quality.replay`、`primary_evidence.recover`、獨立診斷及結果通知 CLI | 回放複製種子、固定時鐘與亂數、離開時復原環境；反事實來源補讀按已封存 URL 及嘗試額度。手動診斷分階段停止，結果通知讀既有執行紀錄。 | S01/S06 守住獨立入口 |
 
 其餘評分、治理資格、選稿、來源交疊與回測的暫存集合，以同一輸入重算即可。例子有 `signal_selection.py` 的候選迴圈、`assets/selection.js` 的排序、Claude Code 的同頁版本去重及 AWS 的公告匹配。這些是依賴上述狀態的投影。生成 resolver、測試替身、CI 安裝步驟及兩份 workflow 範例也不另計一台產品狀態機。

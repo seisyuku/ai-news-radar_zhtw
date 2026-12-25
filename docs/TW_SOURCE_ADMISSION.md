@@ -1,7 +1,7 @@
 # 台灣媒體來源准入影子測試
 
 <!-- task-ledger-history: v1 -->
-> **現行狀態（2026-10-25）：本頁記錄舊影子評估。** A03當時八個候選來源列為not_admitted_closed，沒有持續觀察待辦；其中舊 `shadow/cyberq` 仍是封存紀錄。CyberQ 後來以新 `tw_media/cyberq` 官方 RSS 路線接入一般池，AlphaLab 也以獨立 RSS 入口接入；見[現行來源政策](SOURCE_COVERAGE.md)。本頁工具與命令不構成重新執行七日觀察或回放的待辦。歷史裁決見[A03](SOURCE_GOVERNANCE_A03_DECISIONS_20261022.md)及[A06](SOURCE_GOVERNANCE_A06_RELEASE_20261022.md)。
+> **現行狀態（2026-10-25）：本頁記錄舊影子評估。** A03當時八個候選來源列為not_admitted_closed，沒有持續觀察待辦；其中舊 `shadow/cyberq` 仍是封存紀錄。CyberQ 後來以新 `tw_media/cyberq` 官方 RSS 路線接入一般池，AlphaLab 也以獨立 RSS 入口接入；見[現行來源政策](SOURCE_COVERAGE.md)。本頁工具與命令不構成重新執行七日觀察或回放的待辦。歷史裁決見[A03](SOURCE_GOVERNANCE_A03_DECISIONS_20261022.md)。
 > 現行任務見[TASK_LEDGER](TASK_LEDGER.md)，方向見[ROADMAP](ROADMAP.md)。
 <!-- /task-ledger-history -->
 

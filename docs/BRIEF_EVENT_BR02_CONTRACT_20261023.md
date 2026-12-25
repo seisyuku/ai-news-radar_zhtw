@@ -1,9 +1,6 @@
 # BR02：Brief事件規則與資料契約 v1
 
-<!-- task-ledger-history: v1 -->
-> **2026-10-24狀態：階段歷史／已結案。** BR01～BR06已正式發布；舊階段下一步不續跑。技術契約、驗收限制與回復依[BR06](BRIEF_EVENT_BR06_RELEASE_20261023.md)及最新操作文件使用，不重開本輪已接受的去重限制。
-> 現行任務見[TASK_LEDGER](TASK_LEDGER.md)，方向見[ROADMAP](ROADMAP.md)。
-<!-- /task-ledger-history -->
+歷史技術規格。現行行為見[產品說明](../README.md)與[來源覆蓋](SOURCE_COVERAGE.md)。
 
 完成於2026-10-23（臺北）；承接2026-10-22 BR01。狀態：契約已凍結，BR03實作尚未開始。
 

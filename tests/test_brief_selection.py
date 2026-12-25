@@ -94,3 +94,14 @@ class TestCompareScoring:
         assert report["flips_to_drop_samples"][0]["title"] == "item two"
         assert report["label_moves"] == {"ai_general -> model_release": 2}
         assert report["per_site"]["s1"]["kept_candidate"] == 1
+
+
+def test_backtest_removes_baseline_module_after_loading(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from scripts import backtest_scoring
+
+    source = "def score_ai_relevance(record): return record['score']"
+    monkeypatch.setattr(backtest_scoring.subprocess, "run", lambda *a, **kw: SimpleNamespace(stdout=source))
+    scorer = backtest_scoring.load_scorer_from_rev("HEAD", tmp_path)
+    assert scorer({"score": 75}) == 75
+    assert not list(tmp_path.iterdir())

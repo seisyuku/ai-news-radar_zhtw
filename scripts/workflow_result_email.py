@@ -12,9 +12,9 @@ from pathlib import Path
 import sys
 from urllib.request import Request, urlopen
 try:
-    from scripts import tw_source_email
+    from scripts import smtp_delivery
 except ModuleNotFoundError:
-    import tw_source_email
+    import smtp_delivery
 
 
 def github_json(path: str) -> dict:
@@ -87,7 +87,7 @@ def main() -> int:
                 f"Actions run: https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run_id}\n")
     payload = {"subject": subject, "body": body}
     payload["payload_hash"] = hashlib.sha256(json.dumps(payload, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
-    outcome = tw_source_email.send(payload, os.environ.get("TW_SOURCE_EMAIL_SETTINGS", ""))
+    outcome = smtp_delivery.send(payload, os.environ.get("TW_SOURCE_EMAIL_SETTINGS", ""))
     receipt_path.parent.mkdir(parents=True, exist_ok=True)
     receipt_path.write_text(json.dumps({"run_id": run_id, "subject": subject, "delivery": outcome}, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(outcome))

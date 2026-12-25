@@ -92,8 +92,6 @@ def test_generation_carries_topic_through_public_copies_and_cannot_call_retired_
         monkeypatch.setenv(prefix + "_ENABLED", "1")
         monkeypatch.setenv(prefix + "_FORCE_RUN", "1")
         monkeypatch.setenv(key, "retired-test-credential")
-    legacy_state = b'{"schema_version":1,"sources":{"historical":"keep"}}'
-    (output / "paid-source-state.json").write_bytes(legacy_state)
     assert news.main() == 0
     assert browser_result(output)["ready"] is True
     rid = payload["items"][0]["id"]
@@ -112,7 +110,7 @@ def test_generation_carries_topic_through_public_copies_and_cannot_call_retired_
     assert len(copies) >= 10
     assert all(r.get("security_topic") is True for r in copies)
     assert (output.parent / "item" / rid / "index.html").is_file()
-    assert (output / "paid-source-state.json").read_bytes() == legacy_state
+    assert not (output / "paid-source-state.json").exists()
     status = read(output, "source-status.json")
     assert not {"x_api", "socialdata", "tikhub", "empty_advanced_sources"} & status.keys()
     assert not {"x_api", "socialdata", "tikhub"} & status["metrics"]["phases"].keys()

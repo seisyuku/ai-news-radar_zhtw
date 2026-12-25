@@ -132,7 +132,7 @@ def offline_generation(tmp_path, monkeypatch):
     for name in (
         "latest-24h.json", "latest-24h-all.json", "daily-brief.json", "stories-merged.json",
         "source-status.json", "llm-radar.json",
-        "paid-source-state.json", "title-zh-cache.json", "reader-excerpt-cache.json", "translation-state.json", "ai-summary-cache.json",
+        "title-zh-cache.json", "reader-excerpt-cache.json", "translation-state.json", "ai-summary-cache.json",
     ):
         (output_dir / name).write_text("{}")
     u.write_item_resolvers(output_dir, archive)

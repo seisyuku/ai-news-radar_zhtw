@@ -5,7 +5,7 @@ ai_relevance and report exactly what a scoring change does before it ships.
 Usage:
     python scripts/backtest_scoring.py --days 14
     python scripts/backtest_scoring.py --days 21 --baseline-rev master~10
-    python scripts/backtest_scoring.py --days 7 --output reports/backtest
+    python scripts/backtest_scoring.py --days 7 --output ~/Downloads/radar-backtest
 
 The baseline scorer is loaded from a git revision (default: HEAD, i.e. the
 last committed version); the candidate scorer is the current working tree.
@@ -33,7 +33,7 @@ from scripts.ai_relevance import score_ai_relevance as candidate_scorer  # noqa:
 UTC = timezone.utc
 
 
-def load_scorer_from_rev(rev: str):
+def load_scorer_from_rev(rev: str, output_dir: Path):
     source = subprocess.run(
         ["git", "show", f"{rev}:scripts/ai_relevance.py"],
         cwd=REPO_ROOT,
@@ -41,12 +41,12 @@ def load_scorer_from_rev(rev: str):
         text=True,
         check=True,
     ).stdout
-    with tempfile.NamedTemporaryFile("w", suffix="_ai_relevance_baseline.py", delete=False) as fh:
-        fh.write(source)
-        path = fh.name
-    spec = importlib.util.spec_from_file_location("ai_relevance_baseline", path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    with tempfile.TemporaryDirectory(dir=output_dir) as temp:
+        path = Path(temp) / "ai_relevance_baseline.py"
+        path.write_text(source, encoding="utf-8")
+        spec = importlib.util.spec_from_file_location("scripts.ai_relevance_baseline", path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
     return module.score_ai_relevance
 
 
@@ -160,7 +160,7 @@ def main() -> int:
     parser.add_argument("--archive", default="data/archive.json", help="Path to archive.json")
     parser.add_argument("--days", type=int, default=14, help="Replay window in days")
     parser.add_argument("--baseline-rev", default="HEAD", help="Git revision for the baseline scorer")
-    parser.add_argument("--output", default="reports/backtest", help="Output directory")
+    parser.add_argument("--output", default=str(Path.home() / "Downloads" / "radar-backtest"), help="Output directory")
     parser.add_argument("--sample-cap", type=int, default=30, help="Max flip samples per direction")
     args = parser.parse_args()
 
@@ -174,11 +174,11 @@ def main() -> int:
     window = [r for r in records if (parse_when(r) or datetime.min.replace(tzinfo=UTC)) >= cutoff]
     print(f"Replaying {len(window)} of {len(records)} archived items (last {args.days} days)")
 
-    baseline_fn = load_scorer_from_rev(args.baseline_rev)
+    out_dir = REPO_ROOT / Path(args.output).expanduser()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    baseline_fn = load_scorer_from_rev(args.baseline_rev, out_dir)
     report = compare_scoring(window, baseline_fn, candidate_scorer, sample_cap=args.sample_cap)
 
-    out_dir = REPO_ROOT / args.output if not Path(args.output).is_absolute() else Path(args.output)
-    out_dir.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(UTC).strftime("%Y%m%d-%H%M")
     json_path = out_dir / f"scoring-backtest-{stamp}.json"
     md_path = out_dir / f"scoring-backtest-{stamp}.md"

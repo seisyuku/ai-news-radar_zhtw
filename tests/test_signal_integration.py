@@ -245,7 +245,7 @@ def test_history_write_failure_hides_governed_views(generation, monkeypatch):
     assert browser_result(output) == {"ready": True, "count": 2, "radar": 1}
 
 
-def test_replay_drops_retired_files_and_health_from_historical_input(generation, tmp_path):
+def test_replay_drops_retired_files_and_health_from_historical_input(generation, tmp_path, monkeypatch):
     from scripts.replay_news_quality import replay
 
     baseline, calls = generation
@@ -258,6 +258,7 @@ def test_replay_drops_retired_files_and_health_from_historical_input(generation,
                            ("market_price", "market_free_tier", "openrouter_models"))
     (baseline / "source-status.json").write_text(json.dumps(status))
     target = tmp_path / "replayed" / "data"
+    monkeypatch.setattr(u, "claude_retry_at", lambda previous, now: now + timedelta(minutes=1))
     replay(baseline, target)
     assert not calls
     assert not any((target / name).exists() for name in retired)

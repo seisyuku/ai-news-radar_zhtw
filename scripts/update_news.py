@@ -105,9 +105,9 @@ def _group_subsource_status(source_id: str, fetch: Callable[[], list[Any]]):
     return items, status
 
 try:
-    from scripts.aibase_source import aibase_article_key, fetch_aibase_payload
+    from scripts.aibase_source import aibase_article_key
 except ModuleNotFoundError:  # pragma: no cover - direct script invocation
-    from aibase_source import aibase_article_key, fetch_aibase_payload
+    from aibase_source import aibase_article_key
 
 try:
     from scripts.ai_relevance import add_ai_relevance_fields, personnel_change, score_ai_relevance
@@ -3125,22 +3125,6 @@ def fetch_juya_daily(session: requests.Session, now: datetime) -> list[RawItem]:
     return out
 
 
-def fetch_aibase(session: requests.Session, now: datetime) -> list[RawItem]:
-    return fetch_aibase_with_status(session, now)[0]
-
-
-def fetch_aibase_with_status(
-    session: requests.Session, now: datetime
-) -> tuple[list[RawItem], dict[str, Any]]:
-    rows, status = fetch_aibase_payload(session, now)
-    # Keep the shared scoring identity; the general list has its own grouping.
-    return [RawItem(
-        site_id="curated_media", site_name="精選媒體", source="AIBASE",
-        title=row["title"], url=row["url"], published_at=row["published_at"],
-        meta=row["meta"],
-    ) for row in rows], status
-
-
 def collect_all(session: requests.Session, now: datetime, *, release_retry_at: datetime | None = None) -> tuple[list[RawItem], list[dict[str, Any]]]:
     tasks = [
         ("official_ai", "Official AI Updates", fetch_official_ai_updates),
@@ -3593,8 +3577,7 @@ def fetch_opml_rss(
 def normalize_reader_source_identity(record: dict[str, Any]) -> dict[str, Any]:
     """Normalize historical source labels without changing article IDs.
 
-    The source-health task remains internally named ``aibase`` so maintainers
-    can diagnose it independently. Reader data uses the curated-media site ID
+    Archive rows use the curated-media site ID
     and canonical publisher spelling, preventing retained archive rows from
     recreating a standalone reader group.
     """

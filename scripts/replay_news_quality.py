@@ -49,7 +49,8 @@ def replay(baseline, output, *, evidence_pages=None, evidence_saved_at=None):
         random.seed(0)
         stack.enter_context(patch.object(sys, 'argv', argv))
         stack.enter_context(patch.object(u, 'utc_now', lambda: now))
-        stack.enter_context(patch.object(u, 'collect_all', lambda *_: (raw, sites)))
+        # Replay saved results even when a source has a live retry deadline.
+        stack.enter_context(patch.object(u, 'collect_all', lambda *_, release_retry_at=None: (raw, sites)))
         stack.enter_context(patch.dict(os.environ, {k:'' for k in ('GEMINI_API_KEY','GROQ_API_KEY','GITHUB_STEP_SUMMARY','GOOGLE_TRANSLATE_API_KEY')}))
         stack.enter_context(patch('requests.sessions.Session.request', side_effect=AssertionError('offline_replay_network_forbidden')))
         if u.main() != 0:

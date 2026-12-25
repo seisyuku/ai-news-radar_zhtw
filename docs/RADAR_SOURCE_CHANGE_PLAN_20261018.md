@@ -1,9 +1,6 @@
 # Radar 來源修改規格（2026-10-18）
 
-<!-- task-ledger-history: v1 -->
-> **2026-10-24狀態：來源修正已完成／歷史規格。** 三失效入口移除、INSIDE接入及RuntimeWire分流已有正式來源效果，後續由A06／PG06完成治理。文中待自然刷新與舊續接入口屬歷史，不再據此開工。見[A06](SOURCE_GOVERNANCE_A06_RELEASE_20261022.md)及[PG06](PUBLISHER_GOVERNANCE_PG06_RELEASE_20261024.md)。
-> 現行任務見[TASK_LEDGER](TASK_LEDGER.md)，方向見[ROADMAP](ROADMAP.md)。
-<!-- /task-ledger-history -->
+歷史技術規格。現行行為見[產品說明](../README.md)與[來源覆蓋](SOURCE_COVERAGE.md)。
 
 ## 狀態與目標
 
@@ -272,6 +269,5 @@ LLM Stats、橘鴉維持原級、原上限與身分。先前排除來源不重�
 
 ## 對照資料
 
-- [目前來源工作入口](RADAR_SOURCE_REVISION_20261018.md)
 - [來源治理](SOURCE_COVERAGE.md)
 - 私人選題交接（已依十日保留規則移除）

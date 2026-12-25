@@ -136,7 +136,7 @@ python scripts/evaluate_source_overlap.py \
   --site-id example_candidate \
   --baseline data/archive.json \
   --lookback-days 7 \
-  --output reports/source-intake/example-overlap.json
+  --output "$HOME/Downloads/example-overlap.json"
 ```
 
 Interpretation:
