@@ -2602,7 +2602,7 @@ function buildSourceGroupNode(source, items, rawCount = items.length) {
   section.append(header, listEl);
 
   let expanded = false;
-  if (items.length > SOURCE_ITEM_INITIAL_LIMIT) {
+  if (state.mode !== "selected" && items.length > SOURCE_ITEM_INITIAL_LIMIT) {
     const moreBtn = document.createElement("button");
     moreBtn.type = "button";
     moreBtn.className = "group-more-btn";
@@ -2719,7 +2719,7 @@ function buildSiteGroupNode(site) {
   const renderSourceGroups = () => {
     siteListEl.innerHTML = "";
     if (moreBtn) moreBtn.remove();
-    const visibleGroups = expanded
+    const visibleGroups = state.mode === "selected" || expanded
       ? sourceGroups
       : sourceGroups.slice(0, SITE_SOURCE_GROUP_INITIAL_LIMIT);
     const frag = document.createDocumentFragment();
@@ -2727,7 +2727,7 @@ function buildSiteGroupNode(site) {
       frag.appendChild(buildSourceGroupNode(group.source, group.items, group.rawCount));
     });
     siteListEl.appendChild(frag);
-    if (sourceGroups.length > SITE_SOURCE_GROUP_INITIAL_LIMIT) {
+    if (state.mode !== "selected" && sourceGroups.length > SITE_SOURCE_GROUP_INITIAL_LIMIT) {
       const hiddenCount = sourceGroups.length - SITE_SOURCE_GROUP_INITIAL_LIMIT;
       moreBtn = addLoadMoreButton(
         siteSection,
@@ -2806,14 +2806,14 @@ function addLoadMoreButton(parent, label, onClick) {
 
 function renderSiteGroups(items) {
   const groups = groupedSites(items);
-  const visibleGroups = state.siteGroupsExpanded
+  const visibleGroups = state.mode === "selected" || state.siteGroupsExpanded
     ? groups
     : groups.slice(0, SITE_GROUP_INITIAL_LIMIT);
   visibleGroups.forEach(([, site]) => {
     newsListEl.appendChild(buildSiteGroupNode(site));
   });
 
-  if (groups.length > SITE_GROUP_INITIAL_LIMIT) {
+  if (state.mode !== "selected" && groups.length > SITE_GROUP_INITIAL_LIMIT) {
     const hiddenCount = groups.length - SITE_GROUP_INITIAL_LIMIT;
     addLoadMoreButton(
       newsListEl,
