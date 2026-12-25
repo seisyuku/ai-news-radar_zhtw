@@ -41,7 +41,8 @@ def test_tracker_generator_and_rollback(generation, monkeypatch):
     assert u.main() == 0
     rows = read(output, "latest-24h.json")["items"]
     row, = [r for r in rows if tracker.is_tracker(r)]
-    assert row["ai_relevance_reason"] == "ai_tracker_model_access"
+    assert row["ai_relevance_reason"] == "article_model_access"
+    assert row["source_policy"]["scope_id"] == "ai_tracker"
     assert row["source_tier_rank"] == 6 and row["source_policy"]["allow_general"]
     assert not row["source_policy"]["allow_featured"] and not row["source_policy"]["allow_radar"]
     assert u.corroboration.identity(row)[0] is None

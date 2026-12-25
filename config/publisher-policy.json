@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "policy_id": "publisher-governance-v1",
-  "revision": "81a6a6afe2e85afa2e8f886c6e88f103d434b4a2ad0cfee33b21583c04d4feaa",
+  "revision": "119206dbb2885bdcf888ed643d981a1e490e08b02a8ce6dce7e289c2942d1d83",
   "default": {
     "publisher_kind": "unknown",
     "admission_status": "unreviewed",
@@ -79,6 +79,31 @@
       ],
       "retained_source_keys": [
         "aibase"
+      ]
+    },
+    {
+      "scope_id": "ai_tracker",
+      "publisher_id": null,
+      "publisher_kind": "aggregator",
+      "hosts": [
+        {
+          "host": "ai-tracker.rootstudio.io",
+          "path_prefix": "/zh-tw/news/"
+        }
+      ],
+      "admission_status": "unreviewed",
+      "source_tier": "watchlist",
+      "source_tier_label": "未審來源",
+      "source_tier_rank": 6,
+      "allow_general": true,
+      "allow_featured": false,
+      "allow_radar": false,
+      "notes": "Traditional Chinese news feed. Display the feed name without granting independent corroboration.",
+      "authority": [
+        "docs/SOURCE_COVERAGE.md"
+      ],
+      "retained_source_keys": [
+        "curated_media/ai_tracker"
       ]
     },
     {

@@ -2411,7 +2411,6 @@ def fetch_ai_tracker(session, now):
                       title=title, url=url, published_at=published,
                       meta={"feed_url": feed["xml_url"], "feed_home": feed["html_url"], "summary": summary})
         record = dict(site_id=raw.site_id, source=raw.source, title=title, summary=summary, url=url)
-        record["ingress"] = publisher_identity.ingress_for(record, [("curated_media", feed)])
         if score_ai_relevance(record)["is_ai_related"]:
             rows[url] = raw
     if not valid:
@@ -3499,11 +3498,13 @@ def fetch_opml_rss(
                     if not (title and link and published):
                         continue
                     infoq = feed_url.rstrip("/") == "https://www.infoq.cn/feed"
+                    evidence = feed_entry_evidence(entry)
                     if infoq:
                         if host_of_url(link) not in {"infoq.cn", "www.infoq.cn"}:
                             continue
                         candidate = {"site_id": "opmlrss", "title": title, "source": source_name,
-                                     "url": link, "infoq_technical_feed": True}
+                                     "url": link, "infoq_technical_feed": True,
+                                     "summary": evidence.get("summary", "")}
                         if not is_ai_related_record(candidate) or re.search(r"Snowflake DCP", title, re.I):
                             continue
                     local_items.append(
@@ -3518,7 +3519,7 @@ def fetch_opml_rss(
                                 **({"infoq_technical_feed": True} if infoq else {}),
                                 "feed_url": feed_url,
                                 "feed_home": feed.get("html_url") or "",
-                                **feed_entry_evidence(entry),
+                                **evidence,
                             },
                         )
                     )
@@ -6868,7 +6869,7 @@ def main() -> int:
             "total_items_ai_raw": latest_items_ai_raw_count,
             "total_items_raw": len(latest_items_all),
             "total_items_all_mode": len(latest_items_all_dedup),
-            "topic_filter": "ai_relevance_scoring_v0_4",
+            "topic_filter": "ai_relevance_scoring_v0_5",
             "ai_relevance_threshold": 0.65,
             "archive_total": len(archive),
             "site_count": len(site_stat),

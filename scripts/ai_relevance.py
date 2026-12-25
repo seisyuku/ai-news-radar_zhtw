@@ -8,11 +8,6 @@ from typing import Any
 from urllib.parse import urlparse
 
 try:
-    from . import ai_tracker_source
-except ImportError:  # direct script execution
-    import ai_tracker_source
-
-try:
     from .publisher_material import event_promotion, football_prediction_comparison
     from .personnel_changes import detect as personnel_change
 except ImportError:
@@ -257,19 +252,6 @@ MEANINGFUL_EN_SIGNAL_RE = re.compile(
 BROAD_AI_TERMS = {"agent", "模型", "推理"}
 AI_RELEVANCE_THRESHOLD = 0.65
 
-SOURCE_PRIORS = {
-    "official_ai": 0.35,
-    "curated_media": 0.18,
-    "opmlrss": 0.15,
-    "xapi": 0.15,
-    "socialdata_x": 0.15,
-    "tw_media": 0.15,
-    "kr36_ai": 0.1,
-    "juya_daily": 0.1,
-    "llm_stats_models": 0.1,
-    "llm_rumors": 0.1,
-    "runtimewire": 0.1,
-}
 CURATED_MEDIA_TRUSTED_SOURCE_KEYWORDS = [
     "the decoder ai news",
     "techcrunch ai",
@@ -416,7 +398,6 @@ def _score_base_ai_relevance(record: dict[str, Any]) -> dict[str, Any]:
     ai_signals = matched_keywords(text, AI_KEYWORDS)
     tech_signals = matched_keywords(text, TECH_KEYWORDS)
     noise = matched_keywords(text, NOISE_KEYWORDS) + matched_keywords(text, COMMERCE_NOISE_KEYWORDS)
-    source_prior = SOURCE_PRIORS.get(site_id, 0.0)
 
     if contains_unsafe_promotional_content(text):
         return _result(
@@ -480,7 +461,7 @@ def _score_base_ai_relevance(record: dict[str, Any]) -> dict[str, Any]:
         if not (trusted_source or research_source or title_has_ai or (title_has_broad_ai and bool(tech_signals))):
             return _result(
                 is_ai_related=False,
-                score=source_prior + (0.28 if title_has_broad_ai else 0.0),
+                score=0.28 if title_has_broad_ai else 0.0,
                 label="source_scope_drop",
                 reason="curated_media_requires_ai_title_or_trusted_ai_feed",
                 signals=ai_signals + tech_signals,
@@ -493,8 +474,7 @@ def _score_base_ai_relevance(record: dict[str, Any]) -> dict[str, Any]:
             label = "industry_business"
         else:
             label = _label_for_text(text, bool(tech_signals))
-        base = 0.58 if trusted_source else 0.5
-        score = source_prior + base + min(0.12, 0.03 * len(ai_signals)) + min(0.08, 0.02 * len(tech_signals))
+        score = 0.68 + min(0.12, 0.03 * len(ai_signals)) + min(0.08, 0.02 * len(tech_signals))
         if research_source:
             score = min(score, 0.76)
         if noise and not title_has_ai:
@@ -515,7 +495,7 @@ def _score_base_ai_relevance(record: dict[str, Any]) -> dict[str, Any]:
     if not (has_ai or (has_broad_ai and has_tech)):
         return _result(
             is_ai_related=False,
-            score=source_prior + (0.32 if has_broad_ai else 0.0) + (0.08 if has_tech else 0.0),
+            score=(0.32 if has_broad_ai else 0.0) + (0.08 if has_tech else 0.0),
             label="not_ai",
             reason="missing_meaningful_ai_signal",
             signals=ai_signals + tech_signals,
@@ -525,7 +505,7 @@ def _score_base_ai_relevance(record: dict[str, Any]) -> dict[str, Any]:
     if contains_any_keyword(text, COMMERCE_NOISE_KEYWORDS) and not has_ai:
         return _result(
             is_ai_related=False,
-            score=0.25 + source_prior,
+            score=0.25,
             label="commerce_noise",
             reason="commerce_noise_without_strong_ai_signal",
             signals=ai_signals + tech_signals,
@@ -535,14 +515,14 @@ def _score_base_ai_relevance(record: dict[str, Any]) -> dict[str, Any]:
     if contains_any_keyword(text, NOISE_KEYWORDS) and not has_ai:
         return _result(
             is_ai_related=False,
-            score=0.25 + source_prior,
+            score=0.25,
             label="noise",
             reason="noise_without_strong_ai_signal",
             signals=ai_signals + tech_signals,
             noise=noise,
         )
 
-    score = source_prior + (0.52 if has_ai else 0.34) + min(0.18, 0.04 * len(ai_signals)) + min(0.12, 0.03 * len(tech_signals))
+    score = (0.52 if has_ai else 0.34) + min(0.18, 0.04 * len(ai_signals)) + min(0.12, 0.03 * len(tech_signals))
     if noise:
         score -= min(0.18, 0.04 * len(noise))
     if has_broad_ai and has_tech and not has_ai:
@@ -567,7 +547,7 @@ def infoq_technical_signal(title):
                           r"编[码碼]智能体|代理.{0,16}MCP", title, re.I))
 
 
-def score_ai_relevance(record: dict[str, Any]) -> dict[str, Any]:
+def _admission(record: dict[str, Any]) -> dict[str, Any]:
     base = _score_base_ai_relevance(record)
     if (record.get("infoq_technical_feed") is True and record.get("site_id") == "opmlrss"
             and urlparse(str(record.get("url") or "")).hostname in {"infoq.cn", "www.infoq.cn"}
@@ -596,19 +576,189 @@ def score_ai_relevance(record: dict[str, Any]) -> dict[str, Any]:
             return _result(is_ai_related=True, score=max(AI_RELEVANCE_THRESHOLD, base["score"]),
                            label="industry_business", reason="named_ai_personnel_change",
                            signals=base["signals"], noise=base["noise"])
-    if ai_tracker_source.ENABLED and ai_tracker_source.is_tracker(record):
-        ingress = record.get("ingress") or {}
-        if ingress.get("feed_url") == ai_tracker_source.RSS:
-            topic = ai_tracker_source.supplement({
-                **record, "source_id": ingress.get("source_id"),
-                "title": record.get("title_original") or record.get("title") or "",
-                "summary": (record.get("summary") or "")[:320],
-            }, base)
-            if topic:
-                return _result(is_ai_related=True, score=AI_RELEVANCE_THRESHOLD,
-                               label=_label_for_text(record.get("title", ""), False),
-                               reason="ai_tracker_" + topic, signals=[topic])
     return base
+
+
+# Match subjects to actions in the article, never to its feed name or URL.
+TOPICS = {
+    "benchmark": (
+        r"語音轉文字|語音辨識|影像轉影片|文字轉影片|影片模型|模型頁面|推論模型|語言模型|模型评测|"
+        r"\b(?:ASR|LLM|speech to speech|speech recognition|image[ -]to[ -]video|text[ -]to[ -]video)\b|"
+        r"機器學習|机器学习|AI 模型|AI (?:models?|agents?)|(?:Claude|GPT|Gemini|Qwen|Llama|DeepSeek|GLM)\b",
+        r"評測|评测|基準測試|基准测试|排名|排行榜|詞錯誤率|benchmark|leaderboard|word error rate|index.{0,12}得分",
+    ),
+    "model_access": (
+        r"開放權重|开放权重|開源模型|开源模型|語言模型|语言模型|模型.{0,8}(?:定價|費率)|"
+        r"\b(?:Mistral|Hy|Qwen|GLM|DeepSeek|Gemini|Claude|GPT|Grok|Llama)[ -]?\d|"
+        r"\b(?:language model|open[ -]weight model|inference API|LLM)\b",
+        r"半價|半价|[折降]價|降价|\d\s*折|免費使用|免费使用|調價|漲價|降費|每百萬\s*tokens?|"
+        r"收費|收费|price cut|price drop|half[ -]price|free to use|per million tokens|% off",
+    ),
+    "generation_api": (
+        r"3D Generation|生成\s*(?:3D|影片|圖像|音訊)|文生圖|圖生影片|(?:video|image|audio) generation",
+        r"(?:推出|發布|发布|新增|開放|上線|launch\w*|introduc\w*).{0,45}API|API.{0,15}(?:推出|發布|開放|上線|available)",
+    ),
+    "coding_agent": (
+        r"程式(?:碼)?(?:編寫|設計)代理|編碼代理|编程智能体|coding agent|程式碼代理",
+        r"偵錯|函式庫|執行環境|工具鏈|harness|效能提升|新增支援|debug|runtime|toolchain",
+    ),
+}
+RESULT = re.compile(
+    r"得分\s*\d|錯誤率.{0,10}\d|\d+\s*分(?!鐘|钟)|(?:排名|暫居|位居|排行榜.{0,8})第\s*[一二三四五六七八九十\d]+|"
+    r"\b(?:miss|fail|solve|pass)(?:es|ed|s)?\s+(?:(?:nearly|about|over)\s+)?"
+    r"(?:\d+(?:\.\d+)?%|(?:a|one|two) (?:half|thirds?|quarters?)\b)|"
+    r"rank(?:s|ed)?\s+(?:#?\d|first|second|third)|scor(?:e[sd]?|ing)\s+\d", re.I)
+CHANGE = re.compile(
+    r"推出|發布|发布|新增|開放|上線|支援|重置|重設|停用|現可|now works with|launch(?:es|ed)?|"
+    r"introduc(?:es|ed)|releases?|adds? support|rolls? out|deprecat\w+", re.I)
+PRODUCT = re.compile(r"(?<![a-z])(?:API|MCP)(?![a-z])|模型|額度|配額|點數|token|agent|代理|model|ChatGPT|Copilot", re.I)
+TENTATIVE = re.compile(r"使用者回報|用戶回報|傳聞|據傳|可能推出|將採用|rumou?red|reportedly|might launch", re.I)
+
+
+def article_topic(title, summary):
+    # At least one half must be in the headline. A passing mention in a
+    # roundup's body should not qualify an unrelated headline.
+    for topic, (subject, action) in TOPICS.items():
+        if ((re.search(subject, title, re.I) and re.search(action, title + " " + summary, re.I))
+                or (re.search(action, title, re.I) and re.search(subject, summary, re.I))):
+            return topic
+    return None
+
+
+CONSUMER_DEVICE = re.compile(
+    r"汽車|汽车|新車|新车|車款|车款|車型|车型|電動車|电动车|轎車|轿车|休旅車|座艙|座舱|"
+    r"手機|手机|耳機|耳机|眼鏡|眼镜|電視|电视|家電|家电|冰箱|洗衣機|洗衣机|手錶|手表|筆電|笔记本电脑|"
+    r"SUV|(?<![a-z0-9])(?:cars?|sedans?|EV|vehicles?|smartphones?|phones?|laptops?|smartwatches|"
+    r"smartwatch|headphones?|earbuds|smart glasses|TVs?|refrigerators?)(?![a-z0-9])", re.I)
+DEVICE_FEATURE = re.compile(
+    r"搭載|搭载|配備|配备|內建|内置|加持|標配|标配|首搭|"
+    r"亮相|上市|預訂|预订|預購|预购|預售|预售|開賣|开售|首賣|搶購|抢购|"
+    r"AI\s*(?:功能|定義|定义|賦能|赋能|手機|手机|眼鏡|眼镜|汽車|汽车)|"
+    r"(?:擁有|拥有|帶有|带有|具備|具备|有|支援|支持|導入|引入|接入|整合|新增).{0,12}(?:AI\s*(?:功能|助理|助手)|語音助手|語音助理|语音助手)|"
+    r"\b(?:with|gets?|adds?|features?|featuring)\s+(?:an? |new |built.in )*(?:AI|ChatGPT|Gemini|Copilot)\b|"
+    r"\b(?:powered by|equipped with|built.in|pre[- ]?orders?|goes on sale|AI.powered|AI.enabled)\b", re.I)
+TECHNICAL_DETAIL = re.compile(
+    r"(?:推理|推論|推断|辨識|识别|偵測|检测|inference|recognition).{0,22}"
+    r"\d+(?:\.\d+)?\s*(?:%|毫秒|ms\b|tokens?/s)|"
+    r"模型架構|模型架构|訓練資料|训练数据|模型量化|模型蒸餾|模型蒸馏|"
+    r"model architecture|model quantization|training data|"
+    r"(?:開源|开源|釋出|公開|发布|推出|releases?|open.sourc\w*).{0,24}"
+    r"(?:模型權重|模型权重|資料集|数据集|model weights|dataset|推論引擎|推理引擎)", re.I)
+
+
+def is_device_feature_only(title, text, topic):
+    """Distinguish a consumer product feature from a change to AI itself."""
+    if not (CONSUMER_DEVICE.search(title) and DEVICE_FEATURE.search(title)):
+        return False
+    if re.search(r"手機版|手机版|行動版|移動版|mobile app|隱私|隐私|privacy|收購|收购|"
+                 r"自研.{0,10}模型|端[側侧]多模[態态]|自動駕駛|自动驾驶|autonomous driving", title, re.I):
+        return False
+    if TECHNICAL_DETAIL.search(text) or (topic == "benchmark" and RESULT.search(text)):
+        return False
+    if topic in {"model_access", "generation_api"} or analysis_signal(title, text):
+        return False
+    return True
+
+
+def analysis_signal(title, text):
+    """Require both a subject and substantive detail in the supplied copy."""
+    def match(pattern, value=text):
+        return re.search(pattern, value, re.I)
+
+    if (match(r"workflow|how .{1,90}works?\b|工作流程|工作方式|開發流程|开发流程", title)
+            and match(r"code reviews?|independent sessions|auto mode|task delegation|"
+                      r"程式碼審查|代码审查|平行任務|並行任務|任務分派|任务分配")):
+        return "workflow"
+    if (match(r"MCP|API|協定|协议|protocol", title)
+            and match(r"協作|协作|互動|交互|interoperab|integrat")
+            and match(r"案例|為例|为例|情境|流程|case study|walkthrough|example")):
+        return "integration"
+    if (match(r"AI detectors?|AI 偵測|AI 检测|生成內容偵測|生成内容检测", title)
+            and match(r"rewrit|watermark|改寫|改写|浮水印|水印|辨識生成")):
+        return "detection"
+    if (match(r"personal data|個人資料|个人信息|個人化|personaliz", title)
+            and match(r"search results|搜尋結果|搜索结果")
+            and match(r"turned off|temporary chat|關閉|关闭|暫時聊天")):
+        return "personalization"
+    if (match(r"AI agents?|AI 代理|智能体", title)
+            and match(r"study|researchers|研究團隊|研究人员")
+            and match(r"failed (?:almost|nearly) every|幾乎全部失敗|几乎全部失败")
+            and match(r"humans? (?:completed|succeeded)|人類完成|人类完成")):
+        return "agent_evaluation"
+    if (match(r"\bvs\.? |比較|对比|對比|compar(?:e|ison)|head.to.head", title)
+            and match(r"tokens?|推理|推論|延遲|延迟|latency|benchmark|評測|评测|準確率|准确率")
+            and match(r"\$\s*\d|\d+(?:\.\d+)?\s*(?:%|ms\b|毫秒|美元|tokens?/s)|每百萬.{0,20}\d")):
+        return "comparison"
+    if (match(r"漏洞|外洩|泄露|資安|攻击|攻擊|vulnerabilit|breach|cyberattack", title)
+            and match(r"CVE-\d{4}-\d+|修補|修复|受影響版本|受影响版本|affected versions?|patched|"
+                      r"\d[\d,]*\s*(?:accounts|users|個帳號|名用戶|名用户)")):
+        return "security_incident"
+    return None
+
+
+def assess_article(record):
+    """Return the source admission result and the common article assessment."""
+    base = _admission(record)
+    if not base["is_ai_related"] and base["reason"] not in {
+            "curated_media_requires_ai_title_or_trusted_ai_feed", "missing_meaningful_ai_signal"}:
+        return base, base
+    title = str(record.get("title_original") or record.get("title") or "")
+    summary = str(record.get("summary") or "")[:320]
+    topic = article_topic(title, summary)
+    text = title + " " + summary
+    if is_device_feature_only(title, text, topic):
+        return base, _result(is_ai_related=False, score=0.15, label="commerce_noise",
+                             reason="incidental_ai_feature", noise=["incidental_ai_feature"])
+    if not base["is_ai_related"] and not topic:
+        return base, base
+
+    ai = matched_keywords(title, AI_KEYWORDS)
+    tech = matched_keywords(title, TECH_KEYWORDS)
+    noise = matched_keywords(title, NOISE_KEYWORDS + COMMERCE_NOISE_KEYWORDS)
+    if re.search(r"(?<![a-z0-9])AI(?![a-z0-9])", title, re.I):
+        ai.append("ai")
+    # Nested terms such as 具身智慧 and 具身 describe one signal.
+    terms = set(ai + tech)
+    signals = sorted(k for k in terms if not any(k != other and k in other for other in terms))
+    ai = [k for k in ai if k in signals]
+    tech = [k for k in tech if k in signals and k not in ai]
+    # One score for every admitted publisher. Count the subject once even
+    # when the headline repeats the same keyword or lists many model names.
+    score = AI_RELEVANCE_THRESHOLD
+    if ai or topic:
+        score += .04
+    score += .02 * min(2, max(0, len(ai) - 1)) + .02 * min(2, len(tech))
+    if topic and topic not in signals:
+        signals.append(topic)
+    if not TENTATIVE.search(title):
+        detail = analysis_signal(title, text) if ai or topic else None
+        if detail:
+            signals.append(detail)
+            score += .06
+        elif topic == "benchmark":
+            if RESULT.search(text):
+                score += .06
+        elif topic in {"model_access", "generation_api"}:
+            score += .06
+        elif topic == "coding_agent":
+            if re.search(r"偵錯|debug|提升.{0,12}\d|從\s*\d+\s*分", text, re.I):
+                score += .06
+        elif ai and CHANGE.search(title) and PRODUCT.search(title):
+            score += .06
+        elif ai and re.search(r"\b(?:new|latest) (?:AI |language )?model\b|新一代.{0,12}模型", title, re.I):
+            score += .06
+        elif ai and re.search(r"\d[\d,.]*\s*(?:%|個漏洞|個高風險|million|billion)", title, re.I):
+            score += .04
+    if ai and re.search(r"(?:^|[^\w])(?:requires?|waive|bans?)\b|強制|禁止|終止", title, re.I):
+        score += .04
+    score = max(AI_RELEVANCE_THRESHOLD, score - min(.16, .04 * len(noise)))
+    return base, _result(is_ai_related=True, score=score, label=(
+        base["label"] if base["is_ai_related"] else _label_for_text(title.lower(), bool(tech))),
+        reason="article_" + topic if topic else base["reason"], signals=signals, noise=noise)
+
+
+def score_ai_relevance(record: dict[str, Any]) -> dict[str, Any]:
+    return assess_article(record)[1]
 
 
 def is_ai_related_record(record: dict[str, Any]) -> bool:

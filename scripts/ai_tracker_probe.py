@@ -9,16 +9,17 @@ from pathlib import Path
 import requests
 
 from . import evidence_policy, update_news as news
-from .ai_tracker_source import ARTICLE, ROOT, RSS, published_at, supplement, tracker_topic
+from .ai_tracker_source import ARTICLE, ROOT, RSS, published_at
+from .ai_relevance import assess_article
 
 BASELINE = "https://seisyuku.github.io/ai-news-radar_zhtw/data/latest-24h-all.json"
 DAY = timedelta(days=1)
 
 
 def classify(item):
-    base = news.score_ai_relevance(item)
-    topic = supplement(item, base)
-    return dict(ai_related=base["is_ai_related"] or bool(topic), base_relevance=base,
+    base, result = assess_article(item)
+    topic = result["reason"].removeprefix("article_") if not base["is_ai_related"] and result["is_ai_related"] else None
+    return dict(ai_related=result["is_ai_related"], base_relevance=base,
                 supplemental_topic=topic)
 
 

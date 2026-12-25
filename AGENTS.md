@@ -82,6 +82,8 @@ Read only the authority that governs the requested change.
 
 ## Source Strategy
 
+一般新聞的 AI 相關度全站共用內容評分規則，不按來源名稱、加入日期或累積輪數加權。以每輪正式快照的實際入選與排除結果檢討規則。
+
 Default source priority:
 
 1. Official RSS/Atom feeds and OPML collections.

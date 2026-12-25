@@ -65,36 +65,6 @@ def test_source_and_comparison_failure_isolation(tmp_path, monkeypatch):
         probe.run(None, second, NOW)
 
 
-@pytest.mark.parametrize("title,summary,expected", [
-    ("Seed ASR 2.5 在非串流語音轉文字排名第一", "詞錯誤率降至 1.59%", "benchmark"),
-    ("Mistral 5 Flash 和 Nano 在 OpenRouter 半價", "優惠至月底", "model_access"),
-    ("Seedance 2.6 首登影像轉影片排行榜第二名", "影片模型上線", "benchmark"),
-    ("OpenRouter 在模型頁面新增 Personality 和 MisalignmentBench", "新增兩項基準測試", "benchmark"),
-    ("Vercel 打造 WebGPU 函式庫", "讓程式編寫代理程式能偵錯 3D 圖形", "coding_agent"),
-    ("OpenRouter 推出 3D Generation API Alpha", "從文字或圖片生成 3D 資產", "generation_api"),
-    ("Hy4.1 Flash 可在 OpenCode 免費使用", "開放權重模型", "model_access"),
-    ("Mistral 為 Vibe 推出更好的 harness", "程式碼編寫代理", "coding_agent"),
-    ("荷蘭法院禁止銷售 Meta 相機眼鏡", "禁止銷售配備相機的眼鏡", None),
-    ("OpenRouter 員工餐廳半價", "免費使用咖啡機", None),
-    ("Vercel 發表 WebGPU 函式庫", "瀏覽器繪製 3D 圖形", None),
-    ("OpenCode 社群聚會", "抽獎活動", None),
-    ("模型排行榜", "模型玩具人氣投票", None),
-])
-def test_tracker_topics(title, summary, expected):
-    assert probe.tracker_topic(title, summary) == expected
-
-
-def test_topic_only_supplements_curated_title_gate():
-    row = dict(source_id="ai_tracker", site_id="curated_media", url=URL,
-               title="Seed ASR 語音轉文字排名第一", summary="詞錯誤率下降")
-    drop = dict(is_ai_related=False, reason="curated_media_requires_ai_title_or_trusted_ai_feed")
-    assert probe.supplement(row, drop) == "benchmark"
-    assert probe.supplement(dict(row, url="https://example.org/"), drop) is None
-    assert probe.supplement(dict(row, source_id="other"), drop) is None
-    for reason in ("tutorial_excluded", "unsafe_content", "curated_media_source_filter"):
-        assert probe.supplement(row, dict(drop, reason=reason)) is None
-
-
 def test_collect_preserves_base_score_and_counts_only_current_supplements():
     def article(slug, title, date="25 Dec 2026 08:00:00 GMT"):
         return item(date, URL + slug).replace("Google Gemini 4 API 新計費方式", title)
