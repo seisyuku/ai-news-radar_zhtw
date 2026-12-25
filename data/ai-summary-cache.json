@@ -2,6 +2,12 @@
   "version": 1,
   "prompt_version": "zh-tw-news-summary-v3",
   "entries": {
+    "f67b51c192217b89c8b10f0fbcef40b2df91532867378ebaa9ade6c9bdd33d9c": {
+      "summary": "騰訊雲聯合MiniMax完成20餘項沙箱最佳化，為大模型強化學習提速。",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "created_at": "2026-12-25T09:05:37.576635Z"
+    },
     "b318995bc0a021c85a1c503a5b68c4474066f664e0953ea260ef763866df5034": {
       "summary": "Google Deepmind新基準測試12款AI模型，GPT-6 Astra成功率約70%，近30%失敗因未向用戶詢問缺失資訊。",
       "provider": "groq",
@@ -2995,15 +3001,14 @@
       "provider": "groq",
       "model": "qwen/qwen3.8-27b",
       "created_at": "2026-12-07T14:35:37.981137Z"
-    },
-    "31573755a3fe47c0a6261a4c45871b4a1864de3595fda13c48a06e0a962e9815": {
-      "summary": "Tesla與SpaceX因估值分歧取消合併，並解散處理該案的特別委員會。",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "created_at": "2026-12-07T14:35:37.981137Z"
     }
   },
   "rejections": {
+    "ae7b4e3e3a5dddc3f4757155e973838453d39f5f77d324a15b6270c832e0a284": {
+      "reason": "validation_length",
+      "created_at": "2026-12-25T09:05:37.576635Z",
+      "failed_cycles": 1
+    },
     "02607e57316dfa8cee3cf92adeda48d274c762adcbb7508006b69639708d5976": {
       "reason": "insufficient_context",
       "created_at": "2026-12-25T08:35:40.735404Z"
@@ -5001,10 +5006,6 @@
     "13775e22af67b89eb0980845d6ed5e723b0dbdf9e0720e37f6bcd6983965bf69": {
       "reason": "insufficient_context",
       "created_at": "2026-08-30T19:05:27.993521Z"
-    },
-    "486ce8358b407aeb3b6bd249a8829e30ec0c431037d8083c1658f0f5b32e81de": {
-      "reason": "insufficient_context",
-      "created_at": "2026-08-30T14:05:27.550835Z"
     }
   }
 }
