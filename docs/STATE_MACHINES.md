@@ -1,5 +1,56 @@
 # 狀態機與恢復契約
 
+## A0 現行盤點
+
+2026-12-26 臺北，master `3fa3fb551f98`。本節取代後方 12/03 表作為本輪索引。[分步驗收](STATE_MACHINE_REFACTOR_PLAN.md#a0-嚴格等價計畫)以本節為準。市場感測、型錄生命週期及價格計時已退出，舊表 08～10 不排入。啟動時實際有四個輔助請求，全部模式另按需載入。
+
+按「前序事件會改變後續結果或副作用」分組，I 為狀態散在旗標、閉包、檔案、宿主或執行順序，P 為已有具名狀態、仍有隱式交界。各列可含多個子流程。U 代表 scripts/update_news.py，A 代表 assets/app.js。單次純解析、單筆評分、無歷史的分類和排序不另計。測試替身是對照，平台及第三方函式庫只追到呼叫邊界。
+
+| ID | 所有者與位置 | 記憶、轉移與不能改的觀察點 |
+|---|---|---|
+| 01 I | U:69、6541 main | 固定本輪時間，依 inputs、collect、opml、preparation、translations、aggregation、summaries、payloads、output 前進。分開觀察略過、失敗、耗時計量與例外傳播。 |
+| 02 P | publisher_policy:109、119，U:975、1157，news_summaries:73 | registry 內容快取及 ContextVar 入棧、退出復原。三處轉換器各自延遲載入，失敗記憶影響同程序下次呼叫。 |
+| 03 I | U:1766、3128，來源 adapters | session 掛載順序選定重試策略。一般 GET/POST 與專用零重試路徑不同。逐站成功、零筆、部分失敗及整組失敗影響後續狀態與計數，保留串流上限及關閉位置。 |
+| 04 I | U:1736、6597 GoogleNewsAdapter | 每請求最多兩次，共享兩次額外機會。429 直接回傳，指定 5xx 只接受單字元 0～2 的延遲。先 close 再加計再 sleep，連線錯誤計次後拋出。 |
+| 05 P | U:2674、2695、2719，claude_code_source:116 | 前輪失敗且 failed ≤ now < retry_at ≤ failed + 1h 才冷卻。到點再試。串流時鐘超過 16 秒才觸發該截止，保留 finally。 |
+| 06 I | U:3199、3390、3639 | 訂閱解析、橋接、限量、並發、依訂閱及 feed 原序套用。同 ID 依序修訂，不可依完成順序收斂。 |
+| 07 P | source_health._apply_attempt_history、U:3827、4156 | 群組與子來源各自沿用實測。失敗累加、成功重置、略過保留。持續失敗經遮蔽再報告。另有 brief_coverage:341 獨立累積空白／有稿／不可用，最多 4096 筆，7／14 日統計左端開區間，間隔 >7200 秒中斷，連空 >12 小時才警告。 |
+| 08 P | aws_english_trial.enabled、U:2781、6477、6564 | 旗標或臺北日期嚴格早於 until 才啟用。串流到 8 秒即截止。歷史另分流、同 URL／同事件補證／獨有分開，關閉後不可混入。 |
+| 09 P | archive_output、U:3639、3791、6634，article_versions | 缺檔初始化、壞檔停止。初見、再見、修訂、格式註記、依 last_seen 裁切、校時、版本投影。修訂史上限 16，保留截斷標誌。歷史 ID、AIBase 跨語言鍵與 resolver 可見性連動。 |
+| 10 I | U:5466、5536、5964、6740，signal_selection | 同批前項影響後項的去重、代表、故事合併、名額與排除紀錄。AI 用確定選擇，全部模式消耗全域亂數。兩輪分組與抽取次序都可觀察。 |
+| 11 I | U:4192、4206、4438、5237 | 標題命中／舊值修復、負快取、候選排隊、批次拆分與補試、拒絕到期、429 等候、退避和整輪截止。保留請求次數、額度及標題優先序。 |
+| 12 I | reader_excerpts.enrich:53 | URL 命中或本輪嘗試一次，失敗也佔額度。6 次或 20 秒即停止新增嘗試，快取先查。回寫本輪使用的文本。 |
+| 13 P | news_summaries.load_summary_cache、summarize_stories | 版本載入、命中重驗、拒絕冷卻、首試、格式重送、內容修復與成功額度分開，跨輪沿用紀錄。 |
+| 14 P | brief_events:609、625，publisher_governance，U:6161 | 舊史可用、重建、不可用。別名合併、成員與階段推進、重述、過期再投影。有效零件與不可用分流。 |
+| 15 I | review_official_material:215、271，U:6296 | 每輪入口記憶、嘗試與頁面預算、成功及失敗占用、文章修訂與階段綁定、到期省略。 |
+| 16 P | U:6273、6938，archive_output | archive 後才嘗試事件歷史。該寫入 OSError 轉不可用並禁止清舊檔。無 next_state 不等於寫失敗。其他未處理錯誤保留已完成部分。 |
+| 17 I | U:6948–7010 | latest → all → 覆蓋率及條件警告 → 品質 → 可選材料 → 編輯候選 → merged → daily → JSON resolver → HTML → radar → 持續失敗通知 → 標題 → 導言 → 按條件翻譯及摘要快取 → status → 有條件清舊 → stdout。逐檔替換，保留每個中斷點。 |
+| 18 I | loader.fetchJson、A:3117 | 主檔 12 秒，先畫面與 ready 再啟四輔檔，各 8 秒。回應、解析、逾時、abort、清 timer、各自失敗與重畫的先後均有差。 |
+| 19 I | loader.loadAllModeData、A:3262 | 首按、共用進行中 Promise、資料就緒待通知、通知成功或失敗、finally 清鎖。重按可能只補通知。請求序號及模式決定是否改畫面。 |
+| 20 P | publisher-governance.js:853–924 | 看過的最新時間及政策版本、同時戳衝突、混代清快取、同代重用、有效零件與不可用分流。雷達另核對。 |
+| 21 I | A:1774、3317 | 清舊 timer，隱頁停排。過時提醒、事件、材料與模型各提供期限，只排最近未來點。可見性及 persisted pageshow 觸發重算。 |
+| 22 I | A:2418、3088、3311，governance:931 | 材料按鈕點擊重讀，版本替換或逾期關窗，關閉後依原節點存續恢復焦點。 |
+| 23 I | A:2035、2807、2880、3201–3299，index.html | 模式、查詢、來源、分區、訊號、商業事件、去重、熱門／時間軸及展開各有重設範圍。閉包與原生 details 隨節點重建失效。 |
+| 24 I | A:2365–2417 | 複製停用、Clipboard 或備用路徑、成功／失敗提示、延遲復原。保留焦點與臨時節點副作用。 |
+| 25 I | A:2698，motion.js | 新 render token 令舊影格失效，willRender 撤銷動畫，Rendered 重建。首次可見解除觀察，保留減少動態及缺少依賴路徑。 |
+| 26 P | update-news.yml:92，watchdog.yml:49 | heartbeat 依生成時間整分鐘 <25 略過；watchdog 依排程建立時間 >90 代觸發。兩種查詢的失敗、無紀錄、未來時間分支分開。 |
+| 27 I | update-news.yml:156–260 | OPML 選取、基準與遠端核對、生成、暫存檢查、無差異停止、提交、推送最多三次。已被接納、僅文件前進及資料競爭各自處置。 |
+| 28 P | asset-version.yml:37，offline-tests.yml:47 | 事件決定版本比較基準，六資產共用版本。離線工作排除 Git 基準測試，步驟結果控制後續執行。 |
+| 29 I | evaluate_tw_source_admission.ProbeClient:135 | 主機 robots、上次時間、停止名單和請求紀錄影響下一次探測，候選依先見 URL 去重。 |
+| 30 I | replay_news_quality:19，primary_evidence:83 | 已有目的地拒絕。複製種子、可選離線補讀、固定環境與亂數、退出復原。失敗後殘留目錄影響重跑。 |
+| 31 I | backtest_scoring:36、158，audit_news_quality:13，evaluate_source_overlap、evaluate_ai_summaries | 回測從 Git 載入舊評分器，暫存清理後先 JSON 後 Markdown。審計沿用保存品質或重建，查無再查封存。評估 CLI 保留逐例結果、條件輸出與退出碼。 |
+| 32 P | diagnose_gemini、workflow_result_email:60、smtp_delivery | 休眠入口僅靜態列管。分段停止、讀取執行結果、SMTP 連線／信封／DATA、接受／拒絕／結果未知、quit 或 close、收據寫入。禁止以重送驗證。 |
+
+### 孤立與七日判定
+
+- 47 個 scripts Python 檔，從 U 保守追蹤靜態 import 可達 34 個（含條件分支）。其餘為套件入口 __init__、8 個獨立 CLI（29～32）及 primary_evidence、gemini_api、provider_diagnostics、smtp_delivery 四個支援模組。未證實任何整檔可安全刪除。audit_news_quality 沒有找到其他檔案直接引用，但以查無 ID 實跑成功。AWS 仍由兩條正式命令啟用。AIBase 保留封存鍵。
+- 排除生成內容後，全庫程式、測試與 Markdown 僅見一次的頂層名稱，U:1791 extract_next_f_merged、1802 extract_balanced_json、5717 recency_score。A:264 fmtDate、663 itemSourceType、1206 excludedStoryKeySet、1620 renderBriefFallback、1686 mergedStories、1695 uniqueStories、1956 rankedBriefRows、2119 pickTopHeadlineClusters、2290 buildIntelCard。Python 可匯入，首頁用 classic script 暴露全域名稱，均保留。
+- 另有非測試程式中只見定義、測試有提及的 feed_entry_summary、source_tier_for_site、write_brief_event_bundle、generate_json、validBriefProjection、isCopyableNewsItemId。名稱搜尋不能證明實際覆蓋率或外部無人使用。
+- 臺北 2026-12-26 09:15:43 往前 168 小時，嚴格早於 12/19 09:15:43。依觀測期辨識歷史量測，T02 模型 10/11～25、T03 摘要 10/18～25、T06 翻譯快取 10/01～26，均為 docs 內的結果與決策。T04 是退役裁決。舊契約與內嵌驗收數字也保留。未發現獨立可丟棄的原始實驗輸出。
+- tests/fixtures 依最後 Git 提交，ai_summary_cases（8/17）、tw_source_admission 的 atom、rss（10/21）、brief_events_development（10/23）、dplus-user-cases（10/24）、pulse-quality（10/31）、publisher-governance-cases（11/03）、claude-product-announcements-message-threads（11/18）均有測試讀取。日期僅代表檔案版本。data 下 13 個頂層 JSON、7,721 對 resolver 是正式輸出或續跑狀態。即使空快取也保留，無時間戳不推估年齡。
+- 快照 12/26 01:57:59 臺北，早於切點的正式紀錄按欄位分計，archive.last_seen_at 3,758／7,721、events.last_mentioned_at 2,175／3,156、摘要 entries 與 rejections 的 created_at 各 308／500、480／499。brief_coverage 的 70 筆均未超期。這些數字不可相加作為清除量。
+- 掃描涵蓋 Git 追蹤的 15,682 檔，153 Python 經 AST、5 JS、3 CJS、4 workflow、首頁及 CSS 經文字索引。7,721 個生成頁未命中 script、事件屬性或 javascript: 模式，檔名 ID 與 JSON 相符。未納入私人輸入、虛擬環境、庫外輸出或 Git 已刪版本。靜態分析無法排除動態名稱、外部使用者與未觸發時序。
+
 生成器、瀏覽器與 Actions 各自擁有狀態。這裡記錄跨操作會被沿用的資料、由誰更新，以及如何恢復。資料欄位以既有 [事件 schema](contracts/brief-events-v1.schema.json)、[治理 schema](contracts/publisher-governance-v2.schema.json) 和各領域契約為準。分數、主題、來源資格與精選候選是當輪投影結果。
 
 ## 生成、發布與讀回
@@ -32,7 +83,7 @@
 
 | 狀態與負責模組 | 轉移與邊界 |
 | --- | --- |
-| **主快照與輔助請求** · [載入模組](../assets/loader.js)、[app](../assets/app.js) | 主快照成功後渲染清單，五份輔助資料各自完成或失敗。請求逾時會取消；單一輔助檔失敗由各區塊處理。 |
+| **主快照與輔助請求** · [載入模組](../assets/loader.js)、[app](../assets/app.js) | 主快照成功後渲染清單，四份輔助資料各自完成或失敗，全部模式另按需載入。請求逾時會取消；單一輔助檔失敗由各區塊處理。 |
 | **閱讀模式、全量請求及清單** · [app](../assets/app.js) | 精選、全部 AI、全部收錄各自套用現行篩選。首次全量請求共用同一 Promise，失敗清 Promise，重點擊可再試。僅當仍在全量模式且請求編號相符，回應才可改畫面。載入中和錯誤提示與清單走同一渲染入口，任何新渲染都會使舊動畫影格失效。 |
 | **治理版本與頁內快取** · [治理模組](../assets/publisher-governance.js) | 主快照、daily、merged、雷達或全量資料抵達時，更新頁內治理結果。重點、雷達與模型分區讀取該結果，並依顯示時間排除過期項目。保存見過的最新時間與政策修訂，同一時間不同修訂會保持衝突，直到出現更新時間。通過同代檢查才採用或更新快取；相容快取僅在新投影缺席時沿用有效主要精選。有效零則與資料不可用分開處理。 |
 | **重點與模型到期** · [app](../assets/app.js) | 重點排序可在重要性與時間線切換；候選不足時切時間線。單一計時器排程下一個重點、模型或橫幅門檻。開頁、跨過 2／6 小時門檻、分頁恢復可見或瀏覽器還原頁面時，依目前時鐘重新判斷。 |

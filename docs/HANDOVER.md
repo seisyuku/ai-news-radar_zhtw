@@ -2,6 +2,14 @@
 
 更新：2026-12-26（臺北）。本頁保留目前有效狀態與 2026-12-17 起的交接紀錄。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
 
+## 12/26 A0～A8 嚴格等價驗收
+
+本機驗收完成。基準 `3fa3fb551f98`。[32 組狀態](STATE_MACHINES.md#a0-現行盤點)與[分步結果](STATE_MACHINE_REFACTOR_PLAN.md#a0-嚴格等價計畫)已更新。新增 [14 項邊界測試](../tests/test_state_boundaries.py)，完整離線套件 2,577 項通過。四個候選改法會改變亂數消耗或例外堆疊，全部保留原碼。正式程式、公開資產、工作流及快照未變，未發布。
+
+A1 固定臺北 01:31、01:57 快照，A8 的六組整合重播與原版記錄相同。A6 的事件歷史寫入及其暫存檔清理若拋出 OSError，兩者均降級並延後 resolver 清理。前端以 Node 模擬 DOM，沒有測試真實服務或瀏覽器。A8 負向演練先刻意造成一次失敗，復原後 14 項新增測試及完整套件都通過。
+
+本機證據根目錄為 `~/Downloads/radar-equivalence-20261226-0954/`。A1 至 A8 各有 CHECKPOINT.md、HANDOFF.md、check.zsh 及 verify.log。A8 的 structural.log、rejected.log 與 io_fault.log 記錄未採用改法及故障演練。A0 原始掃描在 `~/Downloads/radar-audit-3fa3fb55-20261226-0915/`。本系列已結案。
+
 ## 12/26 維護清理
 
 正式來源、評分與讀者端不變。AIBase 僅保留封存相容性。離線重播可處理來源冷卻中的快照，評分回測預設寫入使用者的 Downloads/radar-backtest。
