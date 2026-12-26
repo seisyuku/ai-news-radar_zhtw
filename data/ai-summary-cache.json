@@ -2,6 +2,24 @@
   "version": 1,
   "prompt_version": "zh-tw-news-summary-v3",
   "entries": {
+    "fd60fbb44718d3ea82fd4c476eda8d752ef927a626ac87e936fde64a6f41220a": {
+      "summary": "AlphaLab 以 Qwen 指令版、GGUF 版與 bge-m3 三庫試算，手算六筆請求並按任務重排候選。",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "created_at": "2026-12-26T23:05:39.242607Z"
+    },
+    "b790a0f6ed46035b823fe812e1a3233220f8560c0649edb370653dfd1f2672ce": {
+      "summary": "AlphaLab 以三道 Python 小修補，核對 Nemotron Cascade 3 的 GGUF 與思考開關，並與 Qwen 比較完成時間。",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "created_at": "2026-12-26T23:05:39.242607Z"
+    },
+    "c1d61b58861660193a49ae0fd7cf12fd8386652fb5731aed57f0d906ad400a65": {
+      "summary": "RSIBench 固定權重讓七模型改寫執行框架，Claude Opus 5 留出題進步 8.33 個百分點，GPT-5.5 整體微升但科學題退步。",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "created_at": "2026-12-26T23:05:39.242607Z"
+    },
     "814f8cd8aa6ad1e1f541ae6a54c8821c97f74a6b4cdb5385e5f95230f1cdf6b4": {
       "summary": "據報北韓駭客利用AI與社會工程，在Binance暫停提款前已入侵至少五名員工電腦。",
       "provider": "groq",
@@ -2983,24 +3001,6 @@
       "provider": "groq",
       "model": "qwen/qwen3.8-27b",
       "created_at": "2026-12-09T11:35:32.204167Z"
-    },
-    "0231d037f712fdc60f2a0d7044f73d6cbce6f1e75fa9a909e6883fc3740c0465": {
-      "summary": "澳洲檢察總長米歇爾·羅蘭表示，近期國內部分知名企業遭遇一波駭客攻擊。",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "created_at": "2026-12-09T10:05:41.757202Z"
-    },
-    "79ae1474f85f2c59580c5748d85413213ebcceeb9e00172c8292d3ee3c168344": {
-      "summary": "FBI警告AI加速攻擊，黑客可在三小時內發動。副助理主任Bilnoski強調以機器速度防禦極為重要。",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "created_at": "2026-12-09T09:35:34.835532Z"
-    },
-    "e71dbea09c4d46d69f7d53a7bf0528e90ad9a34f88ba058d88c35b6b54f690dd": {
-      "summary": "微軟總裁Brad Smith於12月8日提出AI安全5大步驟，要求美國國會在2027年上半年通過跨黨派立法，並讓政府有權暫停過於危險的頂尖模型發布。",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "created_at": "2026-12-09T07:35:35.063261Z"
     }
   },
   "rejections": {
@@ -5001,6 +5001,11 @@
       "reason": "validation_length",
       "created_at": "2026-12-26T04:05:36.624774Z",
       "failed_cycles": 2
+    },
+    "0586e265286e3808135fbbb5422b02261f245c35349944f1355935f4ec2541ee": {
+      "reason": "validation_length",
+      "created_at": "2026-12-26T23:05:39.242607Z",
+      "failed_cycles": 1
     }
   }
 }
