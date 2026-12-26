@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "Apache Iceberg 实体化视图现在可以用 SQL 构建完整数据湖管道，并可以将查询速度提高最多 9 倍",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/iceberg-materialized-views-for-data-pipelines",
-  "last_seen_at": "2026-12-26T17:05:44.082455Z",
+  "last_seen_at": "2026-12-26T17:35:51.652651Z",
   "summary": "AWS 宣布推出借助 Apache Iceberg 实体化视图使用 SQL 构建完整数据湖管道的功能。实体化视图会预先计算查询，并将结果作为 Apache Iceberg 表存储在 AWS Glue Data Catalog 中，从而加快运行重复、复杂的查询。在 AWS 测试中，Glue Iceberg 实体化视图运行一组代表性分析套件的速度比直接查询底层表快 9 倍以上。过去，数据团队需要借助编排代码和全表重建将各个管道阶段拼接起来；现在，他们可以将每个阶段（从原始数据到清洗的数据再到输出的数据）定义为受治理的实体化视图，并通过增量刷新保持最新。 利用 Iceberg 实体化视图，您只需声明管道中每个表应包含的内容，服务就会处理依赖关系、刷新和计算。增量刷新现在支持投影、筛选和内部联接，而不仅限于聚合。每个阶段通过仅合并发生更改的行来进行刷新，因此保持管道数据最新的成本随变更规模（而非数据规模）增长。 您还可以在受 AWS Lake Formation 治理的表上构建实体化视图。实体化视图仅包含其创建者有权读取的行和列，您还可以在实体化视图本身上添加访问策略以控制哪些用户可以读取它。要更改实体化视图，可使用 CREATE OR REPLACE MATERIALIZED VIEW 就地重新声明其定义，无需删除视图或中断读取方。如果您使用 Spark 声明式管道，可以将其实体化视图路由至 Iceberg 实体化视图，让 Iceberg 实体化视图使用相同的管道代码进行增量刷新。 Iceberg 实体化视图已在支持 AWS Glue 6.1 和 Amazon EMR 8.2 的所有区域推出。要开始使用，请参阅 通过 AWS Glue 使用实体化视图 和 通过 Amazon EMR 使用实体化视图 。",
   "publisher_links": [
     "https://docs.aws.amazon.com/glue/latest/dg/materialized-views.html",

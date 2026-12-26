@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "AWS WAF 现在可检测智能体攻击框架基础设施",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/aws-waf-detects-agentic-frameworks",
-  "last_seen_at": "2026-12-26T17:05:44.082455Z",
+  "last_seen_at": "2026-12-26T17:35:51.652651Z",
   "summary": "今天，AWS WAF 更新了 IP 声誉列表托管式规则组，帮助客户检测与智能体攻击框架（AOF）相关的 IP 地址，这些框架包括 ARTEX、Cairn、CyberStrike、CyberStrike AI、HexStrike、PentAGI、RedAmon、RedCell、ScopeWeaver、Strix 和 Xalgorix。此规则组基于 Amazon 威胁情报（包括 MadPot ）构建。AWS 会随着威胁活动的变化更新这些 IP 地址，帮助保护客户免受 AI 驱动的攻击。 威胁行为者使用 AOF 自动执行侦察、寻找 Web 应用程序和 API 中的漏洞，并更快、更大规模地发起攻击。通过此次更新，AWSManagedIPReputationList 规则现在会阻止来自与这些框架相关的基础设施的请求，无需客户执行任何操作。由于这些框架在被阻止时会切换源地址，我们建议将此规则组与匿名 IP 列表托管式规则组、基于速率的规则和 AWS WAF 机器人控制功能一起使用。 此次更新对 AWS Network Firewall 的主动威胁防御进行了补充，该功能于 2026 年 12 月 增加了 针对相同框架的指标，使您可以在网络层和应用程序层阻止 AOF 基础设施。 Amazon IP 声誉列表在标准 AWS WAF 定价之外不额外收费。要开始使用，请在 AWS WAF 控制台中将此规则组添加到您的保护包（Web ACL），或参阅相关文档。此功能已在提供 AWS WAF 的所有 AWS 区域推出。",
   "publisher_links": [
     "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/",
