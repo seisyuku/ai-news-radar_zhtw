@@ -2,6 +2,12 @@
   "version": 1,
   "prompt_version": "zh-tw-news-summary-v3",
   "entries": {
+    "847223da31b54df2be664444ca6f19a52a4880070e798a1b4fe8d23f0b0966a9": {
+      "summary": "MCP伺服器預設返回機制，正放大AI Agent查訂單時的隱私洩露風險。",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "created_at": "2026-12-27T02:35:35.447920Z"
+    },
     "956089917551bb5ddf8199bb5059044b201b8adca0911db21d47a6454d0bed12": {
       "summary": "加拿大滑鐵盧大學研究顯示，AI 寫作助手影響使用者社交距離。",
       "provider": "groq",
@@ -2995,15 +3001,23 @@
       "provider": "groq",
       "model": "qwen/qwen3.8-27b",
       "created_at": "2026-12-09T13:05:35.194562Z"
-    },
-    "01058a04a27f9419ccde8ba7e8d21185223c8ea745ad12e2f940978c246b7e30": {
-      "summary": "Anthropic更新政策，禁止利用Claude破解主流密碼技術或求解相關數學難題，適用於所有使用者。",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "created_at": "2026-12-09T12:35:32.989831Z"
     }
   },
   "rejections": {
+    "3e526ecd33b012876ec997f275713e1f36d5ce41da5b4f992f8a86171fc32817": {
+      "reason": "insufficient_context",
+      "created_at": "2026-12-27T02:35:35.447920Z"
+    },
+    "0586e265286e3808135fbbb5422b02261f245c35349944f1355935f4ec2541ee": {
+      "reason": "validation_length",
+      "created_at": "2026-12-26T23:05:39.242607Z",
+      "failed_cycles": 1
+    },
+    "ae7b4e3e3a5dddc3f4757155e973838453d39f5f77d324a15b6270c832e0a284": {
+      "reason": "validation_length",
+      "created_at": "2026-12-26T04:05:36.624774Z",
+      "failed_cycles": 2
+    },
     "02607e57316dfa8cee3cf92adeda48d274c762adcbb7508006b69639708d5976": {
       "reason": "insufficient_context",
       "created_at": "2026-12-25T08:35:40.735404Z"
@@ -4992,20 +5006,6 @@
     "a7f265ba2de1ec93c73d57e8e4f4bb1073d0035fd16124d3057ffb0539dd4a4e": {
       "reason": "insufficient_context",
       "created_at": "2026-08-30T19:05:27.993521Z"
-    },
-    "13775e22af67b89eb0980845d6ed5e723b0dbdf9e0720e37f6bcd6983965bf69": {
-      "reason": "insufficient_context",
-      "created_at": "2026-08-30T19:05:27.993521Z"
-    },
-    "ae7b4e3e3a5dddc3f4757155e973838453d39f5f77d324a15b6270c832e0a284": {
-      "reason": "validation_length",
-      "created_at": "2026-12-26T04:05:36.624774Z",
-      "failed_cycles": 2
-    },
-    "0586e265286e3808135fbbb5422b02261f245c35349944f1355935f4ec2541ee": {
-      "reason": "validation_length",
-      "created_at": "2026-12-26T23:05:39.242607Z",
-      "failed_cycles": 1
     }
   }
 }
