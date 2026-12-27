@@ -2,6 +2,18 @@
   "version": 1,
   "prompt_version": "zh-tw-news-summary-v3",
   "entries": {
+    "3234de57eea3a512690c117757da669df96916445f5cb483e85f2a4fb6dc87ba": {
+      "summary": "OpenAI稱其AI六天內證明Birch和Swinnerton-Dyer猜想的較強版本。",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "created_at": "2026-12-27T11:05:53.826198Z"
+    },
+    "dbe4cdf82f08ff45057b0a4213118ff503d97249d51ce9535663f5a4d1c5369e": {
+      "summary": "騰訊Hy World 3可將文字或圖片轉為可編輯3D場景，騰訊稱其優於World Labs與Nvidia，但幾何未達自身標準。",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "created_at": "2026-12-27T11:05:53.826198Z"
+    },
     "425bb5cf9f33358bfcffa36ca10cda41ba5100a7158d84a76e9ae49c3db971f3": {
       "summary": "耶魯教授Alex Burnap投書《Fortune》指出，開放權重模型成本低10至100倍。",
       "provider": "groq",
@@ -2989,21 +3001,23 @@
       "provider": "groq",
       "model": "qwen/qwen3.8-27b",
       "created_at": "2026-12-09T18:05:43.364190Z"
-    },
-    "4a61fbf4c9c7b28f38ff0e7c7a3b7f3f345e2a776314771b6f0e298c50ccead4": {
-      "summary": "Broadcom 即將公佈財報，華爾街對 AI 建設的疑慮持續引發賣壓。",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "created_at": "2026-12-09T18:05:43.364190Z"
-    },
-    "0dd85f0e66faba0feaa6d89ed7eac1f1a73e76c9dd84815664952550d7461f43": {
-      "summary": "GitHub回顧其漏洞賞金計畫12年，2026年推出史上最高獎金並重構計畫。",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "created_at": "2026-12-09T17:35:34.378047Z"
     }
   },
   "rejections": {
+    "3e69a48fca2050060c3ebe3edd4c2a826bfc6d9c549aab6fdd3958fe6531cb91": {
+      "reason": "validation_numeric_grounding",
+      "created_at": "2026-12-27T11:05:53.826198Z",
+      "failed_cycles": 1
+    },
+    "0586e265286e3808135fbbb5422b02261f245c35349944f1355935f4ec2541ee": {
+      "reason": "validation_length",
+      "created_at": "2026-12-27T11:05:53.826198Z",
+      "failed_cycles": 2
+    },
+    "3e526ecd33b012876ec997f275713e1f36d5ce41da5b4f992f8a86171fc32817": {
+      "reason": "insufficient_context",
+      "created_at": "2026-12-27T08:35:39.131762Z"
+    },
     "ae7b4e3e3a5dddc3f4757155e973838453d39f5f77d324a15b6270c832e0a284": {
       "reason": "validation_length",
       "created_at": "2026-12-26T04:05:36.624774Z",
@@ -4993,19 +5007,6 @@
     "99ec19813c561fbbee6a6dc6b162fb01fc6fca0d76eb74c5e384278ad5d94df3": {
       "reason": "insufficient_context",
       "created_at": "2026-08-30T19:05:27.993521Z"
-    },
-    "a7f265ba2de1ec93c73d57e8e4f4bb1073d0035fd16124d3057ffb0539dd4a4e": {
-      "reason": "insufficient_context",
-      "created_at": "2026-08-30T19:05:27.993521Z"
-    },
-    "0586e265286e3808135fbbb5422b02261f245c35349944f1355935f4ec2541ee": {
-      "reason": "validation_length",
-      "created_at": "2026-12-27T05:05:39.503507Z",
-      "failed_cycles": 2
-    },
-    "3e526ecd33b012876ec997f275713e1f36d5ce41da5b4f992f8a86171fc32817": {
-      "reason": "insufficient_context",
-      "created_at": "2026-12-27T08:35:39.131762Z"
     }
   }
 }
