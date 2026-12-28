@@ -33,10 +33,11 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 try:
-    from scripts import editorial_candidates, ai_tracker_source
+    from scripts import editorial_candidates, ai_tracker_source, reader_time_health
     from scripts import archive_output, source_health, corroboration, brief_events, publisher_identity, publisher_policy, publisher_governance, signal_selection, reader_excerpts, article_versions, news_quality, evidence_policy, security_topics, blocktempo_source, claude_code_source, review_official_material, aws_english_trial
 except ModuleNotFoundError:  # pragma: no cover - direct script invocation
     import editorial_candidates
+    import reader_time_health
     import ai_tracker_source
     import archive_output
     import source_health
@@ -6586,6 +6587,10 @@ def main() -> int:
         brief_archive_meta = brief_events.ArchiveMeta("valid" if archive_time and archive else "missing", archive_time)
         brief_event_state = brief_events.load_state(brief_event_state_path)
         previous_source_status = load_source_status(status_path)
+        try:
+            prior_times = reader_time_health.capture(archive) if args.window_hours == 24 else None
+        except Exception:
+            prior_times = None  # Optional diagnostics must never block collection.
 
         session = create_session()
 
@@ -6852,7 +6857,7 @@ def main() -> int:
             "total_items_ai_raw": latest_items_ai_raw_count,
             "total_items_raw": len(latest_items_all),
             "total_items_all_mode": len(latest_items_all_dedup),
-            "topic_filter": "ai_relevance_scoring_v0_6",
+            "topic_filter": "ai_relevance_scoring_v0_7",
             "ai_relevance_threshold": 0.65,
             "archive_total": len(archive),
             "site_count": len(site_stat),
@@ -6985,6 +6990,10 @@ def main() -> int:
                 ai_summary_cache_path,
                 json.dumps(sanitize_public_payload(ai_summary_cache), ensure_ascii=False, indent=2),
             )
+
+        status_payload["reader_time_health"] = reader_time_health.refresh(
+            output_dir / reader_time_health.STATE_FILE, latest_all_payload["items_all_raw"],
+            prior_times, archive_time, generated_at, args.window_hours)
 
     atomic_write_text(status_path, json.dumps(sanitize_public_payload(status_payload), ensure_ascii=False, indent=2))
 

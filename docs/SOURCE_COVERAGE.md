@@ -4,6 +4,8 @@ InfoQ CN 的原站 RSS 限 AI 與相關工程報導；GitHub 官方部落格兩�
 
 AIBase 已退出正式自動採集。歷史文章沿用原有 ID 與永久連結。
 
+行情頁的 `stock_quote_page` 排除只作用於一般 AI 清單。全量清單仍按原來源資格收錄。B14-D 的[讀者清單時間診斷](OPERATIONS.md#讀者清單時間診斷)只反映快照間的變動，不提供原文更新證明，也不調整來源權限。
+
 ## AI Tracker 繁中 RSS 一般收錄
 
 2026/12/25 維護者結束隔離試收，已暫停本機七日排程。沿用 curated_media 子來源健康與刷新。只讀[繁中 RSS](https://ai-tracker.rootstudio.io/zh-tw/news/feed.xml)，限制 2 MB、本站繁中單篇連結及有時區的 pubDate。完整解析後依 24 小時窗口、URL 去重、時間降序取最多 30 篇。不追抓引用。沿用未審 rank 6，一般收錄，不授予今日重點、模型雷達或獨立佐證票。

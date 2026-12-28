@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from typing import Any
 from urllib.parse import urlparse
 
@@ -732,6 +733,28 @@ def concrete_update(title, text):
     return None
 
 
+STOCK_QUOTE_TITLE = re.compile(
+    r".*\S\s+\([A-Z0-9][A-Z0-9.-]{0,19}\)\s*\|\s*Stock Price & Latest News"
+    r"(?:\s+[-–—]\s+(?P<publisher>[^|]+))?", re.I)
+
+
+def is_stock_quote_page(title: str, summary: str, publisher: str) -> bool:
+    """Only discard a quote template when the entire summary echoes it."""
+    title = unicodedata.normalize("NFKC", title).strip()
+    match = STOCK_QUOTE_TITLE.fullmatch(title)
+    if not match or not summary:
+        return False
+    suffix = match["publisher"]
+    if suffix and (not isinstance(publisher, str)
+                   or suffix.casefold() != unicodedata.normalize("NFKC", publisher).strip().casefold()):
+        return False
+    # Feed summaries often omit the dash before the publisher.
+    def words(text):
+        return re.findall(r"[^\W_]+", text.casefold())
+
+    return words(title) == words(unicodedata.normalize("NFKC", summary))
+
+
 def assess_article(record):
     """Return the source admission result and the common article assessment."""
     base = _admission(record)
@@ -739,7 +762,13 @@ def assess_article(record):
             "curated_media_requires_ai_title_or_trusted_ai_feed", "missing_meaningful_ai_signal"}:
         return base, base
     title = str(record.get("title_original") or record.get("title") or "")
-    summary = str(record.get("summary") or "")[:320]
+    summary = str(record.get("summary") or "")
+    publisher = record.get("publisher")
+    name = publisher.get("name", "") if isinstance(publisher, dict) else ""
+    if is_stock_quote_page(title, summary, name):
+        return base, _result(is_ai_related=False, score=0.15, label="commerce_noise",
+                             reason="stock_quote_page", noise=["stock_quote_page"])
+    summary = summary[:320]
     topic = article_topic(title, summary)
     text = title + " " + summary
     if is_device_feature_only(title, text, topic):

@@ -1,6 +1,44 @@
 import pytest
 
-from scripts.ai_relevance import article_topic, score_ai_relevance
+from scripts.ai_relevance import article_topic, assess_article, score_ai_relevance
+
+
+@pytest.mark.parametrize("company,publisher", [
+    ("Rocket Doctor AI Inc (AIRDF.PK)", "Reuters"),
+    ("Rezolve AI PLC (O5F.F)", "Reuters"),
+    ("Themes China Generative AI ETF (DRGN.N)", "Reuters"),
+    ("Atlas AI (AIX-A)", "Example Wire"),
+    ("Atlas AI （ＡＩＸ）", ""),
+])
+def test_quote_page_keeps_source_admission_but_leaves_ai_list(company, publisher):
+    title = f"{company} | Stock Price & Latest News"
+    if publisher:
+        title += f" - {publisher}"
+    base, result = assess_article(dict(
+        site_id="curated_media", source="Example", title="翻譯標題 AI", title_original=title,
+        publisher={"name": publisher.upper()}, summary=title.replace(" - ", " ")))
+    assert base["is_ai_related"]
+    assert not result["is_ai_related"]
+    assert result["reason"] == "stock_quote_page"
+    assert result["noise"] == ["stock_quote_page"]
+
+
+@pytest.mark.parametrize("headline,publisher,extra", [
+    ("Atlas AI (AIX.N) | Stock Price & Latest News - Wire", "Wire", " Revenue grew 20%."),
+    ("Atlas AI (AIX.N) | Stock Price & Latest News - Wire", "Wire", " " * 320 + " EPS fell."),
+    ("Atlas AI (AIX.N) | Stock Price & Latest News - Shares fall", "Wire", ""),
+    ("Atlas AI (AIX.N) | Stock Price & Latest News - Wire", None, ""),
+    ("Atlas AI (AIX.N) | Stock Price & Latest News - Wire", "Wire", None),
+    ("Atlas AI (AIX.N) | Stock Price & Latest News: $3B buyout", "Wire", ""),
+    ("Atlas AI | Stock Price & Latest News", "Wire", ""),
+    ("Atlas AI stock price rises 10% after earnings", "Wire", ""),
+])
+def test_quote_filter_preserves_news_and_ambiguous_records(headline, publisher, extra):
+    result = score_ai_relevance(dict(
+        site_id="curated_media", source="Example", title=headline,
+        publisher={"name": publisher} if publisher else None,
+        summary=headline + extra if extra is not None else ""))
+    assert result["is_ai_related"]
 
 
 @pytest.mark.parametrize("title,summary,expected", [

@@ -4,7 +4,7 @@ import json
 import os
 import stat
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -522,3 +522,37 @@ def test_public_translation_status_contains_only_safe_http_counts(offline_genera
     captured = capsys.readouterr()
     assert "private-" not in json.dumps(data) + captured.out + captured.err
     assert record()["title"] not in json.dumps(status)
+
+
+def test_reader_time_state_failure_isolated_from_news(offline_generation, monkeypatch):
+    output = offline_generation
+    state = output / u.reader_time_health.STATE_FILE
+    assert u.main() == 0
+    saved = state.read_bytes()
+    before = json.loads((output / "latest-24h-all.json").read_text())
+    assert set(json.loads(saved)["active"]) == {x["id"] for x in before["items_all_raw"]}
+    replace = os.replace
+
+    def fail_state(source, target):
+        if Path(target) == state:
+            raise OSError("private diagnostic error")
+        replace(source, target)
+
+    monkeypatch.setattr(os, "replace", fail_state)
+    monkeypatch.setattr(u, "utc_now", lambda: NOW + timedelta(minutes=30))
+    assert u.main() == 0
+    status = json.loads((output / "source-status.json").read_text())
+    assert status["reader_time_health"] == {"partial": True, "reason": "io"}
+    assert state.read_bytes() == saved
+    assert not list(output.glob(".reader-time-state.json.*.tmp"))
+    for name in ("latest-24h", "latest-24h-all", "stories-merged", "daily-brief", "editorial-candidates"):
+        assert json.loads((output / f"{name}.json").read_text())["generated_at"] == status["generated_at"]
+
+    monkeypatch.setattr(os, "replace", replace)
+    monkeypatch.setattr(u, "utc_now", lambda: NOW + timedelta(hours=1))
+    assert u.main() == 0
+    status = json.loads((output / "source-status.json").read_text())
+    assert status["reader_time_health"] == {"partial": True, "reason": "invalid_state"}
+    monkeypatch.setattr(u, "utc_now", lambda: NOW + timedelta(hours=1, minutes=30))
+    assert u.main() == 0
+    assert not json.loads((output / "source-status.json").read_text())["reader_time_health"]["partial"]

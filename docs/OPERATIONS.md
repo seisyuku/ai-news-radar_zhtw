@@ -9,6 +9,15 @@
 - `infoq_utc8` 僅適用於 InfoQ 中文站 OPML 文章的解析時間比首次觀測超前 6 至 8 小時時，按 UTC+8 換算。這是依偏差推定的時區。
 - `source-status.json` 的 `source_time_health` 以當輪保留的整份 archive 計算。核對 `archive_checked`、`future_before`、`future_after`、`corrected` 和 `unresolved_future`。後者只分已知來源與 other。殘留未來時間需核對來源原值、首次觀測及排程發稿情況。跨輪相加會重複計入相同文章。
 
+## 讀者清單時間診斷
+
+B14-D 在新聞生成後比對 `latest-24h-all.json.items_all_raw` 的同一文章 ID，逐輪統計到 `source-status.json.reader_time_health`。只觀察 24 小時公開全量清單，不改動發稿時間、閱讀資格、排序、重點或來源請求。判斷離窗時使用刷新前的封存時間。清單中斷也可能來自去重或用途規則，無法據此認定媒體重刊。
+
+- `partial=false` 時，未列出的計數為零。連續在清單中且材料與身分相同的時間移動分為 `forward`（發稿時間變晚）及 `backward`（變早）。`large_forward`、`large_backward` 是其中至少六小時的子集。已知時間校正、材料或身分改變、訊號不明分別列入 `clock_shift`、`content_shift`、`uncertain_shift`。
+- 文章離開清單後再出現，若前輪封存時間已過期且當輪時間推進，按上次在清單中所見的發稿時間區分 `elapsed`（已超過 24 小時）和 `restored`（含正好滿 24 小時）。其他情形分類為 `missing`、`clock`、`identity`、`revision`、`not_expired` 或 `uncertain`。每次再出現只計一類。另按摘要記錄 `material_missing`、`material_echo`、`material_short` 或 `material_detail`，不可與回流次數相加。摘要重述標題無法排除原文更新。
+- `partial=true` 時先查 `reason`。首次執行、缺封存、狀態無效或與前輪封存時間不符、間隔超過兩小時，均以本輪重新建立基準。不回填歷史。時間倒序或同秒同時間戳重播、非 24 小時窗口、無效清單、容量或讀寫失敗只略過診斷。下一輪須重新核對狀態時間。
+- `data/reader-time-state.json` 版本 1 使用 UTC Unix 微秒，`active` 為本輪清單，`absent` 依最後在清單中的時間分組，保留 21 天。按文章 ID 保存發稿時間、旗標、身分與內容指紋，不複製標題、摘要或網址。上限 2 MiB，原子寫入。由例行刷新管理，毋須新增排程。
+
 ## 編輯查證候選
 
 Lulu 讀取 `data/editorial-candidates.json` 時，先核對 `schema_version=1`、`status=ready`、`generated_at` 及 `generation_id`。後兩者須與同輪 `stories-merged.json` 的 `publisher_governance` 相符。治理失效時本輪輸出 `unavailable` 及空陣列，應等待下一輪。讀取時再確認 `effective_at ≤ 現在 < expires_at`。以 `event_id` 和 `phase_id` 追蹤事件，以 `article_id` 辨識後續文章。
