@@ -2,6 +2,12 @@
   "version": 1,
   "prompt_version": "zh-tw-news-summary-v3",
   "entries": {
+    "ca60ef2fc8b8b2cf26cad74f1e6104d87502822229da41304ab1aebf53d7ae65": {
+      "summary": "Google Deepmind研究指出，AI目前擅長單項任務但協作能力不足，人類團隊因此保有優勢。",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "created_at": "2026-12-28T12:05:35.372266Z"
+    },
     "955da0d308bbf9be99ca0732bd2a232238b200159647f3aea036057bbd743a56": {
       "summary": "財新報導，駭客以AI工具入侵中國企業ERP系統，竄改程式碼後透過銀企直連向銀行發起未授權轉帳。",
       "provider": "groq",
@@ -2995,15 +3001,19 @@
       "provider": "groq",
       "model": "qwen/qwen3.8-27b",
       "created_at": "2026-12-11T10:35:35.601182Z"
-    },
-    "65bec7b96881f797c56bcb86937191957ccb2ac1a925409bf5653fa8b42598e8": {
-      "summary": "中國駭客Vapor Panda濫用AI滲透測試框架ARTEX，攻擊規模擴大至近300個組織。",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "created_at": "2026-12-11T10:05:36.440816Z"
     }
   },
   "rejections": {
+    "fa5e4eb39e546e2455d8a4732a99ab0a164a6d3f48ce478c949541d6418ad80a": {
+      "reason": "validation_length",
+      "created_at": "2026-12-28T12:05:35.372266Z",
+      "failed_cycles": 2
+    },
+    "0924b5d6140cfb8360a34a821338885d7b221088eb3f500278d1266c86ff5cd5": {
+      "reason": "validation_numeric_grounding",
+      "created_at": "2026-12-28T12:05:35.372266Z",
+      "failed_cycles": 1
+    },
     "110061f74ae1ccf0bada33cfbd20544d75a8e7ee28865258368c2e541799da85": {
       "reason": "validation_length",
       "created_at": "2026-12-28T11:05:35.418556Z",
@@ -3012,11 +3022,6 @@
     "9af8e2ba75d190a5fd98adc2d95810f0218f4dd1b4c40f837f3a7f27bddea395": {
       "reason": "validation_numeric_grounding",
       "created_at": "2026-12-28T06:06:01.684100Z",
-      "failed_cycles": 2
-    },
-    "fa5e4eb39e546e2455d8a4732a99ab0a164a6d3f48ce478c949541d6418ad80a": {
-      "reason": "validation_length",
-      "created_at": "2026-12-28T05:32:34.934882Z",
       "failed_cycles": 2
     },
     "800469436c7bbbd7ff747c1422523b68ba964ac3b4e2eba432be407734c06ecc": {
@@ -5008,10 +5013,6 @@
     "8fd45951e968351b0fc6b18e6ee2755c96b166b3d2593d2e97a2fc3edb494baf": {
       "reason": "validation_length",
       "created_at": "2026-08-31T00:35:25.347713Z"
-    },
-    "d4973fe02d869db362deea9eebd43a8bf5733d6c3eccfbeeba9f00f7ecc9a5ef": {
-      "reason": "insufficient_context",
-      "created_at": "2026-08-31T00:05:23.640457Z"
     }
   }
 }
