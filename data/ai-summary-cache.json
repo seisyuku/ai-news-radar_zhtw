@@ -2,6 +2,30 @@
   "version": 1,
   "prompt_version": "zh-tw-news-summary-v3",
   "entries": {
+    "ab4d85b2b0459bcef6bd3ab88c2614a9cab838d98d71b91fdb6fbee8f8a32d43": {
+      "summary": "Epoch AI 估算，48 GB 筆電可跑的開放權重模型，平均晚 11.2 個月達到過去前沿評測水準。",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "created_at": "2026-12-28T00:05:34.244359Z"
+    },
+    "6c97c06b19325fa01b99465e54eff825b99d7e61254d301bcfb08c352e46bdfd": {
+      "summary": "《衛報》報導，AI 正迅速抬高職場新人門檻，初階職位加速資深化。",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "created_at": "2026-12-28T00:05:34.244359Z"
+    },
+    "774f0c24bfb0c1f602c8641957a8d62091db0d7879f6685005e562c66751ac7d": {
+      "summary": "資安新創 Cyera 完成 10 億美元 H 輪融資，估值達 200 億美元。",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "created_at": "2026-12-28T00:05:34.244359Z"
+    },
+    "0d53a54f13b2a848b0b199f7514aadef276f6cddaf13c80d63e4ed129e4bbac3": {
+      "summary": "AlphaLab 說明 Claude Code 本機模型安裝，透過核對 llama.cpp 版本與啟動指令，以 GGUF 驗收兩次啟動。",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "created_at": "2026-12-28T00:05:34.244359Z"
+    },
     "dcd2a94558c0f24d9e9655cfdb2962a4bd58ae50d931dedf69b227829d99dd5c": {
       "summary": "IEEE GLOBECOM 2026 會議將於 2026 年 12 月 7 至 11 日在澳門舉行，主題鎖定 AI 原生 6G 與雲端核心服務。",
       "provider": "groq",
@@ -2977,33 +3001,23 @@
       "provider": "groq",
       "model": "qwen/qwen3.8-27b",
       "created_at": "2026-12-10T04:35:31.355052Z"
-    },
-    "1cf2eaa37d63cc4a0de71f37e33c3f43dd7f20cc4a0cde8f4eeccdb6f434c151": {
-      "summary": "SANS調查顯示，近六成工控專業人員觀測到企圖規避偵測的自適應惡意程式。",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "created_at": "2026-12-10T02:35:43.430808Z"
-    },
-    "b77aef12fe9891e734db2864775153ee1347c2a9b6f417b247ac32a087de6e64": {
-      "summary": "博通2026財年第四季財報顯示，AI晶片營收暴增245%，營收與獲利雙雙優於市場預期。",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "created_at": "2026-12-10T00:05:34.452433Z"
-    },
-    "9516e8d0f470e2454b0f11a8752ae66fd2ae2e0411e813c0692257f99a20f442": {
-      "summary": "Nvidia宣佈CEO黃仁勳薪資降至1美元，持續至財年結束。",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "created_at": "2026-12-09T23:05:52.000762Z"
-    },
-    "7842f0608cd3597cf18bc0f4a9b836f92a21128c61de8f6eb82b6ed1e11b9fba": {
-      "summary": "Nvidia在延遲財報中揭露政府調查細節，並說明白宮在恢復黃仁勳CEO職務上的角色。",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "created_at": "2026-12-09T23:05:52.000762Z"
     }
   },
   "rejections": {
+    "9af8e2ba75d190a5fd98adc2d95810f0218f4dd1b4c40f837f3a7f27bddea395": {
+      "reason": "validation_numeric_grounding",
+      "created_at": "2026-12-28T00:05:34.244359Z",
+      "failed_cycles": 2
+    },
+    "800469436c7bbbd7ff747c1422523b68ba964ac3b4e2eba432be407734c06ecc": {
+      "reason": "validation_length",
+      "created_at": "2026-12-28T00:05:34.244359Z",
+      "failed_cycles": 1
+    },
+    "8b92789268bb187985c7e15620d05f93a0ef1eff96048f862bddc9f06dc6a956": {
+      "reason": "insufficient_context",
+      "created_at": "2026-12-28T00:05:34.244359Z"
+    },
     "fa5e4eb39e546e2455d8a4732a99ab0a164a6d3f48ce478c949541d6418ad80a": {
       "reason": "validation_length",
       "created_at": "2026-12-27T23:19:54.272361Z",
@@ -3017,11 +3031,6 @@
     "d9de1a5656d0e99faf912208f17d6b349e6ed4cf794d839383f933280c215bbb": {
       "reason": "insufficient_context",
       "created_at": "2026-12-27T18:35:36.370855Z"
-    },
-    "9af8e2ba75d190a5fd98adc2d95810f0218f4dd1b4c40f837f3a7f27bddea395": {
-      "reason": "validation_numeric_grounding",
-      "created_at": "2026-12-27T17:35:49.846275Z",
-      "failed_cycles": 1
     },
     "3e69a48fca2050060c3ebe3edd4c2a826bfc6d9c549aab6fdd3958fe6531cb91": {
       "reason": "validation_numeric_grounding",
@@ -5002,14 +5011,6 @@
     "5195149ae826ddb7a718372dce978ad53ffd6bd4ff2cedd5e5dfdd360a1f0ed9": {
       "reason": "insufficient_context",
       "created_at": "2026-08-31T00:05:23.640457Z"
-    },
-    "a8211ce3f0aff2dc847e9869ea658d023a8389f783723ceaed7afe81a337234b": {
-      "reason": "insufficient_context",
-      "created_at": "2026-08-30T23:35:25.207848Z"
-    },
-    "5becf13e831b20ca017757040816496ce3f389615430c7c91e68719214c073a6": {
-      "reason": "insufficient_context",
-      "created_at": "2026-08-30T23:35:25.207848Z"
     }
   }
 }
