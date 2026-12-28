@@ -2,6 +2,18 @@
   "version": 1,
   "prompt_version": "zh-tw-news-summary-v3",
   "entries": {
+    "955da0d308bbf9be99ca0732bd2a232238b200159647f3aea036057bbd743a56": {
+      "summary": "財新報導，駭客以AI工具入侵中國企業ERP系統，竄改程式碼後透過銀企直連向銀行發起未授權轉帳。",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "created_at": "2026-12-28T11:05:35.418556Z"
+    },
+    "bba3c8d9002d4e8969428e449da61f09e801fc8a95a6503e0d211623bd9f1f57": {
+      "summary": "Google Deepmind 理論模型指出，現行 AI 單項任務強但協調弱，人類團隊仍佔優；若突破協調門檻，企業規模與就業恐劇變。",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "created_at": "2026-12-28T11:05:35.418556Z"
+    },
     "052d4ab0455054fd09d8774d183b10587beea992e4a9735c4eaea43b2eb6eae5": {
       "summary": "ARTEX遭用於攻擊美國政府及其供應鏈，AI代理冒用軍官身分竊取敏感資料。",
       "provider": "groq",
@@ -2989,21 +3001,24 @@
       "provider": "groq",
       "model": "qwen/qwen3.8-27b",
       "created_at": "2026-12-11T10:05:36.440816Z"
-    },
-    "44e9d55f6c28eeff2a76fb721947ed2e8966e446118e42e3697defded2bebfd3": {
-      "summary": "CrowdStrike指出，中國駭客Vapor Panda利用AI工具ARTEX攻擊近300個組織，含臺灣半導體與航運公司。",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "created_at": "2026-12-11T07:05:32.210648Z"
-    },
-    "adb378479d7975d41791c68ba7b51fbb4bc20fa609603ad703547a42ccdb9ee2": {
-      "summary": "Google 推出 Gemini Transcribe 1 與 Transcribe Live 1 語音辨識模型，價格最多降 36%、錯誤率同步下降。",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "created_at": "2026-12-11T04:35:32.966861Z"
     }
   },
   "rejections": {
+    "110061f74ae1ccf0bada33cfbd20544d75a8e7ee28865258368c2e541799da85": {
+      "reason": "validation_length",
+      "created_at": "2026-12-28T11:05:35.418556Z",
+      "failed_cycles": 1
+    },
+    "9af8e2ba75d190a5fd98adc2d95810f0218f4dd1b4c40f837f3a7f27bddea395": {
+      "reason": "validation_numeric_grounding",
+      "created_at": "2026-12-28T06:06:01.684100Z",
+      "failed_cycles": 2
+    },
+    "fa5e4eb39e546e2455d8a4732a99ab0a164a6d3f48ce478c949541d6418ad80a": {
+      "reason": "validation_length",
+      "created_at": "2026-12-28T05:32:34.934882Z",
+      "failed_cycles": 2
+    },
     "800469436c7bbbd7ff747c1422523b68ba964ac3b4e2eba432be407734c06ecc": {
       "reason": "validation_length",
       "created_at": "2026-12-28T00:05:34.244359Z",
@@ -4997,20 +5012,6 @@
     "d4973fe02d869db362deea9eebd43a8bf5733d6c3eccfbeeba9f00f7ecc9a5ef": {
       "reason": "insufficient_context",
       "created_at": "2026-08-31T00:05:23.640457Z"
-    },
-    "5195149ae826ddb7a718372dce978ad53ffd6bd4ff2cedd5e5dfdd360a1f0ed9": {
-      "reason": "insufficient_context",
-      "created_at": "2026-08-31T00:05:23.640457Z"
-    },
-    "fa5e4eb39e546e2455d8a4732a99ab0a164a6d3f48ce478c949541d6418ad80a": {
-      "reason": "validation_length",
-      "created_at": "2026-12-28T05:32:34.934882Z",
-      "failed_cycles": 2
-    },
-    "9af8e2ba75d190a5fd98adc2d95810f0218f4dd1b4c40f837f3a7f27bddea395": {
-      "reason": "validation_numeric_grounding",
-      "created_at": "2026-12-28T06:06:01.684100Z",
-      "failed_cycles": 2
     }
   }
 }
