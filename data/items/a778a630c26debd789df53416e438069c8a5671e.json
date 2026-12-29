@@ -1,0 +1,59 @@
+{
+  "id": "a778a630c26debd789df53416e438069c8a5671e",
+  "published_at": "2026-12-22T08:00:00Z",
+  "first_seen_at": "2026-12-29T02:05:38.643947Z",
+  "site_id": "official_ai",
+  "site_name": "Official AI Updates",
+  "source": "AWS News",
+  "title": "AWS Organizations 现支持通过多方审批功能保护主要电子邮件地址",
+  "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/multi-party-approval-primary-email",
+  "last_seen_at": "2026-12-29T02:05:38.643947Z",
+  "summary": "AWS Organizations 现支持对组织管理账户主要电子邮件地址的变更请求进行多方审批。到目前为止，只有根用户可以更改此类电子邮件地址，因此根用户凭证持有者可以单独更改该地址。此次发布后，客户可通过具有相应权限的根用户或 IAM 角色发起主要电子邮件地址变更请求，配置由 AWS IAM Identity Center 用户组成的审批团队，并在主要电子邮件地址更新前要求经过多方审批。 通过针对主要电子邮件地址保护启用多方审批功能，发起变更请求的用户将验证该电子邮件地址，随后多方审批流程将自动启动审批会话，并通知审批团队。如果审批团队批准该请求，变更将自动生效；如果团队在 24 小时内未批准，则主要电子邮件地址将保持不变。这种原生 AWS 解决方案会提供所有审批请求和操作的审计跟踪记录，在遵循 AWS 最低权限最佳实践的同时，减少对外部安全工具的依赖。 此功能已在所有 AWS 商业区域推出，不收取任何额外费用。 要了解更多信息，请访问 AWS 多方审批文档 。",
+  "publisher_links": [
+    "https://docs.aws.amazon.com/mpa/latest/userguide/what-is.html"
+  ],
+  "ingress": {
+    "kind": "public_feed",
+    "site_id": "official_ai",
+    "source_id": "aws_news",
+    "name": "AWS News",
+    "feed_url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+  },
+  "publisher": {
+    "schema_version": 1,
+    "publisher_id": "amazon",
+    "name": "AWS",
+    "domain": "aws.amazon.com",
+    "status": "identified",
+    "basis": [
+      "article_host"
+    ],
+    "evidence": {
+      "rss_source_name": null,
+      "rss_source_url": null,
+      "article_url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/multi-party-approval-primary-email",
+      "article_host": "aws.amazon.com",
+      "expected_publisher_id": null,
+      "conflicts": []
+    }
+  },
+  "security_topic": false,
+  "source_policy": {
+    "schema_version": 1,
+    "policy_id": "publisher-governance-v1",
+    "registry_revision": "119206dbb2885bdcf888ed643d981a1e490e08b02a8ce6dce7e289c2942d1d83",
+    "scope_id": "amazon",
+    "publisher_kind": "official",
+    "admission_status": "limited",
+    "source_tier": "official",
+    "source_tier_label": "官方一手源",
+    "source_tier_rank": 0,
+    "allow_general": true,
+    "allow_featured": true,
+    "allow_radar": true,
+    "reason_codes": [
+      "identified_host",
+      "limited_scope"
+    ]
+  }
+}
