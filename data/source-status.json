@@ -4,43 +4,43 @@
     "phases": {
       "inputs": {
         "state": "completed",
-        "duration_ms": 256
+        "duration_ms": 294
       },
       "collect": {
         "state": "completed",
         "google_news_retries": 0,
-        "google_news_failed_attempts": 1,
-        "duration_ms": 20346
+        "google_news_failed_attempts": 3,
+        "duration_ms": 103980
       },
       "opml": {
         "state": "completed",
-        "duration_ms": 1593
+        "duration_ms": 1143
       },
       "preparation": {
         "state": "completed",
-        "duration_ms": 1562
+        "duration_ms": 1874
       },
       "translations": {
         "state": "completed",
         "provider_request_count": 1,
-        "duration_ms": 2308
+        "duration_ms": 1345
       },
       "aggregation": {
         "state": "completed",
-        "duration_ms": 673
+        "duration_ms": 875
       },
       "summaries": {
         "state": "completed",
         "provider_enabled": true,
-        "duration_ms": 4968
+        "duration_ms": 4889
       },
       "payloads": {
         "state": "completed",
-        "duration_ms": 7447
+        "duration_ms": 8629
       },
       "output": {
         "state": "completed",
-        "duration_ms": 12505
+        "duration_ms": 11665
       }
     },
     "output_excludes": [
@@ -48,31 +48,31 @@
       "resolver_cleanup"
     ]
   },
-  "generated_at": "2026-12-30T16:05:35.274065Z",
+  "generated_at": "2026-12-30T16:29:34.048367Z",
   "sites": [
     {
       "site_id": "official_ai",
       "site_name": "官方更新",
       "ok": true,
       "item_count": 409,
-      "duration_ms": 4829,
+      "duration_ms": 4068,
       "error": null,
-      "degraded": false,
-      "degraded_reason": null,
+      "degraded": true,
+      "degraded_reason": "partial_subsource_failure",
       "subsources": [
         {
           "source_id": "openai_news",
           "ok": true,
           "item_count": 103,
           "error": null,
-          "duration_ms": 624,
+          "duration_ms": 705,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
@@ -80,14 +80,14 @@
           "ok": true,
           "item_count": 19,
           "error": null,
-          "duration_ms": 148,
+          "duration_ms": 170,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
@@ -95,14 +95,14 @@
           "ok": true,
           "item_count": 20,
           "error": null,
-          "duration_ms": 127,
+          "duration_ms": 131,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
@@ -110,14 +110,14 @@
           "ok": true,
           "item_count": 20,
           "error": null,
-          "duration_ms": 129,
+          "duration_ms": 78,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
@@ -125,14 +125,14 @@
           "ok": true,
           "item_count": 42,
           "error": null,
-          "duration_ms": 82,
+          "duration_ms": 124,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-10-14T04:44:41.283260Z",
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
@@ -140,14 +140,14 @@
           "ok": true,
           "item_count": 10,
           "error": null,
-          "duration_ms": 162,
+          "duration_ms": 143,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
@@ -155,14 +155,14 @@
           "ok": true,
           "item_count": 10,
           "error": null,
-          "duration_ms": 32,
+          "duration_ms": 36,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
@@ -170,14 +170,14 @@
           "ok": true,
           "item_count": 0,
           "error": null,
-          "duration_ms": 189,
+          "duration_ms": 266,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-11-27T18:35:33.285369Z",
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
@@ -185,14 +185,14 @@
           "ok": true,
           "item_count": 18,
           "error": null,
-          "duration_ms": 309,
+          "duration_ms": 128,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-12-21T20:36:09.629503Z",
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
@@ -200,14 +200,14 @@
           "ok": true,
           "item_count": 2,
           "error": null,
-          "duration_ms": 98,
+          "duration_ms": 83,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-12-03T18:35:39.383276Z",
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
@@ -215,14 +215,14 @@
           "ok": true,
           "item_count": 100,
           "error": null,
-          "duration_ms": 232,
+          "duration_ms": 176,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
@@ -230,14 +230,14 @@
           "ok": true,
           "item_count": 0,
           "error": null,
-          "duration_ms": 238,
+          "duration_ms": 174,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-12-30T15:05:56.012530Z",
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false,
           "recovered_at": "2026-12-30T15:35:37.081566Z"
         },
@@ -246,14 +246,14 @@
           "ok": true,
           "item_count": 11,
           "error": null,
-          "duration_ms": 136,
+          "duration_ms": 158,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-10-27T18:05:39.870087Z",
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
@@ -261,14 +261,14 @@
           "ok": true,
           "item_count": 16,
           "error": null,
-          "duration_ms": 893,
+          "duration_ms": 485,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-11-07T13:05:35.748058Z",
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
@@ -276,14 +276,14 @@
           "ok": true,
           "item_count": 29,
           "error": null,
-          "duration_ms": 901,
+          "duration_ms": 853,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
@@ -291,28 +291,32 @@
           "ok": true,
           "item_count": 9,
           "error": null,
-          "duration_ms": 271,
+          "duration_ms": 311,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-11-18T03:27:29.364116Z",
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
           "source_id": "claude_code_releases",
-          "ok": true,
+          "ok": false,
           "item_count": 0,
-          "error": null,
-          "duration_ms": 258,
+          "error": "fetch_failed",
+          "failure_kind": "http",
+          "http_status": 403,
+          "rate_limit_exhausted": true,
+          "duration_ms": 49,
+          "retry_at": "2026-12-30T16:54:34Z",
           "skipped": false,
           "attempted": true,
-          "last_attempt_ok": true,
-          "consecutive_failures": 0,
-          "first_failure_at": null,
-          "last_failure_at": "2026-12-30T12:36:06.109436Z",
+          "last_attempt_ok": false,
+          "consecutive_failures": 1,
+          "first_failure_at": "2026-12-30T16:29:34.048367Z",
+          "last_failure_at": "2026-12-30T16:29:34.048367Z",
           "last_success_at": "2026-12-30T16:05:35.274065Z",
           "persistent_failure": false,
           "recovered_at": "2026-12-30T13:05:35.758650Z"
@@ -322,14 +326,14 @@
           "ok": true,
           "item_count": 0,
           "error": null,
-          "duration_ms": 92,
+          "duration_ms": 112,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         }
       ],
@@ -337,7 +341,7 @@
       "consecutive_failures": 0,
       "first_failure_at": null,
       "last_failure_at": null,
-      "last_success_at": "2026-12-30T16:05:35.274065Z",
+      "last_success_at": "2026-12-30T16:29:34.048367Z",
       "persistent_failure": false
     },
     {
@@ -345,13 +349,13 @@
       "site_name": "Mistral News",
       "ok": true,
       "item_count": 8,
-      "duration_ms": 129,
+      "duration_ms": 137,
       "error": null,
       "last_attempt_ok": true,
       "consecutive_failures": 0,
       "first_failure_at": null,
       "last_failure_at": null,
-      "last_success_at": "2026-12-30T16:05:35.274065Z",
+      "last_success_at": "2026-12-30T16:29:34.048367Z",
       "persistent_failure": false
     },
     {
@@ -359,13 +363,13 @@
       "site_name": "MCP Blog",
       "ok": true,
       "item_count": 1,
-      "duration_ms": 502,
+      "duration_ms": 454,
       "error": null,
       "last_attempt_ok": true,
       "consecutive_failures": 0,
       "first_failure_at": null,
       "last_failure_at": null,
-      "last_success_at": "2026-12-30T16:05:35.274065Z",
+      "last_success_at": "2026-12-30T16:29:34.048367Z",
       "persistent_failure": false
     },
     {
@@ -373,37 +377,38 @@
       "site_name": "ARC Prize",
       "ok": true,
       "item_count": 1,
-      "duration_ms": 118,
+      "duration_ms": 184,
       "error": null,
       "last_attempt_ok": true,
       "consecutive_failures": 0,
       "first_failure_at": null,
       "last_failure_at": null,
-      "last_success_at": "2026-12-30T16:05:35.274065Z",
+      "last_success_at": "2026-12-30T16:29:34.048367Z",
       "persistent_failure": false
     },
     {
       "site_id": "curated_media",
       "site_name": "精選媒體",
       "ok": true,
-      "item_count": 87,
-      "duration_ms": 6243,
+      "item_count": 67,
+      "duration_ms": 91004,
       "error": null,
       "degraded": true,
       "degraded_reason": "partial_subsource_failure",
       "subsources": [
         {
           "source_id": "the_decoder",
-          "ok": true,
-          "item_count": 10,
-          "error": null,
-          "duration_ms": 485,
+          "ok": false,
+          "item_count": 0,
+          "error": "fetch_failed",
+          "failure_kind": "timeout",
+          "duration_ms": 85077,
           "skipped": false,
           "attempted": true,
-          "last_attempt_ok": true,
-          "consecutive_failures": 0,
-          "first_failure_at": null,
-          "last_failure_at": "2026-12-30T10:05:49.351380Z",
+          "last_attempt_ok": false,
+          "consecutive_failures": 1,
+          "first_failure_at": "2026-12-30T16:29:34.048367Z",
+          "last_failure_at": "2026-12-30T16:29:34.048367Z",
           "last_success_at": "2026-12-30T16:05:35.274065Z",
           "persistent_failure": false,
           "recovered_at": "2026-12-30T10:35:37.114092Z"
@@ -413,14 +418,14 @@
           "ok": true,
           "item_count": 8,
           "error": null,
-          "duration_ms": 105,
+          "duration_ms": 49,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
@@ -428,14 +433,14 @@
           "ok": true,
           "item_count": 6,
           "error": null,
-          "duration_ms": 65,
+          "duration_ms": 58,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
@@ -443,14 +448,14 @@
           "ok": true,
           "item_count": 5,
           "error": null,
-          "duration_ms": 201,
+          "duration_ms": 265,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-12-25T22:05:52.545138Z",
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false,
           "recovered_at": "2026-12-25T22:35:39.025416Z"
         },
@@ -459,28 +464,31 @@
           "ok": true,
           "item_count": 6,
           "error": null,
-          "duration_ms": 142,
+          "duration_ms": 298,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-12-17T15:35:31.889759Z",
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
           "source_id": "reuters_ai_news",
-          "ok": true,
-          "item_count": 10,
-          "error": null,
-          "duration_ms": 469,
+          "ok": false,
+          "item_count": 0,
+          "error": "fetch_failed",
+          "failure_kind": "http",
+          "http_status": 429,
+          "rate_limit_exhausted": true,
+          "duration_ms": 385,
           "skipped": false,
           "attempted": true,
-          "last_attempt_ok": true,
-          "consecutive_failures": 0,
-          "first_failure_at": null,
-          "last_failure_at": "2026-12-30T15:05:56.012530Z",
+          "last_attempt_ok": false,
+          "consecutive_failures": 1,
+          "first_failure_at": "2026-12-30T16:29:34.048367Z",
+          "last_failure_at": "2026-12-30T16:29:34.048367Z",
           "last_success_at": "2026-12-30T16:05:35.274065Z",
           "persistent_failure": false,
           "recovered_at": "2026-12-30T15:35:37.081566Z"
@@ -490,49 +498,46 @@
           "ok": true,
           "item_count": 10,
           "error": null,
-          "duration_ms": 337,
+          "duration_ms": 317,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-12-30T15:05:56.012530Z",
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false,
           "recovered_at": "2026-12-30T15:35:37.081566Z"
         },
         {
           "source_id": "meta_ai_news",
-          "ok": false,
-          "item_count": 0,
-          "error": "fetch_failed",
-          "failure_kind": "http",
-          "http_status": 429,
-          "rate_limit_exhausted": true,
-          "duration_ms": 494,
+          "ok": true,
+          "item_count": 8,
+          "error": null,
+          "duration_ms": 475,
           "skipped": false,
           "attempted": true,
-          "last_attempt_ok": false,
-          "consecutive_failures": 1,
-          "first_failure_at": "2026-12-30T16:05:35.274065Z",
+          "last_attempt_ok": true,
+          "consecutive_failures": 0,
+          "first_failure_at": null,
           "last_failure_at": "2026-12-30T16:05:35.274065Z",
-          "last_success_at": "2026-12-30T15:35:37.081566Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false,
-          "recovered_at": "2026-12-30T15:35:37.081566Z"
+          "recovered_at": "2026-12-30T16:29:34.048367Z"
         },
         {
           "source_id": "deepseek_news",
           "ok": true,
           "item_count": 8,
           "error": null,
-          "duration_ms": 427,
+          "duration_ms": 310,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-12-30T15:05:56.012530Z",
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false,
           "recovered_at": "2026-12-30T15:35:37.081566Z"
         },
@@ -541,29 +546,32 @@
           "ok": true,
           "item_count": 8,
           "error": null,
-          "duration_ms": 456,
+          "duration_ms": 424,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-12-30T15:05:56.012530Z",
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false,
           "recovered_at": "2026-12-30T15:35:37.081566Z"
         },
         {
           "source_id": "epoch_ai_news",
-          "ok": true,
-          "item_count": 8,
-          "error": null,
-          "duration_ms": 246,
+          "ok": false,
+          "item_count": 0,
+          "error": "fetch_failed",
+          "failure_kind": "http",
+          "http_status": 429,
+          "rate_limit_exhausted": true,
+          "duration_ms": 406,
           "skipped": false,
           "attempted": true,
-          "last_attempt_ok": true,
-          "consecutive_failures": 0,
-          "first_failure_at": null,
-          "last_failure_at": "2026-12-30T15:05:56.012530Z",
+          "last_attempt_ok": false,
+          "consecutive_failures": 1,
+          "first_failure_at": "2026-12-30T16:29:34.048367Z",
+          "last_failure_at": "2026-12-30T16:29:34.048367Z",
           "last_success_at": "2026-12-30T16:05:35.274065Z",
           "persistent_failure": false,
           "recovered_at": "2026-12-30T15:35:37.081566Z"
@@ -573,14 +581,14 @@
           "ok": true,
           "item_count": 0,
           "error": null,
-          "duration_ms": 362,
+          "duration_ms": 335,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
@@ -588,14 +596,14 @@
           "ok": true,
           "item_count": 8,
           "error": null,
-          "duration_ms": 2454,
+          "duration_ms": 2606,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         }
       ],
@@ -603,7 +611,7 @@
       "consecutive_failures": 0,
       "first_failure_at": null,
       "last_failure_at": null,
-      "last_success_at": "2026-12-30T16:05:35.274065Z",
+      "last_success_at": "2026-12-30T16:29:34.048367Z",
       "persistent_failure": false
     },
     {
@@ -611,14 +619,14 @@
       "site_name": "LLM Stats 模型查漏",
       "ok": true,
       "item_count": 0,
-      "duration_ms": 2125,
+      "duration_ms": 3945,
       "error": null,
       "empty_reason": "no_recent_allowlisted_models",
       "last_attempt_ok": true,
       "consecutive_failures": 0,
       "first_failure_at": null,
       "last_failure_at": "2026-11-24T19:05:32.937530Z",
-      "last_success_at": "2026-12-30T16:05:35.274065Z",
+      "last_success_at": "2026-12-30T16:29:34.048367Z",
       "persistent_failure": false
     },
     {
@@ -626,13 +634,13 @@
       "site_name": "LLM Rumors 模型分析",
       "ok": true,
       "item_count": 6,
-      "duration_ms": 1405,
+      "duration_ms": 568,
       "error": null,
       "last_attempt_ok": true,
       "consecutive_failures": 0,
       "first_failure_at": null,
       "last_failure_at": null,
-      "last_success_at": "2026-12-30T16:05:35.274065Z",
+      "last_success_at": "2026-12-30T16:29:34.048367Z",
       "persistent_failure": false
     },
     {
@@ -640,38 +648,38 @@
       "site_name": "RuntimeWire AI媒體",
       "ok": true,
       "item_count": 3,
-      "duration_ms": 364,
+      "duration_ms": 253,
       "error": null,
       "last_attempt_ok": true,
       "consecutive_failures": 0,
       "first_failure_at": null,
       "last_failure_at": "2026-12-04T10:35:31.417912Z",
-      "last_success_at": "2026-12-30T16:05:35.274065Z",
+      "last_success_at": "2026-12-30T16:29:34.048367Z",
       "persistent_failure": false
     },
     {
       "site_id": "tw_media",
       "site_name": "台灣媒體",
       "ok": true,
-      "item_count": 46,
-      "duration_ms": 3666,
+      "item_count": 38,
+      "duration_ms": 2619,
       "error": null,
-      "degraded": false,
-      "degraded_reason": null,
+      "degraded": true,
+      "degraded_reason": "partial_subsource_failure",
       "subsources": [
         {
           "source_id": "blocktempo_ai",
           "ok": true,
           "item_count": 8,
           "error": null,
-          "duration_ms": 122,
+          "duration_ms": 111,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
@@ -679,14 +687,14 @@
           "ok": true,
           "item_count": 4,
           "error": null,
-          "duration_ms": 168,
+          "duration_ms": 234,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
@@ -694,14 +702,14 @@
           "ok": true,
           "item_count": 7,
           "error": null,
-          "duration_ms": 891,
+          "duration_ms": 637,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
@@ -709,29 +717,32 @@
           "ok": true,
           "item_count": 8,
           "error": null,
-          "duration_ms": 793,
+          "duration_ms": 614,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-12-29T16:05:48.460796Z",
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false,
           "recovered_at": "2026-12-29T16:25:34.052196Z"
         },
         {
           "source_id": "bnext_news",
-          "ok": true,
-          "item_count": 8,
-          "error": null,
-          "duration_ms": 373,
+          "ok": false,
+          "item_count": 0,
+          "error": "fetch_failed",
+          "failure_kind": "http",
+          "http_status": 429,
+          "rate_limit_exhausted": true,
+          "duration_ms": 436,
           "skipped": false,
           "attempted": true,
-          "last_attempt_ok": true,
-          "consecutive_failures": 0,
-          "first_failure_at": null,
-          "last_failure_at": "2026-12-30T15:05:56.012530Z",
+          "last_attempt_ok": false,
+          "consecutive_failures": 1,
+          "first_failure_at": "2026-12-30T16:29:34.048367Z",
+          "last_failure_at": "2026-12-30T16:29:34.048367Z",
           "last_success_at": "2026-12-30T16:05:35.274065Z",
           "persistent_failure": false,
           "recovered_at": "2026-12-30T15:35:37.081566Z"
@@ -741,14 +752,14 @@
           "ok": true,
           "item_count": 8,
           "error": null,
-          "duration_ms": 202,
+          "duration_ms": 257,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
@@ -756,14 +767,14 @@
           "ok": true,
           "item_count": 3,
           "error": null,
-          "duration_ms": 1117,
+          "duration_ms": 330,
           "skipped": false,
           "attempted": true,
           "last_attempt_ok": true,
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": "2026-11-24T18:05:34.047554Z",
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         }
       ],
@@ -771,7 +782,7 @@
       "consecutive_failures": 0,
       "first_failure_at": null,
       "last_failure_at": null,
-      "last_success_at": "2026-12-30T16:05:35.274065Z",
+      "last_success_at": "2026-12-30T16:29:34.048367Z",
       "persistent_failure": false
     },
     {
@@ -779,7 +790,7 @@
       "site_name": "36Kr AI (Watchlist)",
       "ok": true,
       "item_count": 5,
-      "duration_ms": 441,
+      "duration_ms": 399,
       "error": null,
       "fetch_path": "google_news",
       "degraded": false,
@@ -787,7 +798,7 @@
       "consecutive_failures": 0,
       "first_failure_at": null,
       "last_failure_at": "2026-12-30T15:05:56.012530Z",
-      "last_success_at": "2026-12-30T16:05:35.274065Z",
+      "last_success_at": "2026-12-30T16:29:34.048367Z",
       "persistent_failure": false
     },
     {
@@ -795,13 +806,13 @@
       "site_name": "橘鴉AI早報 (Watchlist)",
       "ok": true,
       "item_count": 5,
-      "duration_ms": 426,
+      "duration_ms": 231,
       "error": null,
       "last_attempt_ok": true,
       "consecutive_failures": 0,
       "first_failure_at": null,
       "last_failure_at": "2026-10-14T16:05:44.503854Z",
-      "last_success_at": "2026-12-30T16:05:35.274065Z",
+      "last_success_at": "2026-12-30T16:29:34.048367Z",
       "persistent_failure": false
     },
     {
@@ -810,7 +821,7 @@
           "ok": true,
           "skipped": false,
           "item_count": 20,
-          "duration_ms": 205,
+          "duration_ms": 300,
           "error": null,
           "source_id": "opmlrss:c39414c568",
           "attempted": true,
@@ -818,14 +829,14 @@
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
           "ok": true,
           "skipped": false,
           "item_count": 100,
-          "duration_ms": 112,
+          "duration_ms": 83,
           "error": null,
           "source_id": "opmlrss:0ea3c11e0b",
           "attempted": true,
@@ -833,14 +844,14 @@
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
           "ok": true,
           "skipped": false,
           "item_count": 100,
-          "duration_ms": 52,
+          "duration_ms": 119,
           "error": null,
           "source_id": "opmlrss:33e649875b",
           "attempted": true,
@@ -848,14 +859,14 @@
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
           "ok": true,
           "skipped": false,
           "item_count": 10,
-          "duration_ms": 1587,
+          "duration_ms": 1135,
           "error": null,
           "source_id": "opmlrss:969629fda3",
           "attempted": true,
@@ -863,14 +874,14 @@
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
           "ok": true,
           "skipped": false,
           "item_count": 10,
-          "duration_ms": 82,
+          "duration_ms": 96,
           "error": null,
           "source_id": "opmlrss:a53c22ca17",
           "attempted": true,
@@ -878,14 +889,14 @@
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
           "ok": true,
           "skipped": false,
           "item_count": 100,
-          "duration_ms": 735,
+          "duration_ms": 869,
           "error": null,
           "source_id": "opmlrss:ebc5cd4677",
           "attempted": true,
@@ -893,14 +904,14 @@
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
           "ok": true,
           "skipped": false,
           "item_count": 1492,
-          "duration_ms": 611,
+          "duration_ms": 854,
           "error": null,
           "source_id": "opmlrss:3ae57466b5",
           "attempted": true,
@@ -908,14 +919,14 @@
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
           "ok": true,
           "skipped": false,
           "item_count": 30,
-          "duration_ms": 418,
+          "duration_ms": 166,
           "error": null,
           "source_id": "opmlrss:d1c587ecba",
           "attempted": true,
@@ -923,14 +934,14 @@
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
           "ok": true,
           "skipped": false,
           "item_count": 10,
-          "duration_ms": 87,
+          "duration_ms": 40,
           "error": null,
           "source_id": "opmlrss:965e5d5db4",
           "attempted": true,
@@ -938,14 +949,14 @@
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         },
         {
           "ok": true,
           "skipped": false,
           "item_count": 50,
-          "duration_ms": 472,
+          "duration_ms": 411,
           "error": null,
           "source_id": "opmlrss:d9ed8f749d",
           "attempted": true,
@@ -953,7 +964,7 @@
           "consecutive_failures": 0,
           "first_failure_at": null,
           "last_failure_at": null,
-          "last_success_at": "2026-12-30T16:05:35.274065Z",
+          "last_success_at": "2026-12-30T16:29:34.048367Z",
           "persistent_failure": false
         }
       ],
@@ -964,7 +975,7 @@
       "ok": true,
       "partial_failures": 0,
       "item_count": 1922,
-      "duration_ms": 4361,
+      "duration_ms": 4073,
       "error": null,
       "feed_count": 10,
       "effective_feed_count": 10,
@@ -976,14 +987,16 @@
       "consecutive_failures": 0,
       "first_failure_at": null,
       "last_failure_at": null,
-      "last_success_at": "2026-12-30T16:05:35.274065Z",
+      "last_success_at": "2026-12-30T16:29:34.048367Z",
       "persistent_failure": false
     }
   ],
   "successful_sites": 12,
   "failed_sites": [],
   "degraded_sites": [
-    "curated_media"
+    "official_ai",
+    "curated_media",
+    "tw_media"
   ],
   "persistent_failure_threshold": 3,
   "persistent_failures": [],
@@ -991,7 +1004,7 @@
     "llm_stats_models"
   ],
   "source_time_health": {
-    "archive_checked": 7590,
+    "archive_checked": 7586,
     "future_before": 5,
     "future_after": 0,
     "corrected": {
@@ -1001,23 +1014,23 @@
     },
     "unresolved_future": {}
   },
-  "fetched_raw_items": 2493,
-  "items_before_topic_filter": 154,
-  "items_in_24h": 135,
+  "fetched_raw_items": 2465,
+  "items_before_topic_filter": 156,
+  "items_in_24h": 137,
   "translations": {
     "enabled": true,
     "primary_provider": "gemini",
     "model": "gemini-3.5-flash-lite",
-    "candidate_count": 12,
+    "candidate_count": 6,
     "request_count": 1,
-    "translated_count": 12,
+    "translated_count": 6,
     "failed_count": 0,
     "negative_cache_hits": 0,
     "request_timeout_seconds": 45,
     "total_budget_seconds": 120,
     "max_requests": 6,
     "provider_used": "gemini",
-    "cache_hits": 132,
+    "cache_hits": 140,
     "candidate_limit": 80,
     "pending_titles": 0,
     "oldest_pending_title_age_seconds": null,
@@ -1043,7 +1056,7 @@
         "effective_feed_url": "https://blog.google/technology/ai/rss/",
         "ok": true,
         "item_count": 20,
-        "duration_ms": 205,
+        "duration_ms": 300,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -1058,7 +1071,7 @@
         "effective_feed_url": "https://deepmind.google/blog/rss.xml",
         "ok": true,
         "item_count": 100,
-        "duration_ms": 112,
+        "duration_ms": 83,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -1073,7 +1086,7 @@
         "effective_feed_url": "https://huggingface.co/blog/feed.xml",
         "ok": true,
         "item_count": 100,
-        "duration_ms": 52,
+        "duration_ms": 119,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -1088,7 +1101,7 @@
         "effective_feed_url": "https://www.infoq.cn/feed",
         "ok": true,
         "item_count": 10,
-        "duration_ms": 1587,
+        "duration_ms": 1135,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -1103,7 +1116,7 @@
         "effective_feed_url": "https://news.microsoft.com/source/topics/ai/feed/",
         "ok": true,
         "item_count": 10,
-        "duration_ms": 82,
+        "duration_ms": 96,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -1118,7 +1131,7 @@
         "effective_feed_url": "https://developer.nvidia.com/blog/category/generative-ai/feed/",
         "ok": true,
         "item_count": 100,
-        "duration_ms": 735,
+        "duration_ms": 869,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -1133,7 +1146,7 @@
         "effective_feed_url": "https://openai.com/news/rss.xml",
         "ok": true,
         "item_count": 1492,
-        "duration_ms": 611,
+        "duration_ms": 854,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -1148,7 +1161,7 @@
         "effective_feed_url": "https://simonwillison.net/atom/everything/",
         "ok": true,
         "item_count": 30,
-        "duration_ms": 418,
+        "duration_ms": 166,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -1163,7 +1176,7 @@
         "effective_feed_url": "https://www.wired.com/feed/tag/ai/latest/rss",
         "ok": true,
         "item_count": 10,
-        "duration_ms": 87,
+        "duration_ms": 40,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -1178,7 +1191,7 @@
         "effective_feed_url": "https://baoyu.io/feed.xml",
         "ok": true,
         "item_count": 50,
-        "duration_ms": 472,
+        "duration_ms": 411,
         "error": null,
         "skipped": false,
         "skip_reason": null,
@@ -1191,10 +1204,10 @@
     "provider": "groq",
     "model": "qwen/qwen3.8-27b",
     "enabled": true,
-    "cache_hits": 22,
-    "generated": 2,
+    "cache_hits": 23,
+    "generated": 0,
     "failed": 0,
-    "first_pass_success": 2,
+    "first_pass_success": 0,
     "first_pass_failed": 0,
     "repair_attempts": 0,
     "repair_success": 0,
@@ -1203,9 +1216,9 @@
     "repeated_repair_skips": 0,
     "final_failure_reasons": {},
     "rejection_cache_hits": 4,
-    "ineligible": 39,
+    "ineligible": 41,
     "max_new": 6,
-    "eligible_without_ai_summary": 72
+    "eligible_without_ai_summary": 73
   },
   "reader_excerpts": {
     "attempted": 0,
@@ -1232,27 +1245,27 @@
   "brief_events": {
     "recovery_mode": "none",
     "errors": [],
-    "candidate_article_count": 136,
-    "root_count": 135,
-    "expired_count": 5,
+    "candidate_article_count": 138,
+    "root_count": 137,
+    "expired_count": 6,
     "context_attachment_count": 0,
-    "unresolved_count": 7495,
-    "state_bytes": 2882602,
+    "unresolved_count": 7492,
+    "state_bytes": 2872198,
     "capacity_warning": false
   },
   "brief_selection": {
-    "candidate_count": 135,
+    "candidate_count": 137,
     "eligible_count": 1,
     "selected_count": 1,
-    "below_gate_count": 134,
+    "below_gate_count": 136,
     "diversity_or_limit_count": 0,
-    "max_score": 0.5037,
+    "max_score": 0.4993,
     "max_source_count": 1,
     "score_gate": null,
     "empty_reason": null,
     "rejection_counts": {
-      "no_current_qualified_article": 128,
-      "outside_reader_window": 5,
+      "no_current_qualified_article": 129,
+      "outside_reader_window": 6,
       "incomplete_evidence": 1
     },
     "selection_policy": "impact-v6.8-data-use",
@@ -2513,20 +2526,24 @@
       [
         1798646735,
         0
+      ],
+      [
+        1798648174,
+        0
       ]
     ],
     "last_7d": {
-      "observed": 313,
+      "observed": 314,
       "empty": 182,
       "unavailable": 0,
-      "empty_percent": 58.15,
+      "empty_percent": 57.96,
       "partial": true
     },
     "last_14d": {
-      "observed": 313,
+      "observed": 314,
       "empty": 182,
       "unavailable": 0,
-      "empty_percent": 58.15,
+      "empty_percent": 57.96,
       "partial": true
     },
     "empty_seconds": 0,
@@ -2534,15 +2551,15 @@
   },
   "news_quality": {
     "schema_version": 1,
-    "generated_at": "2026-12-30T16:05:35.274065Z",
+    "generated_at": "2026-12-30T16:29:34.048367Z",
     "counts": {
-      "fetched_raw_records": 2493,
-      "window_raw_records": 165,
-      "current_records": 156,
-      "unique_articles": 156,
-      "public_raw_pool_articles": 154,
-      "ai_pool_articles": 135,
-      "events": 135,
+      "fetched_raw_records": 2465,
+      "window_raw_records": 167,
+      "current_records": 158,
+      "unique_articles": 158,
+      "public_raw_pool_articles": 156,
+      "ai_pool_articles": 137,
+      "events": 137,
       "selected_events": 1,
       "same_url_version_groups": 7,
       "superseded_records": 9,
@@ -2551,15 +2568,15 @@
       "summary_stale_preview": 0,
       "summary_stale_preview_visible": 0,
       "summary_placeholder": 0,
-      "events_single_publisher": 90,
-      "events_without_identified_publisher": 45,
+      "events_single_publisher": 91,
+      "events_without_identified_publisher": 46,
       "duplicate_event_id_count": 0,
       "articles_in_multiple_active_events": 0,
       "high_impact_review_leads": 2
     },
     "event_generation_status": "ready",
     "source_health": {
-      "generated_at": "2026-12-30T16:05:35.274065Z",
+      "generated_at": "2026-12-30T16:29:34.048367Z",
       "scope": "top_level_source_groups",
       "success_rate": 1.0,
       "sources": [
@@ -2569,7 +2586,7 @@
           "item_count": 409,
           "error": null,
           "latest_published_at": "2026-12-30T16:00:00Z",
-          "latest_observed_at": "2026-12-30T16:05:35.274065Z",
+          "latest_observed_at": "2026-12-30T16:29:34.048367Z",
           "observation_age_seconds": 0
         },
         {
@@ -2596,16 +2613,16 @@
           "item_count": 1,
           "error": null,
           "latest_published_at": "2026-12-04T00:00:00Z",
-          "latest_observed_at": "2026-12-30T16:05:35.274065Z",
+          "latest_observed_at": "2026-12-30T16:29:34.048367Z",
           "observation_age_seconds": 0
         },
         {
           "site_id": "curated_media",
           "ok": true,
-          "item_count": 87,
+          "item_count": 67,
           "error": null,
-          "latest_published_at": "2026-12-30T15:27:29Z",
-          "latest_observed_at": "2026-12-30T16:05:35.274065Z",
+          "latest_published_at": "2026-12-30T16:04:00Z",
+          "latest_observed_at": "2026-12-30T16:29:34.048367Z",
           "observation_age_seconds": 0
         },
         {
@@ -2615,7 +2632,7 @@
           "error": null,
           "latest_published_at": "2026-12-22T00:00:00Z",
           "latest_observed_at": "2026-12-28T23:35:34.070617Z",
-          "observation_age_seconds": 145801.203448
+          "observation_age_seconds": 147239.97775
         },
         {
           "site_id": "llm_rumors",
@@ -2623,7 +2640,7 @@
           "item_count": 6,
           "error": null,
           "latest_published_at": "2026-12-30T00:00:00Z",
-          "latest_observed_at": "2026-12-30T16:05:35.274065Z",
+          "latest_observed_at": "2026-12-30T16:29:34.048367Z",
           "observation_age_seconds": 0
         },
         {
@@ -2632,16 +2649,16 @@
           "item_count": 3,
           "error": null,
           "latest_published_at": "2026-12-30T07:54:51Z",
-          "latest_observed_at": "2026-12-30T16:05:35.274065Z",
+          "latest_observed_at": "2026-12-30T16:29:34.048367Z",
           "observation_age_seconds": 0
         },
         {
           "site_id": "tw_media",
           "ok": true,
-          "item_count": 46,
+          "item_count": 38,
           "error": null,
-          "latest_published_at": "2026-12-30T12:11:52Z",
-          "latest_observed_at": "2026-12-30T16:05:35.274065Z",
+          "latest_published_at": "2026-12-30T16:24:00Z",
+          "latest_observed_at": "2026-12-30T16:29:34.048367Z",
           "observation_age_seconds": 0
         },
         {
@@ -2650,7 +2667,7 @@
           "item_count": 5,
           "error": null,
           "latest_published_at": "2026-12-29T08:14:00Z",
-          "latest_observed_at": "2026-12-30T16:05:35.274065Z",
+          "latest_observed_at": "2026-12-30T16:29:34.048367Z",
           "observation_age_seconds": 0
         },
         {
@@ -2659,7 +2676,7 @@
           "item_count": 5,
           "error": null,
           "latest_published_at": "2026-12-30T01:28:59Z",
-          "latest_observed_at": "2026-12-30T16:05:35.274065Z",
+          "latest_observed_at": "2026-12-30T16:29:34.048367Z",
           "observation_age_seconds": 0
         },
         {
@@ -2668,7 +2685,7 @@
           "item_count": 1922,
           "error": null,
           "latest_published_at": "2026-12-30T12:44:22Z",
-          "latest_observed_at": "2026-12-30T16:05:35.274065Z",
+          "latest_observed_at": "2026-12-30T16:29:34.048367Z",
           "observation_age_seconds": 0
         }
       ]
@@ -2680,7 +2697,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-29T15:35:53.317566Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -2694,31 +2711,12 @@
         ]
       },
       {
-        "article_id": "52d07310f743fb903d503c4bf3131995f41116a7",
-        "url": "https://www.cnbc.com/investingclub/2026/12/29/cyber-stocks-up-on-alphabet-ai-breach-next-moves-on-anthropic-spacex.html",
-        "fetch_observed": true,
-        "archived": true,
-        "first_seen_at": "2026-12-29T17:05:51.467441Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
-        "in_window": true,
-        "in_raw_pool": true,
-        "in_ai_pool": true,
-        "superseded_by": null,
-        "event_ids": [
-          "be1_87ee5a685e1683b1449a0206"
-        ],
-        "aggregation_status": "aggregated",
-        "reason_codes": [
-          "no_core_event"
-        ]
-      },
-      {
         "article_id": "f9267b8f8cfa6af856eb985d7448761b77ffa8d6",
         "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-29T17:05:51.467441Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -2737,7 +2735,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-29T17:05:51.467441Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -2754,7 +2752,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-29T18:36:02.092543Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -2773,7 +2771,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-29T21:05:51.196271Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -2792,7 +2790,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-29T21:05:51.196271Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": false,
@@ -2811,7 +2809,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-29T22:05:40.470215Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -2830,7 +2828,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-29T22:36:07.023645Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -2849,7 +2847,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-29T23:05:41.112518Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -2868,7 +2866,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-29T23:05:41.112518Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -2887,7 +2885,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-29T23:05:41.112518Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -2906,7 +2904,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-29T23:05:41.112518Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -2925,7 +2923,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-29T23:05:41.112518Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -2944,7 +2942,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-29T23:05:41.112518Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -2963,7 +2961,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-29T23:05:41.112518Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -2982,7 +2980,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-29T23:35:50.751355Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3001,7 +2999,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T00:05:35.868898Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3020,7 +3018,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T00:05:35.868898Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3039,7 +3037,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T00:35:41.925612Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3058,7 +3056,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T00:35:41.925612Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3077,7 +3075,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T01:05:35.333928Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3096,7 +3094,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T01:24:01.527215Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3115,7 +3113,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T02:05:37.860430Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": false,
         "in_ai_pool": false,
@@ -3138,7 +3136,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T02:05:37.860430Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": false,
@@ -3157,7 +3155,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T02:05:37.860430Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": false,
@@ -3176,7 +3174,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T03:05:33.753344Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": false,
@@ -3195,7 +3193,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T03:20:18.197707Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3214,7 +3212,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T03:20:18.197707Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3233,7 +3231,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T03:20:18.197707Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3252,7 +3250,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T04:05:35.488882Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3271,7 +3269,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T04:05:35.488882Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3290,7 +3288,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T04:05:35.488882Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3309,7 +3307,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T04:05:35.488882Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3328,7 +3326,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T04:35:36.748253Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3347,7 +3345,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T04:35:36.748253Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3366,7 +3364,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T04:35:36.748253Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3385,7 +3383,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T04:35:36.748253Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3404,7 +3402,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T05:35:34.677241Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3423,7 +3421,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T06:35:37.623905Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3442,7 +3440,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T07:05:32.494102Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3461,7 +3459,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T07:05:32.494102Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3480,7 +3478,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T08:05:36.367450Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": false,
@@ -3499,7 +3497,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T08:05:36.367450Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3518,7 +3516,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T08:05:36.367450Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3537,7 +3535,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T08:34:24.435144Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3556,7 +3554,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T08:34:24.435144Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3575,7 +3573,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T09:05:40.374634Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3594,7 +3592,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T09:05:40.374634Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3613,7 +3611,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T09:35:37.139980Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": false,
@@ -3631,7 +3629,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T09:35:37.139980Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3650,7 +3648,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T10:05:49.351380Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": false,
@@ -3666,7 +3664,7 @@
       {
         "article_id": "1c666d69be1138acff5cc467a135fab7733b5aec",
         "url": "https://the-decoder.com/someone-may-have-proved-part-of-the-grand-unified-theory-of-mathematics-with-ai",
-        "fetch_observed": true,
+        "fetch_observed": false,
         "archived": true,
         "first_seen_at": "2026-12-29T19:35:38.068132Z",
         "last_seen_at": "2026-12-30T16:05:35.274065Z",
@@ -3685,7 +3683,7 @@
       {
         "article_id": "115ba3695dff456e7ad013d1d216a48711e21b3b",
         "url": "https://the-decoder.com/alphabet-calls-the-gemini-code-theft-material-but-wont-say-whether-model-weights-were-stolen-too",
-        "fetch_observed": true,
+        "fetch_observed": false,
         "archived": true,
         "first_seen_at": "2026-12-30T10:35:37.114092Z",
         "last_seen_at": "2026-12-30T16:05:35.274065Z",
@@ -3704,7 +3702,7 @@
       {
         "article_id": "e0ec1347dc2fecbd187ca933aeb6df0592b47344",
         "url": "https://the-decoder.com/meta-ai-chief-alexandr-wang-says-his-remarks-about-humans-being-so-stupid-that-ai-will-replace-them-were-a-thought-experiment",
-        "fetch_observed": true,
+        "fetch_observed": false,
         "archived": true,
         "first_seen_at": "2026-12-30T10:35:37.114092Z",
         "last_seen_at": "2026-12-30T16:05:35.274065Z",
@@ -3726,7 +3724,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T10:35:37.114092Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3745,7 +3743,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T10:35:37.114092Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3764,7 +3762,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T11:05:39.196169Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3783,7 +3781,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T11:05:39.196169Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3802,7 +3800,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T11:05:39.196169Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3818,7 +3816,7 @@
       {
         "article_id": "9c8e8cf1379a2e79cc38c53e2d83a42df22dd0e9",
         "url": "https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6",
-        "fetch_observed": true,
+        "fetch_observed": false,
         "archived": true,
         "first_seen_at": "2026-12-30T11:35:51.817074Z",
         "last_seen_at": "2026-12-30T16:05:35.274065Z",
@@ -3840,7 +3838,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T11:35:51.817074Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3859,7 +3857,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T12:05:37.875722Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3878,7 +3876,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T12:36:06.109436Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3897,7 +3895,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T12:36:06.109436Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3916,7 +3914,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T12:36:06.109436Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3935,7 +3933,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T12:36:06.109436Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3954,7 +3952,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T12:36:06.109436Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3973,7 +3971,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T12:36:06.109436Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -3992,7 +3990,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T13:05:35.758650Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -4011,7 +4009,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T13:05:35.758650Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -4030,7 +4028,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T13:05:35.758650Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": false,
@@ -4046,7 +4044,7 @@
       {
         "article_id": "731077c42625cd88abc77475d1d7adb00c0c024b",
         "url": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits",
-        "fetch_observed": true,
+        "fetch_observed": false,
         "archived": true,
         "first_seen_at": "2026-12-30T13:35:37.886981Z",
         "last_seen_at": "2026-12-30T16:05:35.274065Z",
@@ -4068,7 +4066,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T14:05:45.993507Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -4087,7 +4085,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T14:35:40.378266Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -4103,7 +4101,7 @@
       {
         "article_id": "6aee8585f5857a006eea67676719b05645bed1ec",
         "url": "https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds",
-        "fetch_observed": true,
+        "fetch_observed": false,
         "archived": true,
         "first_seen_at": "2026-12-30T15:05:56.012530Z",
         "last_seen_at": "2026-12-30T16:05:35.274065Z",
@@ -4125,7 +4123,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-29T20:13:57.522463Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -4141,7 +4139,7 @@
       {
         "article_id": "4dca267d044db0fb77154abe9e4cbf9cb334ddc3",
         "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1BRjhITkZQVzhoS1VJWVoxMlNobmd5WkJlZ3FsYnIzMDFrRU9nYkVHWEc5b0l4dTJzY29KTGhFQlRMa0hjTTY2SGFjUkdNQ3I1YWNUWDFnellYdkN2REhSb3lJaDVWdHkxUWltcFhDZw?oc=5",
-        "fetch_observed": true,
+        "fetch_observed": false,
         "archived": true,
         "first_seen_at": "2026-12-30T01:05:35.333928Z",
         "last_seen_at": "2026-12-30T16:05:35.274065Z",
@@ -4163,7 +4161,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T01:24:01.527215Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -4182,7 +4180,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T02:05:37.860430Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -4201,7 +4199,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T02:05:37.860430Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -4220,7 +4218,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T04:05:35.488882Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -4236,7 +4234,7 @@
       {
         "article_id": "b9915ce7de43cdac4252eb0d8d7c5da6e0e30edf",
         "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQXy1MODh0aWJQUFNaU2c1Uy0xbkJDRGctWWtKV0tXb2xDSE41c0Z3RWtvMURmUGlWUXFzN1Y0RXBoRTd6aFZNa1JJald2SU9vX2p3Qm5QdmZrODh4THhyWjM4bUNLdURTbGszN29mU1JZTi0wNTNtLS1QS1lkWTRCMTNXNE4?oc=5",
-        "fetch_observed": true,
+        "fetch_observed": false,
         "archived": true,
         "first_seen_at": "2026-12-30T04:05:35.488882Z",
         "last_seen_at": "2026-12-30T16:05:35.274065Z",
@@ -4255,7 +4253,7 @@
       {
         "article_id": "fba4c9482b23c4f5bb877b009f518d0482807d74",
         "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFA3TlM0dEpHVUZoLXJSMENMYUhiRFA0a3ZlZ0pSM28tNGtLeWJ0elFBLUZKQ09lbzdMcHJSei1sVkt4SzZhN0ZKbWdBc0FrMzlOT0ZaaA?oc=5",
-        "fetch_observed": true,
+        "fetch_observed": false,
         "archived": true,
         "first_seen_at": "2026-12-30T05:05:36.577436Z",
         "last_seen_at": "2026-12-30T16:05:35.274065Z",
@@ -4274,7 +4272,7 @@
       {
         "article_id": "97322994361ef6692d41447848b26c4421553f0a",
         "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5Wci0yX2I0Vjl2aEYzNEJyU0ExRjEtNUd5NG9hcGFZdkVneEJlX0hoZ3dKb0tmZ2dCTUtrbWtpUUF2dzBNTzc1ZW9TMF9XV1ViZVlHZldpRkE?oc=5",
-        "fetch_observed": true,
+        "fetch_observed": false,
         "archived": true,
         "first_seen_at": "2026-12-30T05:35:34.677241Z",
         "last_seen_at": "2026-12-30T16:05:35.274065Z",
@@ -4293,7 +4291,7 @@
       {
         "article_id": "2f23ea532111588aad778e997fb77bec8c3402b0",
         "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBONzI4TU5JSkR1ekp3bTdvMVRTWHlxVGZ2SnpXeS1BaEFFQUhSOW5oS0FyaHJyRkxuV0h0akxVcEtUc0Rhd3BKTmM4OWVFRUlIRlFLdl9kVW43NWU4elhjYWtyc3dsbGQ2eDZNR2ZsSzdVSjdWMFFDc1Z3?oc=5",
-        "fetch_observed": true,
+        "fetch_observed": false,
         "archived": true,
         "first_seen_at": "2026-12-30T11:35:51.817074Z",
         "last_seen_at": "2026-12-30T16:05:35.274065Z",
@@ -4315,7 +4313,7 @@
         "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T00:35:41.925612Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": false,
         "in_ai_pool": false,
@@ -4327,6 +4325,272 @@
         "reason_codes": [
           "no_core_event",
           "superseded_article_version"
+        ]
+      },
+      {
+        "article_id": "852eb52647b970f4990b2e9b1edf9a277677c930",
+        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPbUxBTk42UXJ6aEpXQVY2VEZwU1JreHNsaGZRUkt3MG8tSUNBTEZVOGZJOGFWSnllZTItYkhyLXdKZXpjSHVTdHUzQ2RNUVNOaGFKVUJKMHhna21WUU9QM0k3TVhCbDV1UU14SHR6RHZ6RVdJakpWSFBEZUxCMVg5X3dFU2syajRSZlE3QVFtZ2UyQm1fa3VzUFkwTXM?oc=5",
+        "fetch_observed": false,
+        "archived": true,
+        "first_seen_at": "2026-12-29T18:05:39.825966Z",
+        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "in_window": true,
+        "in_raw_pool": true,
+        "in_ai_pool": true,
+        "superseded_by": null,
+        "event_ids": [
+          "be1_e3ae967e2e4d86057b9ad4e1"
+        ],
+        "aggregation_status": "aggregated",
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      {
+        "article_id": "fdbe15bd9074f4306cbda49ee5778d68b2dacaf5",
+        "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy?oc=5",
+        "fetch_observed": false,
+        "archived": true,
+        "first_seen_at": "2026-12-29T18:05:39.825966Z",
+        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "in_window": true,
+        "in_raw_pool": true,
+        "in_ai_pool": true,
+        "superseded_by": null,
+        "event_ids": [
+          "be1_fadf1cb2be01badad7381e3e"
+        ],
+        "aggregation_status": "aggregated",
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      {
+        "article_id": "4d23f37caab00607b0893f2d941590599a8bd311",
+        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTEd1ZGJyaTBFdUxJMlFyZVBPWE9SNDAxWTAtbHlmdXF0X1FXVE5ZT0VDRllQS2FzXzRGMnFzYmpIdENnazlUSzFJdTg4NW1PQW0wRmNxWm5BaDZNa0tlYTNLQ3dUVVpWZ1JPbmpOMFpGQ0laNkVsc3RLbTRmN0FIbjhzY1lUZlZrOW9Dd3BKRWk0a3RUYnVTaDRjYjdNUDMtUzZYVXBkR3Y?oc=5",
+        "fetch_observed": false,
+        "archived": true,
+        "first_seen_at": "2026-12-29T22:36:07.023645Z",
+        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "in_window": true,
+        "in_raw_pool": true,
+        "in_ai_pool": true,
+        "superseded_by": null,
+        "event_ids": [
+          "be1_cb80efe4bf152a1cd3596338"
+        ],
+        "aggregation_status": "aggregated",
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      {
+        "article_id": "b70d28560349b7911e957fe95f4b8a8b5ba8c2da",
+        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNRHJfTTlVbzFzRXJhN1dWVm1UVGd3enN4MVpFWlE0SUVjTmZCQTFfMDhfWlktUW9wT3R5MjNFTVRldVc5LXVfQnV5NVlZTjljRTE3b1Q1QXo3QkhBTXlNeWZCSkZGSEg4WTY2SWNrX3gwTFVkQ3I1aHBobWxsNmdpXzhFa2ZkcksydmkycHJ1RENWbkhkRldnS0JySHotT3JNcTFIbExPT09pVnktSktGZ0NSWG84Vmd3ZmJBa3FtNC0?oc=5",
+        "fetch_observed": false,
+        "archived": true,
+        "first_seen_at": "2026-12-30T08:34:24.435144Z",
+        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "in_window": true,
+        "in_raw_pool": true,
+        "in_ai_pool": true,
+        "superseded_by": null,
+        "event_ids": [
+          "be1_bbcae9401ff3620abd7f49c1"
+        ],
+        "aggregation_status": "aggregated",
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      {
+        "article_id": "ab463b476843fa87072b88cb483a7e15337ec793",
+        "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOR0NmMFBDM1RTOXhBVzdDWF9tMXg4cUpyNEF5Z3ZyVnJxamt5TlRablhnbW5EZGU5SXNfWjg1OHJwTTF5eHNyVVdrY1VOa3JPNzZxUEVMTVhadzVvbnpDVWQwZlpnQWoxY2dLTkJVN1p1c3g5dDJ0bU5PRkM4TV9OQ3V4TDJxbG9KR0htVDNnejFzZ01iRzNRTVZFa2RvOHVaMjYtLTNSZjg5VHBzdEhuUnpGaWJMeE1uY3Jja250eC11cGNYLW04bFlXM0JaQQ?oc=5",
+        "fetch_observed": false,
+        "archived": true,
+        "first_seen_at": "2026-12-30T13:05:35.758650Z",
+        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "in_window": true,
+        "in_raw_pool": true,
+        "in_ai_pool": true,
+        "superseded_by": null,
+        "event_ids": [
+          "be1_3c4df6e9289c837a4d9cf0a1"
+        ],
+        "aggregation_status": "aggregated",
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      {
+        "article_id": "dc20ab24fe108d158489f7fa13d61ae0a1efa57b",
+        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSUNzMklHNWJyVVlWSDlTbFdhYXpCSUdsOEd2M0dzRzdWQ2Y5WkFLWGNYc3o2VENDQzdKVUI3R3BjYWtYeldFVk14c01OdU9UTWdHV05MRnVvSDV3WW1vLXM2ZTJ1bUk3d0xuUWExZGtLRFRWZE5OSjlLTi1FUkVicUx1ZXBVWkJUaWVLbHZac0w2bkxBR05ZdmkwUVZpNkUxcW5XTkpOVXJTdzRkd1o5M18zVzIxQQ?oc=5",
+        "fetch_observed": false,
+        "archived": true,
+        "first_seen_at": "2026-12-30T13:05:35.758650Z",
+        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "in_window": true,
+        "in_raw_pool": true,
+        "in_ai_pool": true,
+        "superseded_by": null,
+        "event_ids": [
+          "be1_b6bbaaa6c1383f0a0ba61a5c"
+        ],
+        "aggregation_status": "aggregated",
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      {
+        "article_id": "3210375cd2f684184dea5d6d3f0c32ed165d2593",
+        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQVlZ4ekw3R0NpbU1BcWFjcmRmejdXdDVyQ29JTDdBYTJoN3pycDNhcFhYZUh0cXZFVTNYU3ctc2VaX0FfQWxmVmIwU1dYTDNZNGlSY1NLcjRNcjdvVjVjb18wZmxicldNR2doWUk3ZU1fTDU4QmpxU21TMVI2aXZ4ZTd2MlpaY1NTeEMwOG14XzlMal9RNndsLS1vSG96V3Fpcy1abnpLQ1g?oc=5",
+        "fetch_observed": false,
+        "archived": true,
+        "first_seen_at": "2026-12-30T14:05:45.993507Z",
+        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "in_window": true,
+        "in_raw_pool": true,
+        "in_ai_pool": true,
+        "superseded_by": null,
+        "event_ids": [
+          "be1_fdcd73623ae522d3be64f506"
+        ],
+        "aggregation_status": "aggregated",
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      {
+        "article_id": "5ae6f56fba45f8f2a5fc1e115860d30ade7ed99a",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTWZ0LUpLNE11bGl0Qm1kLUktMUhORGNkUERseUJkdTJHc0ZmZERaOHQzMThScE9ZeFZRbXdEWnQtU0l0a2N1NnlkU0w4aENmX0ZVN0FsZjNIaDJNNFlYTzAwUDlZUTYtY1puSHdZWWVUOE9Ic19Qb0VGZnByVTl1WEhmNHEzUTNWRF9QWklkU3VwRVVLenVuaVJ2M0hlS09fVjI5SGZGQXIzLVNrYTlURQ?oc=5",
+        "fetch_observed": false,
+        "archived": true,
+        "first_seen_at": "2026-12-30T15:35:37.081566Z",
+        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "in_window": true,
+        "in_raw_pool": true,
+        "in_ai_pool": true,
+        "superseded_by": null,
+        "event_ids": [
+          "be1_c3bf9f2527537e84d2c23786"
+        ],
+        "aggregation_status": "aggregated",
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      {
+        "article_id": "ed49a8a208a5cc7d82ef9786f0574b8d0c0a4278",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOajdZaFhOSEtocGVZVGZwN3FscTVOLXJOcWlhUnpLQVVVLWQyRFBVVFFDaWhyUjBJRGZkM1YxQjMxQTk2OGhTSFlfZDdIMmlQQkM3YXdDaEg1MVc4c2FVZm5KNi10c3pVOWZ4dzdtVmxtODRRTGN0YkQwcVpQTjdmdTFIMkRPVnJsXzBQd002eGItQQ?oc=5",
+        "fetch_observed": true,
+        "archived": true,
+        "first_seen_at": "2026-12-30T15:35:37.081566Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
+        "in_window": true,
+        "in_raw_pool": true,
+        "in_ai_pool": true,
+        "superseded_by": null,
+        "event_ids": [
+          "be1_50041322bfce13c6471de8f4"
+        ],
+        "aggregation_status": "aggregated",
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      {
+        "article_id": "64a318b9cd611d14ac0eb558b7d94bd5748617aa",
+        "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026",
+        "fetch_observed": true,
+        "archived": true,
+        "first_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
+        "in_window": true,
+        "in_raw_pool": true,
+        "in_ai_pool": true,
+        "superseded_by": null,
+        "event_ids": [
+          "be1_1872705397ebdfcdc07f156e"
+        ],
+        "aggregation_status": "aggregated",
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      {
+        "article_id": "dc6853153fb4a11b81735405fcb07e050acc181e",
+        "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs",
+        "fetch_observed": true,
+        "archived": true,
+        "first_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
+        "in_window": true,
+        "in_raw_pool": false,
+        "in_ai_pool": false,
+        "superseded_by": null,
+        "event_ids": [],
+        "aggregation_status": "not_in_event_projection",
+        "reason_codes": [
+          "ai_relevance_below_floor",
+          "out_of_scope",
+          "tutorial_title_pattern"
+        ]
+      },
+      {
+        "article_id": "b93b05af4afd948f8c0766fcac4a3a8b22a6dab5",
+        "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNWTdaVmd4RzI4R0ZPQkZrenJlenlXRllCVndsVmE3ZEVGMEU4MERQTzBJRkZLM280SENmbUctS2FBT1dlRDdqY0JpbmtmLWhDaFZjYjFlcWt3QU8wa2hYVktfdlAzcC1Cb3FpcE5YaHJXRUtLNzVLUUpJQ3FtbDJ0WGtMckJkejUwQVNUXzFkOXdtSlN1QndGV09pdw?oc=5",
+        "fetch_observed": false,
+        "archived": true,
+        "first_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "in_window": true,
+        "in_raw_pool": true,
+        "in_ai_pool": true,
+        "superseded_by": null,
+        "event_ids": [
+          "be1_d182289e6a4e01d451dd0426"
+        ],
+        "aggregation_status": "aggregated",
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      {
+        "article_id": "710c937e4c427112808c21ddfa67c7a55cf18436",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQUE9ZTW5KMUlscERDYjZKN21rQk5HRDlLWnRjUXhHeWsxVEdpaTJYUlR0UVNtc3ljRjVSZGZUUnBiaTM5V1pyU25ieXIxQndaRV94QzhRRWlCOTVGbjVNMW51UnZ0VmZ0UFdiMDYyVW9vRTFGMmFLczFSWGlmdDdBaHlBQWF3b1NmbVlyYmZTZ0JLUldXc2pNQjVHSkExOE9zZ0Fz?oc=5",
+        "fetch_observed": true,
+        "archived": true,
+        "first_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
+        "in_window": true,
+        "in_raw_pool": true,
+        "in_ai_pool": true,
+        "superseded_by": null,
+        "event_ids": [
+          "be1_cf51dd1f61d8aea01aec5808"
+        ],
+        "aggregation_status": "aggregated",
+        "reason_codes": [
+          "no_core_event"
+        ]
+      },
+      {
+        "article_id": "19c979eb6441c0cb1496df431d27870a233f8dc0",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObnBpcW9zRmJPSG81WVJEM1NvNEdaZnRTTTBZNktIX0tnYWk2MTU5VWd2R3Jad0E5QkNfNUZrMGNzcmdXZzhSOXJISV83d0MwdFFPdjZVT2VwVUI5T3A1WWFJYXg2aWN1QjNBWE9Pb3g4b2VYbjc5dmdBeEk5UGlLd2lCX3QxTXlUUHBqX3prNTlrOFJEbVUyVQ?oc=5",
+        "fetch_observed": true,
+        "archived": true,
+        "first_seen_at": "2026-12-30T16:05:35.274065Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
+        "in_window": true,
+        "in_raw_pool": true,
+        "in_ai_pool": true,
+        "superseded_by": null,
+        "event_ids": [
+          "be1_39fb92b68724a0041397ef64"
+        ],
+        "aggregation_status": "aggregated",
+        "reason_codes": [
+          "no_core_event"
         ]
       },
       {
@@ -4369,120 +4633,6 @@
         ]
       },
       {
-        "article_id": "852eb52647b970f4990b2e9b1edf9a277677c930",
-        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPbUxBTk42UXJ6aEpXQVY2VEZwU1JreHNsaGZRUkt3MG8tSUNBTEZVOGZJOGFWSnllZTItYkhyLXdKZXpjSHVTdHUzQ2RNUVNOaGFKVUJKMHhna21WUU9QM0k3TVhCbDV1UU14SHR6RHZ6RVdJakpWSFBEZUxCMVg5X3dFU2syajRSZlE3QVFtZ2UyQm1fa3VzUFkwTXM?oc=5",
-        "fetch_observed": true,
-        "archived": true,
-        "first_seen_at": "2026-12-29T18:05:39.825966Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
-        "in_window": true,
-        "in_raw_pool": true,
-        "in_ai_pool": true,
-        "superseded_by": null,
-        "event_ids": [
-          "be1_e3ae967e2e4d86057b9ad4e1"
-        ],
-        "aggregation_status": "aggregated",
-        "reason_codes": [
-          "no_core_event"
-        ]
-      },
-      {
-        "article_id": "fdbe15bd9074f4306cbda49ee5778d68b2dacaf5",
-        "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy?oc=5",
-        "fetch_observed": true,
-        "archived": true,
-        "first_seen_at": "2026-12-29T18:05:39.825966Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
-        "in_window": true,
-        "in_raw_pool": true,
-        "in_ai_pool": true,
-        "superseded_by": null,
-        "event_ids": [
-          "be1_fadf1cb2be01badad7381e3e"
-        ],
-        "aggregation_status": "aggregated",
-        "reason_codes": [
-          "no_core_event"
-        ]
-      },
-      {
-        "article_id": "4d23f37caab00607b0893f2d941590599a8bd311",
-        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTEd1ZGJyaTBFdUxJMlFyZVBPWE9SNDAxWTAtbHlmdXF0X1FXVE5ZT0VDRllQS2FzXzRGMnFzYmpIdENnazlUSzFJdTg4NW1PQW0wRmNxWm5BaDZNa0tlYTNLQ3dUVVpWZ1JPbmpOMFpGQ0laNkVsc3RLbTRmN0FIbjhzY1lUZlZrOW9Dd3BKRWk0a3RUYnVTaDRjYjdNUDMtUzZYVXBkR3Y?oc=5",
-        "fetch_observed": true,
-        "archived": true,
-        "first_seen_at": "2026-12-29T22:36:07.023645Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
-        "in_window": true,
-        "in_raw_pool": true,
-        "in_ai_pool": true,
-        "superseded_by": null,
-        "event_ids": [
-          "be1_cb80efe4bf152a1cd3596338"
-        ],
-        "aggregation_status": "aggregated",
-        "reason_codes": [
-          "no_core_event"
-        ]
-      },
-      {
-        "article_id": "b70d28560349b7911e957fe95f4b8a8b5ba8c2da",
-        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNRHJfTTlVbzFzRXJhN1dWVm1UVGd3enN4MVpFWlE0SUVjTmZCQTFfMDhfWlktUW9wT3R5MjNFTVRldVc5LXVfQnV5NVlZTjljRTE3b1Q1QXo3QkhBTXlNeWZCSkZGSEg4WTY2SWNrX3gwTFVkQ3I1aHBobWxsNmdpXzhFa2ZkcksydmkycHJ1RENWbkhkRldnS0JySHotT3JNcTFIbExPT09pVnktSktGZ0NSWG84Vmd3ZmJBa3FtNC0?oc=5",
-        "fetch_observed": true,
-        "archived": true,
-        "first_seen_at": "2026-12-30T08:34:24.435144Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
-        "in_window": true,
-        "in_raw_pool": true,
-        "in_ai_pool": true,
-        "superseded_by": null,
-        "event_ids": [
-          "be1_bbcae9401ff3620abd7f49c1"
-        ],
-        "aggregation_status": "aggregated",
-        "reason_codes": [
-          "no_core_event"
-        ]
-      },
-      {
-        "article_id": "ab463b476843fa87072b88cb483a7e15337ec793",
-        "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOR0NmMFBDM1RTOXhBVzdDWF9tMXg4cUpyNEF5Z3ZyVnJxamt5TlRablhnbW5EZGU5SXNfWjg1OHJwTTF5eHNyVVdrY1VOa3JPNzZxUEVMTVhadzVvbnpDVWQwZlpnQWoxY2dLTkJVN1p1c3g5dDJ0bU5PRkM4TV9OQ3V4TDJxbG9KR0htVDNnejFzZ01iRzNRTVZFa2RvOHVaMjYtLTNSZjg5VHBzdEhuUnpGaWJMeE1uY3Jja250eC11cGNYLW04bFlXM0JaQQ?oc=5",
-        "fetch_observed": true,
-        "archived": true,
-        "first_seen_at": "2026-12-30T13:05:35.758650Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
-        "in_window": true,
-        "in_raw_pool": true,
-        "in_ai_pool": true,
-        "superseded_by": null,
-        "event_ids": [
-          "be1_3c4df6e9289c837a4d9cf0a1"
-        ],
-        "aggregation_status": "aggregated",
-        "reason_codes": [
-          "no_core_event"
-        ]
-      },
-      {
-        "article_id": "dc20ab24fe108d158489f7fa13d61ae0a1efa57b",
-        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSUNzMklHNWJyVVlWSDlTbFdhYXpCSUdsOEd2M0dzRzdWQ2Y5WkFLWGNYc3o2VENDQzdKVUI3R3BjYWtYeldFVk14c01OdU9UTWdHV05MRnVvSDV3WW1vLXM2ZTJ1bUk3d0xuUWExZGtLRFRWZE5OSjlLTi1FUkVicUx1ZXBVWkJUaWVLbHZac0w2bkxBR05ZdmkwUVZpNkUxcW5XTkpOVXJTdzRkd1o5M18zVzIxQQ?oc=5",
-        "fetch_observed": true,
-        "archived": true,
-        "first_seen_at": "2026-12-30T13:05:35.758650Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
-        "in_window": true,
-        "in_raw_pool": true,
-        "in_ai_pool": true,
-        "superseded_by": null,
-        "event_ids": [
-          "be1_b6bbaaa6c1383f0a0ba61a5c"
-        ],
-        "aggregation_status": "aggregated",
-        "reason_codes": [
-          "no_core_event"
-        ]
-      },
-      {
         "article_id": "ae7f503dfc741f731ae1e2cb2a5afc7e408bd3c9",
         "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQSmNxWlhOQURlSUZETjJycHozdjFZeFo4dk9FOS1lYnVSc3BHd20xOEQzNm9RTG9ZekY2S1M5SHFKZFJwdDFHOTZLaTZ0OF9Tc09kanNrc3daZm5CUldtUFpWR1RWYXMwZ1dYUGZWX3F4eWg1M1d3UmhGWWxiWElHM3Mya3h1NEM4TTZtY2FiemI0MU12cU9Ebi1pNEdTMkFYRjlIaGJBVXp1dGlIcS0zN2dtd29TbnFVUUVyZXNB?oc=5",
         "fetch_observed": false,
@@ -4501,75 +4651,18 @@
         ]
       },
       {
-        "article_id": "3210375cd2f684184dea5d6d3f0c32ed165d2593",
-        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQVlZ4ekw3R0NpbU1BcWFjcmRmejdXdDVyQ29JTDdBYTJoN3pycDNhcFhYZUh0cXZFVTNYU3ctc2VaX0FfQWxmVmIwU1dYTDNZNGlSY1NLcjRNcjdvVjVjb18wZmxicldNR2doWUk3ZU1fTDU4QmpxU21TMVI2aXZ4ZTd2MlpaY1NTeEMwOG14XzlMal9RNndsLS1vSG96V3Fpcy1abnpLQ1g?oc=5",
-        "fetch_observed": true,
-        "archived": true,
-        "first_seen_at": "2026-12-30T14:05:45.993507Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
-        "in_window": true,
-        "in_raw_pool": true,
-        "in_ai_pool": true,
-        "superseded_by": null,
-        "event_ids": [
-          "be1_fdcd73623ae522d3be64f506"
-        ],
-        "aggregation_status": "aggregated",
-        "reason_codes": [
-          "no_core_event"
-        ]
-      },
-      {
         "article_id": "430d7ab918f511714c5f9650d75b947c01f3534f",
         "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQV2J4eDhVMm0zZkFxMHJ2SXMwclN5MUktczJkYzlYQ2I1elRVWjlaR2FrZTVOXzVzam1wdUlpeEhoeEpYeHRXV3hxLVFUOUVONWVvcE93NDNDYzJ6cGNaU2cwZUcxZlhPclNJVHhUdHFlLTdtbHFIUXhCQWFUVVdPME9hODZZY3Y2UVpRVkQ3aU9qNjJqZUNXS2xXUGt4bFFNNm1kT05LS1h5YmREd0UxRlRBelhOVWcx?oc=5",
-        "fetch_observed": false,
+        "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T14:35:40.378266Z",
-        "last_seen_at": "2026-12-30T15:35:37.081566Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
         "superseded_by": null,
         "event_ids": [
           "be1_ec320088a5f919515120422d"
-        ],
-        "aggregation_status": "aggregated",
-        "reason_codes": [
-          "no_core_event"
-        ]
-      },
-      {
-        "article_id": "5ae6f56fba45f8f2a5fc1e115860d30ade7ed99a",
-        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTWZ0LUpLNE11bGl0Qm1kLUktMUhORGNkUERseUJkdTJHc0ZmZERaOHQzMThScE9ZeFZRbXdEWnQtU0l0a2N1NnlkU0w4aENmX0ZVN0FsZjNIaDJNNFlYTzAwUDlZUTYtY1puSHdZWWVUOE9Ic19Qb0VGZnByVTl1WEhmNHEzUTNWRF9QWklkU3VwRVVLenVuaVJ2M0hlS09fVjI5SGZGQXIzLVNrYTlURQ?oc=5",
-        "fetch_observed": true,
-        "archived": true,
-        "first_seen_at": "2026-12-30T15:35:37.081566Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
-        "in_window": true,
-        "in_raw_pool": true,
-        "in_ai_pool": true,
-        "superseded_by": null,
-        "event_ids": [
-          "be1_c3bf9f2527537e84d2c23786"
-        ],
-        "aggregation_status": "aggregated",
-        "reason_codes": [
-          "no_core_event"
-        ]
-      },
-      {
-        "article_id": "ed49a8a208a5cc7d82ef9786f0574b8d0c0a4278",
-        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOajdZaFhOSEtocGVZVGZwN3FscTVOLXJOcWlhUnpLQVVVLWQyRFBVVFFDaWhyUjBJRGZkM1YxQjMxQTk2OGhTSFlfZDdIMmlQQkM3YXdDaEg1MVc4c2FVZm5KNi10c3pVOWZ4dzdtVmxtODRRTGN0YkQwcVpQTjdmdTFIMkRPVnJsXzBQd002eGItQQ?oc=5",
-        "fetch_observed": true,
-        "archived": true,
-        "first_seen_at": "2026-12-30T15:35:37.081566Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
-        "in_window": true,
-        "in_raw_pool": true,
-        "in_ai_pool": true,
-        "superseded_by": null,
-        "event_ids": [
-          "be1_50041322bfce13c6471de8f4"
         ],
         "aggregation_status": "aggregated",
         "reason_codes": [
@@ -4598,10 +4691,10 @@
       {
         "article_id": "9021f2c39bf957ec0957125a508fc5b8748db1ee",
         "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQLWh4aVB4MDljUWhzdlhmVTNtSWlZMVAwemgyeVg0Si1KVTcyeGVBS1M3N3hGR3FKOW5NbXlvblFRS2V6dVV0N2YtU1ZhbVk2NHRGTDR1TEM4NGhaT1ZJQ0Q5a0RvU2ZKZEZ3eHNianJrY094WWxIWEUtWGNpQWpDN1dJZjgzd05JbGsxNTU0Y3puSFlTaVE?oc=5",
-        "fetch_observed": false,
+        "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T03:20:18.197707Z",
-        "last_seen_at": "2026-12-30T14:35:40.378266Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
@@ -4751,10 +4844,10 @@
       {
         "article_id": "de7760490f4442f33b1ccb8da76ce859e4865bc2",
         "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPQ3k1bkJmNGJWSXU4M1VvNVpQcUJJaUFEZ1lSNmJjNGhreHhRRDZsUVhVS2I5QWZ4cW5YMHRmWjlwdTZUSUJmZVNYUm02QWtPSS1CQzJlM0E0MGJSWHpXSTdPSlRFZTEyM09oN2p2bndPbVZWUjhBVWxTSFd3RjNpUEN1VkUzelJOYzVKeGhxcjlua0U3RFBRSFdia3pYandpTDBqejNBOGhPRXhveHdXZFQwRG1YUUlJTlpLTjRHVUZNMW9Z?oc=5",
-        "fetch_observed": false,
+        "fetch_observed": true,
         "archived": true,
         "first_seen_at": "2026-12-30T05:35:34.677241Z",
-        "last_seen_at": "2026-12-30T12:05:37.875722Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": false,
@@ -5639,25 +5732,6 @@
         ]
       },
       {
-        "article_id": "9960e7c1b6644e8fb37e47de8f3eb0d390fdde3f",
-        "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxORmNlN0pmdGFBZVRZTWF5SkJPS1BQSGJCWU92N1Q5WURwY1I2U0RxaVZxV3E0SmdnamJlN0lNLWZRMmxSa0ZYWGkxcV9ZTmJyVXR0U3c4WjN2dF9FcjBCcUMyMmFLcWNxbS1IX3MyS3NfckVCM3RLbmxpVThxR0JwdnlIU2tLN2VVcWNGLUJJSmRfSXpSNVE?oc=5",
-        "fetch_observed": false,
-        "archived": true,
-        "first_seen_at": "2026-12-29T18:36:02.092543Z",
-        "last_seen_at": "2026-12-29T21:35:35.399026Z",
-        "in_window": true,
-        "in_raw_pool": true,
-        "in_ai_pool": true,
-        "superseded_by": null,
-        "event_ids": [
-          "be1_42563660ca81ce703bdc06f0"
-        ],
-        "aggregation_status": "aggregated",
-        "reason_codes": [
-          "no_core_event"
-        ]
-      },
-      {
         "article_id": "0d8a3d873573f44e516418a50ab570ab90807d61",
         "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNVzVIY2VFOGlvR29YLS1CTVRMMjhWNEFZS0dmQmU2OWZidGZEcTB3TDVLdUdJZUZnYnpRSE5sX01QRlVZWmM2SGoxMXBEZDd4VGhyeVJZYTF1bER0TmpBNnpLSzhHUUxCbFhqU05HWFdBWkdQV2pBa0lfTzN6aUR2RFkxbnFycGpORFh2RkNZZEc0elZJeWd5X3VkQkhfTzBMQndmUl9lLWlmOWF2?oc=5",
         "fetch_observed": false,
@@ -5712,18 +5786,18 @@
         ]
       },
       {
-        "article_id": "64a318b9cd611d14ac0eb558b7d94bd5748617aa",
-        "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026",
+        "article_id": "f7d5ea830b7233162502e88a3d77c87c7bfe954a",
+        "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQY3F4N3Fqc190aVFyR3ZqQTF0TlpldV9Oa0dWR1RRWXZ1bU9jbkNZbGNRZzk3anpaRFpUdXZlcUc5UUVGSVVVT1JOVm4tOTRBczhjcTRPMEp6NUZZVmRjTkp3NV9RRGFFZlVmS2pxenJBODhYeGFoelYzYjBNM2Z2ZDZrYkwxd3do?oc=5",
         "fetch_observed": true,
         "archived": true,
-        "first_seen_at": "2026-12-30T16:05:35.274065Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "first_seen_at": "2026-12-30T16:29:34.048367Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
         "superseded_by": null,
         "event_ids": [
-          "be1_1872705397ebdfcdc07f156e"
+          "be1_dc0d23d40e725d6ba174dcb6"
         ],
         "aggregation_status": "aggregated",
         "reason_codes": [
@@ -5731,37 +5805,18 @@
         ]
       },
       {
-        "article_id": "dc6853153fb4a11b81735405fcb07e050acc181e",
-        "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs",
+        "article_id": "a03b64435cb199979f8eaacd4bf37def78d8407c",
+        "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNcWJ1eXByOGx0UXkzMFl0WG9ISmpyc3pIQWJvaWliVWpmMF9fNWRHcmhpWVpLT1Z4WDIzU212am13RU8xdXZ1ekprRXVlWTdvSVVaX0J3ckdGeDJoZkQtRzZBZkhuMEJxUlFtRUdvQmRwZmdleFpqSXFoOG9KY0pOM1dWT1FrZG1zTDRWNFcwZXVOUmlLdW5aLW9FRGZDLW9leU5ETWtoTHgzb0lpY3psQTV5NHpZT1pfYzdnTkJxYWVWSk1kWXVjYlM2V2ZHZ2o3QWc?oc=5",
         "fetch_observed": true,
         "archived": true,
-        "first_seen_at": "2026-12-30T16:05:35.274065Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
-        "in_window": true,
-        "in_raw_pool": false,
-        "in_ai_pool": false,
-        "superseded_by": null,
-        "event_ids": [],
-        "aggregation_status": "not_in_event_projection",
-        "reason_codes": [
-          "ai_relevance_below_floor",
-          "out_of_scope",
-          "tutorial_title_pattern"
-        ]
-      },
-      {
-        "article_id": "b93b05af4afd948f8c0766fcac4a3a8b22a6dab5",
-        "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNWTdaVmd4RzI4R0ZPQkZrenJlenlXRllCVndsVmE3ZEVGMEU4MERQTzBJRkZLM280SENmbUctS2FBT1dlRDdqY0JpbmtmLWhDaFZjYjFlcWt3QU8wa2hYVktfdlAzcC1Cb3FpcE5YaHJXRUtLNzVLUUpJQ3FtbDJ0WGtMckJkejUwQVNUXzFkOXdtSlN1QndGV09pdw?oc=5",
-        "fetch_observed": true,
-        "archived": true,
-        "first_seen_at": "2026-12-30T16:05:35.274065Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "first_seen_at": "2026-12-30T16:29:34.048367Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
         "superseded_by": null,
         "event_ids": [
-          "be1_d182289e6a4e01d451dd0426"
+          "be1_637a9c4a41551da524650275"
         ],
         "aggregation_status": "aggregated",
         "reason_codes": [
@@ -5769,18 +5824,18 @@
         ]
       },
       {
-        "article_id": "710c937e4c427112808c21ddfa67c7a55cf18436",
-        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQUE9ZTW5KMUlscERDYjZKN21rQk5HRDlLWnRjUXhHeWsxVEdpaTJYUlR0UVNtc3ljRjVSZGZUUnBiaTM5V1pyU25ieXIxQndaRV94QzhRRWlCOTVGbjVNMW51UnZ0VmZ0UFdiMDYyVW9vRTFGMmFLczFSWGlmdDdBaHlBQWF3b1NmbVlyYmZTZ0JLUldXc2pNQjVHSkExOE9zZ0Fz?oc=5",
+        "article_id": "6617a883b3815b84eb09a5eaeaf1ca22af82e646",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPRnp1SnI2bEpWbFBscXctYmVrSFc1ZlRvUWNmQzFZXzE0VFFYcEt0cGExMkNzNnU4SGRIalN2aVVlRVM3YkdkOGNJSGR4QXNya2dBLVRTVGFENHlhOXNBVlEtaGwyQWd2czNGenIzOHNINjcwNnk3TjRCOWJqWk9uNC1oSmgwMUVtZmRVRDQtOXl5UGgtOGVhMA?oc=5",
         "fetch_observed": true,
         "archived": true,
-        "first_seen_at": "2026-12-30T16:05:35.274065Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "first_seen_at": "2026-12-30T16:29:34.048367Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
         "superseded_by": null,
         "event_ids": [
-          "be1_cf51dd1f61d8aea01aec5808"
+          "be1_68e48edb02cabf8da10adea0"
         ],
         "aggregation_status": "aggregated",
         "reason_codes": [
@@ -5788,18 +5843,18 @@
         ]
       },
       {
-        "article_id": "19c979eb6441c0cb1496df431d27870a233f8dc0",
-        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObnBpcW9zRmJPSG81WVJEM1NvNEdaZnRTTTBZNktIX0tnYWk2MTU5VWd2R3Jad0E5QkNfNUZrMGNzcmdXZzhSOXJISV83d0MwdFFPdjZVT2VwVUI5T3A1WWFJYXg2aWN1QjNBWE9Pb3g4b2VYbjc5dmdBeEk5UGlLd2lCX3QxTXlUUHBqX3prNTlrOFJEbVUyVQ?oc=5",
+        "article_id": "4407f02b0c5200714840f7696668b80af7ff8683",
+        "url": "https://www.inside.com.tw/article/43285-firecrawl-people-search-chatgpt-claude-250-million-profiles-65-providers-alexandria",
         "fetch_observed": true,
         "archived": true,
-        "first_seen_at": "2026-12-30T16:05:35.274065Z",
-        "last_seen_at": "2026-12-30T16:05:35.274065Z",
+        "first_seen_at": "2026-12-30T16:29:34.048367Z",
+        "last_seen_at": "2026-12-30T16:29:34.048367Z",
         "in_window": true,
         "in_raw_pool": true,
         "in_ai_pool": true,
         "superseded_by": null,
         "event_ids": [
-          "be1_39fb92b68724a0041397ef64"
+          "be1_eadbcdbb889054c01b4cd0c1"
         ],
         "aggregation_status": "aggregated",
         "reason_codes": [
@@ -6652,13 +6707,13 @@
           "no_current_qualified_article"
         ],
         "article_reasons": {
-          "0ccd5a10e7e8eba03cd7ecdabb6581383c01cf81": [
-            "no_core_event",
-            "superseded_article_version"
-          ],
           "19c979eb6441c0cb1496df431d27870a233f8dc0": [
             "no_core_event",
             "not_permitted_for_featured"
+          ],
+          "0ccd5a10e7e8eba03cd7ecdabb6581383c01cf81": [
+            "no_core_event",
+            "superseded_article_version"
           ]
         },
         "raw_record_count": 2,
@@ -6818,33 +6873,6 @@
         "raw_record_count": 1,
         "article_count": 1,
         "independent_publisher_count": 1,
-        "qualified_publisher_count": 0,
-        "supplement_impact": null
-      },
-      {
-        "event_id": "be1_42563660ca81ce703bdc06f0",
-        "article_ids": [
-          "9960e7c1b6644e8fb37e47de8f3eb0d390fdde3f"
-        ],
-        "eligible": false,
-        "selected": false,
-        "selection_class": null,
-        "featured_score": null,
-        "effective_at": "2026-12-29T16:27:17Z",
-        "expires_at": "2026-12-30T16:27:17Z",
-        "reason_codes": [
-          "no_current_qualified_article"
-        ],
-        "article_reasons": {
-          "9960e7c1b6644e8fb37e47de8f3eb0d390fdde3f": [
-            "no_core_event",
-            "publisher_identity_not_countable",
-            "not_permitted_for_featured"
-          ]
-        },
-        "raw_record_count": 1,
-        "article_count": 1,
-        "independent_publisher_count": 0,
         "qualified_publisher_count": 0,
         "supplement_impact": null
       },
@@ -7258,6 +7286,32 @@
         "supplement_impact": null
       },
       {
+        "event_id": "be1_637a9c4a41551da524650275",
+        "article_ids": [
+          "a03b64435cb199979f8eaacd4bf37def78d8407c"
+        ],
+        "eligible": false,
+        "selected": false,
+        "selection_class": null,
+        "featured_score": null,
+        "effective_at": "2026-12-30T16:04:00Z",
+        "expires_at": "2026-12-31T16:04:00Z",
+        "reason_codes": [
+          "no_current_qualified_article"
+        ],
+        "article_reasons": {
+          "a03b64435cb199979f8eaacd4bf37def78d8407c": [
+            "no_core_event",
+            "not_permitted_for_featured"
+          ]
+        },
+        "raw_record_count": 1,
+        "article_count": 1,
+        "independent_publisher_count": 1,
+        "qualified_publisher_count": 0,
+        "supplement_impact": null
+      },
+      {
         "event_id": "be1_67a61b229d6ed66e0fd52e51",
         "article_ids": [
           "54afbeb95613ec1276d2217a875b2c285bc8dd56"
@@ -7280,6 +7334,33 @@
         "raw_record_count": 1,
         "article_count": 1,
         "independent_publisher_count": 1,
+        "qualified_publisher_count": 0,
+        "supplement_impact": null
+      },
+      {
+        "event_id": "be1_68e48edb02cabf8da10adea0",
+        "article_ids": [
+          "6617a883b3815b84eb09a5eaeaf1ca22af82e646"
+        ],
+        "eligible": false,
+        "selected": false,
+        "selection_class": null,
+        "featured_score": null,
+        "effective_at": "2026-12-30T11:45:22Z",
+        "expires_at": "2026-12-31T11:45:22Z",
+        "reason_codes": [
+          "no_current_qualified_article"
+        ],
+        "article_reasons": {
+          "6617a883b3815b84eb09a5eaeaf1ca22af82e646": [
+            "no_core_event",
+            "publisher_identity_not_countable",
+            "not_permitted_for_featured"
+          ]
+        },
+        "raw_record_count": 1,
+        "article_count": 1,
+        "independent_publisher_count": 0,
         "qualified_publisher_count": 0,
         "supplement_impact": null
       },
@@ -7584,7 +7665,7 @@
         "eligible": true,
         "selected": true,
         "selection_class": "supplement",
-        "featured_score": 0.5037,
+        "featured_score": 0.4993,
         "effective_at": "2026-12-30T11:00:48Z",
         "expires_at": "2026-12-31T11:00:48Z",
         "reason_codes": [
@@ -7605,39 +7686,6 @@
           "e": 20,
           "c": 20,
           "total": 65,
-          "passes": false
-        }
-      },
-      {
-        "event_id": "be1_87ee5a685e1683b1449a0206",
-        "article_ids": [
-          "52d07310f743fb903d503c4bf3131995f41116a7"
-        ],
-        "eligible": true,
-        "selected": false,
-        "selection_class": "supplement",
-        "featured_score": 0.1787,
-        "effective_at": "2026-12-29T16:16:00Z",
-        "expires_at": "2026-12-30T16:16:00Z",
-        "reason_codes": [
-          "industry_news",
-          "supplement_impact_gate"
-        ],
-        "article_reasons": {
-          "52d07310f743fb903d503c4bf3131995f41116a7": [
-            "no_core_event"
-          ]
-        },
-        "raw_record_count": 1,
-        "article_count": 1,
-        "independent_publisher_count": 1,
-        "qualified_publisher_count": 1,
-        "supplement_impact": {
-          "i": 0,
-          "p": 0,
-          "e": 10,
-          "c": 20,
-          "total": 30,
           "passes": false
         }
       },
@@ -8073,7 +8121,7 @@
         "effective_at": "2026-12-29T16:11:44Z",
         "expires_at": "2026-12-30T16:11:44Z",
         "reason_codes": [
-          "no_current_qualified_article"
+          "outside_reader_window"
         ],
         "article_reasons": {
           "f9267b8f8cfa6af856eb985d7448761b77ffa8d6": [
@@ -8730,6 +8778,33 @@
         "supplement_impact": null
       },
       {
+        "event_id": "be1_dc0d23d40e725d6ba174dcb6",
+        "article_ids": [
+          "f7d5ea830b7233162502e88a3d77c87c7bfe954a"
+        ],
+        "eligible": false,
+        "selected": false,
+        "selection_class": null,
+        "featured_score": null,
+        "effective_at": "2026-12-30T15:17:00Z",
+        "expires_at": "2026-12-31T15:17:00Z",
+        "reason_codes": [
+          "no_current_qualified_article"
+        ],
+        "article_reasons": {
+          "f7d5ea830b7233162502e88a3d77c87c7bfe954a": [
+            "no_core_event",
+            "publisher_identity_not_countable",
+            "not_permitted_for_featured"
+          ]
+        },
+        "raw_record_count": 1,
+        "article_count": 1,
+        "independent_publisher_count": 0,
+        "qualified_publisher_count": 0,
+        "supplement_impact": null
+      },
+      {
         "event_id": "be1_df6f040ef1f46c4a2f89e0a8",
         "article_ids": [
           "9c8e8cf1379a2e79cc38c53e2d83a42df22dd0e9"
@@ -8958,6 +9033,39 @@
         "independent_publisher_count": 0,
         "qualified_publisher_count": 0,
         "supplement_impact": null
+      },
+      {
+        "event_id": "be1_eadbcdbb889054c01b4cd0c1",
+        "article_ids": [
+          "4407f02b0c5200714840f7696668b80af7ff8683"
+        ],
+        "eligible": true,
+        "selected": false,
+        "selection_class": "supplement",
+        "featured_score": 0.518,
+        "effective_at": "2026-12-30T16:24:00Z",
+        "expires_at": "2026-12-31T16:24:00Z",
+        "reason_codes": [
+          "industry_news",
+          "supplement_impact_gate"
+        ],
+        "article_reasons": {
+          "4407f02b0c5200714840f7696668b80af7ff8683": [
+            "no_core_event"
+          ]
+        },
+        "raw_record_count": 1,
+        "article_count": 1,
+        "independent_publisher_count": 1,
+        "qualified_publisher_count": 1,
+        "supplement_impact": {
+          "i": 5,
+          "p": 20,
+          "e": 10,
+          "c": 20,
+          "total": 55,
+          "passes": false
+        }
       },
       {
         "event_id": "be1_eb8630994a21cb4fd760b003",
@@ -9390,7 +9498,6 @@
     ]
   },
   "reader_time_health": {
-    "partial": false,
-    "backward": 1
+    "partial": false
   }
 }
