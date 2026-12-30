@@ -1,0 +1,56 @@
+{
+  "id": "04d846fe324d52c730f63cfb6fa91c6d13d4fcfb",
+  "published_at": "2026-12-30T17:19:00Z",
+  "first_seen_at": "2026-12-30T17:35:44.276765Z",
+  "site_id": "tw_media",
+  "site_name": "TW Media",
+  "source": "INSIDE",
+  "title": "數發部證實 MyData 遭 AI 工具繞過身分驗證，45.9 萬戶戶籍謄本欄位恐遭下載",
+  "url": "https://www.inside.com.tw/article/43286-moda-mydata-ai-bypass-authentication-458986-households-registry-api-leak-december-29",
+  "last_seen_at": "2026-12-30T17:35:44.276765Z",
+  "summary": "數發部 12 月 29 日證實，駭客以 AI 工具繞過 MyData 的身分驗證程式，再透過內政部戶籍資料庫的介接 API，讀取 458,986 戶戶籍謄本欄位資料，約占全國戶數 4.6%。",
+  "ingress": {
+    "kind": "public_feed",
+    "site_id": "tw_media",
+    "source_id": "inside",
+    "name": "INSIDE",
+    "feed_url": "https://www.inside.com.tw/feed/rss"
+  },
+  "publisher": {
+    "schema_version": 1,
+    "publisher_id": "inside",
+    "name": "INSIDE",
+    "domain": "www.inside.com.tw",
+    "status": "identified",
+    "basis": [
+      "article_host"
+    ],
+    "evidence": {
+      "rss_source_name": null,
+      "rss_source_url": null,
+      "article_url": "https://www.inside.com.tw/article/43286-moda-mydata-ai-bypass-authentication-458986-households-registry-api-leak-december-29",
+      "article_host": "www.inside.com.tw",
+      "expected_publisher_id": null,
+      "conflicts": []
+    }
+  },
+  "security_topic": false,
+  "source_policy": {
+    "schema_version": 1,
+    "policy_id": "publisher-governance-v1",
+    "registry_revision": "119206dbb2885bdcf888ed643d981a1e490e08b02a8ce6dce7e289c2942d1d83",
+    "scope_id": "inside",
+    "publisher_kind": "media",
+    "admission_status": "limited",
+    "source_tier": "tw_media",
+    "source_tier_label": "台灣繁中媒體",
+    "source_tier_rank": 2,
+    "allow_general": true,
+    "allow_featured": true,
+    "allow_radar": true,
+    "reason_codes": [
+      "identified_host",
+      "limited_scope"
+    ]
+  }
+}
