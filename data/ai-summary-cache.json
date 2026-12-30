@@ -2,6 +2,12 @@
   "version": 1,
   "prompt_version": "zh-tw-news-summary-v3",
   "entries": {
+    "dfc9d157110a9dad1fbcef7dee426bae210cc4f7550132a38b12c09df7611bff": {
+      "summary": "紐約時報報導，SpaceX據稱逾一年來祕密使用Anthropic模型訓練Grok，後因Anthropic切斷存取而停用。",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "created_at": "2026-12-30T18:05:44.852142Z"
+    },
     "468a40f6838829db72344dfdea8e7d3f15ac4db95ccc9eb72047d033a1fcad9d": {
       "summary": "GitHub Blog 回顧 2026 年讀者關注的 Coding agents、自動化與 Git 相關文章。",
       "provider": "groq",
@@ -2995,12 +3001,6 @@
       "provider": "groq",
       "model": "qwen/qwen3.8-27b",
       "created_at": "2026-12-14T01:05:33.283006Z"
-    },
-    "7ed4e269d83417ebfd3ae522e03bd7e0deb8d123228f6fc92819c7b68e731a87": {
-      "summary": "新創World Mechanics獲a16z領投3,000萬美元，專攻機器人AI可解釋性。",
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "created_at": "2026-12-14T01:05:33.283006Z"
     }
   },
   "rejections": {
@@ -3017,16 +3017,6 @@
       "reason": "validation_numeric_grounding",
       "created_at": "2026-12-30T13:05:35.758650Z",
       "failed_cycles": 2
-    },
-    "160e13bf1a9590ac242c8f75b8ad23d062ea6f2e2ef6cdf223bb486568ce45c9": {
-      "reason": "validation_length",
-      "created_at": "2026-12-30T12:05:37.875722Z",
-      "failed_cycles": 1
-    },
-    "d75205e46a0e7550037295ccaedd05e80bf298a04fa2008439dc77d97aeac345": {
-      "reason": "validation_numeric_grounding",
-      "created_at": "2026-12-30T11:35:51.817074Z",
-      "failed_cycles": 1
     },
     "e612d4c07d402cab8e2a21f3174ea6cb189bb34f4122f6908d1793c631443704": {
       "reason": "validation_numeric_grounding",
@@ -5018,6 +5008,16 @@
     "86585435f4c61f93ed58a40bc3a0a9740f0b7891a661eb731d89efe37db982d9": {
       "reason": "insufficient_context",
       "created_at": "2026-08-31T07:35:29.270780Z"
+    },
+    "d75205e46a0e7550037295ccaedd05e80bf298a04fa2008439dc77d97aeac345": {
+      "reason": "validation_numeric_grounding",
+      "created_at": "2026-12-30T18:05:44.852142Z",
+      "failed_cycles": 2
+    },
+    "160e13bf1a9590ac242c8f75b8ad23d062ea6f2e2ef6cdf223bb486568ce45c9": {
+      "reason": "validation_length",
+      "created_at": "2026-12-30T18:05:44.852142Z",
+      "failed_cycles": 2
     }
   }
 }
