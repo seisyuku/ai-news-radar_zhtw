@@ -2,9 +2,11 @@
 
 更新：2027-01-01（臺北）。本頁只保留未結案工作的續接資訊。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
 
-## 1/1 Google News P1～P3 本機驗證
+## 1/1 Google News P1～P3 已發布，持續觀察
 
-Google Cloud、The Information、Epoch AI 已切換原生訂閱，舊入口只供封存辨識。兩輪本機公開採集各收到 6、6、8 篇，剩餘六個 Google News 入口兩輪均無 429 或 503。第二輪治理 ready。尚未發布，待確認 Actions 可讀性、Epoch AI 模型頁差異與實際限流率。數位時代仍用原查詢。詳見 [操作紀錄](OPERATIONS.md#共用來源及摘要補試)。
+程式 `0b75ebad5160`、資料 `4abe1cc4dc0e`。[離線 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/53056153631)、[例行刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/53056257065)與[資料部署](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/53056433787)成功。臺北 07:35:26 正式快照與公開站 22 份檔案逐位元相符，治理與編輯候選同代 ready。Google Cloud、The Information、Epoch AI 各取得 6、6、8 篇，24 小時全量池各 0、4、0 篇。Google Cloud 與 Epoch AI 仍待新稿檢查時效與涵蓋。
+
+原有六個查詢在 12/31 07:10 至 1/1 07:10 共 50 輪 300 次，最終 429 共 13 次、503 共 6 次。新版首輪 6 次皆成功，安排等待 3.789 秒，無補試或延後。七日比較須沿用相同入口，以實際嘗試為分母，另列延後數。數位時代原站另案。詳見[操作紀錄](OPERATIONS.md#共用來源及摘要補試)。
 
 ## 1/1 正式環境驗證基準
 
