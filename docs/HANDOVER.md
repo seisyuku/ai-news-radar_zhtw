@@ -2,9 +2,11 @@
 
 更新：2027-01-01（臺北）。本頁只保留未結案工作的續接資訊。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
 
-## 1/1 數位時代原站與補漏已在本機實作
+## 1/1 數位時代已發布，七天比對進行中
 
-待發布。原站每輪、Google News 每六小時，兩路合計八篇。使用 [七天比對](OPERATIONS.md#數位時代七天比對) 檢查主站涵蓋、共同題首次觀測與其他版別。正式比對從新版首次正常刷新起算，不帶入本機樣本。
+程式 `a5b79b7a5c54`。[首輪](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/53058386592) `8030478413e6` 於臺北 07:55:06 取得原站 5 篇、Google News 補入 3 篇。[第二輪](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/53058645064) `02dd8830694d` 於 07:57:20 取得原站 2 篇，補漏標示 bnext_six_hours、attempted=false。全站 Google News 首請從 6 次降到 5 次，兩輪皆無 429、503，治理與編輯候選同代 ready。
+
+[七天比對](OPERATIONS.md#數位時代七天比對) 自臺北 2027/1/1 07:55:06 起，1/8 07:55:06 後首輪結算。首輪既有文章不計入試期新稿。首次補漏到期門檻為 1/1 13:55:06，到期前後已用正式狀態離線回放，待例行刷新驗證實際補查與下一次到期時間。
 
 ## 1/1 Google News P1～P3 已發布，持續觀察
 
