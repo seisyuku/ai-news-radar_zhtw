@@ -7,7 +7,7 @@
   "source": "AWS News",
   "title": "Amazon ECS Service Connect 现在支持使用 FIPS 模式进行服务间通信",
   "url": "https://aws.amazon.com/cn/about-aws/whats-new/2026/12/ecs-service-connect-fipsmode",
-  "last_seen_at": "2026-12-31T18:05:41.412601Z",
+  "last_seen_at": "2026-12-31T18:11:41.614992Z",
   "summary": "在 AWS Fargate、Amazon EC2 和 Amazon ECS Managed Instances 上， Amazon Elastic Container Service（Amazon ECS） Service Connect 现在支持联邦信息处理标准 (FIPS) 模式。如果您有 FIPS 需求，例如工作负载受联邦风险和授权管理计划（FedRAMP）约束，您现在可以使用 Service Connect 来连接您的服务，并仅使用 FIPS 批准的密码套件对它们之间的流量进行加密。 FIPS 是美国和加拿大的政府标准，其中规定了对用于保护敏感信息的加密模块的安全要求。当您的任务使用 Service Connect TLS 并在支持 FIPS 的计算环境中运行时，Amazon ECS 会自动将 Service Connect 配置为仅接受 FIPS 批准的 AES-GCM 密码套件。在 Fargate 上，您可以使用 fargateFIPSMode 账户设置开启 FIPS 模式。在 Managed Instances 上，您可以在创建容量提供程序时使用 fipsEnabled 设置开启该模式。在 EC2 上，您可以在使用最新 Amazon ECS 优化 AMI 的容器实例的操作系统中开启 FIPS 模式。任务会在启动时采用 FIPS 模式，因此请在开启该模式后重新部署现有服务。没有新的 API，您也无需更改应用程序代码。如果您尚未使用 Service Connect TLS，请为您的服务开启，以加密它们之间的流量。 在提供 Service Connect 的所有 AWS 区域，Service Connect FIPS 模式已在 EC2 上推出；在 AWS GovCloud（美国）区域，该模式已在 Fargate 和 Managed Instances 上推出。Service Connect FIPS 模式不收取额外费用。对于 Service Connect TLS 使用的 AWS 私有证书颁发机构，适用标准定价。要了解更多信息，请参阅《Amazon ECS 开发人员指南》中的 Service Connect TLS ，以及 AWS 上的 FIPS 。",
   "publisher_links": [
     "https://aws.amazon.com/ecs/",
