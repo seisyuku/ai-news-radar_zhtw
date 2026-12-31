@@ -276,3 +276,17 @@ def test_model_test_requires_subject_and_measurement():
         ("New language model", "We tested its prose."),
     ]:
         assert article_topic(title, summary) != "model_test"
+
+
+def test_model_trials_and_pretraining_are_not_limited_to_known_names():
+    from scripts.ai_relevance import article_topic
+    for title, summary in [
+        ("New decision model", "I ran the decision model on a graphics card."),
+        ("Testing an 8B chatbot", "We ran the chat model on a GPU."),
+        ("A free speech-to-text model", "I ran it against four rivals on real speech."),
+    ]:
+        assert article_topic(title, summary) == "model_test"
+    assert article_topic("研究員透露開發約 2 兆參數模型", "預訓練團隊說明進度") == "model_scale"
+    assert article_topic("年營收達 2 兆，模型業務成長", "加大預訓練投資") is None
+    assert article_topic("A new chatbot", "I ran a game on a GPU.") is None
+    assert article_topic("A new decision model", "Supports graphics cards.") is None

@@ -606,12 +606,7 @@ KR36_AI_FALLBACK_FEED_URL = (
 KR36_AI_MAX_AGE_DAYS = 3
 KR36_AI_MAX_ENTRIES = 5
 KR36_AI_READER_MAX_ITEMS = 5
-# 36Kr has no dedicated AI-channel feed (probed /feed-ai, /feed-motif/*,
-# /information/AI: none expose RSS/Atom). Try the general site feed first and
-# fall back to a site-scoped Google News RSS query when the direct endpoint is
-# replaced by an HTML WAF challenge. Both paths use the same Simplified-Chinese
-# title pre-filter. Watchlist tier: observed, not yet promoted to a trusted
-# default source.
+# The scheduled Google News route applies this filter before deduplication.
 KR36_AI_INCLUDE_KEYWORDS = (
     "ai,人工智能,大模型,大语言模型,智能体,机器人,算力,大模型,生成式ai,深度学习,机器学习,芯片,英伟达,nvidia"
 )
@@ -3015,6 +3010,9 @@ def fetch_kr36_ai(session: requests.Session, now: datetime) -> list[RawItem]:
     out: list[RawItem] = []
     seen_urls: set[str] = set()
     seen_title_keys: set[str] = set()
+    # Google News may rank older items first. Prefer material eligible for
+    # the 24h reader before dedupe and the cap, keeping feed order within tiers.
+    current, other = [], []
     for entry in entries:
         title, link, published = feed_entry_title_link_published(entry, now)
         if not title or not link or not published:
@@ -3023,6 +3021,9 @@ def fetch_kr36_ai(session: requests.Session, now: datetime) -> list[RawItem]:
             continue
         if not any(_feed_keyword_matches(keyword, title.lower()) for keyword in include_keywords):
             continue
+        group = current if now - timedelta(hours=24) <= published <= now else other
+        group.append((entry, title, link, published))
+    for entry, title, link, published in current + other:
         normalized_url = normalize_url(link)
         if normalized_url in seen_urls:
             continue
@@ -6693,7 +6694,7 @@ def main() -> int:
                     latest_items_all.append(normalized)
 
         latest_items_all.sort(key=lambda x: event_time(x) or datetime.min.replace(tzinfo=UTC), reverse=True)
-        latest_items = [record for record in latest_items_all if record.get("ai_is_related", is_ai_related_record(record))]
+        latest_items = [record for record in latest_items_all if record["ai_is_related"]]
         latest_items_ai_raw_count = len(latest_items)
         def filter_pool(rows, fn, reason):
             kept = fn(rows)
@@ -6854,7 +6855,7 @@ def main() -> int:
             "total_items_ai_raw": latest_items_ai_raw_count,
             "total_items_raw": len(latest_items_all),
             "total_items_all_mode": len(latest_items_all_dedup),
-            "topic_filter": "ai_relevance_scoring_v0_8",
+            "topic_filter": "ai_relevance_scoring_v0_9",
             "ai_relevance_threshold": 0.65,
             "archive_total": len(archive),
             "site_count": len(site_stat),

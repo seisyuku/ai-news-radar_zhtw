@@ -623,6 +623,8 @@ Added:
   and shared Simplified-to-Traditional output conversion. Google News headline
   variants from the same publisher are folded before translation; both a single
   fetch and the rolling 24-hour reader output are capped at five 36Kr items.
+  Before deduplication and the fetch cap, candidates inside the 24-hour
+  reader window take precedence. Feed order is stable within each group.
   The direct URL stays
   available only for occasional maintainer probes; its WAF behaviour no longer
   creates a false degraded status on every refresh. Unrecovered Google News

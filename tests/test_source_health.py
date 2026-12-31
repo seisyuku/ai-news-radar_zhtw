@@ -63,6 +63,22 @@ class Kr36GoogleNewsRouteTests(unittest.TestCase):
         self.assertEqual([call[0] for call in session.calls], [KR36_AI_FALLBACK_FEED_URL])
         self.assertEqual(items[0].meta["feed_path"], "google_news")
 
+    def test_current_entries_precede_old_or_future_entries_before_cap(self):
+        rows = [(f"AI模型新聞 {i}", f"https://news.google.com/rss/articles/{i}") for i in range(7)]
+        for date in (b"Fri, 14 Aug", b"Sun, 16 Aug"):
+            content = rss_many(rows).replace(b"Sat, 15 Aug", date, 5)
+            session = FakeSession([FakeResponse(content, "application/rss+xml")])
+            items = fetch_kr36_ai(session, NOW)
+            self.assertEqual([x.title for x in items], [rows[i][0] for i in (5, 6, 0, 1, 2)])
+            self.assertEqual(len(session.calls), 1)
+
+    def test_current_duplicate_keeps_current_publication(self):
+        rows = [("AI模型新聞", "https://news.google.com/rss/articles/1")] * 2
+        content = rss_many(rows).replace(b"Sat, 15 Aug", b"Fri, 14 Aug", 1)
+        items = fetch_kr36_ai(FakeSession([FakeResponse(content, "application/rss+xml")]), NOW)
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0].published_at.day, 15)
+
     def test_direct_feed_is_not_hit_in_the_scheduled_path(self):
         session = FakeSession([FakeResponse(rss(link="https://news.google.com/rss/articles/123"), "application/xml")])
 

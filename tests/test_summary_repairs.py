@@ -181,3 +181,9 @@ def test_expired_repeated_numeric_failure_guides_next_first_pass():
     n.summarize_stories([story()], cache=cache, generate_fn=generate, now=NOW+timedelta(hours=6))
     assert "省略非必要的量化主張" in calls[2] and "999K" not in calls[2]
     assert "省略非必要的量化主張" not in calls[0]
+
+
+def test_indirect_report_keeps_attribution_instruction():
+    hint = "涉及轉述的主張須明寫"
+    assert hint in n.build_story_summary_prompt(story(), "The agency is reportedly investigating.")
+    assert hint not in n.build_story_summary_prompt(story(), "The agency confirmed its investigation.")
