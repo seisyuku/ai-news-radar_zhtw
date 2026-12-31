@@ -250,3 +250,29 @@ class AiRelevanceScoringTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_hands_on_model_tests_use_content_across_publishers():
+    cases = [
+        ("NVIDIA’s Nemotron Cascade 3 runs on one graphics card",
+         "I ran NVIDIA’s free coding model through Terminal-Bench, timed it on an RTX 5090."),
+        ("Dory2.0, the small NVIDIA model that goes round again",
+         "NVIDIA’s 4B model runs each word through its layers. I tested it on a 16 GB graphics card."),
+        ("單卡運行新款程式碼模型", "實測這款模型在消費級顯卡的速度。"),
+    ]
+    for title, summary in cases:
+        for source in ("Sulat Evaluation", "Example Magazine"):
+            result = score_ai_relevance(dict(site_id="curated_media", source=source,
+                                              title=title, summary=summary))
+            assert result["is_ai_related"] and "model_test" in result["signals"]
+
+
+def test_model_test_requires_subject_and_measurement():
+    from scripts.ai_relevance import article_topic
+    for title, summary in [
+        ("New graphics card model", "We tested the card with games."),
+        ("A new 4B model", "The company promises it will fit on a single GPU."),
+        ("Holiday gift guide", "We tested a coding model on a graphics card."),
+        ("New language model", "We tested its prose."),
+    ]:
+        assert article_topic(title, summary) != "model_test"

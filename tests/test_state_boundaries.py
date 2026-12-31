@@ -77,7 +77,7 @@ def test_reader_and_retention_boundaries_preserve_object_identity(delta):
     assert news.is_within_reader_window(row, NOW, 24) is (delta >= 0)
     kept = news.prune_archive_records({"row": row}, NOW, 21)
     assert (kept.get("row") is row) is (delta >= 0)
-    row["published_at"] = (NOW + timedelta(hours=6) + offset).isoformat()
+    row["published_at"] = (NOW + offset).isoformat()
     assert news.is_within_reader_window(row, NOW, 24) is (delta <= 0)
 
 

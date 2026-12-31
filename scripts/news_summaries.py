@@ -236,14 +236,25 @@ def make_groq_generator(
     return generate
 
 
-def _repair_instruction(reason: str) -> str:
+class _SummaryLengthError(ValueError):
+    def __init__(self, length: int):
+        super().__init__(f"summary length outside {SUMMARY_MIN_CHARS}-{SUMMARY_MAX_CHARS} characters")
+        self.length = length
+
+
+def _repair_instruction(reason: str, exc: Exception) -> str:
     feedback = {
         "validation_length": "長度不合格。用兩個短句交代主體、行動與適用條件，合計 50 至 90 字元。英文、數字、空格與標點也計入。資訊不足時依原規則回覆。",
-        "validation_numeric_grounding": "數字不合格。先保留標題必要版本。刪除非必要數字、排名及倍數。必要金額、日期或量測值須連同原單位、幣別與條件直接沿用，不換算、不推算，無法保留條件就省略該項主張。",
+        "validation_numeric_grounding": "數字不合格。保留標題必要版本，改寫成主體、行動及適用範圍兩個短句，合計 50 至 90 字元。省略非必要數字及其主張，勿改用中文數字或概數。必要金額、日期或量測值須連同原單位、幣別與條件直接沿用，不換算、不推算，無法保留條件就省略該項主張。",
         "validation_required_name": "遺漏必要版本。逐一核對標題內含數字的完整版本名稱，保留連字號、小數點與後綴，刪減其他細節。",
         "validation_language": "語言不合格；使用臺灣繁體中文，保留產品專名。",
         "provider_schema": "格式不合格；只輸出具有非空 summary 字串的 JSON 物件。",
     }[reason]
+    if isinstance(exc, _SummaryLengthError):
+        action = ("過短。從來源補入一項具體條件、適用對象或已說明的影響，不用空話湊字。"
+                  if exc.length < SUMMARY_MIN_CHARS else
+                  "過長。只留一項核心事實及必要的歸因、版本與限制，省略次要規格及重複名稱。")
+        feedback = f"整理後共 {exc.length} 字元，{action}目標 50 至 90 字元，資訊不足時依原規則回覆。"
     return f"\n\n請依原始資料重新產生一次摘要。上次未通過本地驗證：{feedback}其餘來源與安全規則仍適用。"
 
 
@@ -252,7 +263,7 @@ def validate_generated_summary(value: str, *, source_text: str = "", attribution
     if clean == INSUFFICIENT_SUMMARY:
         raise ValueError("provider reported insufficient context")
     if len(clean) < SUMMARY_MIN_CHARS or len(clean) > SUMMARY_MAX_CHARS:
-        raise ValueError(f"summary length outside {SUMMARY_MIN_CHARS}-{SUMMARY_MAX_CHARS} characters")
+        raise _SummaryLengthError(len(clean))
     folded = clean.casefold()
     if any(token.casefold() in folded for token in _OUTPUT_BLOCKLIST):
         raise ValueError("summary contains unsafe instruction or secret-like text")
@@ -499,6 +510,11 @@ def summarize_stories(
             break
         rejections.pop(key, None)
         prompt = build_story_summary_prompt(output[index], context)
+        if previous_cycles and previous_reason in ("validation_length", "validation_numeric_grounding"):
+            # Carry only a fixed hint into a fresh cycle, never the rejected text.
+            prompt += ("\n請先核對總字元數，英文字母逐字計算，避免只有標題或羅列規格。"
+                       if previous_reason == "validation_length" else
+                       "\n只寫可核對的核心行動及其範圍，保留必要版本，省略非必要的量化主張。")
         summary = None
         repair_reason = None
         for attempt in range(2):
@@ -516,7 +532,7 @@ def summarize_stories(
                 status["failed"] += 1
                 if not attempt:
                     status["first_pass_failed"] += 1
-                status["last_error_type"] = type(exc).__name__
+                status["last_error_type"] = "ValueError" if isinstance(exc, _SummaryLengthError) else type(exc).__name__
                 detail = public_summary_failure_detail(exc)
                 if detail:
                     status["last_error_detail"] = detail
@@ -527,7 +543,7 @@ def summarize_stories(
                     # Retry with trusted, bounded feedback only. Never echo
                     # rejected provider text or exception messages into a prompt.
                     repair_reason = detail
-                    prompt += _repair_instruction(detail)
+                    prompt += _repair_instruction(detail, exc)
                     continue
                 if detail in _NEGATIVE_CACHE_REASONS:
                     entry = {"reason": detail, "created_at": created_at}

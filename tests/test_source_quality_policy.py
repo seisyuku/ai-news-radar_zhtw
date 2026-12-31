@@ -135,11 +135,15 @@ def test_36kr_reader_output_is_capped_after_multiple_fetch_cycles() -> None:
     assert any(row["site_id"] == "official_ai" for row in limited)
 
 
-def test_reader_window_rejects_far_future_dates_but_allows_clock_skew() -> None:
+def test_reader_window_waits_until_publication_without_rewriting_time() -> None:
     within = item(1, site_id="official_ai", source="OpenAI News", title="Within", hours_from_now=6)
     future = item(2, site_id="official_ai", source="OpenAI News", title="Future", hours_from_now=7)
     old = item(3, site_id="official_ai", source="OpenAI News", title="Old", hours_from_now=-25)
 
-    assert is_within_reader_window(within, NOW, 24)
+    original = within.copy()
+    assert not is_within_reader_window(within, NOW, 24)
+    assert is_within_reader_window(within, NOW + timedelta(hours=6), 24)
+    assert not is_within_reader_window(within, NOW + timedelta(hours=30, seconds=1), 24)
+    assert within == original
     assert not is_within_reader_window(future, NOW, 24)
     assert not is_within_reader_window(old, NOW, 24)

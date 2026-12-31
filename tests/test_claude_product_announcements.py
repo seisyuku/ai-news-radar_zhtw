@@ -91,9 +91,9 @@ def test_valid_empty_old_or_future_only_index_is_healthy_zero(rows):
     assert items == [] and status["ok"] and status["item_count"] == 0
 
 
-def test_future_day_inside_shared_clock_tolerance_still_stays_out():
+def test_future_day_stays_out_of_reader_and_collector():
     now = u.parse_iso("2026-11-02T23:00:00Z")
-    assert u.is_within_reader_window({"published_at": "2026-11-03T00:00:00Z"}, now, 24)
+    assert not u.is_within_reader_window({"published_at": "2026-11-03T00:00:00Z"}, now, 24)
     assert u.parse_claude_product_announcements_items(page([dict(ROW, date="2026-11-03")]), now, require_valid=True) == []
 
 

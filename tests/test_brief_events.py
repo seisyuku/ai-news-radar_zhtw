@@ -426,3 +426,11 @@ def test_same_url_cross_ingress_does_not_create_a_second_unresolved_root():
     again = run([typed, other], previous=b.StateInput("valid", first.next_state))
     assert first.projection["events"] == again.projection["events"]
     assert first.next_state == again.next_state
+
+
+def test_archived_future_article_waits_without_starting_clock_early():
+    now = b.parse("2026-12-31T10:00:00Z")
+    when = now + timedelta(seconds=27)
+    row = dict(article("early"), published_at=b.stamp(when), first_seen_at=b.stamp(now))
+    assert b.extract_claim(row, now).effective is None
+    assert b.extract_claim(row, when).effective == when

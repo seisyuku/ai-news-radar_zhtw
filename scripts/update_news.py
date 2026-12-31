@@ -1938,7 +1938,7 @@ def parse_claude_product_announcements_items(
         if published is None:
             continue
         valid_source_entries += 1
-        # Do not use the reader's six-hour skew tolerance for future source dates.
+        # Do not ingest future announcement dates.
         if not now - timedelta(days=OFFICIAL_AI_MAX_AGE_DAYS) <= published <= now:
             continue
         out.append(RawItem(
@@ -3850,17 +3850,14 @@ def event_time(record: dict[str, Any]) -> datetime | None:
     return parse_iso(record.get("published_at")) or parse_iso(record.get("first_seen_at"))
 
 
-READER_FUTURE_TOLERANCE_HOURS = 6
-
-
 def is_within_reader_window(record: dict[str, Any], now: datetime, window_hours: int) -> bool:
-    """Accept reader items inside the rolling window with small clock skew only."""
+    """Keep future articles in the archive until their publication time."""
     if not runtimewire_article_allowed(record):
         return False
     ts = event_time(record)
     if not ts:
         return False
-    return now - timedelta(hours=window_hours) <= ts <= now + timedelta(hours=READER_FUTURE_TOLERANCE_HOURS)
+    return now - timedelta(hours=window_hours) <= ts <= now
 
 
 SOURCE_TIER_BY_SITE: dict[str, tuple[str, str, int]] = {
@@ -6857,7 +6854,7 @@ def main() -> int:
             "total_items_ai_raw": latest_items_ai_raw_count,
             "total_items_raw": len(latest_items_all),
             "total_items_all_mode": len(latest_items_all_dedup),
-            "topic_filter": "ai_relevance_scoring_v0_7",
+            "topic_filter": "ai_relevance_scoring_v0_8",
             "ai_relevance_threshold": 0.65,
             "archive_total": len(archive),
             "site_count": len(site_stat),

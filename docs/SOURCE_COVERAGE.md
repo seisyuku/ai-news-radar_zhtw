@@ -487,9 +487,10 @@ professional-media weight.
 
 ## Reader-window timestamp guard
 
-The rolling reader view accepts publication timestamps only through six hours
-after `generated_at`. This tolerance covers small source clock and timezone
-errors while keeping articles dated days in the future out of the 24-hour list.
+The rolling reader view accepts timestamps from `generated_at - 24h` through
+`generated_at`, inclusive. After source-specific time corrections, future
+articles must wait for a refresh at or after publication. The event builder
+also defers these articles so they cannot start an event clock early.
 Archive and item-resolver records preserve the upstream timestamp for diagnosis.
 
 ## Disabled Default Sources

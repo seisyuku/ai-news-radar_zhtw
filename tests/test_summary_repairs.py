@@ -159,3 +159,25 @@ def test_previous_wrong_scale_cache_is_never_shown():
     cache=n.empty_summary_cache();cache['entries'][old_key]={"summary":"公司計畫透過發債籌集25億美元，公告指出該公司持續保持正向現金流。"}
     output,status,_=n.summarize_stories([item],cache=cache,now=NOW)
     assert 'news_summary' not in output[0] and status['cache_hits']==0
+
+
+@pytest.mark.parametrize("bad,direction", [("短文", "過短"), ("文" * 121, "過長")])
+def test_length_feedback_only_uses_normalized_count_and_direction(bad, direction):
+    calls = []
+    _, status, _ = n.summarize_stories([story()], now=NOW,
+        generate_fn=lambda prompt, _: calls.append(prompt) or bad)
+    assert len(calls) == 2 and direction in calls[1]
+    assert f"共 {len(bad)} 字元" in calls[1] and bad not in calls[1]
+    assert status["last_error_type"] == "ValueError"
+    assert status["final_failure_reasons"] == {"validation_length": 1}
+
+
+def test_expired_repeated_numeric_failure_guides_next_first_pass():
+    calls = []
+    def generate(prompt, _):
+        calls.append(prompt)
+        return "Qwen3.8-27B 支援999K context，來源公告未提供其他可核對的模型效能細節。"
+    _, _, cache = n.summarize_stories([story()], generate_fn=generate, now=NOW)
+    n.summarize_stories([story()], cache=cache, generate_fn=generate, now=NOW+timedelta(hours=6))
+    assert "省略非必要的量化主張" in calls[2] and "999K" not in calls[2]
+    assert "省略非必要的量化主張" not in calls[0]

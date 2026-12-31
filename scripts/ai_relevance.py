@@ -623,6 +623,16 @@ def article_topic(title, summary):
         if ((re.search(subject, title, re.I) and re.search(action, title + " " + summary, re.I))
                 or (re.search(action, title, re.I) and re.search(subject, summary, re.I))):
             return topic
+    # A hardware reference alone is not a model evaluation. Require a model
+    # type/parameter count, hands-on evidence and a headline about the run.
+    if re.search(r"\bmodels?\b|模型|runs? on.{0,24}(?:graphics cards?|GPU)|單卡運行|单卡运行", title, re.I):
+        text = title + " " + summary
+        if (re.search(r"\b(?:coding|language|reasoning|\d+(?:\.\d+)?[bm]) models?\b|"
+                      r"程式碼模型|語言模型|语言模型|推理模型|推論模型|\d+(?:\.\d+)?[BM] ?模型", text, re.I)
+                and re.search(r"\b(?:tested|benchmarked|timed|measured)\b|實測|实测|測速|测速", text, re.I)
+                and re.search(r"\b(?:graphics cards?|GPU|VRAM|tokens?/s|[a-z]+-bench)\b|"
+                              r"顯示卡|顯卡|显卡|單卡|单卡|每秒生成", text, re.I)):
+            return "model_test"
     return None
 
 

@@ -260,7 +260,7 @@ def _extract_claim(row: dict[str, Any], now: datetime) -> Claim:
               effective=min(when, now) if when else None,
               basis=("first_observed" if row.get("publication_time_basis") == "ithome_first_seen"
                      or not parse(row.get("published_at")) else "source_report"))
-    if not when or when > now + timedelta(hours=6) or row.get("duplicate_of"):
+    if not when or when > now or row.get("duplicate_of"):
         c.effective = None
         return c
     observed = parse(row.get("first_seen_at"))
