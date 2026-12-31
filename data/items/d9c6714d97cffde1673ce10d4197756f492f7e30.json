@@ -1,0 +1,56 @@
+{
+  "id": "d9c6714d97cffde1673ce10d4197756f492f7e30",
+  "published_at": "2026-12-31T15:01:25Z",
+  "first_seen_at": "2026-12-31T19:35:45.202237Z",
+  "site_id": "curated_media",
+  "site_name": "精選媒體",
+  "source": "AI Tracker",
+  "title": "研究人員稱 ChatGPT Desktop 即使關閉訓練與分析功能，仍會上傳本機程式碼差異；OpenAI 尚未證實",
+  "url": "https://ai-tracker.rootstudio.io/zh-tw/news/2026-12-31-chatgpt-desktop-uploads-diffs-claim",
+  "last_seen_at": "2026-12-31T19:35:45.202237Z",
+  "summary": "Mooth 在 12 月 31 日發布的一篇安全分析指出，ChatGPT Desktop for macOS（版本 26.1218.102019）每次在本機 Git 儲存庫中完成一輪對話時，都會將 codex_turn_diff_event 傳送至 chatgpt.com/backend-api/wham/analytics-events/events，即使使用者已關閉所有模型訓練設定，並在 ~/.codex/config.toml 中設為 [analytics] enabled = false。作者表示，資料包含最多 1 MiB 的純文字未提交變更，以及 Git 未忽略的未追蹤檔案，例如 .env.local，且不會篩選檔名或遮蔽",
+  "ingress": {
+    "kind": "public_feed",
+    "site_id": "curated_media",
+    "source_id": "ai_tracker",
+    "name": "AI Tracker",
+    "feed_url": "https://ai-tracker.rootstudio.io/zh-tw/news/feed.xml"
+  },
+  "publisher": {
+    "schema_version": 1,
+    "publisher_id": null,
+    "name": null,
+    "domain": "ai-tracker.rootstudio.io",
+    "status": "unknown",
+    "basis": [],
+    "evidence": {
+      "rss_source_name": null,
+      "rss_source_url": null,
+      "article_url": null,
+      "article_host": "ai-tracker.rootstudio.io",
+      "expected_publisher_id": null,
+      "conflicts": []
+    }
+  },
+  "security_topic": false,
+  "source_policy": {
+    "schema_version": 1,
+    "policy_id": "publisher-governance-v1",
+    "registry_revision": "119206dbb2885bdcf888ed643d981a1e490e08b02a8ce6dce7e289c2942d1d83",
+    "scope_id": "ai_tracker",
+    "publisher_kind": "aggregator",
+    "admission_status": "unreviewed",
+    "source_tier": "watchlist",
+    "source_tier_label": "未審來源",
+    "source_tier_rank": 6,
+    "allow_general": true,
+    "allow_featured": false,
+    "allow_radar": false,
+    "reason_codes": [
+      "missing_identity",
+      "unreviewed_publisher",
+      "not_permitted_for_featured",
+      "not_permitted_for_radar"
+    ]
+  }
+}
