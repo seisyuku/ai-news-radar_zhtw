@@ -1,0 +1,66 @@
+{
+  "id": "65aa031e9930196a090c70ab2cd6d7361174a126",
+  "published_at": "2026-12-17T17:00:00Z",
+  "first_seen_at": "2026-12-31T23:35:26.508909Z",
+  "site_id": "official_ai",
+  "site_name": "Official AI Updates",
+  "source": "Google Cloud Blog",
+  "title": "1M sandboxes in under 28 seconds: Scaling Agent Substrate on GKE for RL",
+  "url": "https://cloud.google.com/blog/topics/ai-infrastructure/scaling-agent-substrate-on-gke-1m-rl-sandboxes-in-28s",
+  "last_seen_at": "2026-12-31T23:35:26.508909Z",
+  "summary": "In agentic reinforcement learning (RL), a model doesn’t just predict the next token, it learns by doing. At every training step, the model runs thousands of parallel trial-and-error attempts (rollouts), and each rollout needs its own isolated sandbox to write code, call tools, and run unit tests that produce the pass/fail reward signal. In synchronous RL post-training, the trainer waits on those rollouts before updating weights; in asynchronous pipelines, slow sandboxes leave rollouts stale or force them to be dropped. Either way, launching sandboxes fast and minimizing tail overhead is essential to keeping expensive fleets of GPU and TPU accelerators busy. To help, today we are expanding Agent Substrate on Google Kubernetes Engine (GKE) for large-scale agentic RL and evaluations. Built on the isolated, open-source Cloud Native Computing Foundation (CNCF) Sandbox agent runtime , we are introducing env-rl , an RL rollout stack built on Substrate. Together, they bring million-sandbox scale, multi-terabyte image streaming, and durable isolation to a single standard GKE cluster so teams can keep accelerators busy. Frontier performance: 1 million sandboxes in under 28 seconds In our latest burst benchmark, Agent Substrate on a single GKE cluster launched 1M concurrent sandboxes in under 28 seconds with zero failures — 1.9x faster than the nearest public benchmark. Reaching 1 million concurrent sandboxes in under 28 seconds on a single GKE cluster shows that Agent Substrate delivers frontier scale out of the box. However, as teams move into more complex production RL scenarios, r",
+  "publisher_links": [
+    "https://www.cncf.io/projects/agent-substrate/",
+    "https://github.com/gke-labs/env-rl",
+    "https://cloud.google.com/blog/products/containers-kubernetes/agent-substrate-available-on-gke",
+    "https://cloud.google.com/blog/products/containers-kubernetes/open-infrastructure-for-autonomous-agents-comes-to-cncf",
+    "https://cloud.google.com/blog/topics/ai-infrastructure/llm-d-1-0-an-open-source-stack-for-distributed-inference",
+    "https://github.com/gke-labs/env-rl/tree/main/examples/harbor",
+    "https://github.com/gke-labs/env-rl/tree/main/examples/Qwen3.5-397B-A17B-verl",
+    "http://ate.dev"
+  ],
+  "ingress": {
+    "kind": "public_feed",
+    "site_id": "official_ai",
+    "source_id": "google_cloud_blog_news",
+    "name": "Google Cloud Blog",
+    "feed_url": "https://cloudblog.withgoogle.com/rss/"
+  },
+  "publisher": {
+    "schema_version": 1,
+    "publisher_id": "google",
+    "name": "Google",
+    "domain": "cloud.google.com",
+    "status": "identified",
+    "basis": [
+      "article_host"
+    ],
+    "evidence": {
+      "rss_source_name": null,
+      "rss_source_url": null,
+      "article_url": "https://cloud.google.com/blog/topics/ai-infrastructure/scaling-agent-substrate-on-gke-1m-rl-sandboxes-in-28s",
+      "article_host": "cloud.google.com",
+      "expected_publisher_id": null,
+      "conflicts": []
+    }
+  },
+  "security_topic": false,
+  "source_policy": {
+    "schema_version": 1,
+    "policy_id": "publisher-governance-v1",
+    "registry_revision": "119206dbb2885bdcf888ed643d981a1e490e08b02a8ce6dce7e289c2942d1d83",
+    "scope_id": "google",
+    "publisher_kind": "official",
+    "admission_status": "limited",
+    "source_tier": "official",
+    "source_tier_label": "官方一手源",
+    "source_tier_rank": 0,
+    "allow_general": true,
+    "allow_featured": true,
+    "allow_radar": true,
+    "reason_codes": [
+      "identified_host",
+      "limited_scope"
+    ]
+  }
+}

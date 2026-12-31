@@ -1,0 +1,76 @@
+{
+  "id": "829f6a93f33b8e6c66ce49052f81df75a75cc549",
+  "published_at": "2026-12-18T16:30:00Z",
+  "first_seen_at": "2026-12-31T23:35:26.508909Z",
+  "site_id": "official_ai",
+  "site_name": "Official AI Updates",
+  "source": "Google Cloud Blog",
+  "title": "Co-designing fully open frontier AI on Cloud TPUs with Ai2 (Allen Institute for AI)",
+  "url": "https://cloud.google.com/blog/products/ai-machine-learning/co-designing-the-next-olmo-model-on-google-cloud-tpus",
+  "last_seen_at": "2026-12-31T23:35:26.508909Z",
+  "summary": "Google Cloud and the Seattle-based Ai2 ( Allen Institute for AI ) co-designed and trained the next version of Olmo from scratch on Cloud TPUs. Ai2 owned the architecture, Dolma data, training recipe, and evaluations. Google Cloud provided TPU v4 capacity and tuned JAX, MaxText, custom Pallas kernels, Cloud Pathways, and Google Kubernetes Engine. Starting before step zero, we ran architecture co-design, custom kernels, 14-trillion-token pretraining with Cloud Pathways, long-context and multimodal mid-training, and supervised fine-tuning (SFT) in open-source MaxText , with reinforcement learning now underway across the open-source TPU stack. This U.S.-based 72.6B-parameter (4.1B active) hybrid Mixture-of-Experts (MoE) model uses roughly 70% less pretraining compute than dense Olmo 3 32B while scoring 7.7 points higher on OlmoBaseEval before mid-training (69.1 vs. 61.4). OlmoBaseEval averages 35 tasks across math, code, STEM, non-STEM, and general language and QA, including MMLU, ARC, GSM8K, MATH, HumanEval, MBPP, HellaSwag, and SQuAD. Every Olmo release shares open weights, training data, code, and recipes, and teams can apply now for the non-commercial research preview ahead of the early 2027 full open release. Presented jointly at NeurIPS 2026, this work builds on our Olmo 3 7B reproduction in MaxText and our TPU Model Design Considerations and Optimization Guide . Read the Allen Institute for AI's companion post or explore our interactive TPU training walkthrough . Co-designing the model, kernels, and stack Open models already run well on Cloud TPUs , and co-designing upfr",
+  "publisher_links": [
+    "https://allenai.org/olmo",
+    "https://github.com/AI-Hypercomputer/maxtext",
+    "https://github.com/allenai/olmes#olmo-3-eval-suite",
+    "https://allenai.org/OlmoResearchPreview",
+    "https://developers.googleblog.com/reproducing-olmo-3-7b-pre-training-in-maxtext-case-study-of-large-scale-training-on-tpus/",
+    "https://developers.googleblog.com/tpu-model-design-considerations-and-optimization-guide/",
+    "https://allenai.org/blog/google-cloud-neurips",
+    "https://goo.gle/tpu-training",
+    "https://newsletter.semianalysis.com/p/tpu-strikes-the-king",
+    "https://ai-hypercomputer.github.io/tpu-codesign/",
+    "https://allenai.org/blog/olmohybrid",
+    "https://allenai.org/blog/emo",
+    "https://allenai.org/blog/olmocore3",
+    "https://github.com/google/tunix",
+    "https://github.com/vllm-project/tpu-inference",
+    "http://krai.ai",
+    "https://mlcommons.org/benchmarks/endpoints/",
+    "https://github.com/AI-Hypercomputer/tpu-codesign"
+  ],
+  "ingress": {
+    "kind": "public_feed",
+    "site_id": "official_ai",
+    "source_id": "google_cloud_blog_news",
+    "name": "Google Cloud Blog",
+    "feed_url": "https://cloudblog.withgoogle.com/rss/"
+  },
+  "publisher": {
+    "schema_version": 1,
+    "publisher_id": "google",
+    "name": "Google",
+    "domain": "cloud.google.com",
+    "status": "identified",
+    "basis": [
+      "article_host"
+    ],
+    "evidence": {
+      "rss_source_name": null,
+      "rss_source_url": null,
+      "article_url": "https://cloud.google.com/blog/products/ai-machine-learning/co-designing-the-next-olmo-model-on-google-cloud-tpus",
+      "article_host": "cloud.google.com",
+      "expected_publisher_id": null,
+      "conflicts": []
+    }
+  },
+  "security_topic": false,
+  "source_policy": {
+    "schema_version": 1,
+    "policy_id": "publisher-governance-v1",
+    "registry_revision": "119206dbb2885bdcf888ed643d981a1e490e08b02a8ce6dce7e289c2942d1d83",
+    "scope_id": "google",
+    "publisher_kind": "official",
+    "admission_status": "limited",
+    "source_tier": "official",
+    "source_tier_label": "官方一手源",
+    "source_tier_rank": 0,
+    "allow_general": true,
+    "allow_featured": true,
+    "allow_radar": true,
+    "reason_codes": [
+      "identified_host",
+      "limited_scope"
+    ]
+  }
+}

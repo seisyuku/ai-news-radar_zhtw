@@ -1,0 +1,64 @@
+{
+  "id": "e160e9d5bd16b1a4d0169d33d1a38e69cd48599c",
+  "published_at": "2026-12-18T21:30:00Z",
+  "first_seen_at": "2026-12-31T23:35:26.508909Z",
+  "site_id": "official_ai",
+  "site_name": "Official AI Updates",
+  "source": "Google Cloud Blog",
+  "title": "Reduce your AI spend and accelerate coding agent development with Spanner Graph",
+  "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+  "last_seen_at": "2026-12-31T23:35:26.508909Z",
+  "summary": "As AI coding agents become more central to software development, enterprise teams scaling them across large codebases face rising token costs. AI agents aren’t always spending tokens to do valuable work. Too often, agents spend tokens on inefficient, multi-turn file scanning just to find the right code. To address this, we are introducing Spanner code graph (SpannerCG), an open-source code-graph indexer and MCP tool. Based on benchmarks with large multi-file repositories, SpannerCG allows AI coding agents to use up to 50% fewer tokens and make up to 65% fewer tool calls. SpannerCG builds code graphs of your repositories on Spanner, providing agents with precise code navigation and impact analysis through deterministic search and graph traversals. It connects natively via Model Context Protocol (MCP) to tools like Claude Code, Google Antigravity, and OpenAI Codex, keeping your source files entirely in your environment while storing graph metadata in your private Spanner instance. Setting up your code graphs only once provides token savings to every developer on your team, creating a significant compounding effect on token usage efficiency. Why enterprise AI coding rollouts hit a token wall Engineering leaders across the industry are equipping their teams with AI coding agents like Claude Code, Google Antigravity, and OpenAI Codex to accelerate software delivery. While results can look magical in small prototype repositories, when pointed at production enterprise codebases with hundreds of thousands of lines across microservices, organizations often hit their quota limits. To",
+  "publisher_links": [
+    "https://github.com/cloudspannerecosystem/spannercg",
+    "https://github.com/scip-code/scip",
+    "https://github.com/cloudspannerecosystem/spannercg/blob/main/terraform/README.md",
+    "https://github.com/cloudspannerecosystem/spannercg#install-as-an-agent-plugin-recommended-for-engineers",
+    "https://codelabs.developers.google.com/spannercg-code-graphs-ai-agents#0",
+    "https://github.com/cloudspannerecosystem/spannercg#--run-locally-with-spanner-omni-instead-of-cloud-spanner"
+  ],
+  "ingress": {
+    "kind": "public_feed",
+    "site_id": "official_ai",
+    "source_id": "google_cloud_blog_news",
+    "name": "Google Cloud Blog",
+    "feed_url": "https://cloudblog.withgoogle.com/rss/"
+  },
+  "publisher": {
+    "schema_version": 1,
+    "publisher_id": "google",
+    "name": "Google",
+    "domain": "cloud.google.com",
+    "status": "identified",
+    "basis": [
+      "article_host"
+    ],
+    "evidence": {
+      "rss_source_name": null,
+      "rss_source_url": null,
+      "article_url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+      "article_host": "cloud.google.com",
+      "expected_publisher_id": null,
+      "conflicts": []
+    }
+  },
+  "security_topic": false,
+  "source_policy": {
+    "schema_version": 1,
+    "policy_id": "publisher-governance-v1",
+    "registry_revision": "119206dbb2885bdcf888ed643d981a1e490e08b02a8ce6dce7e289c2942d1d83",
+    "scope_id": "google",
+    "publisher_kind": "official",
+    "admission_status": "limited",
+    "source_tier": "official",
+    "source_tier_label": "官方一手源",
+    "source_tier_rank": 0,
+    "allow_general": true,
+    "allow_featured": true,
+    "allow_radar": true,
+    "reason_codes": [
+      "identified_host",
+      "limited_scope"
+    ]
+  }
+}
