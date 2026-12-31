@@ -6,6 +6,14 @@ AIBase 已退出正式自動採集。歷史文章沿用原有 ID 與永久連結
 
 行情頁的 `stock_quote_page` 排除只作用於一般 AI 清單。全量清單仍按原來源資格收錄。B14-D 的[讀者清單時間診斷](OPERATIONS.md#讀者清單時間診斷)只反映快照間的變動，不提供原文更新證明，也不調整來源權限。
 
+## 數位時代原站與六小時補漏
+
+每輪從 [首頁](https://www.bnext.com.tw/) 的 Livewire `home-newest` 讀取文章 ID、原站文章網址、標題、短摘要與含時區的 `dateGMT`。略過廣告、專題、站外、未來或缺必要欄位的資料。只接受 www.bnext.com.tw 的 HTTPS 文章路徑，以數字 ID 維持改標或更換網址尾段後的文章識別。主站沿用 advanced rank 4。Meet 與未來商務沿用各自的範圍和使用權限。
+
+沒有前輪 ID 或首頁已全部輪替時，最多補查[最新文章](https://www.bnext.com.tw/articles)前兩頁。只對符合標題規則且首頁沒有的文章讀取最多三份 HTML head，使用 my:publish_date 與描述。頁面上限 1.5 MB，文章 head 上限 256 KiB。不接受轉址、不跟隨 canonical 或引用，不用相對時間推算發稿。補查失敗保留有效首頁資料。此補查有上限，不能保證中斷期間完整回填。
+
+`tw_media/bnext_native` 與 `tw_media/bnext_news` 分開記錄健康，沿用五日採集窗及讀者時間窗。兩路合計每輪最多八篇。優先新原站稿，再補 Google News 未收錄標題，剩餘名額更新已收錄的原站資料。五日內已補入的標題不重占補漏名額。主站原文可取代同標題的 Google News 入口，既有封存與永久連結保留。跨入口依正規化標題比對，改標仍可能被判為不同候選。七天比對方法見[操作紀錄](OPERATIONS.md#數位時代七天比對)。
+
 ## AI Tracker 繁中 RSS 一般收錄
 
 2026/12/25 維護者結束隔離試收，已暫停本機七日排程。沿用 curated_media 子來源健康與刷新。只讀[繁中 RSS](https://ai-tracker.rootstudio.io/zh-tw/news/feed.xml)，限制 2 MB、本站繁中單篇連結及有時區的 pubDate。完整解析後依 24 小時窗口、URL 去重、時間降序取最多 30 篇。不追抓引用。沿用未審 rank 6，一般收錄，不授予今日重點、模型雷達或獨立佐證票。
@@ -591,18 +599,12 @@ Added:
   `台灣繁中媒體`): **iThome** (`ithome.com.tw/rss`), **TechNews 科技新報**
   (`technews.tw/feed/`), both general Taiwan IT/tech feeds filtered by a
   zh-TW/English AI keyword allowlist at fetch time (`fetch_tw_media`), and
-  **數位時代 (Google News)** — `bnext.com.tw` has no `/feed`, `/feed.xml`, or
-  `/articles/rss`, and no autodiscovery link either; rescued via a zh-TW
-  Google News query (`hl=zh-TW&gl=TW&ceid=TW:zh-Hant`) scoped to
-  `site:bnext.com.tw`, with the same keyword filter as the other two. Health
-  reporting remains grouped under `tw_media`, but ranking is publisher-level:
-  iThome uses `professional_media` rank 1, TechNews retains `tw_media` rank 2,
-  and the Google News-backed 數位時代 route uses `advanced` rank 4. Exact
-  數位時代 headline variants with `數位時代` / `未來商務` / `bnext.com.tw`
-  suffixes are folded before reader output.
+  **數位時代** uses the [homepage](https://www.bnext.com.tw/) every refresh
+  and the existing Google News query as a six-hour supplement. See below.
+  iThome uses professional_media rank 1 and TechNews retains tw_media rank 2.
   INSIDE joined this same native-feed group on 2026-10-18 with `source_id="inside"`
   and rank 2. Native iThome/TechNews/INSIDE intake also applies the bounded
-  platform policy described above; the Google News-backed 數位時代 query is unchanged.
+  platform policy described above.
 - **36Kr AI** (`site_id="kr36_ai"`, watchlist tier `观察名单源`): 36Kr has no
   dedicated AI-channel feed (`/feed-ai`, `/feed-motif/*`, `/information/AI`
   all probed with no RSS), and the general `36kr.com/feed` repeatedly serves a

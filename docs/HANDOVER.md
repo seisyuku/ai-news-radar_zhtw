@@ -2,6 +2,10 @@
 
 更新：2027-01-01（臺北）。本頁只保留未結案工作的續接資訊。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
 
+## 1/1 數位時代原站與補漏已在本機實作
+
+待發布。原站每輪、Google News 每六小時，兩路合計八篇。使用 [七天比對](OPERATIONS.md#數位時代七天比對) 檢查主站涵蓋、共同題首次觀測與其他版別。正式比對從新版首次正常刷新起算，不帶入本機樣本。
+
 ## 1/1 Google News P1～P3 已發布，持續觀察
 
 程式 `0b75ebad5160`、資料 `4abe1cc4dc0e`。[離線 CI](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/53056153631)、[例行刷新](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/53056257065)與[資料部署](https://github.com/seisyuku/ai-news-radar_zhtw/actions/runs/53056433787)成功。臺北 07:35:26 正式快照與公開站 22 份檔案逐位元相符，治理與編輯候選同代 ready。Google Cloud、The Information、Epoch AI 各取得 6、6、8 篇，24 小時全量池各 0、4、0 篇。Google Cloud 與 Epoch AI 仍待新稿檢查時效與涵蓋。

@@ -36,9 +36,18 @@ Lulu 讀取 `data/editorial-candidates.json` 時，先核對 `schema_version=1`�
 
 `empty_seconds` 記錄本段可觀察的連續空白時長。有入選、治理不可用、刷新間隔超過兩小時均中斷計時。超過 12 小時後 `over_12h` 為 true，例行刷新日誌顯示警告。沿用既有工作流程，不外發通知。
 
+## 數位時代七天比對
+
+沿用正式刷新與上輪 `data/source-status.json`，不另排程。查看 `bnext`。首次刷新查兩路，之後以 `last_google_attempt` 加 21,600 秒作為 `next_google_due`，到期後第一輪才補查。實際失敗亦計一次，排程等待與共用 Retry-After 延後不計。例行略過的子來源標為 `bnext_six_hours`，保留前次結果和連續失敗次數。缺狀態時重新建立基準。所有數值時間戳為 UTC 秒。
+
+- 每輪查看 `native_candidates`、`google_candidates`（過濾後、合併前）、`google_added`（補入本輪，不等同新增封存）、`google_over_cap`、`catchup_errors`、`catchup_capped`。首頁 ID 和兩路已收錄的標題雜湊供下輪使用，不存原始網頁。
+- `bnext.trial` 在首輪起算七天，僅統計期間內發稿且在結束前被觀察到的候選。每輪採集原站，僅在補漏輪比較 Google News，不附加搜尋。各路成功及失敗次數與 `parallel_rounds`（兩路同輪成功）反映採樣機會。七天滿後下一輪 `complete=true`，凍結統計、移除逐題樣本，六小時補漏繼續。
+- 主站聯集為 `native_only + google_only + both`。各路獨有加共同篇數除以聯集為各自涵蓋率，零分母無法判斷。Meet、未來商務和其他來源分列於 `editions`。比對以版別和正規化標題雜湊為鍵，上限 1,024 題，達限查看 `capacity_reached`。樣本四欄依序為原站首次觀測、原站發稿、Google 首次觀測、Google 發稿，零代表未見。
+- `native_first`、`google_first`、`same_round` 比較共同題的首次觀測。兩個 `*_median_seconds` 共用原站發稿時間，排除負延遲，另列 `paired_count` 和 `timestamp_disagreements`。首次觀測採刷新起始時間。六小時間隔、末次補漏後的新稿、改標、失敗和停機都會影響差距，不能據此推算 Google 索引延遲。與 P1～P3 比較時分列五個例行入口和補漏入口。
+
 ## 共用來源及摘要補試
 
-Google News RSS 六個入口（含 36Kr、數位時代）共用同輪請求間隔。起始時間至少相隔 1.5～2 秒，收到 429 後本輪改為 3 秒。429 不補試。500、502、503、504 每入口最多補試一次，每輪上限兩次。連續兩次 503（含補試）停止本輪補試，其餘入口仍可首次請求。
+Google News RSS 五個例行入口（含 36Kr）與數位時代六小時補漏共用同輪請求間隔。起始時間至少相隔 1.5～2 秒，收到 429 後本輪改為 3 秒。429 不補試。500、502、503、504 每入口最多補試一次，每輪上限兩次。連續兩次 503（含補試）停止本輪補試，其餘入口仍可首次請求。
 
 同輪共用 Retry-After 秒數或 HTTP 日期。無效或超過兩秒不補試。下一次請求若仍須等超過十秒，該入口標為 skipped，原因為 google_news_retry_after，保留原失敗紀錄。未啟用跨輪冷卻。
 

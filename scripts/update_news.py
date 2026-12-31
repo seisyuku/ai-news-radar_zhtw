@@ -33,9 +33,10 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 try:
-    from scripts import editorial_candidates, ai_tracker_source, reader_time_health
+    from scripts import bnext_source, editorial_candidates, ai_tracker_source, reader_time_health
     from scripts import archive_output, source_health, corroboration, brief_events, publisher_identity, publisher_policy, publisher_governance, signal_selection, reader_excerpts, article_versions, news_quality, evidence_policy, security_topics, blocktempo_source, claude_code_source, review_official_material, aws_english_trial
 except ModuleNotFoundError:  # pragma: no cover - direct script invocation
+    import bnext_source
     import editorial_candidates
     import reader_time_health
     import ai_tracker_source
@@ -556,10 +557,17 @@ TW_MEDIA_FEEDS: tuple[dict[str, Any], ...] = (
         "strict_title_filter": True,
     },
     {
-        # bnext.com.tw ("數位時代") has no RSS/Atom feed (probed /feed,
-        # /feed.xml, /articles/rss, homepage autodiscovery: none found);
-        # rescued via a zh-TW Google News query scoped to their own domain,
-        # same pattern as Reuters above.
+        "source_id": bnext_source.NATIVE,
+        "title": bnext_source.NAME,
+        "xml_url": bnext_source.HOME,
+        "html_url": bnext_source.HOME,
+        "ingress_kind": "public_adapter",
+        "include_keywords": TW_MEDIA_INCLUDE_KEYWORDS,
+        "strict_title_filter": True,
+        "max_entries": bnext_source.LIMIT,
+    },
+    {
+        # Six-hour supplement. Keep the historical Google News identity.
         "source_id": "bnext_news",
         "title": "數位時代 (Google News)",
         "xml_url": (
@@ -1521,6 +1529,10 @@ def feed_entry_summary(entry: dict[str, Any], max_chars: int = 1600) -> str:
 
 
 def make_item_id(site_id: str, source: str, title: str, url: str) -> str:
+    if site_id == "tw_media" and source == bnext_source.NAME:
+        # Rewrites and slug changes must not create another publisher article.
+        if match := bnext_source.ARTICLE.fullmatch(url):
+            title, url = "", bnext_source.HOME + "article/" + match[1]
     if (site_id == "official_ai" and source == claude_code_source.SOURCE_NAME
             and claude_code_source.is_release_url(url)):
         source = claude_code_source.LEGACY_SOURCE_NAME
@@ -1681,6 +1693,9 @@ LEGACY_GOOGLE_FEEDS = (
 )
 DIRECT_FEED_LABELS = {(site, feed["title"].removesuffix(" (Google News)").casefold())
                       for site, feed in LEGACY_GOOGLE_FEEDS}
+
+
+DIRECT_READER_LABELS = DIRECT_FEED_LABELS | {("tw_media", bnext_source.NAME)}
 
 
 def publisher_feed_configs():
@@ -1850,6 +1865,7 @@ def create_session() -> requests.Session:
     # the translation loop from enforcing that budget.
     session.mount(GEMINI_API_ORIGIN, HTTPAdapter(max_retries=0))
     session.mount("https://news.google.com/rss", GoogleNewsAdapter())
+    session.mount(bnext_source.HOME, HTTPAdapter(max_retries=0))
     # This optional source makes one request per refresh, including on 429.
     session.mount(claude_code_source.API_URL, HTTPAdapter(max_retries=0))
     session.headers.update({"User-Agent": BROWSER_UA, "Accept-Language": "zh-CN,zh;q=0.9"})
@@ -2924,14 +2940,25 @@ def fetch_arc_prize(session: requests.Session, now: datetime) -> list[RawItem]:
 
 
 def fetch_tw_media_with_status(
-    session: requests.Session, now: datetime,
+    session: requests.Session, now: datetime, *, bnext_previous=None,
 ) -> tuple[list[RawItem], dict[str, Any]]:
     site_id = "tw_media"
     site_name = "TW Media"
     out: list[RawItem] = []
     subsources: list[dict[str, Any]] = []
 
+    previous = bnext_previous if isinstance(bnext_previous, dict) else {}
+    diagnostics, candidates, health = {}, {}, {}
+    last = bnext_source.last_attempt(previous, int(now.timestamp()))
     for feed in TW_MEDIA_FEEDS:
+        sid = feed["source_id"]
+        if sid == bnext_source.GOOGLE and last and now.timestamp() < last + bnext_source.INTERVAL:
+            health[sid] = {"source_id": sid, "skipped": True, "ok": None, "duration_ms": 0,
+                           "item_count": 0, "error": None, "skip_reason": "bnext_six_hours"}
+            candidates[sid] = []
+            subsources.append(health[sid])
+            continue
+
         def fetch_one() -> list[RawItem]:
             if feed.get("adapter") == "blocktempo_json":
                 return [RawItem(
@@ -2942,39 +2969,45 @@ def fetch_tw_media_with_status(
                           "feed_home": blocktempo_source.HOME_URL,
                           **{key: row[key] for key in ("summary", "publisher_links") if key in row}},
                 ) for row in blocktempo_source.fetch_posts(session, now)]
-            resp = session.get(
-                str(feed["xml_url"]),
-                timeout=20,
-                headers={
-                    "User-Agent": BROWSER_UA,
-                    "Accept-Language": "zh-TW,zh;q=0.9,en;q=0.8",
-                    "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*",
-                },
-            )
-            resp.raise_for_status()
-            if feed.get("candidate_prefilter"):
-                # Source-specific RSS admission runs before the per-feed cap.
-                # The normal 24h reader gate still runs during generation.
-                if len(resp.content) > 2_000_000:
-                    raise ValueError("feed_too_large")
-                try:
-                    from scripts import candidate_feed_admission as candidate_admission
-                except ModuleNotFoundError:  # direct script invocation
-                    import candidate_feed_admission as candidate_admission
-                candidates, _ = candidate_admission.preselect_feed(
-                    resp.content, str(feed["source_id"]), now)
-                return [RawItem(
-                    site_id=site_id, site_name=site_name, source=str(feed["title"]),
-                    title=row["title"], url=row["url"],
-                    published_at=parse_iso(row["published_at"]),
-                    meta={"feed_url": str(feed["xml_url"]),
-                          "feed_home": feed.get("html_url") or "",
-                          "summary": row["summary"]},
-                ) for row in candidates]
-            entries = parse_group_feed_entries(resp.content, now)
+            if sid == bnext_source.NATIVE:
+                entries = bnext_source.fetch(session, now, previous, diagnostics,
+                    lambda title, url: curated_feed_entry_allowed(feed, title, url))
+            else:
+                resp = session.get(
+                    str(feed["xml_url"]),
+                    timeout=20,
+                    headers={
+                        "User-Agent": BROWSER_UA,
+                        "Accept-Language": "zh-TW,zh;q=0.9,en;q=0.8",
+                        "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*",
+                    },
+                )
+                resp.raise_for_status()
+                if feed.get("candidate_prefilter"):
+                    # Source-specific RSS admission runs before the per-feed cap.
+                    # The normal 24h reader gate still runs during generation.
+                    if len(resp.content) > 2_000_000:
+                        raise ValueError("feed_too_large")
+                    try:
+                        from scripts import candidate_feed_admission as candidate_admission
+                    except ModuleNotFoundError:  # direct script invocation
+                        import candidate_feed_admission as candidate_admission
+                    candidates, _ = candidate_admission.preselect_feed(
+                        resp.content, str(feed["source_id"]), now)
+                    return [RawItem(
+                        site_id=site_id, site_name=site_name, source=str(feed["title"]),
+                        title=row["title"], url=row["url"],
+                        published_at=parse_iso(row["published_at"]),
+                        meta={"feed_url": str(feed["xml_url"]),
+                              "feed_home": feed.get("html_url") or "",
+                              "summary": row["summary"]},
+                    ) for row in candidates]
+                entries = parse_group_feed_entries(resp.content, now)
 
             feed_title = str(feed["title"])
             max_entries = max(1, int(feed.get("max_entries") or 8))
+            if sid in (bnext_source.NATIVE, bnext_source.GOOGLE):
+                max_entries = 100  # Compare before the shared eight-item output cap.
             seen_urls: set[str] = set()
             seen_title_keys: set[str] = set()
             count = 0
@@ -2982,6 +3015,8 @@ def fetch_tw_media_with_status(
             for entry in entries:
                 title, link, published = feed_entry_title_link_published(entry, now)
                 if not title or not link or not published:
+                    continue
+                if sid == bnext_source.GOOGLE and published > now:
                     continue
                 if published < now - timedelta(days=TW_MEDIA_MAX_AGE_DAYS):
                     continue
@@ -3034,10 +3069,26 @@ def fetch_tw_media_with_status(
                     break
             return feed_items
         items, status = _group_subsource_status(str(feed["source_id"]), fetch_one)
-        out.extend(items)
+        if sid in (bnext_source.NATIVE, bnext_source.GOOGLE):
+            candidates[sid], health[sid] = items, status
+        else:
+            out.extend(items)
         subsources.append(status)
 
-    return out, _group_source_details(subsources)
+    details = _group_source_details([row for row in subsources if row.get("skip_reason") != "bnext_six_hours"])
+    details["subsources"] = subsources
+    if len(candidates) == 2:
+        selected = bnext_source.combine(now, previous, diagnostics, candidates, health,
+            lambda item: _same_publisher_title_key({"site_id": item.site_id, "source": item.source,
+                                                   "title": item.title}))
+        out.extend(selected)
+        health[bnext_source.GOOGLE]["item_count"] = diagnostics["google_added"]
+        health[bnext_source.NATIVE]["item_count"] = len(selected) - diagnostics["google_added"]
+        details["bnext"] = diagnostics
+    else:
+        for batch in candidates.values():
+            out.extend(batch[:bnext_source.LIMIT])
+    return out, details
 
 
 def fetch_tw_media(session: requests.Session, now: datetime) -> list[RawItem]:
@@ -3199,7 +3250,7 @@ def fetch_juya_daily(session: requests.Session, now: datetime) -> list[RawItem]:
     return out
 
 
-def collect_all(session: requests.Session, now: datetime, *, release_retry_at: datetime | None = None) -> tuple[list[RawItem], list[dict[str, Any]]]:
+def collect_all(session: requests.Session, now: datetime, *, release_retry_at: datetime | None = None, bnext_previous=None) -> tuple[list[RawItem], list[dict[str, Any]]]:
     tasks = [
         ("official_ai", "Official AI Updates", fetch_official_ai_updates),
         ("mistral_news", "Mistral News", fetch_mistral_news),
@@ -3231,7 +3282,9 @@ def collect_all(session: requests.Session, now: datetime, *, release_retry_at: d
                     "curated_media": fetch_curated_ai_media_with_status,
                     "tw_media": fetch_tw_media_with_status,
                 }[site_id]
-                if site_id == "official_ai" and release_retry_at:
+                if site_id == "tw_media" and bnext_previous:
+                    items, source_details = group_fetch(session, now, bnext_previous=bnext_previous)
+                elif site_id == "official_ai" and release_retry_at:
                     items, source_details = group_fetch(session, now, retry_at=release_retry_at)
                 else:
                     items, source_details = group_fetch(session, now)
@@ -3960,6 +4013,7 @@ SOURCE_TIER_BY_PUBLISHER: dict[tuple[str, str], tuple[str, str, int]] = {
     ("curated_media", "sulat evaluation"): ("watchlist", "未審來源", 6),
     ("curated_media", "the decoder ai news"): ("ai_vertical", "AI垂直專業媒體", 1),
     ("tw_media", "ithome"): ("professional_media", "專業科技媒體", 1),
+    ("tw_media", bnext_source.NAME): ("advanced", "台灣媒體觀察源", 4),
     ("tw_media", "數位時代 (google news)"): ("advanced", "台灣媒體觀察源", 4),
 }
 
@@ -5595,7 +5649,7 @@ def _same_publisher_title_key(item: dict[str, Any]) -> str:
     elif (site_id, source.removesuffix(" (google news)")) in DIRECT_FEED_LABELS:
         title = re.sub(r"\s+[-–—]\s+(?:Google Cloud(?: Blog)?|The Information|Epoch AI)$",
                        "", title, flags=re.IGNORECASE)
-    elif site_id == "tw_media" and source == "數位時代 (google news)".casefold():
+    elif site_id == "tw_media" and source.removesuffix(" (google news)") == bnext_source.NAME:
         title = re.sub(
             r"\s*[-–—]\s*(?:數位時代|未來商務|(?:fc\.)?bnext\.com\.tw)\s*$",
             "",
@@ -5626,7 +5680,7 @@ def dedupe_same_publisher_items(items: list[dict[str, Any]]) -> list[dict[str, A
         if title_key:
             site_id = str(item.get("site_id") or "").strip().lower()
             source = str(item.get("source") or "").strip().casefold()
-            if (site_id, source.removesuffix(" (google news)")) in DIRECT_FEED_LABELS:
+            if (site_id, source.removesuffix(" (google news)")) in DIRECT_READER_LABELS:
                 source = source.removesuffix(" (google news)")
             key = f"publisher::{site_id}::{source}::{title_key}"
         else:
@@ -5636,7 +5690,7 @@ def dedupe_same_publisher_items(items: list[dict[str, Any]]) -> list[dict[str, A
     out = []
     for values in groups.values():
         direct = [row for row in values if (row.get("site_id"), str(row.get("source")).casefold())
-                  in DIRECT_FEED_LABELS]
+                  in DIRECT_READER_LABELS]
         out.append(min(direct or values, key=source_tier_sort_key))
     out.sort(key=source_tier_sort_key)
     return out
@@ -6675,7 +6729,12 @@ def main() -> int:
 
     with phase_timer("collect") as phase:
         retry_at = claude_retry_at(previous_source_status, now)
-        raw_items, statuses = collect_all(session, now, **({"release_retry_at": retry_at} if retry_at else {}))
+        options = {"release_retry_at": retry_at} if retry_at else {}
+        if isinstance(previous_source_status.get("bnext"), dict):
+            options["bnext_previous"] = previous_source_status["bnext"]
+        raw_items, statuses = collect_all(session, now, **options)
+        bnext_status = next((site.pop("bnext") for site in statuses if site.get("site_id") == "tw_media"
+                             and "bnext" in site), None)
         if isinstance(session, requests.Session):
             adapter = session.get_adapter("https://news.google.com/rss")
             if isinstance(adapter, GoogleNewsAdapter):
@@ -7011,6 +7070,8 @@ def main() -> int:
             "reader_excerpts": reader_excerpt_status,
         }
 
+        if bnext_status is not None:
+            status_payload["bnext"] = bnext_status
         if aws_trial_counts is not None:
             status_payload["aws_english_trial"] = aws_trial_counts
         status_payload["evidence_policy"] = {"version": evidence_policy.VERSION,
