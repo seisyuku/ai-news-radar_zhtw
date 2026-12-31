@@ -21,6 +21,7 @@ class HealthHistory(TypedDict, total=False):
     """Known history fields; optional for older snapshots and before calculation."""
 
     skipped: bool
+    skip_reason: str
     attempted: bool
     last_attempt_ok: bool | None
     consecutive_failures: int
@@ -84,6 +85,9 @@ def fetch_subsource_with_status(
         status: SubsourceStatus = {"source_id": source_id, "ok": False, "item_count": 0, "error": error}
         if classify:
             details = classify(exc)
+            if details.get("skip_reason") == "google_news_retry_after":
+                return [], {"source_id": source_id, "ok": None, "item_count": 0, "error": None,
+                            "skipped": True, "skip_reason": "google_news_retry_after"}
             kind = details.get("failure_kind")
             if kind in ("timeout", "connection", "http", "tls", "redirect_loop", "invalid_source", "other"):
                 status["failure_kind"] = kind

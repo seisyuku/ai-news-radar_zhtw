@@ -83,6 +83,8 @@ def record_generation_phase(metrics: dict[str, Any], name: str, *, clock=None):
 
 
 def _subsource_failure(exc: Exception) -> dict[str, Any]:
+    if isinstance(exc, GoogleNewsDeferred):
+        return {"skipped": True, "attempted": False, "skip_reason": "google_news_retry_after", "ok": None}
     if isinstance(exc, requests.HTTPError):
         response = exc.response
         headers = getattr(response, "headers", {}) or {}
@@ -281,13 +283,10 @@ OFFICIAL_AI_FEEDS: tuple[dict[str, str], ...] = (
         "html_url": "https://aws.amazon.com/new/",
     },
     {
-        # cloud.google.com/blog/rss/ returns 200 with 0 parseable entries and
-        # no autodiscovery link (no working native feed found), so this
-        # queries Google News scoped to Google's own blog domain instead,
-        # same rescue pattern as the Reuters entry below.
         "source_id": "google_cloud_blog_news",
-        "title": "Google Cloud Blog (Google News)",
-        "xml_url": "https://news.google.com/rss/search?q=site%3Acloud.google.com%2Fblog+AI+when%3A7d&hl=en-US&gl=US&ceid=US%3Aen",
+        "title": "Google Cloud Blog",
+        "xml_url": "https://cloudblog.withgoogle.com/rss/",
+        "allowed_host": "cloud.google.com",
         "html_url": "https://cloud.google.com/blog/",
         "include_keywords": "ai",
     },
@@ -381,12 +380,10 @@ CURATED_AI_MEDIA_FEEDS: tuple[dict[str, Any], ...] = (
         "strict_title_filter": True,
     },
     {
-        # The Information's own /feed and /feed.rss return 403 Forbidden even
-        # with a browser UA (Cloudflare/bot block); rescued via Google News,
-        # same pattern as Reuters. Titles/summaries only, no paywall bypass.
         "source_id": "the_information_news",
-        "title": "The Information (Google News)",
-        "xml_url": "https://news.google.com/rss/search?q=site%3Atheinformation.com+AI+when%3A7d&hl=en-US&gl=US&ceid=US%3Aen",
+        "title": "The Information",
+        "xml_url": "https://www.theinformation.com/feed",
+        "allowed_host": "www.theinformation.com",
         "html_url": "https://www.theinformation.com/",
         "include_keywords": "ai",
         "max_entries": 10,
@@ -427,14 +424,10 @@ CURATED_AI_MEDIA_FEEDS: tuple[dict[str, Any], ...] = (
         "strict_title_filter": True,
     },
     {
-        # epoch.ai has no RSS/Atom feed (probed /rss.xml, /feed.xml,
-        # /blog/feed.xml, /gradient-updates/rss.xml, /data-insights/rss.xml,
-        # homepage autodiscovery: none found); rescued via Google News scoped
-        # to their own domain. Listed in CURATED_MEDIA_TRUSTED_SOURCE_KEYWORDS
-        # since the whole feed is AI benchmark/forecasting research.
         "source_id": "epoch_ai_news",
-        "title": "Epoch AI (Google News)",
-        "xml_url": "https://news.google.com/rss/search?q=site%3Aepoch.ai+when%3A14d&hl=en-US&gl=US&ceid=US%3Aen",
+        "title": "Epoch AI",
+        "xml_url": "https://epoch.ai/atom.xml",
+        "allowed_host": "epoch.ai",
         "html_url": "https://epoch.ai/",
         "max_entries": 8,
     },
@@ -566,7 +559,7 @@ TW_MEDIA_FEEDS: tuple[dict[str, Any], ...] = (
         # bnext.com.tw ("數位時代") has no RSS/Atom feed (probed /feed,
         # /feed.xml, /articles/rss, homepage autodiscovery: none found);
         # rescued via a zh-TW Google News query scoped to their own domain,
-        # same pattern as Reuters/The Information above.
+        # same pattern as Reuters above.
         "source_id": "bnext_news",
         "title": "數位時代 (Google News)",
         "xml_url": (
@@ -1668,11 +1661,34 @@ def apply_public_raw_meta(record: dict[str, Any], raw: RawItem) -> None:
         record, feeds=publisher_feed_configs(), rss_source=meta.get("rss_source"))))
 
 
+# Preserve provenance for archived Google News items. Never scheduled for fetching.
+LEGACY_GOOGLE_FEEDS = (
+    ("official_ai", {
+        "source_id": "google_cloud_blog_news",
+        "title": "Google Cloud Blog (Google News)",
+        "xml_url": "https://news.google.com/rss/search?q=site%3Acloud.google.com%2Fblog+AI+when%3A7d&hl=en-US&gl=US&ceid=US%3Aen",
+    }),
+    ("curated_media", {
+        "source_id": "the_information_news",
+        "title": "The Information (Google News)",
+        "xml_url": "https://news.google.com/rss/search?q=site%3Atheinformation.com+AI+when%3A7d&hl=en-US&gl=US&ceid=US%3Aen",
+    }),
+    ("curated_media", {
+        "source_id": "epoch_ai_news",
+        "title": "Epoch AI (Google News)",
+        "xml_url": "https://news.google.com/rss/search?q=site%3Aepoch.ai+when%3A14d&hl=en-US&gl=US&ceid=US%3Aen",
+    }),
+)
+DIRECT_FEED_LABELS = {(site, feed["title"].removesuffix(" (Google News)").casefold())
+                      for site, feed in LEGACY_GOOGLE_FEEDS}
+
+
 def publisher_feed_configs():
     """Use the collectors' existing routes, not a second admission registry."""
     feeds = [(site, feed) for site, group in (
         ("official_ai", OFFICIAL_AI_FEEDS), ("curated_media", CURATED_AI_MEDIA_FEEDS),
         ("tw_media", TW_MEDIA_FEEDS)) for feed in group]
+    feeds.extend(LEGACY_GOOGLE_FEEDS)
     feeds.append((aws_english_trial.SITE_ID, {
         "title": aws_english_trial.SOURCE_NAME, "source_id": aws_english_trial.SOURCE_ID,
         "xml_url": aws_english_trial.FEED_URL,
@@ -1729,34 +1745,90 @@ def add_general_reader_fields(record, archive):
     return out
 
 
+class GoogleNewsDeferred(requests.RequestException):
+    """A shared Retry-After exceeds the per-request waiting budget."""
+
+
+def google_retry_after(value: str) -> float | None:
+    value = value.strip()
+    if re.fullmatch(r"[0-9]+", value):
+        return float(value)
+    try:
+        deadline = parsedate_to_datetime(value)
+        if deadline.tzinfo is not None:
+            return max(0.0, deadline.timestamp() - time.time())
+    except (ValueError, TypeError, OverflowError, OSError):
+        pass
+    return None
+
+
 class GoogleNewsAdapter(HTTPAdapter):
-    """One shared retry budget for the sequential Google News feeds per refresh."""
+    """One sequential RSS collector per refresh. Deadlines use monotonic time."""
 
     def __init__(self):
         super().__init__(max_retries=0)
-        self.retries_used = 0
-        self.failures = 0
+        self.retries_used = self.failures = self.requests_sent = 0
+        self.throttles = self.unavailable = self.consecutive_503 = 0
+        self.deferred = self.retry_after_count = 0
+        self.wait_seconds = self.next_start = 0.0
+        self.pause_retries = False
+
+    def metrics(self):
+        return {
+            "google_news_retries": self.retries_used,
+            "google_news_failed_attempts": self.failures,
+            "google_news_initial_requests": self.requests_sent - self.retries_used,
+            "google_news_429": self.throttles,
+            "google_news_503": self.unavailable,
+            "google_news_wait_ms": round(self.wait_seconds * 1000),
+            "google_news_retry_after": self.retry_after_count,
+            "google_news_deferred": self.deferred,
+            "google_news_retries_paused": self.pause_retries,
+        }
 
     def send(self, request, **kwargs):
-        # Keep one attempt per feed even after a peer failed. Never inherit
-        # independent three-retry loops for a shared upstream outage.
+        if request.method != "GET":
+            return super().send(request, **kwargs)
         for attempt in range(2):
+            wait = self.next_start - time.monotonic()
+            if wait > 10:
+                self.deferred += 1
+                raise GoogleNewsDeferred()
+            if wait > 0:
+                time.sleep(wait)
+                self.wait_seconds += wait
+            started = time.monotonic()
+            self.next_start = started + (3 if self.throttles else 1.5 + random.uniform(0, 0.5))
+            self.requests_sent += 1
             try:
                 response = super().send(request, **kwargs)
             except (requests.Timeout, requests.ConnectionError):
                 self.failures += 1
+                self.consecutive_503 = 0
                 raise
-            if request.method != "GET" or response.status_code not in (429, 500, 502, 503, 504):
+            code = response.status_code
+            self.consecutive_503 = self.consecutive_503 + 1 if code == 503 else 0
+            if code == 503:
+                self.unavailable += 1
+                if self.consecutive_503 >= 2:
+                    self.pause_retries = True
+            if code not in (429, 500, 502, 503, 504):
                 return response
             self.failures += 1
-            if attempt or self.retries_used >= 2 or response.status_code == 429:
-                return response
-            delay = response.headers.get("Retry-After", "1").strip()
-            if not re.fullmatch(r"[0-2]", delay):
+            if code == 429:
+                self.throttles += 1
+                self.next_start = started + 3
+            header = response.headers.get("Retry-After")
+            delay = google_retry_after(header) if header is not None else 1
+            if header is not None and delay is not None:
+                self.retry_after_count += 1
+                self.next_start = max(self.next_start, time.monotonic() + delay)
+            if (attempt or self.retries_used >= 2 or code == 429 or self.pause_retries
+                    or delay is None or delay > 2):
                 return response
             response.close()
             self.retries_used += 1
-            time.sleep(max(1, int(delay)))
+            self.next_start = max(self.next_start, time.monotonic() + max(1, delay))
 
 
 def create_session() -> requests.Session:
@@ -3172,7 +3244,7 @@ def collect_all(session: requests.Session, now: datetime, *, release_retry_at: d
         except Exception as exc:
             if site_id == "kr36_ai":
                 source_details = _subsource_failure(exc)
-                error = source_details["failure_kind"]
+                error = source_details.get("failure_kind")
             else:
                 error = str(exc)
         elapsed_ms = int((time.perf_counter() - start) * 1000)
@@ -5520,6 +5592,9 @@ def _same_publisher_title_key(item: dict[str, Any]) -> str:
             title,
             flags=re.IGNORECASE,
         )
+    elif (site_id, source.removesuffix(" (google news)")) in DIRECT_FEED_LABELS:
+        title = re.sub(r"\s+[-–—]\s+(?:Google Cloud(?: Blog)?|The Information|Epoch AI)$",
+                       "", title, flags=re.IGNORECASE)
     elif site_id == "tw_media" and source == "數位時代 (google news)".casefold():
         title = re.sub(
             r"\s*[-–—]\s*(?:數位時代|未來商務|(?:fc\.)?bnext\.com\.tw)\s*$",
@@ -5551,12 +5626,18 @@ def dedupe_same_publisher_items(items: list[dict[str, Any]]) -> list[dict[str, A
         if title_key:
             site_id = str(item.get("site_id") or "").strip().lower()
             source = str(item.get("source") or "").strip().casefold()
+            if (site_id, source.removesuffix(" (google news)")) in DIRECT_FEED_LABELS:
+                source = source.removesuffix(" (google news)")
             key = f"publisher::{site_id}::{source}::{title_key}"
         else:
             key = f"item::{index}"
         groups.setdefault(key, []).append(item)
 
-    out = [min(values, key=source_tier_sort_key) for values in groups.values()]
+    out = []
+    for values in groups.values():
+        direct = [row for row in values if (row.get("site_id"), str(row.get("source")).casefold())
+                  in DIRECT_FEED_LABELS]
+        out.append(min(direct or values, key=source_tier_sort_key))
     out.sort(key=source_tier_sort_key)
     return out
 
@@ -6598,8 +6679,7 @@ def main() -> int:
         if isinstance(session, requests.Session):
             adapter = session.get_adapter("https://news.google.com/rss")
             if isinstance(adapter, GoogleNewsAdapter):
-                phase["google_news_retries"] = adapter.retries_used
-                phase["google_news_failed_attempts"] = adapter.failures
+                phase.update(adapter.metrics())
         if aws_trial_active:
             raw_items.extend(collect_aws_english_trial(now, statuses))
 
@@ -6887,7 +6967,7 @@ def main() -> int:
             "generated_at": generated_at,
             "sites": statuses,
             "successful_sites": sum(1 for s in statuses if s["ok"]),
-            "failed_sites": [s["site_id"] for s in statuses if not s["ok"]],
+            "failed_sites": [s["site_id"] for s in statuses if s["ok"] is False],
             "degraded_sites": [s["site_id"] for s in statuses if s.get("degraded")],
             "persistent_failure_threshold": SOURCE_PERSISTENT_FAILURE_THRESHOLD,
             "persistent_failures": persistent_failures,

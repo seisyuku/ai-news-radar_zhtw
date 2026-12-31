@@ -182,6 +182,11 @@ def fields(record: dict[str, Any], *, feeds=(), rss_source=None) -> dict[str, An
     if not publisher_id and ingress.get("source_id") == "epoch_ai_news" and rss_host in {"epoch.ai", "www.epoch.ai"}:
         publisher_id = "epoch"
         basis.append("configured_bridge")
+    if (not publisher_id and ingress.get("source_id") == "epoch_ai_news"
+            and ingress["kind"] == "public_feed" and article_host == "epoch.ai"):
+        publisher_id = "epoch"
+        evidence["article_url"] = article_url
+        basis.append("article_host")
     if status == "conflict":
         evidence["expected_publisher_id"] = (legacy_key or "").removeprefix("publisher:") or None
         evidence["conflicts"] = ["publisher_signals_disagree"]

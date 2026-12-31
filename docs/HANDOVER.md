@@ -2,6 +2,10 @@
 
 更新：2027-01-01（臺北）。本頁只保留未結案工作的續接資訊。任務清單以 [TASK_LEDGER](TASK_LEDGER.md) 為準，產品、來源與操作細節分別依 README、SOURCE_COVERAGE 與 OPERATIONS。
 
+## 1/1 Google News P1～P3 本機驗證
+
+Google Cloud、The Information、Epoch AI 已切換原生訂閱，舊入口只供封存辨識。兩輪本機公開採集各收到 6、6、8 篇，剩餘六個 Google News 入口兩輪均無 429 或 503。第二輪治理 ready。尚未發布，待確認 Actions 可讀性、Epoch AI 模型頁差異與實際限流率。數位時代仍用原查詢。詳見 [操作紀錄](OPERATIONS.md#共用來源及摘要補試)。
+
 ## 1/1 正式環境驗證基準
 
 截至臺北 12/31 23:05（`c1255efb17cf`）。前版程式 `435ec3470af1`。本輪以正式刷新樣本核對下列修正，完整離線測試 2,636 項通過。

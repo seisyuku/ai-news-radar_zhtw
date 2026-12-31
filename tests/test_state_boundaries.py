@@ -31,13 +31,15 @@ def test_google_budget_orders_close_increment_wait_and_next_feed(monkeypatch):
 
     monkeypatch.setattr(requests.adapters.HTTPAdapter, "send", send)
     monkeypatch.setattr(news.time, "sleep", sleep)
+    monkeypatch.setattr(news.time, "monotonic", lambda: 100.0)
+    monkeypatch.setattr(news.random, "uniform", lambda a, b: 0.25)
     results = [adapter.send(SimpleNamespace(method="GET", url=url)).status_code
                for url in ("a", "b", "c")]
     assert results == [200, 429, 503]
     assert events == [
-        ("a", 503, 0, 0), ("close", 0, 1), ("sleep", 1, 1, 1), ("a", 200, 1, 1),
-        ("b", 503, 1, 1), ("close", 1, 2), ("sleep", 1, 2, 2), ("b", 429, 2, 2),
-        ("c", 503, 2, 3),
+        ("a", 503, 0, 0), ("close", 0, 1), ("sleep", 1.75, 1, 1), ("a", 200, 1, 1),
+        ("sleep", 1.75, 1, 1), ("b", 503, 1, 1), ("close", 1, 2), ("sleep", 1.75, 2, 2), ("b", 429, 2, 2),
+        ("sleep", 3, 2, 3), ("c", 503, 2, 3),
     ]
     assert adapter.failures == 4
 

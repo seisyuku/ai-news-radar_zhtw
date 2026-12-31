@@ -38,7 +38,13 @@ Lulu 讀取 `data/editorial-candidates.json` 時，先核對 `schema_version=1`�
 
 ## 共用來源及摘要補試
 
-Google News RSS（含 36Kr）每個來源保留首次請求。500、502、503、504 每個來源最多補試一次，每輪合計兩次。429 或要求等待超過兩秒時不立即補試。採集階段以 `google_news_retries` 與 `google_news_failed_attempts` 分別記錄補試及失敗嘗試。
+Google News RSS 六個入口（含 36Kr、數位時代）共用同輪請求間隔。起始時間至少相隔 1.5～2 秒，收到 429 後本輪改為 3 秒。429 不補試。500、502、503、504 每入口最多補試一次，每輪上限兩次。連續兩次 503（含補試）停止本輪補試，其餘入口仍可首次請求。
+
+同輪共用 Retry-After 秒數或 HTTP 日期。無效或超過兩秒不補試。下一次請求若仍須等超過十秒，該入口標為 skipped，原因為 google_news_retry_after，保留原失敗紀錄。未啟用跨輪冷卻。
+
+在 source-status.json 的 metrics.phases.collect 核對 google_news_ 開頭的欄位。initial_requests 是實際首請數，retries 是補試，failed_attempts 包含連線與逾時等失敗嘗試。429、503 分別計入每次回應，計算回應占比時以首請加補試為分母。wait_ms 是累計安排等待毫秒，retry_after 是有效等待指示次數，deferred 是未送出的入口數，retries_paused 表示連續 503 已暫停補試。跨版本比較每輪最終失敗請以各入口 attempted 及 http_status 為準。
+
+隔離驗證請以 Downloads 下新建的獨立目錄為根，將其 data 子目錄傳給 --output-dir。生成器同時寫入並清理同層 item 目錄下的 HTML。
 
 摘要補試依整理後字元數區分過短與過長。數字無法核對時要求省略非必要的量化主張，仍須保留必要版本。若初稿與補試都因長度或數字同一原因失敗，冷卻後的初稿會帶入該類固定提醒，不回傳失敗原文。長度、數字驗證、每篇最多一次補試及請求預算不變。
 

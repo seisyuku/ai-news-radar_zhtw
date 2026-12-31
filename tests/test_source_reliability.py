@@ -96,7 +96,8 @@ def test_google_retries_shared_across_paths(monkeypatch):
         for i in range(9):
             response = session.get(f"https://news.google.com/rss/search?q={i}")
             assert response.status_code == 503
-        assert len(calls) == 11
+        assert len(calls) == 10  # two consecutive 503s pause further retries
+        assert session.get_adapter(calls[0]).metrics()["google_news_retries_paused"]
         assert session.get("https://news.google.com/rss/ok").status_code == 200
         assert session.get_adapter("https://example.test/feed").max_retries.total == 3
 

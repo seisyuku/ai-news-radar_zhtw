@@ -558,10 +558,8 @@ Added:
 - **Google Gemini Blog** (`blog.google/products-and-platforms/products/gemini/rss/`)
   — added to `OFFICIAL_AI_FEEDS`; more precise than the general Google AI
   Blog/DeepMind feeds for Gemini-specific coverage.
-- **Google Cloud Blog (Google News)** — `cloud.google.com/blog/rss/` returns
-  200 with 0 parseable entries and no autodiscovery link (no working native
-  feed found), so this queries Google News scoped to `site:cloud.google.com/blog`
-  instead, added to `OFFICIAL_AI_FEEDS`.
+- **2027-01-01 native feed migration** retains the three original source IDs. Google News labels for these three sources only identify archived articles. Prefer the direct URL on matching publisher and title in the reader pool. No automatic bridge fallback.
+- **Google Cloud Blog** uses [native RSS](https://cloudblog.withgoogle.com/rss/) with the existing AI filter and cloud.google.com article links.
 - **CNBC Technology** (`cnbc.com` id `19854910` RSS) — added to
   `CURATED_AI_MEDIA_FEEDS` with a strict title AI-keyword filter (general
   tech/finance feed). TechCrunch AI was already present in
@@ -575,11 +573,7 @@ Added:
   queries Google News (`news.google.com/rss/search?q=site:reuters.com AI...`)
   instead, added to `CURATED_AI_MEDIA_FEEDS`. Links are Google News redirect
   URLs that resolve back to the original Reuters article on click.
-- **The Information (Google News)** — `/feed`, `/feed.rss`, and homepage
-  autodiscovery all return `403 Forbidden` even with a browser user agent
-  (Cloudflare/bot block); rescued via a `site:theinformation.com` Google News
-  query instead, added to `CURATED_AI_MEDIA_FEEDS`. Titles/summaries only, no
-  paywall bypass.
+- **The Information** uses [public Atom](https://www.theinformation.com/feed) with www.theinformation.com links. Retain the AI title filter and the ten-item cap. Only public feed material is used. Check for HTTP 403 on Actions.
 - **Meta AI (Google News)** — `ai.meta.com/blog/` returns `400` to
   non-browser requests (no working feed, and scraping is unreliable too), so
   this is third-party `"Meta AI" OR "Meta FAIR"` coverage via Google News,
@@ -588,12 +582,7 @@ Added:
   vendor has an official blog RSS (`deepseek.com`, `x.ai/news` both checked,
   no feed); added to `CURATED_AI_MEDIA_FEEDS` as third-party news coverage
   via Google News.
-- **Epoch AI (Google News)** — probed `/rss.xml`, `/feed.xml`,
-  `/blog/feed.xml`, `/gradient-updates/rss.xml`, `/data-insights/rss.xml`,
-  and homepage autodiscovery; no working feed found anywhere. Rescued via a
-  `site:epoch.ai` Google News query, added to `CURATED_AI_MEDIA_FEEDS` and to
-  `CURATED_MEDIA_TRUSTED_SOURCE_KEYWORDS` (whole feed is AI
-  benchmark/forecasting research).
+- **Epoch AI** uses [native Atom](https://epoch.ai/atom.xml) for epoch.ai articles. Preserve the eight-item cap and publisher identity without adding a corroboration vote. Research coverage may differ from indexed model pages.
 - **Artificial Analysis**: probed `/insights/rss.xml`, `/blog/rss.xml`,
   `/rss.xml`, and homepage HTML for any `rss`/`atom`/`feed` reference; none
   found. No Google News rescue was requested for this one either, so it
